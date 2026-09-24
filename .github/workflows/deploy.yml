@@ -1,8 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Scaffold workflow, not yet verified against a real build. Enable GitHub
-# Pages (Settings > Pages > Source: GitHub Actions) before expecting this
-# to publish anything.
+# Enable GitHub Pages (Settings > Pages > Source: GitHub Actions).
 
 on:
   push:
@@ -28,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+      - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
