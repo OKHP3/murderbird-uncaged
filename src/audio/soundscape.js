@@ -1,4 +1,4 @@
-// Gesture-started Web Audio sketch. No final song or recorded effects are bundled.
+// Gesture-started procedural Web Audio sketch, separate from the instrumental demo.
 export function createSoundscape() {
   let context, master, bed, timer, enabled = false, step = 0;
   function tone(frequency, duration, type = 'sine', volume = .08, destination = master, start = context.currentTime) {
@@ -51,6 +51,14 @@ export function createSoundscape() {
         this.effect('chirp');
       }
       return enabled;
+    },
+    stop() {
+      if (!enabled || !context || !master) return false;
+      enabled = false;
+      window.clearInterval(timer);
+      master.gain.cancelScheduledValues(context.currentTime);
+      master.gain.setValueAtTime(0, context.currentTime);
+      return false;
     },
     effect(name) {
       if (!enabled || !context) return;
