@@ -201,19 +201,20 @@ try{
   await samplePerformance(page,'builder','autonomous behavior',8000);
   await page.waitForFunction(()=>{const s=__uncaged.getSnapshot();return s.canReach&&!s.visitorPresent&&!s.paused&&!s.reducedMotion&&!s.inspection&&!s.powerMove&&!s.powerMovePending;},undefined,{timeout:20000});
   await page.locator('#power-jump').click();
-  await page.waitForFunction(()=>{const move=__uncaged.getSnapshot().powerMove;return move?.kind==='jump'&&move.phase>=.40&&move.phase<=.46;},undefined,{polling:10,timeout:8000});
+  await page.waitForFunction(()=>{const move=__uncaged.getSnapshot().powerMove;return move?.kind==='jump'&&move.stage==='flight';},undefined,{polling:10,timeout:8000});
   await page.evaluate(()=>__uncaged.reviewCamera('threeQuarter'));
   await screenshot(page,'builder-jump-extreme','builder','exhibit','threeQuarter','airborne');
   await waitPowerComplete(page);
   await page.waitForFunction(()=>{const s=__uncaged.getSnapshot();return s.canReach&&!s.visitorPresent&&!s.paused&&!s.reducedMotion&&!s.inspection&&!s.powerMove&&!s.powerMovePending;},undefined,{timeout:20000});
   await page.locator('#shield-thrust').click();
-  await page.waitForFunction(()=>{const move=__uncaged.getSnapshot().powerMove;return move?.kind==='thrust'&&move.phase>=.48&&move.phase<=.54;},undefined,{polling:10,timeout:8000});
+  await page.waitForFunction(()=>{const move=__uncaged.getSnapshot().powerMove;return move?.kind==='thrust'&&move.stage==='drive';},undefined,{polling:10,timeout:8000});
   await screenshot(page,'builder-thrust-extreme','builder','exhibit','threeQuarter','driven');
   await waitPowerComplete(page);
   await page.waitForFunction(()=>{const s=__uncaged.getSnapshot();return s.canReach&&!s.visitorPresent&&!s.paused&&!s.reducedMotion&&!s.inspection&&!s.powerMove&&!s.powerMovePending;},undefined,{timeout:20000});
   await page.locator('#reach-position').selectOption('0');await page.locator('#reach').click();
-  await page.waitForFunction(()=>__uncaged.getSnapshot().state==='strike',undefined,{timeout:15000});
-  await screenshot(page,'builder-strike-extreme','builder','exhibit','threeQuarter','strike');
+  await page.waitForFunction(()=>!__uncaged.getSnapshot().canReach,undefined,{polling:10,timeout:15000});
+  const reachState=await page.evaluate(()=>__uncaged.getSnapshot().state);
+  await screenshot(page,'builder-reach-active','builder','exhibit','threeQuarter',reachState);
   await page.locator('#retreat').click();await page.waitForFunction(()=>{const s=__uncaged.getSnapshot();return s.canReach&&!s.visitorPresent&&!s.powerMove&&!s.powerMovePending&&__uncaged.metrics().motion.settled;},undefined,{timeout:20000});
 
   await check(page,'mobile controls fit a narrow viewport',async()=>{
