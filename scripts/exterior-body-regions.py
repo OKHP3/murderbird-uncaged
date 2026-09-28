@@ -625,6 +625,61 @@ def build(ctx):
                              'shell' if i % 3 else 'edge',
                              center_x=side * .035, layer_offset=(6-i)*.004)
 
+    def world_bounds_center(obj):
+        points = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+        return tuple(sum(point[axis] for point in points) / len(points)
+                     for axis in range(3))
+
+    def shift_world_x(obj, amount):
+        if abs(amount) < 1e-7:
+            return
+        world = obj.matrix_world.copy()
+        world.translation.x += amount
+        obj.matrix_world = world
+
+    def extend_talon_forward(obj, factor):
+        world = obj.matrix_world.copy()
+        inverse = world.inverted_safe()
+        points = [world @ vertex.co for vertex in obj.data.vertices]
+        anchor_y = max(point.y for point in points)
+        for vertex, point in zip(obj.data.vertices, points):
+            point.y = anchor_y + (point.y - anchor_y) * factor
+            vertex.co = inverse @ point
+        obj.data.update()
+
+    # Spread the inherited three-digit assemblies around their shared center.
+    # Geometry stays attached to the existing foot/toe rig objects.
+    foot_layouts = {}
+    for label, (_, _, foot, toes) in legs.items():
+        side = 1 if label == 'left' else -1
+        children = [obj for obj in bpy.data.objects
+                    if obj.type == 'MESH' and obj.parent == toes]
+        talons = [obj for obj in children if 'curved talon' in obj.name.lower()]
+        segments = [obj for obj in children if 'segmented toe' in obj.name.lower()]
+        cuffs = [obj for obj in children if 'toe cuff' in obj.name.lower()]
+        if (len(talons), len(segments), len(cuffs)) != (3, 3, 6):
+            raise RuntimeError(
+                f'{label} foot expects 3 talons, 3 segmented toes, and 6 toe cuffs; '
+                f'found {len(talons)}, {len(segments)}, and {len(cuffs)}')
+
+        order = lambda obj: side * world_bounds_center(obj)[0]
+        talons.sort(key=order)
+        segments.sort(key=order)
+        cuffs.sort(key=order)
+        talon_centers = [world_bounds_center(obj)[0] for obj in talons]
+        center_x = (talon_centers[0] + talon_centers[-1]) / 2
+        spread = 1.30
+        for obj in segments + cuffs + talons:
+            original_x = world_bounds_center(obj)[0]
+            shift_world_x(obj, (original_x - center_x) * (spread - 1))
+        for talon in talons:
+            extend_talon_forward(talon, 1.12)
+
+        bpy.context.view_layer.update()
+        foot_layouts[label] = {
+            'talonCenters': [world_bounds_center(obj)[0] for obj in talons],
+        }
+
     # Rigid tapered leg guards follow the actual hip/knee/ankle parents.
     # Their open rear sectors leave load rails and bearings inspectable.
     for label, (thigh, shin, foot, toes) in legs.items():
@@ -646,11 +701,16 @@ def build(ctx):
             (-.030, shin_slope * -.030, .035, .028),
         ], shin, 'leg', 'shell', -1.18, 2.36, .007, 16,
                     smooth_faces=False)
-        # A small plate over each toe keeps the compact mechanical bird foot
-        # mass readable. Front talon tips remain uncovered and floor clear.
-        for toe, x in enumerate((-.078, 0, .078), 1):
+        # Broadened plates track the splayed digit centers and stop behind the
+        # extended talon tips; all remain children of the inherited toe rig.
+        layout = foot_layouts[label]
+        toe_origin = toes.matrix_world.translation
+        inverse_toes = toes.matrix_world.inverted_safe()
+        for toe, target_x in enumerate(layout['talonCenters'], 1):
+            local_x = (inverse_toes @ Vector((target_x, toe_origin.y,
+                                               toe_origin.z))).x
             o = plate(label.title() + ' toe sheath ' + str(toe),
-                      (x, -.112, .050), .052 if toe != 2 else .058, .132,
+                      (local_x, -.112, .050), .058 if toe != 2 else .064, .148,
                       mats['edge'], toes, (0, 0, 0))
             mark(o, 'foot', 'edge')
 
@@ -693,7 +753,8 @@ def build(ctx):
             'Shoulder shield begins outside the existing shoulder axle envelope.',
             'Forewing sector starts above the elbow pivot and leaves the pin ring exposed.',
             'Thigh and shin guards end short of the hip, knee, and ankle hinge planes.',
-            'Toe sheaths stop behind the talon tips and do not define the ground contact plane.',
+            'Inherited toe groups splay 30% outward; talon reach extends 12% forward without lowering the tips.',
+            'Toe sheaths follow the widened digits and do not define the ground contact plane.',
         ],
         'uncertainties': [
             'Armor seams, shell thickness, hidden backs and surface construction are proposed.',
