@@ -5,3 +5,4 @@
 - [Mobile CDP testing](mobile-cdp-testing.md) — force instant scrolling before measuring touch targets; smooth-scroll animation can leave stale viewport coordinates.
 - [Blender mesh index validation](blender-mesh-index-validation.md) — check generated face indices before scene evaluation; malformed faces can surface as a later Blender crash.
 - [Blender Replit toolchain](blender-authoring-environment.md) — verify the installed Blender version before opening native project scenes; the stable Nix package may lag the model format.
+- [GitHub LFS sync authentication](github-lfs-sync-auth.md) — Git and LFS authentication can fail separately; preserve pointer safety and never bypass required uploads.
