@@ -46,6 +46,8 @@ Compared with that clean pre-task-source rebuild, the corrected candidate has 43
 
 The geometry is a proposal derived from perspective illustrations, not recovered dimensions. The owner has requested visual revisions to the breast/back profile, neck mass, and shoulder-to-chest mantle transition; see the review record below. Head/bill identity and lower-leg/foot construction remain separate unresolved likeness areas. The current static fallback images and public review manifest were not regenerated, by design; a non-WebGL fallback is not evidence of this correction.
 
+The retained, source-aligned head, optic, and foot differences received a separate visual review on 2026-09-28. The outcome is **revise** for all three regions before likeness acceptance; see the [retained-region review](retained-head-optic-foot-review-2026-09-28.md). This does not alter the source/artifact comparison or constitute owner acceptance.
+
 The legacy asset audit still expects 28 `dist` files and observes 50 in the current Vite output. That count check is stale for the present bundle and was not changed as part of this geometry task. The available app-preview screenshot browser's WebGL failure is also not evidence that the running 3D scene is broken; the local software-render smoke is not evidence of target-device GPU performance.
 
 ## Owner visual review — 2026-09-28
