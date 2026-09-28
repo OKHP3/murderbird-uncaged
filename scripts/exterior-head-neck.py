@@ -124,7 +124,7 @@ def build(ctx):
                 base = Vector((math.sin(angle) * rx, cy - math.cos(angle) * ry, z))
                 normal = Vector((math.sin(angle) / max(rx, .02),
                                  -math.cos(angle) / max(ry, .02), .35)).normalized()
-                verts.append(tuple(base + normal * .008))
+                verts.append(tuple(base + normal * .012))
         faces = []
         for row in range(len(z_values) - 1):
             for col in range(across):
@@ -133,7 +133,23 @@ def build(ctx):
                 faces.append(quad if side > 0 else tuple(reversed(quad)))
         patch = mk_mesh(name, verts, faces, mats['shell'], cranial_cover, region='head', role=role, edge=.0015)
         solid = patch.modifiers.new('Cranial panel wall', 'SOLIDIFY')
-        solid.thickness = .010
+        solid.thickness = .012
+
+        # A narrow folded spine catches neutral-view light and makes each
+        # swept overlap read as a formed plate rather than a seam on a cap.
+        ridge_points = []
+        for row, z in enumerate(z_values):
+            cy, rx, ry = interpolate_ring(z)
+            row_t = (z - z_low) / max(z_high - z_low, 1e-6)
+            angle = ((angle_start + angle_end) * .5 + drift * row_t) * side
+            base = Vector((math.sin(angle) * rx, cy - math.cos(angle) * ry, z))
+            normal = Vector((math.sin(angle) / max(rx, .02),
+                             -math.cos(angle) / max(ry, .02), .35)).normalized()
+            ridge_points.append(tuple(base + normal * .016))
+        mk_tube(name + ' formed center fold', ridge_points,
+                [.0025 + .0015 * math.sin(math.pi * i / (len(ridge_points) - 1))
+                 for i in range(len(ridge_points))],
+                mats['shell'], cranial_cover, region='head', role='shell', sides=8)
 
         def attach_fastener(z, angle):
             cy, rx, ry = interpolate_ring(z)
@@ -141,7 +157,7 @@ def build(ctx):
             point = Vector((math.sin(a) * rx, cy - math.cos(a) * ry, z))
             normal = Vector((math.sin(a) / max(rx, .02),
                              -math.cos(a) / max(ry, .02), .35)).normalized()
-            point += normal * .008
+            point += normal * .012
             mk_rod(name + ' flush fastener', point - normal * .002, point + normal * .006,
                    .0045, mats['bearing'], cranial_cover, region='head', role='bearing', sides=10)
 
@@ -150,12 +166,12 @@ def build(ctx):
         return patch
 
     for side in (-1, 1):
-        crown_patch('Cranial brow-to-crown swept plate', side, .16, .68, [.045, .075, .110, .148, .181], .94)
-        crown_patch('Cranial temple-to-rear swept plate', side, .73, 1.28, [.060, .091, .127, .165, .198], .88)
-        crown_patch('Cranial rear occipital swept plate', side, 1.42, 1.98, [.060, .093, .128, .164, .199, .222], .78)
-        crown_patch('Cranial trailing overlap plate', side, 2.00, 2.42, [.065, .100, .138, .177, .210, .231], .55)
-        crown_patch('Cranial high rear crown plate', side, .52, 2.54, [.174, .196, .218, .237, .246], .36)
-    crown_patch('Cranial swept crest plate', 1, -.22, .22, [.048, .082, .120, .158, .198, .230, .246], .75)
+        crown_patch('Cranial brow-to-crown swept plate', side, .16, .68, [.045, .075, .110, .148, .181], 1.02)
+        crown_patch('Cranial temple-to-rear swept plate', side, .73, 1.28, [.058, .089, .122, .157, .190, .207], .96)
+        crown_patch('Cranial rear occipital swept plate', side, 1.42, 1.98, [.060, .092, .126, .161, .196, .221], .83)
+        crown_patch('Cranial trailing overlap plate', side, 2.00, 2.42, [.064, .098, .134, .171, .207, .232], .61)
+        crown_patch('Cranial high rear crown plate', side, .52, 2.54, [.174, .196, .218, .237, .246], .42)
+    crown_patch('Cranial swept crest plate', 1, -.22, .22, [.048, .082, .120, .158, .198, .230, .246], .82)
 
     # A short formed brow bridge closes the hood around the upper bill root.
     mk_loft('Head brow bridge', [
@@ -163,22 +179,29 @@ def build(ctx):
         (.158, -.060, .104, .056), (.177, -.030, .077, .042),
     ], mats['shell'], cranial_cover, region='head', role='shell', thickness=.008)
 
-    # Side rails and socket rims define a deliberately open cheek. Dark
-    # recesses remain passive in all eras; only the lens belongs to Builder.
+    # Nested socket shoulders and a stepped iris create a distinct mechanical
+    # housing. Dark recesses remain passive in all eras; powered lens details
+    # are still eligible in Builder only.
     for side in (-1, 1):
         eye = (side * .151, -.074, .105)
         mk_rod('Passive eye socket recess', (side * .126, eye[1], eye[2]), (side * .154, eye[1], eye[2]), .064, mats['dark'], head, region='optic', role='dark', sides=36)
-        mk_ring('Passive eye bearing rim', (side * .158, eye[1], eye[2]), .067, .010, mats['bearing'], head, region='optic', role='bearing', segments=36)
-        mk_ring('Passive inner socket lip', (side * .164, eye[1], eye[2]), .052, .0055, mats['edge'], head, region='optic', role='edge', segments=36)
-        mk_rod('Builder amber sensor lens', (side * .159, eye[1], eye[2]), (side * .165, eye[1], eye[2]), .038, mats['optic'], optics, region='optic', role='optic', eras='builder', sides=32)
+        mk_ring('Passive eye bearing rim', (side * .158, eye[1], eye[2]), .071, .010, mats['bearing'], head, region='optic', role='bearing', segments=40)
+        mk_ring('Passive outer socket lip', (side * .165, eye[1], eye[2]), .059, .006, mats['edge'], head, region='optic', role='edge', segments=40)
+        mk_ring('Passive recessed aperture seat', (side * .168, eye[1], eye[2]), .047, .004, mats['frame'], head, region='optic', role='frame', segments=40)
+        mk_rod('Builder amber sensor lens', (side * .168, eye[1], eye[2]), (side * .176, eye[1], eye[2]), .038, mats['optic'], optics, region='optic', role='optic', eras='builder', sides=40)
+        mk_ring('Builder sensor focus retainer', (side * .178, eye[1], eye[2]), .029, .0035, mats['bearing'], optics, region='optic', role='bearing', eras='builder', segments=36)
+        mk_ring('Builder sensor iris bezel', (side * .180, eye[1], eye[2]), .021, .0025, mats['edge'], optics, region='optic', role='edge', eras='builder', segments=36)
+        mk_rod('Builder sensor central aperture', (side * .178, eye[1], eye[2]), (side * .182, eye[1], eye[2]), .013, mats['dark'], optics, region='optic', role='dark', eras='builder', sides=32)
         mk_tube('Open cheek upper forged strut', [
-            (side * .139, .034, .071), (side * .158, -.018, .035),
-            (side * .151, -.093, .008), (side * .116, -.180, .028),
-        ], [.026, .023, .021, .030], mats['shell'], head, region='head', role='shell', sides=10)
+            (side * .136, .036, .084), (side * .158, -.018, .054),
+            (side * .157, -.083, .023), (side * .144, -.145, .002),
+            (side * .118, -.199, .012),
+        ], [.018, .016, .014, .012, .010], mats['shell'], head, region='head', role='shell', sides=10)
         mk_tube('Open cheek lower hinge fork', [
-            (side * .111, .012, -.039), (side * .120, -.070, -.070),
-            (side * .083, -.159, -.094), (side * .023, -.224, -.101),
-        ], [.020, .021, .017, .009], mats['frame'], jaw, region='bill', role='frame', sides=10)
+            (side * .112, .012, -.035), (side * .129, -.061, -.058),
+            (side * .117, -.129, -.060), (side * .080, -.197, -.044),
+            (side * .030, -.251, -.045),
+        ], [.013, .014, .013, .010, .007], mats['frame'], jaw, region='bill', role='frame', sides=10)
         mk_rod('Jaw hinge pin', (side * .105, -.010, -.047), (side * .160, -.010, -.047), .031, mats['bearing'], head, region='head', role='bearing', sides=24)
         mk_ring('Jaw hinge retainer', (side * .164, -.010, -.047), .033, .006, mats['edge'], head, region='head', role='edge', segments=24)
 
@@ -189,24 +212,24 @@ def build(ctx):
     # Each profile station is (local Y, local Z, half-width, convexity weight).
     profile = [
         (-.080, .078, .073, .14),
-        (-.104, .126, .098, .23),
-        (-.151, .140, .117, .34),
-        (-.205, .119, .130, .47),
-        (-.254, .083, .122, .53),
-        (-.300, .038, .101, .58),
-        (-.337, -.021, .075, .59),
-        (-.367, -.076, .042, .49),
+        (-.112, .140, .098, .28),
+        (-.164, .165, .120, .39),
+        (-.217, .169, .137, .49),
+        (-.264, .145, .132, .58),
+        (-.306, .105, .118, .64),
+        (-.341, .053, .097, .65),
+        (-.366, .001, .068, .57),
         (-.387, -.104, .006, .14),
-        (-.380, -.155, .010, .12),
-        (-.346, -.225, .002, .08),
-        (-.325, -.176, .008, .10),
-        (-.310, -.115, .018, .12),
-        (-.294, -.075, .026, .08),
-        (-.263, -.060, .061, .10),
-        (-.215, -.035, .091, .13),
-        (-.183, .030, .098, .19),
-        (-.157, .064, .091, .18),
-        (-.103, .060, .057, .12),
+        (-.375, -.150, .010, .12),
+        (-.352, -.219, .002, .08),
+        (-.327, -.166, .008, .10),
+        (-.309, -.112, .018, .12),
+        (-.289, -.066, .026, .08),
+        (-.263, -.041, .061, .10),
+        (-.226, -.028, .091, .13),
+        (-.188, .013, .098, .19),
+        (-.154, .061, .091, .18),
+        (-.103, .061, .057, .12),
     ]
     lateral_slices = [-1.0, -.66, -.33, 0.0, .33, .66, 1.0]
     verts = []
@@ -305,9 +328,10 @@ def build(ctx):
     # A raised central ridge follows the broad bill surface. Side seam rails
     # sit on the actual profile edge instead of floating inside the side cap.
     mk_tube('Bill central forged keel', [
-        (0, -.123, .125), (0, -.194, .114), (0, -.257, .077),
-        (0, -.309, .032), (0, -.354, -.051), (0, -.383, -.099),
-    ], [.006, .007, .007, .006, .0035, .0015], mats['frame'], upper_bill, region='bill', role='frame', sides=8)
+        (0, -.116, .132), (0, -.174, .158), (0, -.228, .158),
+        (0, -.278, .133), (0, -.319, .086), (0, -.353, .030),
+        (0, -.376, -.048), (0, -.387, -.099),
+    ], [.005, .006, .007, .007, .006, .0045, .003, .0015], mats['frame'], upper_bill, region='bill', role='frame', sides=8)
 
     def side_profile_point(index, side, offset=.002):
         y, z, width, _curve = profile[index]
@@ -343,16 +367,16 @@ def build(ctx):
     solid = lower.modifiers.new('Lower jaw forged wall thickness', 'SOLIDIFY')
     solid.thickness = .018
 
-    # A short cheek backing closes the rear of the oversized triangular void
-    # while preserving a clear forward mandible opening.
+    # A short rear cheek retainer ties the socket to the hinge without filling
+    # the open C-shaped cheek and mandible contour.
     for side in (-1, 1):
         cheek_verts = [
-            (side * .101, -.018, .031), (side * .142, -.060, .028),
-            (side * .146, -.112, -.008), (side * .124, -.159, -.042),
-            (side * .086, -.126, -.065), (side * .080, -.060, -.052),
+            (side * .100, .014, .025), (side * .136, -.018, .020),
+            (side * .142, -.053, -.005), (side * .124, -.077, -.030),
+            (side * .096, -.047, -.037),
         ]
         cheek = mk_mesh('Open cheek rear backing plate', cheek_verts,
-                        [(0, 1, 2, 3, 4, 5)], mats['shell'], head,
+                        [(0, 1, 2, 3, 4)], mats['shell'], head,
                         region='head', role='shell', edge=.003)
         cheek_solid = cheek.modifiers.new('Cheek plate wall', 'SOLIDIFY')
         cheek_solid.thickness = .010
