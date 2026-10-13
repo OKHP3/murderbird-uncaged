@@ -9,6 +9,7 @@ export const ERA_CAPABILITIES = Object.freeze({
     visitorTracking: false,
     visitorResponse: false,
     cageTesting: false,
+    clawScrape: false,
     predatoryBehavior: false,
     internalPower: false,
     inspectionAssemblies: Object.freeze(['support', 'pivots', 'control-linkages']),
@@ -20,6 +21,7 @@ export const ERA_CAPABILITIES = Object.freeze({
     visitorTracking: false,
     visitorResponse: false,
     cageTesting: false,
+    clawScrape: false,
     predatoryBehavior: false,
     internalPower: true,
     inspectionAssemblies: Object.freeze(['winding-drive', 'transmission', 'joint-linkages']),
@@ -31,6 +33,7 @@ export const ERA_CAPABILITIES = Object.freeze({
     visitorTracking: true,
     visitorResponse: true,
     cageTesting: true,
+    clawScrape: true,
     predatoryBehavior: true,
     internalPower: true,
     inspectionAssemblies: Object.freeze(['power-core', 'distribution', 'actuators', 'sensors', 'processing']),
@@ -135,6 +138,8 @@ export function createEraController({ seed = 927 } = {}) {
       actionKind: null,
       canReach: false,
       powerMove: Object.freeze({ kind: powerMove.kind, phase: powerMove.phase, duration: powerMove.duration, stage }),
+      clawAction: null,
+      canClawAction: false,
     });
   }
 
@@ -320,6 +325,11 @@ export function createEraController({ seed = 927 } = {}) {
     return builder.requestRetreat();
   }
 
+  function requestClawAction() {
+    if (era !== 'builder' || powerMove || powerMovePending) return false;
+    return builder.requestClawAction();
+  }
+
   function setInspection(value) {
     const next = Boolean(value);
     if (era === 'builder') {
@@ -491,7 +501,7 @@ export function createEraController({ seed = 927 } = {}) {
     if (era !== 'builder' || !Object.hasOwn(POWER_MOVE_DURATIONS, kind) || powerMove || powerMovePending) return false;
     const base = builder.getSnapshot();
     if (paused || reducedMotion || base.paused || base.reducedMotion || base.inspection || base.inspectionRequested
-        || base.visitorPresent || !base.canReach) return false;
+        || base.visitorPresent || base.clawAction || !base.canReach) return false;
     powerMovePending = { kind };
     powerMoveInspectionPending = false;
     builder.setInspection(true);
@@ -525,6 +535,7 @@ export function createEraController({ seed = 927 } = {}) {
     getSnapshot: snapshot,
     requestReach,
     requestRetreat,
+    requestClawAction,
     setInspection,
     setPaused,
     setReducedMotion,

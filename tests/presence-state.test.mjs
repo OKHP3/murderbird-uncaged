@@ -37,6 +37,84 @@ test('autonomous Builder cycle reaches pacing, a rail contact, cage press, and r
   assert.deepEqual(CAGE_TEST_PHASE, { buildEnd: 0.32, holdEnd: 0.75, releaseEnd: 1 });
 });
 
+test('autonomous plans vary route, attention, family, intensity, and recovery with seeded cooldowns', () => {
+  const trace = seed => {
+    const machine = createPresenceState({ seed });
+    const beats = [];
+    let lastState = machine.getSnapshot().state;
+    for (let i = 0; i < 1200; i += 1) {
+      const state = machine.update(0.1, READY);
+      if (state.state === 'pace' && lastState !== 'pace') {
+        beats.push({
+          id: state.beatId,
+          intention: state.intention,
+          route: state.routeKind,
+          family: state.actionFamily,
+          intensity: state.intensity,
+          recovery: state.recoveryStyle,
+          goal: state.goal,
+          look: state.lookTarget,
+        });
+      }
+      lastState = state.state;
+    }
+    return beats;
+  };
+
+  const first = trace(20260927);
+  assert.deepEqual(first, trace(20260927), 'same seed must reproduce the same authored beat sequence');
+  assert.ok(first.length >= 7, 'two simulated minutes should contain several complete encounter plans');
+  assert.ok(new Set(first.map(beat => beat.id)).size >= 5);
+  assert.ok(new Set(first.map(beat => beat.route)).size >= 4);
+  assert.ok(new Set(first.map(beat => beat.family)).size >= 3);
+  assert.ok(new Set(first.map(beat => `${beat.goal.x},${beat.goal.z}`)).size >= 5);
+  assert.ok(new Set(first.map(beat => `${beat.look.x},${beat.look.y},${beat.look.z}`)).size >= 4);
+  assert.ok(new Set(first.map(beat => beat.intention)).size >= 5);
+  assert.ok(new Set(first.map(beat => beat.recovery)).size >= 2);
+  assert.ok(first.every(beat => beat.intensity > 0 && beat.intensity <= 1));
+  for (let index = 1; index < first.length; index += 1) {
+    assert.notEqual(first[index].id, first[index - 1].id, 'the next route must not repeat the last plan');
+    assert.notEqual(first[index].family, first[index - 1].family, 'the next plan must switch action family');
+  }
+});
+
+test('family weighting avoids the old three-family cycle and autonomously runs a settled floor scrape', () => {
+  const traces = [927, 20260928, 42, 20260927, 1].map(seed => {
+    const machine = createPresenceState({ seed });
+    const families = [];
+    const clawStages = new Set();
+    let previousState = machine.getSnapshot().state;
+    let firstClaw = null;
+    for (let i = 0; i < 2400; i += 1) {
+      const prior = machine.getSnapshot();
+      const state = machine.update(0.1, { ...READY, clawContact: prior.clawAction?.stage === 'contact' });
+      if (state.state === 'pace' && previousState !== 'pace') families.push(state.actionFamily);
+      if (state.state === 'claw-scrape') {
+        clawStages.add(state.clawAction.stage);
+        if (!firstClaw) firstClaw = { previousState, snapshot: state };
+      }
+      previousState = state.state;
+    }
+    return { families, clawStages, firstClaw };
+  });
+
+  for (const trace of traces) {
+    assert.ok(trace.families.length >= 12);
+    assert.ok(new Set(trace.families).size >= 4);
+    for (let index = 1; index < trace.families.length; index += 1) {
+      assert.notEqual(trace.families[index], trace.families[index - 1], 'action families do not immediately repeat');
+    }
+    const periodThree = trace.families.every((family, index) => index < 3 || family === trace.families[index % 3]);
+    assert.equal(periodThree, false, 'seeded behavior is not a forced three-family cycle');
+    assert.ok(trace.firstClaw, 'the authored claw family is selected autonomously');
+    assert.equal(trace.firstClaw.previousState, 'boundary', 'the action begins only after its route settles at the boundary');
+    assert.equal(trace.firstClaw.snapshot.actionKind, 'claw-scrape');
+    assert.equal(trace.firstClaw.snapshot.clawAction.target, 'floor-scrape');
+    assert.ok(['approach','lift','contact','scrape','release','recovery'].every(stage => trace.clawStages.has(stage)));
+  }
+  assert.equal(new Set(traces.map(trace => trace.families.join('|'))).size, traces.length, 'different seeds produce different plan sequences');
+});
+
 test('visitor reach maps normalized input to a discrete world rail and runs one gated sequence', () => {
   const machine = createPresenceState({ seed: 1 });
   assert.equal(machine.requestReach({ x: 0.9, y: -0.5 }), true);

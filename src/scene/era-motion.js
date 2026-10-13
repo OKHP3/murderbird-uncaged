@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { solveTransverseLeg } from './rigid-leg-kinematics.js';
+import { createCervicalArticulation } from './cervical-articulation.js';
 
 // Metres; Y up, bird forward +Z. Motion is a kinematic production proposal.
 // Each support foot is stored in world space. A swing is the only operation
@@ -8,9 +10,38 @@ const clamp = THREE.MathUtils.clamp;
 const smooth = t => t * t * (3 - 2 * t);
 const angleDelta = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 const approach = (a, b, amount) => a + clamp(b - a, -amount, amount);
+const MAX_CONTACT_PITCH = .65;
+const RAIL_INNER_Z = 2.1 - .021;
+const attackHoldRelease = (phase, start, attackEnd, releaseStart, end) => {
+  const attack = smooth(clamp((phase - start) / (attackEnd - start), 0, 1));
+  const release = 1 - smooth(clamp((phase - releaseStart) / (end - releaseStart), 0, 1));
+  return attack * release;
+};
+
+function cageFamilyProfile(family, phase) {
+  const p = clamp(phase, 0, 1);
+  if (family === 'edge-probe') {
+    const envelope = attackHoldRelease(p, .10, .27, .46, .59);
+    return { envelope, load: .24 * envelope, guard: .20 * envelope, jaw: .12 * envelope };
+  }
+  if (family === 'seam-rattle') {
+    const envelope = Math.max(
+      attackHoldRelease(p, .035, .10, .20, .265),
+      attackHoldRelease(p, .365, .43, .53, .595),
+      attackHoldRelease(p, .695, .76, .86, .925),
+    );
+    return { envelope, load: .22 * envelope, guard: .18 * envelope, jaw: .04 * envelope };
+  }
+  // Rail pressing approaches steadily, holds pressure, then eases off.
+  const approach = smooth(clamp(p / .30, 0, 1));
+  const release = 1 - smooth(clamp((p - .72) / .28, 0, 1));
+  const envelope = approach * release;
+  return { envelope, load: .42 * envelope, guard: .46 * envelope, jaw: 0 };
+}
 
 export function createEraMotion(model, nodes, rest) {
   model.updateMatrixWorld(true);
+  const cervical = createCervicalArticulation(model, nodes, rest);
   const feet = ['left', 'right'].map(label => {
     const thigh = model.getObjectByName(label + '-thigh');
     const shin = model.getObjectByName(label + '-shin');
@@ -21,15 +52,23 @@ export function createEraMotion(model, nodes, rest) {
     const minY = new THREE.Box3().setFromObject(foot, true).min.y;
     const floorHeight = origin.y - minY + .002;
     const ideal = origin.clone(); ideal.y = floorHeight;
-    return { label, thigh, shin, foot, toes, hipRest: thigh.position.clone(), upper: shin.position.clone(), lower: foot.position.clone(), toeRest: toes.rotation.clone(), ideal, position: ideal.clone(), from: ideal.clone(), to: ideal.clone(), yaw: 0, fromYaw: 0, toYaw: 0, phase: 1, swinging: false, plantedFrames: 0, steps: 0, solveError: 0, groundY: floorHeight };
+    const digits = [1, 2, 3].flatMap(digit => ['proximal', 'distal'].map(segment => {
+      const node = model.getObjectByName(`${label}-digit-${digit}-${segment}`);
+      return node ? { node, rest: node.rotation.clone(), segment, weight: [.82, 1, .88][digit - 1] } : null;
+    })).filter(Boolean);
+    const upper=shin.position.clone(),lower=foot.position.clone();
+    const maximumReach=solveTransverseLeg(upper,lower,upper.clone().add(lower)).maximumReach;
+    return { label, thigh, shin, foot, toes, digits, manualLift: 0, hipRest: thigh.position.clone(), upper, lower, maximumReach, toeRest: toes.rotation.clone(), ideal, position: ideal.clone(), from: ideal.clone(), to: ideal.clone(), yaw: 0, fromYaw: 0, toYaw: 0, phase: 1, swinging: false, plantedFrames: 0, steps: 0, solveError: 0, groundY: floorHeight };
   });
   let x = 0, z = -.25, yaw = 0, speed = 0, velocityX = 0, velocityZ = 0, yawVelocity = 0, time = 0, stride = 0;
   let nextFoot = 0, motionFrame = 0, distance = 0, settled = true, arrived = false, aligned = true;
   let pose = { load: 0, extension: 0, jaw: 0, gaze: 0, guard: 0, counter: 0 };
   let previousState = '', contact = false, contactPoint = new THREE.Vector3(), maxFootError = 0, reachDrop = 0, maxReachDrop = 0;
+  let cagePose = null;
   let currentEra='builder', mechanicalCycle=null, camAngle=0, mechanicalPhase=0, mechanicalStage='disengaged';
   const articulation={leg:0,wing:0,tail:0,neck:0,jaw:0};
   let powerPose=null,powerAnchors=null;
+  let clawCycle=null,clawPose=null;
   const root = new THREE.Vector3(), q = new THREE.Quaternion(), inverse = new THREE.Quaternion();
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), d = new THREE.Vector3();
   const bounds = new THREE.Box3();
@@ -63,6 +102,30 @@ export function createEraMotion(model, nodes, rest) {
     });
     return Number.isFinite(front);
   }
+  // Derive the approach distance from the loaded rigid bill surface. The
+  // controller's fallback goal cannot know whether a new bill is shorter.
+  // Test both cage and visitor loads at the existing maximum cervical angle;
+  // the final contact still solves the actual triangle/rail intersection.
+  const contactApproach = (() => {
+    const saved=[model,nodes.body].map(node=>({node,position:node.position.clone(),quaternion:node.quaternion.clone()}));
+    const savedCervical=cervical.capturePose();
+    let minimumReach=Infinity;
+    model.position.set(0,0,0);model.rotation.set(0,0,0);
+    for(const load of [.27,.55,1]){
+      nodes.body.position.copy(rest.body.position).add(new THREE.Vector3(0,-.065-load*.075,.12));
+      nodes.body.rotation.set(.105+load*.035,0,0);
+      cervical.restoreAttachments();cervical.setPitch(MAX_CONTACT_PITCH,0,0);
+      nodes.head.position.copy(rest.head.position);nodes.head.rotation.set(-nodes.body.rotation.x*.65-MAX_CONTACT_PITCH,0,0);
+      model.updateMatrixWorld(true);
+      if(billSurfaceAtRail(0))minimumReach=Math.min(minimumReach,contactPoint.z);
+    }
+    for(const item of saved){item.node.position.copy(item.position);item.node.quaternion.copy(item.quaternion);}
+    cervical.restorePose(savedCervical);
+    model.updateMatrixWorld(true);contactPoint.set(0,0,0);
+    if(!Number.isFinite(minimumReach))throw new Error('Upper bill does not intersect its centre contact plane.');
+    const margin=.008,requestedZ=RAIL_INNER_Z-minimumReach+margin;
+    return {z:clamp(requestedZ,-.65,1.08),requestedZ,minimumSurfaceReach:minimumReach,arrivalMargin:margin,maximumPitch:MAX_CONTACT_PITCH,clamped:requestedZ<-.65||requestedZ>1.08};
+  })();
   for (const foot of feet) foot.position.z += z;
 
   function idealFoot(f, ahead = 0) {
@@ -78,37 +141,124 @@ export function createEraMotion(model, nodes, rest) {
     f.thigh.position.copy(f.hipRest).sub(rest.body.position).applyEuler(nodes.body.rotation).add(nodes.body.position);
     f.thigh.quaternion.identity(); f.shin.quaternion.identity(); f.foot.quaternion.identity();
     model.updateMatrixWorld(true);
-    // Solve in model coordinates. The knee bends toward the bird's front.
+    // Solve in model coordinates about the visible local-X knee journal.
     const hip = f.thigh.position.clone();
     const target = model.worldToLocal(f.position.clone());
-    const axis = target.clone().sub(hip);
-    const upperLength = f.upper.length(), lowerLength = f.lower.length();
-    const length = clamp(axis.length(), .05, upperLength + lowerLength - .001);
-    axis.normalize();
-    const along = (upperLength ** 2 - lowerLength ** 2 + length ** 2) / (2 * length);
-    const height = Math.sqrt(Math.max(0, upperLength ** 2 - along ** 2));
-    const bend = new THREE.Vector3(0, 0, 1).addScaledVector(axis, -axis.z).normalize();
-    const knee = hip.clone().addScaledVector(axis, along).addScaledVector(bend, height);
-    f.thigh.quaternion.setFromUnitVectors(f.upper.clone().normalize(), knee.clone().sub(hip).normalize());
-    const lowerDirection = target.clone().sub(knee).applyQuaternion(inverse.copy(f.thigh.quaternion).invert()).normalize();
-    f.shin.quaternion.setFromUnitVectors(f.lower.clone().normalize(), lowerDirection);
+    const solution = solveTransverseLeg(f.upper, f.lower, target.clone().sub(hip));
+    f.thigh.quaternion.copy(solution.hipQuaternion);
+    f.shin.quaternion.copy(solution.kneeQuaternion);
     model.updateMatrixWorld(true);
     f.foot.parent.getWorldQuaternion(inverse).invert();
     q.setFromAxisAngle(UP, f.yaw);
     q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -.13 * lift));
     f.foot.quaternion.copy(inverse).multiply(q);
     f.toes.rotation.copy(f.toeRest); f.toes.rotation.x = .14 * lift;
+    // Modest free-air flexion tucks the individually hinged digits during a
+    // lifted step. Planting restores their recorded geometry exactly; this is
+    // toe clearance choreography, not a supported grasp or force simulation.
+    // The Mechanic's lift is lower than the Advanced step; scale its tuck by
+    // actual free-air clearance as well as phase so claws stay above the floor.
+    const flex = Math.min(smooth(clamp(lift, 0, 1)), clamp((f.position.y - f.groundY) / .105, 0, 1));
+    for (const digit of f.digits) {
+      digit.node.rotation.copy(digit.rest);
+      digit.node.rotation.x += (digit.segment === 'proximal' ? .10 : .17) * digit.weight * flex;
+    }
     model.updateMatrixWorld(true);
     f.solveError = f.foot.getWorldPosition(a).distanceTo(f.position);
     maxFootError = Math.max(maxFootError, f.solveError);
   }
   function resetEra(era){
-    powerPose=null;powerAnchors=null;currentEra=era;x=0;z=-.25;yaw=0;speed=0;velocityX=0;velocityZ=0;yawVelocity=0;
+    powerPose=null;powerAnchors=null;clawCycle=null;clawPose=null;cagePose=null;currentEra=era;x=0;z=-.25;yaw=0;speed=0;velocityX=0;velocityZ=0;yawVelocity=0;
     distance=0;stride=0;nextFoot=0;time=0;contact=false;reachDrop=0;maxReachDrop=0;maxFootError=0;
     mechanicalCycle=null;camAngle=0;mechanicalPhase=0;mechanicalStage='disengaged';
     Object.keys(articulation).forEach(k=>articulation[k]=0);Object.keys(pose).forEach(k=>pose[k]=0);
     for(const f of feet){f.position.copy(f.ideal).add(new THREE.Vector3(x,0,z));f.yaw=0;f.phase=1;f.swinging=false;f.steps=0;}
     model.position.set(x,0,z);model.rotation.set(0,0,0);settled=true;arrived=false;aligned=true;
+    // Authored four-joint reset is immediate, even before a subsequent tick.
+    // Legacy layouts retain their existing reset boundary behavior.
+    if(cervical.joints.length===4)cervical.restoreAttachments();
+  }
+  function tickClawAction(action) {
+    const side=action.side==='right'?1:0, f=feet[side], support=feet[1-side];
+    if(!clawCycle || clawCycle.side!==side) clawCycle={side,anchor:f.position.clone(),yaw:f.yaw,supportTarget:support.position.clone(),bodyPosition:nodes.body.position.clone(),bodyRotation:nodes.body.rotation.clone()};
+    const phase=clamp(action.phase||0,0,1), smoothPhase=smooth(phase), stage=action.stage;
+    const planted=clawCycle.anchor, endZ=.11;
+    if(clawCycle.lastStage!==stage || (stage==='recovery'&&phase+1e-6<(clawCycle.lastPhase??0))){
+      if(stage==='scrape') clawCycle.scrapeFrom=clawCycle.lastPose||{lift:0,reach:.055,curl:.255,footPitch:0};
+      if(stage==='release') clawCycle.releaseFrom=clawCycle.lastPose||{lift:0,reach:0,curl:0,footPitch:0};
+      if(stage==='recovery') clawCycle.recoveryFrom=clawCycle.lastPose||{lift:0,reach:0,curl:0,footPitch:0};
+    }
+    let lift=0,reach=0,curl=0,footPitch=0,supportBlend=stage==='approach'?smoothPhase:1;
+    if(stage==='lift') { lift=.115*smoothPhase; reach=.055*smoothPhase; }
+    else if(stage==='contact') {
+      lift=.115; reach=.055;
+      // Hold the foot clear while reaching, then articulate the claws during
+      // the final descent window. This avoids asking the ankle solver to
+      // recover floor clearance abruptly after early curling.
+      const contactDescent=smooth(clamp((phase-.2)/.8,0,1));
+      lift=.115*(1-contactDescent);
+      curl=.255*contactDescent; footPitch=0;
+    }
+    else if(stage==='scrape') {
+      if(!clawCycle.scrapeFrom) clawCycle.scrapeFrom=clawCycle.lastPose||{lift:0,reach:.055,curl:.255,footPitch:0};
+      lift=clawCycle.scrapeFrom.lift;reach=.055+.055*smoothPhase;curl=.255;footPitch=0;
+    }
+    else if(stage==='release') {
+      if(!clawCycle.releaseFrom) clawCycle.releaseFrom=clawCycle.lastPose||{lift:0,reach:0,curl:0,footPitch:0};
+      const from=clawCycle.releaseFrom;
+      lift=THREE.MathUtils.lerp(from.lift,.035,smoothPhase);reach=THREE.MathUtils.lerp(from.reach,endZ,smoothPhase);
+      curl=THREE.MathUtils.lerp(from.curl,0,smoothPhase);footPitch=THREE.MathUtils.lerp(from.footPitch,0,smoothPhase);
+    }
+    else if(stage==='recovery') {
+      if(!clawCycle.recoveryFrom) clawCycle.recoveryFrom=clawCycle.lastPose||{lift:0,reach:0,curl:0,footPitch:0};
+      const from=clawCycle.recoveryFrom;
+      lift=from.lift*(1-smoothPhase);reach=from.reach*(1-smoothPhase);curl=from.curl*(1-smoothPhase);footPitch=from.footPitch*(1-smoothPhase);
+      supportBlend=1-smoothPhase;
+    }
+    f.position.copy(planted).add(new THREE.Vector3(0,lift,reach).applyAxisAngle(UP,yaw));
+    f.yaw=clawCycle.yaw; f.swinging=false; f.phase=1;
+    nodes.body.position.copy(clawCycle.bodyPosition).add(new THREE.Vector3(side===0?-.012:.012,0,0).multiplyScalar(supportBlend));
+    nodes.body.rotation.copy(clawCycle.bodyRotation);
+    nodes.body.rotation.z+=(side===0?-.012:.012)*supportBlend;
+    model.position.set(x,0,z);model.rotation.set(0,yaw,0);model.updateMatrixWorld(true);
+    solveLeg(support,null,0); solveLeg(f,null,0);
+    const applyClawPose=()=>{
+      f.foot.parent.getWorldQuaternion(inverse).invert();
+      q.setFromAxisAngle(UP,f.yaw).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),footPitch));
+      f.foot.quaternion.copy(inverse).multiply(q);
+      f.toes.rotation.copy(f.toeRest); f.toes.rotation.x=.14*curl;
+      for(const digit of f.digits){
+        digit.node.rotation.copy(digit.rest);
+        digit.node.rotation.x+=(digit.segment==='proximal'?.24:.34)*digit.weight*curl;
+      }
+      model.updateMatrixWorld(true);
+    };
+    applyClawPose();
+    model.updateMatrixWorld(true);
+    let tipMin=Infinity;
+    for(const digit of f.digits.filter(item=>item.segment==='distal')) tipMin=Math.min(tipMin,new THREE.Box3().setFromObject(digit.node,true).min.y);
+    const contactStage=stage==='contact'||stage==='scrape';
+    let floorCorrection=0;
+    if(Number.isFinite(tipMin)&&(contactStage||tipMin<.002)){
+      // Keep the measured distal mesh above the floor throughout curling. A
+      // late-phase blend allowed the authored curl to intersect the floor
+      // well before the nominal contact window. Corrections are upward only:
+      // this remains kinematic clearance/contact positioning, not force sim.
+      floorCorrection=clamp(.002-tipMin,0,.25);
+      f.position.y+=floorCorrection;
+      solveLeg(f,null,0);applyClawPose();
+      tipMin=Infinity;
+      for(const digit of f.digits.filter(item=>item.segment==='distal')) tipMin=Math.min(tipMin,new THREE.Box3().setFromObject(digit.node,true).min.y);
+    }
+    const contactStageActive=contactStage&&Number.isFinite(tipMin)&&Math.abs(tipMin-.002)<.006;
+    clawCycle.lastPose={lift:lift+floorCorrection,reach,curl,footPitch};
+    clawCycle.lastStage=stage;
+    clawCycle.lastPhase=phase;
+    const supportWorld=support.foot.getWorldPosition(new THREE.Vector3());
+    const supportGroundMin=new THREE.Box3().setFromObject(support.foot,true).min.y;
+    clawPose={stage,phase,side:f.label,target:action.target||'floor-scrape',tipMinY:tipMin,contact:contactStageActive,supportSide:support.label,supportError:supportWorld.distanceTo(clawCycle.supportTarget),supportTargetError:support.position.distanceTo(clawCycle.supportTarget),supportGroundMin,supportTarget:clawCycle.supportTarget.toArray()};
+    speed=0;velocityX=0;velocityZ=0;yawVelocity=0;reachDrop=0;contact=false;
+    arrived=true;aligned=true;settled=stage==='approach'||(stage==='recovery'&&phase>=1);
   }
   function finishEarlyEra(){
     model.position.set(x,0,z);model.rotation.set(0,yaw,0);model.updateMatrixWorld(true);
@@ -119,7 +269,7 @@ export function createEraMotion(model, nodes, rest) {
       neededDrop=Math.max(neededDrop,hip.y-target.y-Math.sqrt(Math.max(.01,reach*reach-(hip.x-target.x)**2-(hip.z-target.z)**2)));
     }
     reachDrop=Math.max(0,Math.min(.12,neededDrop));maxReachDrop=Math.max(maxReachDrop,reachDrop);nodes.body.position.y-=reachDrop;
-    for(const f of feet)solveLeg(f,null,f.swinging?Math.sin(Math.PI*f.phase):0);
+    for(const f of feet)solveLeg(f,null,f.manualLift||(f.swinging?Math.sin(Math.PI*f.phase):0));
     model.updateMatrixWorld(true);contact=false;Object.keys(pose).forEach(k=>pose[k]=0);
   }
   function tickMaker(dt,s){
@@ -131,11 +281,11 @@ export function createEraMotion(model, nodes, rest) {
     }
     x=0;z=-.25;yaw=0;speed=0;
     nodes.body.position.copy(rest.body.position).add(new THREE.Vector3(0,-.065,0));
-    nodes.neck.rotation.y=-.45*articulation.neck;nodes.neck.rotation.x=-.14*articulation.neck;
-    nodes.jaw.rotation.x=-.32*articulation.jaw;
+    cervical.setPitch(-.14*articulation.neck,-.45*articulation.neck);
+    nodes.jaw.rotation.x=.32*articulation.jaw;
     nodes['right-mantle'].rotation.x=-.38*articulation.wing;nodes['right-wing-shield'].rotation.x=.16*articulation.wing;
     for(const f of feet){f.position.copy(f.ideal).add(new THREE.Vector3(0,0,z));f.yaw=0;f.swinging=false;f.phase=1;}
-    feet[0].position.y+=articulation.leg*.15;feet[0].position.z+=articulation.leg*.065;
+    feet[0].position.y+=articulation.leg*.15;feet[0].position.z+=articulation.leg*.065;feet[0].manualLift=articulation.leg;
     finishEarlyEra();arrived=true;aligned=true;settled=Object.values(articulation).every(v=>Math.abs(v)<.003);
   }
   function tickMechanic(dt,s){
@@ -170,7 +320,7 @@ export function createEraMotion(model, nodes, rest) {
     const load=mechanicalCycle?Math.sin(Math.PI*mechanicalPhase)**2:0;
     nodes.body.position.copy(rest.body.position).add(new THREE.Vector3(0,-.065-.012*load,0));
     nodes.body.rotation.z=(mechanicalCycle?.side===0?-.018:.018)*load;
-    nodes.neck.rotation.set(0,0,0);nodes.head.rotation.set(0,0,0);nodes.jaw.rotation.set(0,0,0);
+    cervical.setPitch(0,0,0);nodes.head.rotation.set(0,0,0);nodes.jaw.rotation.set(0,0,0);
     nodes['right-mantle'].rotation.x=-.025*load;nodes['left-mantle'].rotation.x=-.009*load;
     finishEarlyEra();
     arrived=Math.hypot(goal.x-x,goal.z-z)<.025;aligned=Math.abs(angleDelta(yaw,s.heading??yaw))<.08;
@@ -198,7 +348,7 @@ export function createEraMotion(model, nodes, rest) {
     speed=0;velocityX=0;velocityZ=0;yawVelocity=0;reachDrop=0;
     nodes.body.position.copy(rest.body.position).add(new THREE.Vector3(0,-.065-crouch,.075*drive));
     nodes.body.rotation.set(.09*drive+.12*crouch,0,-.025*drive);
-    nodes.neck.rotation.set(-.07*drive,0,0);nodes.head.rotation.set(-.035*drive,0,0);nodes.jaw.rotation.set(0,0,0);
+    cervical.setPitch(-.07*drive,0,0);nodes.head.rotation.set(-.035*drive,0,0);nodes.jaw.rotation.set(0,0,0);
     nodes['right-mantle'].rotation.x=-.64*drive-.12*air;
     nodes['right-wing-shield'].rotation.x=.72*drive+.12*air;
     nodes['left-mantle'].rotation.x=.07*drive+.035*air;
@@ -221,19 +371,29 @@ export function createEraMotion(model, nodes, rest) {
       return;
     }
     if(s.era!==currentEra)resetEra(s.era);
+    if(s.state!=='cage-test')cagePose=null;
+    for(const f of feet)f.manualLift=0;
     // Fixed structural attachments, including when a caller omits a pose reset.
-    nodes.neck.position.copy(rest.neck.position);
-    nodes.head.position.copy(rest.head.position);
+    cervical.restoreAttachments();
     // Pause freezes the actual pose, including a foot mid-step.
     if (s.paused && !s.inspectionRequested) dt = 0;
     dt = clamp(dt, 0, .1); time += dt; motionFrame++;
     if(s.era==='maker'){tickMaker(dt,s);return;}
     if(s.era==='mechanic'){tickMechanic(dt,s);return;}
+    if(s.clawAction){tickClawAction(s.clawAction);return;}
+    if(clawCycle){
+      const f=feet[clawCycle.side];
+      f.position.copy(clawCycle.anchor);f.yaw=clawCycle.yaw;f.swinging=false;f.phase=1;
+      f.toes.rotation.copy(f.toeRest);
+      for(const digit of f.digits)digit.node.rotation.copy(digit.rest);
+      clawCycle=null;clawPose=null;
+    }
     if(s.powerMove){tickPowerMove(s);return;}
     powerPose=null;powerAnchors=null;
     const calm = s.reducedMotion;
     const stop = calm || s.inspectionRequested || s.inspection;
     const goal = s.goal || { x:x+Math.sin(yaw), z:z+Math.cos(yaw) };
+    const previousRoot={x,z,yaw};
     const dx = goal.x - x, dz = goal.z - z, remaining = Math.hypot(dx, dz);
     let desiredHeading = stop ? yaw : (remaining > .045 && s.speed > 0 ? Math.atan2(dx, dz) : (s.heading ?? yaw));
     const headingError = angleDelta(yaw, desiredHeading);
@@ -270,17 +430,31 @@ export function createEraMotion(model, nodes, rest) {
     settled = !moving && feet.every(f => f.position.distanceTo(idealFoot(f)) < .045);
     const p = smooth(s.phase || 0), state = s.state;
     let load = 0, extension = 0, jaw = 0, guard = 0;
+    let cageProfile = null, cageFamily = null, cagePhase = null;
     if (!stop) {
       if (state === 'agitated') {load=.18*(s.agitation||0);guard=.22*(s.agitation||0);}
       if (state === 'warning') { load = p; jaw = .75 * p; guard = p; }
       if (state === 'strike') { load = 1 - .45 * p; extension = p; jaw = .75 * (1 - p); guard = 1; }
       if (state === 'contact') { load = .55; extension = 1; guard = 1; }
       if (state === 'recover' && s.actionKind === 'visitor') { extension = 1 - p; load = .55 * (1 - p); guard = 1 - p; }
-      if (state === 'cage-test' && arrived && settled && aligned) { extension = Math.min(1, Math.min(p / .32, (1 - p) / .25)); load = extension * .27; guard = extension * .25; }
+      if (state === 'cage-test' && arrived && settled && aligned) {
+        cageFamily = ['edge-probe','rail-press','seam-rattle'].includes(s.actionFamily) ? s.actionFamily : 'rail-press';
+        cagePhase = clamp(s.phase || 0, 0, 1);
+        cageProfile = cageFamilyProfile(cageFamily, cagePhase);
+        extension = cageProfile.envelope;
+        load = cageProfile.load;
+        guard = cageProfile.guard;
+        jaw = cageProfile.jaw;
+      }
     }
     // Approach to new pose is bounded; interruption cannot pop joints to zero.
-    const blend = 1 - Math.exp(-dt * (state === 'strike' ? 32 : 7));
+    const responseRate = state === 'strike' ? 32 : state === 'cage-test' && cageFamily === 'edge-probe' ? 22 : state === 'cage-test' && cageFamily === 'seam-rattle' ? 24 : 7;
+    const blend = 1 - Math.exp(-dt * responseRate);
     for (const [key, value] of Object.entries({ load, extension, jaw, guard })) pose[key] = THREE.MathUtils.lerp(pose[key], value, blend);
+    if(cageProfile){
+      cagePose={family:cageFamily,phase:cagePhase,envelope:cageProfile.envelope,
+        extension:pose.extension,load:pose.load,guard:pose.guard,jaw:pose.jaw,contact:false};
+    }
     if (state === 'contact') pose.extension = 1;
     const desiredGaze = stop ? 0 : clamp(angleDelta(yaw, Math.atan2((s.lookTarget?.x ?? x) - x, (s.lookTarget?.z ?? z + 3) - z)), -.6, .6);
     pose.gaze = THREE.MathUtils.lerp(pose.gaze, desiredGaze, 1 - Math.exp(-dt * 4));
@@ -292,24 +466,59 @@ export function createEraMotion(model, nodes, rest) {
     nodes.body.position.copy(rest.body.position).add(shift);
     nodes.body.rotation.x = pose.extension * .105 + pose.load * .035;
     nodes.body.rotation.z = -pose.counter * .55;
-    nodes.neck.rotation.x = -pose.load * .13 + pose.extension * .08;
-    nodes.neck.rotation.y = pose.gaze * .48;
+    cervical.setPitch(-pose.load * .13 + pose.extension * .08, pose.gaze * .48);
     nodes.head.rotation.y = pose.gaze * .52 * (1 - pose.extension);
     nodes.head.rotation.x = -nodes.body.rotation.x * .65;
-    nodes.jaw.rotation.x = -pose.jaw * .27;
+    nodes.jaw.rotation.x = pose.jaw * .27;
     nodes['right-mantle'].rotation.x = -pose.guard * .24 - pose.counter;
     nodes['right-wing-shield'].rotation.x = pose.guard * .38;
     nodes['left-mantle'].rotation.x = pose.guard * .065 - pose.counter * .35;
     nodes['left-wing-shield'].rotation.x = pose.guard * .18;
     model.updateMatrixWorld(true);
-    let neededDrop=0;
-    for(const f of feet){
-      const hip=f.hipRest.clone().sub(rest.body.position).applyEuler(nodes.body.rotation).add(nodes.body.position);
-      const target=model.worldToLocal(f.position.clone());
-      const horizontal=(hip.x-target.x)**2+(hip.z-target.z)**2;
-      const reach=f.upper.length()+f.lower.length()-.012;
-      neededDrop=Math.max(neededDrop,hip.y-target.y-Math.sqrt(Math.max(.01,reach*reach-horizontal)));
+    function requiredSupportDrop(reserveUnloadedStance=false){
+      let drop=0;
+      for(const f of feet){
+        const hip=f.hipRest.clone().sub(rest.body.position).applyEuler(nodes.body.rotation).add(nodes.body.position);
+        const target=model.worldToLocal(f.position.clone());
+        const horizontal=(hip.x-target.x)**2+(hip.z-target.z)**2;
+        // Respect the exported transverse hinge's real reach, including its
+        // lateral offsets. A horizontal overreach cannot be cured by yield.
+        const reach=f.maximumReach-.012;
+        if(horizontal>=reach*reach)return Infinity;
+        // Root throttling reduces the speed-dependent gait crouch on the next
+        // frame. Reserve that known height now, so braking cannot strand a
+        // support at the edge of the reachable envelope as the body rises.
+        const unloadedHeight=reserveUnloadedStance?Math.min(speed,.72)*.065:0;
+        drop=Math.max(drop,hip.y+unloadedHeight-target.y-Math.sqrt(reach*reach-horizontal));
+      }
+      return Math.max(0,drop);
     }
+    let neededDrop=requiredSupportDrop();
+    if(requiredSupportDrop(true)>.12){
+      const proposed={x,z,yaw},travel=Math.hypot(x-previousRoot.x,z-previousRoot.z),turn=angleDelta(previousRoot.yaw,yaw);
+      const place=fraction=>{
+        x=THREE.MathUtils.lerp(previousRoot.x,proposed.x,fraction);
+        z=THREE.MathUtils.lerp(previousRoot.z,proposed.z,fraction);
+        yaw=previousRoot.yaw+turn*fraction;
+        model.position.set(x,0,z);model.rotation.y=yaw;model.updateMatrixWorld(true);
+        return requiredSupportDrop(true);
+      };
+      // Root travel waits for the existing alternating step when either fixed
+      // support exceeds the finite linkage plus the permitted pelvic yield.
+      // Foot targets and swing trajectories remain unchanged by this bound.
+      let low=0,high=1;
+      if(place(0)<=.12){
+        for(let i=0;i<16;i++){const mid=(low+high)*.5;if(place(mid)<=.12)low=mid;else high=mid;}
+        place(low);neededDrop=requiredSupportDrop();distance-=travel*(1-low);
+        velocityX*=low;velocityZ*=low;speed*=low;yawVelocity*=low;
+        arrived=false;settled=false;
+      }else{
+        // A pose/load change may require more than root rollback; retain the
+        // requested pose for diagnosis rather than silently moving a support.
+        place(1);neededDrop=requiredSupportDrop();
+      }
+    }
+    aligned=s.heading==null||Math.abs(angleDelta(yaw,s.heading))<.045;
     // A loaded pelvic saddle yields vertically before a support foot can slide.
     reachDrop=Math.max(Math.min(.12,neededDrop),reachDrop-dt*.10,0);maxReachDrop=Math.max(maxReachDrop,reachDrop);
     nodes.body.position.y-=reachDrop;
@@ -319,21 +528,22 @@ export function createEraMotion(model, nodes, rest) {
     // Fixed-length cervical articulation: bend about the body attachment and
     // counter-rotate the skull. The closer approach goal supplies the missing
     // reach; contact never translates or stretches the apparent anatomy.
-    if (pose.extension > .001 && ['strike','contact','recover','cage-test'].includes(state) && aligned && Math.abs(yaw) < .05) {
+    if (pose.extension > .001 && ['strike','contact','recover','cage-test'].includes(state)
+        && aligned && Math.abs(angleDelta(yaw, 0)) < .05) {
       const railX=s.lookTarget?.x??s.goal?.x??x;
-      const basePitch=nodes.neck.rotation.x, headBase=nodes.head.rotation.x;
+      const basePitch=cervical.pitch, headBase=nodes.head.rotation.x;
       const applyPitch=pitch=>{
-        nodes.neck.rotation.x=pitch;
+        cervical.setPitch(pitch);
         nodes.head.rotation.x=headBase-pitch;
         model.updateMatrixWorld(true);
         return billSurfaceAtRail(railX);
       };
-      let low=0, high=.65;
-      const reachable=applyPitch(high)&&contactPoint.z>=2.079;
+      let low=0, high=MAX_CONTACT_PITCH;
+      const reachable=applyPitch(high)&&contactPoint.z>=RAIL_INNER_Z;
       if(reachable){
         for(let i=0;i<16;i++){
           const mid=(low+high)/2;
-          if(applyPitch(mid)&&contactPoint.z>=2.079)high=mid;else low=mid;
+          if(applyPitch(mid)&&contactPoint.z>=RAIL_INNER_Z)high=mid;else low=mid;
         }
       }
       const pitch=THREE.MathUtils.lerp(basePitch,high,clamp(pose.extension,0,1));
@@ -342,6 +552,7 @@ export function createEraMotion(model, nodes, rest) {
       const radial=Math.hypot(contactPoint.x-railX,contactPoint.z-2.1);
       contact=intersects&&Math.abs(radial-.021)<.008&&(state==='contact'||state==='cage-test');
     }
+    if(cagePose)cagePose.contact=contact;
     if(stop)settled=settled&&pose.extension<.003&&pose.load<.003&&Math.abs(pose.counter)<.003;
     previousState = state;
   }
@@ -351,12 +562,17 @@ export function createEraMotion(model, nodes, rest) {
     return bounds;
   }
   return {
-    tick, resetEra,
+    tick(dt, snapshot) {
+      tick(dt, snapshot);
+      // Head counterrotation is resolved after neck pitch, including early
+      // era/power-action returns. Update rigid receivers from that final pose.
+      if (cervical.updateCovers()) model.updateMatrixWorld(true);
+    }, resetEra,
     driveMetrics:()=>({root:{x,z,yaw,speed},camAngle,mechanicalPhase,mechanicalStage,actualArticulation:{...articulation}}),
-    feedback: () => ({ arrived, settled, aligned, contact }),
+    feedback: () => ({ arrived, settled, aligned, contact, contactApproachZ:contactApproach.z, clawContact:clawPose?.contact??false, clawSupportError:clawPose?.supportError??null }),
     metrics() {
       model.updateMatrixWorld(true);
-      return { era:currentEra,powerMove:powerPose?{...powerPose}:null,root: { x, z, yaw, speed }, distance, steps: stride, time, motionFrame, settled, arrived, aligned, contact,camAngle,mechanicalPhase,mechanicalStage,actualArticulation:{...articulation}, cervical:{baseTranslationError:nodes.neck.position.distanceTo(rest.neck.position),skullTranslationError:nodes.head.position.distanceTo(rest.head.position),neckPitch:nodes.neck.rotation.x,skullPitch:nodes.head.rotation.x,maxContactPitch:.65,contactMethod:'upper-bill triangle / rail-centre plane'}, contactPoint: contactPoint.toArray(), pose: { ...pose }, maxFootError, reachDrop, maxReachDrop, feet: feet.map(f => ({ side: f.label, target: f.position.toArray(), actual: f.foot.getWorldPosition(new THREE.Vector3()).toArray(), swinging: f.swinging, phase: f.phase, yaw: f.yaw, steps: f.steps, solveError: f.solveError, groundMin: new THREE.Box3().setFromObject(f.foot, true).min.y })), bodyBounds: visibleModelBounds(), headBounds: new THREE.Box3().setFromObject(nodes.head, true) };
+      return { era:currentEra,powerMove:powerPose?{...powerPose}:null,clawAction:clawPose?{...clawPose}:null,cageAction:cagePose?{...cagePose}:null,root: { x, z, yaw, speed }, distance, steps: stride, time, motionFrame, settled, arrived, aligned, contact,camAngle,mechanicalPhase,mechanicalStage,actualArticulation:{...articulation}, cervical:{...cervical.metrics(),baseTranslationError:nodes.neck.position.distanceTo(rest.neck.position),skullTranslationError:nodes.head.position.distanceTo(rest.head.position),neckPitch:nodes.neck.rotation.x,skullPitch:nodes.head.rotation.x,maxContactPitch:MAX_CONTACT_PITCH,contactMethod:'upper-bill triangle / rail-centre plane'}, contactApproach:{...contactApproach}, jawHinge:{axis:'local X',openingSign:1,angle:nodes.jaw.rotation.x,makerMaximum:.32}, contactPoint: contactPoint.toArray(), pose: { ...pose }, maxFootError, reachDrop, maxReachDrop, feet: feet.map(f => ({ side: f.label, target: f.position.toArray(), actual: f.foot.getWorldPosition(new THREE.Vector3()).toArray(), swinging: f.swinging, phase: f.phase, yaw: f.yaw, steps: f.steps, solveError: f.solveError, kneeHinge:{axis:'local X',angle:f.shin.rotation.x,offAxisQuaternion:Math.hypot(f.shin.quaternion.y,f.shin.quaternion.z)}, digits:f.digits.map(d=>({name:d.node.name,angle:d.node.rotation.x,restAngle:d.rest.x})), groundMin: new THREE.Box3().setFromObject(f.foot, true).min.y })), bodyBounds: visibleModelBounds(), headBounds: new THREE.Box3().setFromObject(nodes.head, true) };
     },
   };
 }

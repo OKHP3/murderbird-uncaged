@@ -1,5 +1,7 @@
 # MurderBird: Uncaged Agent Guidance
 
+**Current shared goal:** read the root-level [goal.md](goal.md) before assigning, reviewing or starting work. Its YAML front matter records `last_updated`; use GitHub `main` for the latest shared revision. Cross-system review and commentary: [issue #14](https://github.com/OKHP3/murderbird-uncaged/issues/14).
+
 These instructions govern work in this repository only. They do not replace or modify OverKill Hill P³ universal governance. Read [the repository boundaries](docs/repository-boundaries.md), [the asset guide](assets/README.md), and [NOTICE.md](NOTICE.md) before migrating or publishing MurderBird material.
 
 ## Repository roles
@@ -24,8 +26,11 @@ These instructions govern work in this repository only. They do not replace or m
 - Never put provenance ledgers, source archives, production sessions, private material, or imported historical support files under `public/`. Vite copies `public/` into the website build. Browser use of any other file must be explicit in application code.
 - Before a release, build with `npm run build` and inspect `dist/` to verify that only intended, approved runtime files are included. A local build does not prove a successful GitHub Pages deployment; verify the exact deployment run and SHA for publication claims.
 - Replit is a development preview only. Do not publish this application through Replit. Connector authorization and mirror state must be checked before claiming live remote synchronization.
+- Replit communication and execution must use **Free mode only**. Always decline Power or Max prompts. Never select, authorize, or recommend a paid-mode fallback or change billing. If Free mode cannot continue, preserve the checkpoint and report the actual limit. This explicit owner rule supersedes any skill's Free-first or escalation guidance.
 
 ## Changes and verification
+
+- Use [the incremental delivery workflow](docs/incremental-delivery.md) for short visual checkpoints, bounded parallel work, and confirmed remote synchronization.
 
 - Preserve the existing Vite, Three.js, and Web Audio architecture. Do not add dependencies or turn this exhibit into a general publishing or backend application without a separately scoped request.
 - Keep changes small and limited to the requested asset, story, or exhibit scope. Use lowercase kebab-case for new ordinary files and directories; retain tool-required names and established source paths.

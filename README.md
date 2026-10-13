@@ -1,14 +1,16 @@
 # MurderBird: Uncaged
 
+**Current shared goal:** read the root-level [goal.md](goal.md) before assigning, reviewing or starting work. Its YAML front matter records `last_updated`; use GitHub `main` for the latest shared revision. Cross-system review and commentary: [issue #14](https://github.com/OKHP3/murderbird-uncaged/issues/14).
+
 **One inherited body. Three eras. An interactive mechanical-creature exhibit.**
 
 ![MurderBird: Uncaged — mechanical bird reference art, with the interactive exhibit labeled under assessment](public/social-preview.png)
 
-**[Enter the exhibit](https://okhp3.github.io/murderbird-uncaged/)** · **[View the assessment gallery](https://okhp3.github.io/murderbird-uncaged/review/)** · **[Read the origin story](https://overkillhill.com/writings/murderbird/)**
+**[Assess the latest CG character](https://okhp3.github.io/murderbird-uncaged/cg.html)** · **[Enter the interactive exhibit](https://okhp3.github.io/murderbird-uncaged/)** · **[Read the origin story](https://overkillhill.com/writings/murderbird/)**
 
 Meet a flightless mechanical creature whose construction changes across centuries. Orbit its enclosure, operate the Maker's external controls, engage the Mechanic's limited walking routine, and encounter the Advanced bird's attention, strikes, jump, and shield thrust. Open its assemblies to explore the machinery beneath the armor.
 
-**Published for assessment.** This is a working 3D interpretation, not an owner-approved final character. The banner is reference artwork, not a screenshot. The gallery separates reference images, authoring renders, browser captures, and recorded motion so reviewers can compare what was intended with what was built.
+**Two selected packages are retained:** the static CG assessment and the V37 interactive movement exhibit. Their editable sources, usable exports, receipts and acceptance limits are listed under [Selected deliverables](#selected-deliverables). The banner is reference artwork.
 
 ## Three eras, three ways to move
 
@@ -30,17 +32,26 @@ The wings are flightless guards for balance and shielding. The repaired anatomic
 
 The [story and media folio](https://okhp3.github.io/murderbird-uncaged/folio.html) preserves the illustrated narrative, motion study, and earlier model context. The **main exhibit above is the current interactive implementation**; the folio's earlier construction study is historical context.
 
-## What is ready, and what is still being assessed
+## Selected deliverables
 
-The current checkpoint includes three exterior configurations, regional UV/PBR surfaces, rigid articulated assemblies, era-specific controls, reversible inspection, the theme player, and a published comparison gallery.
+Use these existing packages as the entry point; their source trees and filenames stay intact.
 
-Likeness, proportions, armor rhythm, wear placement, and character acting remain open artistic questions. Motion is kinematic, not a validated force or collision simulation. Human accessibility acceptance and broader physical-device/browser coverage are separate from automated checks. Do not infer final approval from a passing build or a published page.
+| Package | Editable native | Usable export / evidence | Current status |
+|---|---|---|---|
+| CG Maker, retained04 | [Blender source](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/maker/murderbird-recursive-maker.blend) | [GLB](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/maker/murderbird-recursive-maker.glb), [native views and receipt](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/maker/) | Static assessment; no skins or animations. |
+| CG Mechanic, retained04 | [Blender source](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/mechanic/murderbird-recursive-mechanic.blend) | [GLB](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/mechanic/murderbird-recursive-mechanic.glb), [native views and receipt](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/mechanic/) | Static assessment; no skins or animations. |
+| CG Advanced, retained04 (source folder: builder) | [Blender source](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/builder/murderbird-recursive-builder.blend) | [GLB](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/builder/murderbird-recursive-builder.glb), [native views and receipt](assets/audit/cg-recursive-three-loop01/loop03/delivery/retained04/builder/) | Static assessment; no skins or animations. |
+| V37 interactive exhibit | [Blender source](assets/models/whole-character-v37/attempt-release02/murderbird-whole-character-v37.blend) | [GLB](assets/models/whole-character-v37/attempt-release02/murderbird-whole-character-v37.glb), [era previews and package](assets/models/whole-character-v37/attempt-release02/), [release record](docs/production-v37.md) | Owner-authorized exhibit with kinematic movement, inspection, sound and illustrated fallbacks. |
 
-Start an assessment with the [stage record](docs/exterior-stage-record.md), [regional attachment map](docs/exterior-regional-map.md), [surface pipeline](docs/exterior-surface-pipeline.md), and [creative authority](docs/creative-authority.md). The [production handoff](docs/production-handoff.md) identifies editable sources, exports, and historical checkpoints.
+The [CG selection manifest](assets/review/cg-publication.json) and [V37 runtime manifest](assets/review/production-v37.json) pin the browser assets. The [CG import ledger](provenance/cg-production-import-2026-10-04.json) and [release handoff](docs/handoffs/cg-production-release-2026-10-04-01.md) retain source paths, hashes and delivery evidence. Native sources, packed textures, views and receipts remain in their established packages; public copies are generated only from explicit publication selections.
+
+These are selected deliverables, not final artistic acceptance. CG source likeness remains **UNMET**, owner acceptance **PENDING**, and strict native/export normal parity remains **FAIL** at **2e-5** ([diagnosis](assets/audit/delegation-series-2026-10-05/packets/mb-p04/normal-diagnosis.json)). The CG candidate retains shorter breast courses, local underlaps, articulated toe detail and a restrained crown finish change. V37 remains the separate movement exhibit; construction is rigid, motion is kinematic, and physical engineering is not established.
+
+For story, artwork, audio and historical source packages, use the [media catalog](docs/media-catalog.md). Historical variants and their source refs remain recoverable; do not promote them by age or filename. Machine-local recovery archives and worktree ownership records belong outside publication paths. The verified owner staging archive is separate from this repository and is not an independent backup. Repository navigation or tracked-file cleanup does not purge hosted Git LFS objects.
 
 ## One release source
 
-**GitHub `main` is the integration and deployment source.** GitHub Actions builds the exhibit, folio, and allowlisted review gallery together and publishes one GitHub Pages artifact.
+**GitHub `main` is the integration and deployment source.** GitHub Actions builds the current exhibit and story folio together and publishes one GitHub Pages artifact.
 
 - [Build checks](https://github.com/OKHP3/murderbird-uncaged/actions/workflows/validate.yml)
 - [Pages deployment](https://github.com/OKHP3/murderbird-uncaged/actions/workflows/deploy.yml)
@@ -90,7 +101,7 @@ This is the canonical repository for MurderBird creative production and the inte
 | `public/` | Deliberately approved browser-delivered files |
 | `.local/` | Ignored private archives and machine-local verification |
 
-Original names, source trees, and historical candidates are preserved. Only explicit runtime references and the reviewed publication allowlist enter the website build. Private session archives are never staged or published. Read the [repository boundaries](docs/repository-boundaries.md), [asset guide](assets/README.md), [media catalog](docs/media-catalog.md), and [agent guidance](AGENTS.md) before contributing.
+Original names, source trees, and historical candidates are preserved. Only explicit runtime references and the reviewed publication allowlist enter the website build. Private session archives are never staged or published. Read the [repository boundaries](docs/repository-boundaries.md), [asset guide](assets/current-deliverables.md), [media catalog](docs/media-catalog.md), and [agent guidance](AGENTS.md) before contributing.
 
 ## License and credits
 

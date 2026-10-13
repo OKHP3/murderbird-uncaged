@@ -5,8 +5,6 @@ description: Why the exhibit needs both a real 3D view and a non-WebGL preview p
 
 The automated Replit screenshot browser failed to create a WebGL context in this project, while local headless Chromium with ANGLE/SwiftShader rendered the current 3D exhibit. Useful flags were `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.
 
-On 2026-09-28, this workspace's Chromium 152 had no `/dev/dri` GPU device and used ANGLE/Vulkan SwiftShader in both headed-Xvfb and headless runs. Its slow frame delivery skipped narrow phase-based browser assertions; use semantic motion stages rather than narrow time windows when testing under software rendering.
-
 **Why:** A blank 3D panel in a screenshot is not necessarily a broken Three.js scene; the preview environment itself may lack WebGL. Software rendering confirms scene loading and visible output, but says nothing about hardware-GPU performance.
 
-**How to apply:** Check both the illustrated fallback in the Replit screenshot and the 3D path in a WebGL-capable browser before concluding a rendering change is correct or broken. If the managed screenshot browser cannot create WebGL, try a local Chromium session with ANGLE/SwiftShader and label it as a software-render check. Keep a visible fallback for visitors without WebGL. Never infer hardware-GPU performance from software-render results; test an intended physical device for those claims.
+**How to apply:** Check both the illustrated fallback in the Replit screenshot and the 3D path in a WebGL-capable browser before concluding a rendering change is correct or broken. If the managed screenshot browser cannot create WebGL, try a local Chromium session with ANGLE/SwiftShader and label it as a software-render check. Keep a visible fallback for visitors without WebGL.

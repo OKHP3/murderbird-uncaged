@@ -37,7 +37,7 @@ app.innerHTML = `
   <div class="site-shell">
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="MurderBird Uncaged home"><span class="mark">M<span class="mark-slash">/</span>B</span><span class="wordmark-text">MURDERBIRD <small>UNCAGED</small></span></a>
-      <nav aria-label="Main navigation"><a href="./">Current 3D review</a><a href="./review/">Review evidence</a><a href="#specimen">The folio</a><a href="#field-notes">Three eras</a><a href="#motion-sound">Motion and music</a><a class="nav-story" href="https://overkillhill.com/writings/murderbird/" target="_blank" rel="noopener noreferrer">Read the story ↗</a></nav>
+      <nav aria-label="Main navigation"><a href="./#specimen">V37 movement</a><a href="./cg.html">Static CG assessment</a><a href="#specimen">The folio</a><a href="#field-notes">Three eras</a><a href="#motion-sound">Motion and music</a><a class="nav-story" href="https://overkillhill.com/writings/murderbird/" target="_blank" rel="noopener noreferrer">Read the story ↗</a></nav>
     </header>
 
     <main id="top">
@@ -124,7 +124,7 @@ app.innerHTML = `
           <article class="playback-card motion-card">
             <p class="playback-kicker">CONTROLLED PILOT 03 / 8 SECONDS / SILENT</p>
             <h3>First choice</h3>
-            <video id="first-choice-video" controls playsinline preload="none" poster="${firstChoicePilot.poster}" aria-describedby="pilot-description">
+            <video id="first-choice-video" controls playsinline preload="none" poster="${firstChoicePilot.poster}" aria-label="The first choice: a silent MurderBird motion study" aria-describedby="pilot-description">
               <source src="${firstChoicePilot.src}" type="video/mp4">
               <p>Your browser does not support this video. <a href="${firstChoicePilot.src}">Open the silent motion study</a>.</p>
             </video>

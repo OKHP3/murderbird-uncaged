@@ -4,8 +4,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createEraMotion } from './era-motion.js';
 import { createEraMechanisms } from './era-mechanisms.js';
+import { applyInspectionPose, INSPECTION_EXPLODED_OFFSETS } from './inspection-pose.js';
+import { layoutMarkers } from './marker-layout.js';
 
-const modelUrl = new URL('../../assets/models/uncaged-exterior-v1/murderbird-exterior-v1.glb', import.meta.url).href;
+const modelUrl = new URL('../../assets/models/whole-character-v37/attempt-release02/murderbird-whole-character-v37.glb', import.meta.url).href;
 const FRONT = 2.10;
 const smooth = t => t * t * (3 - 2 * t);
 const clamp = THREE.MathUtils.clamp;
@@ -127,6 +129,9 @@ export async function createExhibit(container, updateMarker, { onReach, onContex
   clearTimeout(timeout);
   const model = gltf.scene; scene.add(model);
   const names = ['body','neck','head','jaw','breastplate','cranial-cover','winding-drive','power-core','processing','industrial-repairs','builder-optics','left-mantle','right-mantle','left-wing-shield','right-wing-shield'];
+  for (const name of ['cervical-mid-a', 'cervical-mid-b', 'cervical-upper']) {
+    if (model.getObjectByName(name)) names.push(name);
+  }
   const nodes = Object.fromEntries(names.map(name => [name, model.getObjectByName(name)]));
   if (names.some(name => !nodes[name]) || nodes['left-wing-shield']?.parent !== nodes['left-mantle'] || nodes['right-wing-shield']?.parent !== nodes['right-mantle']) {
     controls.dispose(); environment.dispose(); renderer.dispose(); canvas.remove();
@@ -191,11 +196,7 @@ export async function createExhibit(container, updateMarker, { onReach, onContex
   const anchors = Object.fromEntries(Object.entries(markerNodes).map(([id,[name,p]])=>{const landmark=model.getObjectByName('anchor-'+id);if(landmark)return [id,landmark];const o=new THREE.Object3D();o.position.set(...p);nodes[name].add(o);return [id,o];}));
   const billTip = model.getObjectByName('bill-contact');
   if(!billTip)throw new Error('Model contact landmark is missing.');
-  const exploded = {
-    breastplate:[-.70,-.12,.18], 'left-mantle':[.39,.09,0], 'right-mantle':[-.39,.09,0],
-    'left-wing-shield':[.11,-.04,.12], 'right-wing-shield':[-.11,-.04,.12],
-    'winding-drive':[-.45,-.10,.22], 'power-core':[.32,-.05,.28], processing:[.28,.20,0], 'cranial-cover':[0,.14,0],
-  };
+  const exploded = INSPECTION_EXPLODED_OFFSETS;
   const lines = {};
   Object.keys(exploded).forEach(name => { const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),guideMat);guides.add(line);lines[name]=line; });
   let open = 0, separation = 0, targetOpen = 0, targetSeparation = 0, armed = false, era = 'builder', pointer, frameCount=0;
@@ -221,6 +222,9 @@ export async function createExhibit(container, updateMarker, { onReach, onContex
   function reviewCamera(name) {
     const views={
       threeQuarter:{target:[0,1,0],offset:[-2.8,1.25,4.3]},
+      threeQuarterLeft:{target:[0,1,0],offset:[2.8,1.25,4.3]},
+      elevated:{target:[0,1,0],offset:[-2.8,3.4,4.3]},
+      low:{target:[0,1,0],offset:[-2.8,-.7,4.3]},
       front:{target:[0,1,0],offset:[0,1.0,5.2]},
       rear:{target:[0,1,0],offset:[0,1.0,-5.2]},
       left:{target:[0,1,0],offset:[5.2,1.0,0]},
@@ -314,9 +318,7 @@ export async function createExhibit(container, updateMarker, { onReach, onContex
       names.forEach(name=>{nodes[name].position.copy(rest[name].position);nodes[name].rotation.copy(rest[name].rotation);});
       motion.tick(dt,snapshot);
     }
-    nodes.breastplate.rotation.y=-open*1.35;
-    nodes['cranial-cover'].position.y=rest['cranial-cover'].position.y+open*.08;
-    Object.entries(exploded).forEach(([name,offset])=>{nodes[name].position.addScaledVector(vector.set(...offset),separation);});
+    applyInspectionPose(nodes,rest,open,separation);
     model.updateMatrixWorld(true);
     mechanisms.tick(dt,snapshot,motion.driveMetrics(),{open,separation});
     billTip.getWorldPosition(worldTip);
@@ -341,13 +343,15 @@ export async function createExhibit(container, updateMarker, { onReach, onContex
       const b=nodes[name].getWorldPosition(new THREE.Vector3());
       line.geometry.setFromPoints([a,b]);line.computeLineDistances();
     });
-    Object.entries(anchors).forEach(([id,anchor])=>{
+    const projectedMarkers = Object.entries(anchors).map(([id,anchor])=>{
       const mechanism=['drive','power','mind'].includes(id);
       const point=mechanism?mechanisms.getAnchor(id):anchor.getWorldPosition(vector);
       const present=Boolean(point);
       if(point)vector.copy(point);vector.project(camera);
-      updateMarker(id,(vector.x+1)*lastWidth/2,(1-vector.y)*lastHeight/2,present&&open>.8&&vector.z<1&&Math.abs(vector.x)<.94&&Math.abs(vector.y)<.86);
+      return {id,x:(vector.x+1)*lastWidth/2,y:(1-vector.y)*lastHeight/2,visible:present&&open>.8&&vector.z<1&&Math.abs(vector.x)<.94&&Math.abs(vector.y)<.86};
     });
+    projectedMarkers.filter(marker=>!marker.visible).forEach(marker=>updateMarker(marker.id,marker.x,marker.y,false));
+    layoutMarkers(projectedMarkers,lastWidth,lastHeight).forEach(marker=>updateMarker(marker.id,marker.x,marker.y,true,marker));
     if(highlight.visible){const part=mechanisms.getPart(selected)||nodes[markerNodes[selected]?.[0]];if(part?.visible)highlight.box.setFromObject(part);else highlight.visible=false;}
     renderer.render(scene,camera);
   }
@@ -365,6 +369,24 @@ export async function createExhibit(container, updateMarker, { onReach, onContex
     metrics,
     reviewCamera,
     reviewLighting,
+    ...(import.meta.env.DEV ? {
+      // Copy the last rendered transform cache. A QA read must not tick motion,
+      // recalculate the rig, alter the camera, or synthesize a requested pose.
+      poseSnapshot(){
+        const pivotMatrices=[];
+        model.traverse(object=>{
+          if(object.isMesh||!object.name)return;
+          const path=[];
+          for(let node=object;node&&node!==model.parent;node=node.parent)path.unshift(node.name||node.type);
+          pivotMatrices.push({name:object.name,path:path.join('/'),parent:object.parent===model.parent?null:object.parent?.name||null,
+            kind:'transform',localMatrix:object.matrix.toArray(),worldMatrix:object.matrixWorld.toArray(),
+            position:object.position.toArray(),quaternion:object.quaternion.toArray(),scale:object.scale.toArray()});
+        });
+        return {frameCount,modelUrl,era,open,separation,pivotMatrices,
+          coordinateConvention:'Three.js Y-up, forward +Z; column-major matrices copied from the last rendered frame.',
+          scope:'Live browser transform capture only; not a surface-clearance or physical-simulation result.'};
+      },
+    } : {}),
     destroy(){listeners.abort();controls.dispose();environment.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});renderer.dispose();canvas.remove();},
   };
 }
