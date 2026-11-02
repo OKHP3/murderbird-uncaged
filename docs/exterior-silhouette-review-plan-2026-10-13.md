@@ -54,6 +54,27 @@ These references retain their separate scopes; neither substitutes for the other
 4. Do not call the candidate accepted, update a release pin, upload model
    binaries, or publish without separate authorization.
 
+## Owner decision record — 2026-10-14 review
+
+- **Owner's choice:** **Pending.** The available review record asks the owner
+  whether to keep or revise the direction, but contains no owner response. Do
+  not infer a keep or revise decision from the assistant's contour proposal.
+- **Likeness acceptance:** Not granted. The proposal must not advance as
+  accepted art until the owner makes an explicit likeness decision for the
+  exact reviewed candidate.
+- **Separate proposal, not an owner adjustment:** reduce the proposed maximum
+  anterior breast depth from 0.410 m to 0.350 m (60 mm), broaden visible neck
+  cladding by 10%, retain the rear contour and breast layering, and flatten the
+  shoulder-to-chest mantle transition. No owner-requested contour adjustment
+  has been recorded.
+- **Independent gates:** This pending likeness decision does not establish or
+  replace engineering clearance, collision/articulation approval, or
+  publication authorization. Each remains a separate decision.
+- **Packet availability:** The `owner-review.html` and `review-manifest.json`
+  paths named for this review are absent from the current checkout. Their
+  historical contents support this proposal summary, but the packet's views
+  and hashes have not been revalidated in the current checkout.
+
 ## This sync closeout
 
 At the owner's direction, this closeout records the clarification and plan
