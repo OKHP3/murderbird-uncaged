@@ -1,5 +1,5 @@
 /**
- * Verify that visible era controls update the rendered foot and toe geometry.
+ * Verify that visible era controls update rendered exterior and foot geometry.
  * Playwright is supplied by the caller and is not an application dependency:
  * node scripts/verify-runtime-foot-era-visibility.mjs /absolute/path/to/playwright/index.mjs
  */
@@ -23,6 +23,11 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const eras = ['maker', 'mechanic', 'builder'];
 const evidence = [];
+const exteriorRegions = {
+  body: surface => ['breast', 'torso', 'torso-pelvis'].includes(surface.region),
+  wing: surface => ['mantle', 'wing'].includes(surface.region),
+  optic: surface => surface.surfaceRole === 'optic',
+};
 
 function verifySide(era, side, renderedEra, state) {
   assert.equal(
@@ -38,6 +43,56 @@ function verifySide(era, side, renderedEra, state) {
       `${era} ${side} ${part}: no visible rendered mesh was found.`,
     );
   }
+}
+
+function verifyExterior(era, exterior) {
+  assert.equal(exterior?.currentEra, era, `${era} exterior: rendered model is still in ${exterior?.currentEra ?? 'an unknown era'}.`);
+  const surfaces = exterior?.surfaceObjects;
+  assert(Array.isArray(surfaces) && surfaces.length > 0, `${era} exterior: no tagged rendered geometry was reported.`);
+
+  for (const surface of surfaces) {
+    assert(
+      Array.isArray(surface.eras) && surface.eras.length > 0,
+      `${era} ${surface.region ?? 'unassigned'} ${surface.name || '(unnamed object)'}: no era eligibility tags were reported.`,
+    );
+    const eligible = surface.eras.includes(era);
+    assert.equal(
+      surface.visible,
+      eligible,
+      `${era} ${surface.region ?? 'unassigned'} ${surface.name || '(unnamed object)'}: expected ${eligible ? 'visible' : 'hidden'}, got ${surface.visible ? 'visible' : 'hidden'}.`,
+    );
+  }
+
+  const regions = {};
+  for (const [label, matches] of Object.entries(exteriorRegions)) {
+    const regionSurfaces = surfaces.filter(matches);
+    assert(
+      regionSurfaces.length > 0,
+      `${era} ${label} exterior: no tagged runtime geometry was found.`,
+    );
+    const expectedVisible = regionSurfaces.filter(surface => surface.eras.includes(era)).length;
+    const visible = regionSurfaces.filter(surface => surface.visible).length;
+    regions[label] = {
+      taggedObjects: regionSurfaces.length,
+      expectedVisible,
+      visible,
+      staleCopiesHidden: regionSurfaces.length - expectedVisible,
+    };
+  }
+
+  const optics = surfaces.filter(exteriorRegions.optic);
+  assert(
+    optics.some(surface => surface.eras.length < eras.length),
+    `${era} optic exterior: no era-specific optic geometry was found.`,
+  );
+  if (era === 'builder') {
+    assert(
+      regions.optic.expectedVisible > 0,
+      `${era} optic exterior: no eligible optic geometry was found.`,
+    );
+  }
+
+  return regions;
 }
 
 try {
@@ -59,12 +114,13 @@ try {
           && !snapshot.pendingEra;
       }, era, { timeout: 15000 });
     } catch (error) {
-      throw new Error(`${era} left foot/toe: visible era control did not finish selecting the era (${error.message}).`);
+      throw new Error(`${era} exterior: visible era control did not finish selecting the era (${error.message}).`);
     }
 
     const metrics = await page.evaluate(() => window.__uncaged.metrics());
-    assert.equal(metrics.kind, 'webgl', `${era} left foot/toe: rendered WebGL model became unavailable.`);
+    assert.equal(metrics.kind, 'webgl', `${era} exterior: rendered WebGL model became unavailable.`);
     const renderedEra = metrics.exterior?.currentEra;
+    const exteriorEvidence = verifyExterior(era, metrics.exterior);
     const sides = metrics.footToeVisibility;
     for (const side of ['left', 'right']) {
       verifySide(era, side, renderedEra, sides?.[side]);
@@ -76,6 +132,7 @@ try {
         toeMeshCount: sides[side].toes.renderedMeshCount,
       });
     }
+    evidence.push({ era, exterior: exteriorEvidence });
   }
 
   console.log(JSON.stringify({ status: 'PASS', url: base, evidence }, null, 2));
