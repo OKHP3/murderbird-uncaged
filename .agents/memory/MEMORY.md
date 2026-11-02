@@ -4,3 +4,4 @@
 - [.replit configuration edits](dot-replit-editing.md) — direct patches are blocked; stage complete TOML and use the validator callback only when a config change is needed.
 - [Mobile CDP testing](mobile-cdp-testing.md) — force instant scrolling before measuring touch targets; smooth-scroll animation can leave stale viewport coordinates.
 - [Historical task artifacts](historical-task-artifacts.md) — task references may point to files removed from current main; inspect Git history and preserve that availability boundary.
+- [Blender source/export compatibility](blender-source-export-compatibility.md) — verify native file version before opening; a compatible current GLB can support export-level finish review without claiming native-scene validation.
