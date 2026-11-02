@@ -1,0 +1,32 @@
+# Head-to-neck integration review — 2026-11-02
+
+**Finding: the expanded neck cladding integrates with the owner-approved head in the reviewed candidate.** In side and three-quarter views across Maker, Mechanic, and Builder, the cladding stays below and behind the cheek transition. It does not cover the eye rim, cheek struts, bill root, or the open under-cheek gap. The enlarged collar adds visible mass beneath the skull, but the head, cheek, and neck remain visually separable.
+
+This is a visual integration result, not a new likeness approval. No accepted head geometry was changed.
+
+## Evidence and source boundary
+
+The isolated head renders in the earlier review did not include neck geometry. The assigned review document and receipt were absent from this checkout, so their historical versions were inspected in Git history. The expanded cladding source was preserved in candidate revision `96378c843d5cd8d3da481ddfeec05224c86e7bba`. Its `scripts/exterior-head-neck.py` SHA-256 is `5cdea79dbf00a2e89db3f6d72ae2bf0fc656b2f9099440d733d0e428fe60b4ae`; the same source hash is recorded with the owner-approved crown and bill in revision `7aa24f24256a3de4d04c3d34bb8e03c2d1788763`. The neck envelope in that candidate broadens the shingle sections and neck-ring sampling by 10%; the head profile is unchanged.
+
+The candidate was rebuilt in an isolated temporary directory with Blender 5.2.2 from the preserved structural base (SHA-256 `9859c1044fe035f140448b23cef477eb9fb3cc4daa8aaf42837ebb8d7dba7541`) and the exact source scripts from the candidate revision. The temporary combined GLB was 16,764,248 bytes, SHA-256 `546359791dbc03783ff7947bdcc8b388b7ba3a1c692ab2e71afb89ab8f8399d7`. The temporary model was not substituted for or saved over the main-branch model.
+
+**Important availability limit:** the current main checkout does not contain this candidate. Its head/neck source hash is `1146d1374021a2f9c3a146832d6633f327a33086df7d28d85de838c1d44558dd`, and its combined GLB hash is `c41a7b10237373336bb585840295a1fea282ba17f13d5f0cebc68ba412be3c6a`; neither contains the expanded candidate reviewed here. Therefore these views verify the preserved expanded candidate, not the main-branch export. Updating or promoting the main model is outside this review.
+
+## Matched context views
+
+All six images show the head, bill, optic, expanded neck cladding, and neck-to-breast bridge in Blender Cycles CPU at 24 samples with denoising, 1100 × 1000, AgX color management, neutral three-area lighting, and orthographic side or three-quarter cameras. The full torso and unrelated assemblies are hidden. Exact image hashes and per-era mesh counts are in the [render receipt](../assets/audit/exterior-v1/head-neck-integration-2026-11-02/render-receipt.json).
+
+| Era | Side | Three-quarter |
+|---|---|---|
+| Maker | ![Maker side: assembled head and neck](../assets/audit/exterior-v1/head-neck-integration-2026-11-02/maker-assembled-head-neck-side.png) | ![Maker three-quarter: assembled head and neck](../assets/audit/exterior-v1/head-neck-integration-2026-11-02/maker-assembled-head-neck-three-quarter.png) |
+| Mechanic | ![Mechanic side: assembled head and neck](../assets/audit/exterior-v1/head-neck-integration-2026-11-02/mechanic-assembled-head-neck-side.png) | ![Mechanic three-quarter: assembled head and neck](../assets/audit/exterior-v1/head-neck-integration-2026-11-02/mechanic-assembled-head-neck-three-quarter.png) |
+| Builder | ![Builder side: assembled head and neck](../assets/audit/exterior-v1/head-neck-integration-2026-11-02/builder-assembled-head-neck-side.png) | ![Builder three-quarter: assembled head and neck](../assets/audit/exterior-v1/head-neck-integration-2026-11-02/builder-assembled-head-neck-three-quarter.png) |
+
+## Visual assessment and limits
+
+- **Side:** the eye housing, upper cheek strut, lower hinge fork, and bill root remain exposed. The widened cervical shingles sit below the cheek and step into the lower neck without crossing that transition.
+- **Three-quarter:** the neck collar reads as a distinct assembly behind and below the jaw. The throat opening and cheek hardware remain readable rather than merging into one plate mass.
+- **Caveat:** the expanded collar makes the under-cheek/upper-neck area denser. This is visible mass, not a demonstrated obstruction; reducing it would be a separate owner-directed design decision.
+- **Not tested:** articulation, collision clearance, native-scene production readiness, or approval of the complete exterior.
+
+The integration result is **PASS for the preserved expanded candidate in the reviewed still views**. It does not change the accepted head likeness or establish that the main-branch export currently contains this candidate.
