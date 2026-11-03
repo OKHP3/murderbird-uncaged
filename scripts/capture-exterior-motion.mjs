@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const DEFAULT_OUTPUT_DIRECTORY = 'assets/audit/exterior-v1';
@@ -11,12 +11,13 @@ export async function runExteriorMotionCapture({
   chromium,
   outputDirectory = DEFAULT_OUTPUT_DIRECTORY,
   url = 'http://127.0.0.1:5174/',
+  now = () => Date.now(),
 } = {}) {
   if (!chromium) throw new Error('Pass a Playwright Chromium implementation.');
 
   const out = outputDirectory;
   await mkdir(out, { recursive: true });
-  const recordingStarted = Date.now();
+  const recordingStarted = now();
   const report = {
     date: new Date().toISOString(),
     generationId: randomUUID(),
@@ -26,11 +27,15 @@ export async function runExteriorMotionCapture({
     samples: [],
     errors: [],
     captures: [],
+    screenshots: [],
   };
+  const runDirectory = resolve(out, 'runs', report.generationId);
   let b;
   let ctx;
   let p;
   let began;
+
+  await mkdir(runDirectory, { recursive: true });
 
   async function sample() {
     const v = await p.evaluate(() => {
@@ -58,17 +63,22 @@ export async function runExteriorMotionCapture({
         fps: m.meanFps,
       };
     });
-    v.seconds = (Date.now() - began) / 1000;
+    v.seconds = (now() - began) / 1000;
     report.samples.push(v);
     return v;
   }
 
   async function wait(seconds) {
-    const end = Date.now() + seconds * 1000;
-    while (Date.now() < end) {
+    const end = now() + seconds * 1000;
+    while (now() < end) {
       await sample();
       await p.waitForTimeout(250);
     }
+  }
+
+  async function screenshot(name) {
+    await p.locator('#viewer').screenshot({ path: join(runDirectory, name) });
+    report.screenshots.push(`runs/${report.generationId}/${name}`);
   }
 
   async function event(name) {
@@ -97,7 +107,7 @@ export async function runExteriorMotionCapture({
     await p.locator('#separation').fill('75');
     await p.locator('#part-labels').uncheck();
     await wait(2);
-    await p.locator('#viewer').screenshot({ path: `${out}/${name}-inspection.png` });
+    await screenshot(`${name}-inspection.png`);
     await event(name + ' construction exposed');
     if (name !== 'maker') {
       await p.locator('[data-part=drive]').click();
@@ -105,19 +115,19 @@ export async function runExteriorMotionCapture({
       await p.locator('[data-view=in]').click();
       await p.locator('[data-view=in]').click();
       await wait(3);
-      await p.locator('#viewer').screenshot({ path: `${out}/${name}-drive-detail.png` });
+      await screenshot(`${name}-drive-detail.png`);
       await event(name + ' transmission or actuation detail');
       if (name === 'advanced') {
         await p.locator('[data-part=power]').click();
         await p.locator('#focus-part').click();
         for (let i = 0; i < 6; i++) await p.locator('[data-view=right]').click();
         await wait(2);
-        await p.locator('#viewer').screenshot({ path: out + '/advanced-power-detail.png' });
+        await screenshot('advanced-power-detail.png');
         await event('Advanced separate power supply');
         await p.locator('[data-part=mind]').click();
         await p.locator('#focus-part').click();
         await wait(2);
-        await p.locator('#viewer').screenshot({ path: out + '/advanced-processing-detail.png' });
+        await screenshot('advanced-processing-detail.png');
         await event('Advanced separate sensing and processing');
       }
     }
@@ -154,7 +164,7 @@ export async function runExteriorMotionCapture({
 
     await p.goto(url);
     await p.locator('#loading').waitFor({ state: 'hidden' });
-    began = Date.now();
+    began = now();
     report.leadInSeconds = (began - recordingStarted) / 1000;
     report.environment = await p.evaluate(() => {
       const gl = document.querySelector('canvas').getContext('webgl2');
@@ -171,12 +181,12 @@ export async function runExteriorMotionCapture({
     await p.locator('[data-view=in]').click();
     await event('Maker untouched and anchored');
     await wait(4);
-    await p.locator('#viewer').screenshot({ path: out + '/maker-rest.png' });
+    await screenshot('maker-rest.png');
     for (const id of ['leg', 'wing', 'tail', 'neck', 'jaw']) {
       await p.locator('#lever-' + id).fill('100');
       await event('Outside lever: ' + id);
       await wait(1.5);
-      if (id === 'wing') await p.locator('#viewer').screenshot({ path: out + '/maker-operated.png' });
+      if (id === 'wing') await screenshot('maker-operated.png');
     }
     await p.locator('#release-levers').click();
     await wait(2);
@@ -186,7 +196,7 @@ export async function runExteriorMotionCapture({
     await p.locator('#run-mechanism').click();
     await event('Mechanic engaged: spring and cam drive');
     await wait(12);
-    await p.locator('#viewer').screenshot({ path: out + '/mechanic-stepping.png' });
+    await screenshot('mechanic-stepping.png');
     await wait(23);
     await event('Mechanic traversal and segmented turns');
     await p.locator('#stop-mechanism').click();
@@ -201,7 +211,7 @@ export async function runExteriorMotionCapture({
     await era('builder');
     await event('Advanced coordinated autonomous pacing');
     await wait(9);
-    await p.locator('#viewer').screenshot({ path: out + '/advanced-pacing.png' });
+    await screenshot('advanced-pacing.png');
     for (const [id, kind] of [['power-jump', 'jump'], ['shield-thrust', 'thrust']]) {
       await p.waitForFunction(() => __uncaged.getSnapshot().canReach && !__uncaged.getSnapshot().visitorPresent);
       await p.locator('#' + id).click();
@@ -214,7 +224,7 @@ export async function runExteriorMotionCapture({
         undefined,
         { polling: 10, timeout: 15000 },
       );
-      await p.locator('#viewer').screenshot({ path: out + '/advanced-' + kind + '.png' });
+      await screenshot('advanced-' + kind + '.png');
       await event('Advanced ' + kind + ' in action');
       await p.waitForFunction(
         () => !__uncaged.getSnapshot().powerMove && __uncaged.getSnapshot().canReach,
@@ -232,13 +242,13 @@ export async function runExteriorMotionCapture({
     await event('Advanced directed contact');
     await p.locator('#retreat').click();
     await wait(2.5);
-    await p.locator('#viewer').screenshot({ path: out + '/advanced-recovery.png' });
+    await screenshot('advanced-recovery.png');
     await inspect('advanced');
     await wait(5);
     await event('Advanced resumes without winding');
     report.model = 'assets/models/uncaged-exterior-v1/murderbird-exterior-v1.glb';
     assert.deepEqual(report.errors, []);
-    report.durationSeconds = (Date.now() - began) / 1000;
+    report.durationSeconds = (now() - began) / 1000;
     report.status = 'passed';
   } catch (error) {
     recordFailure(error);

@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { deflateSync } from 'node:zlib';
 import os from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runExteriorMotionCapture } from '../scripts/capture-exterior-motion.mjs';
@@ -110,6 +110,77 @@ async function makePackage(t, report = validReport()) {
     await writeFile(imagePath, validPng());
   }
   return { root, reportPath };
+}
+
+function controlledCaptureBrowser() {
+  const page = {
+    on() {},
+    route: async () => {},
+    goto: async () => {},
+    waitForFunction: async () => {},
+    waitForTimeout: async () => {},
+    evaluate: async callback => {
+      const source = callback.toString();
+      if (source.includes("document.querySelector('canvas')")) {
+        return {
+          renderer: 'controlled test renderer',
+          viewport: [1600, 1400],
+          canvas: [1600, 1400],
+          pixelRatio: 1,
+        };
+      }
+      if (source.includes('const m = __uncaged.metrics();')) {
+        return {
+          era: 'maker',
+          state: 'ready',
+          pendingEra: null,
+          inspection: false,
+          energy: 1,
+          powerMove: null,
+          powerPose: null,
+          root: 0,
+          distance: 0,
+          steps: 0,
+          feet: [],
+          articulation: [],
+          cam: 0,
+          drive: null,
+          contact: true,
+          cervical: null,
+          nodes: 0,
+          mechanisms: 0,
+          fps: 60,
+        };
+      }
+      if (source.includes('__uncaged.metrics().motion.contact')) return true;
+      throw new Error(`Unexpected page evaluation in capture test: ${source}`);
+    },
+    locator: () => ({
+      click: async () => {},
+      fill: async () => {},
+      check: async () => {},
+      uncheck: async () => {},
+      waitFor: async () => {},
+      selectOption: async () => {},
+      screenshot: async ({ path }) => {
+        await writeFile(path, validPng());
+      },
+    }),
+    video: () => ({
+      saveAs: async path => writeFile(path, 'controlled video'),
+    }),
+  };
+
+  return {
+    launch: async () => ({
+      version: () => 'controlled browser',
+      newContext: async () => ({
+        newPage: async () => page,
+        close: async () => {},
+      }),
+      close: async () => {},
+    }),
+  };
 }
 
 test('a complete report with full, decodable PNG captures passes', async t => {
@@ -355,5 +426,62 @@ test('browser startup failures replace the prior receipt and cannot pass evidenc
     const validationErrors = await validateBrowserFootMotionReport(savedReport, reportPath);
     assert.ok(validationErrors.some(error => error.includes('status must be "passed"')));
     assert.notDeepEqual(validationErrors, []);
+  }
+});
+
+test('a full exterior capture saves every reported screenshot under its generation folder', async t => {
+  const root = await mkdtemp(join(os.tmpdir(), 'exterior-capture-output-'));
+  try {
+    let clock = 1_000_000;
+    const outputDirectory = join(root, 'capture');
+    const report = await runExteriorMotionCapture({
+      chromium: controlledCaptureBrowser(),
+      outputDirectory,
+      now: () => {
+        clock += 125;
+        return clock;
+      },
+    });
+    const reportPath = join(outputDirectory, 'motion-demonstration.json');
+    const savedReport = JSON.parse(await readFile(reportPath, 'utf8'));
+
+    assert.equal(report.status, 'passed', report.failure);
+    assert.equal(savedReport.generationId, report.generationId);
+    assert.equal(savedReport.status, 'passed');
+    assert.equal(savedReport.screenshots.length, 14);
+
+    const expectedNames = [
+      'maker-rest.png',
+      'maker-operated.png',
+      'maker-inspection.png',
+      'mechanic-stepping.png',
+      'mechanic-inspection.png',
+      'mechanic-drive-detail.png',
+      'advanced-pacing.png',
+      'advanced-jump.png',
+      'advanced-thrust.png',
+      'advanced-recovery.png',
+      'advanced-inspection.png',
+      'advanced-drive-detail.png',
+      'advanced-power-detail.png',
+      'advanced-processing-detail.png',
+    ];
+    const generationDirectory = join(outputDirectory, 'runs', report.generationId);
+    assert.deepEqual(
+      savedReport.screenshots,
+      expectedNames.map(name => `runs/${report.generationId}/${name}`),
+    );
+
+    for (const screenshot of savedReport.screenshots) {
+      const imagePath = join(outputDirectory, screenshot);
+      const pathFromGeneration = relative(generationDirectory, imagePath);
+      assert.ok(
+        pathFromGeneration && !pathFromGeneration.startsWith('..'),
+        `${screenshot} is not under its generation folder`,
+      );
+      assert.deepEqual(inspectPng(await readFile(imagePath)), { width: 1, height: 1 });
+    }
+  } finally {
+    await rm(root, { recursive: true, force: true });
   }
 });
