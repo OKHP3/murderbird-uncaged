@@ -66,3 +66,28 @@ test('media verification still rejects altered source bytes', async (t) => {
   assert.equal(result.report.verified_entries, 0);
   assert.ok(result.report.errors.some(error => error.includes(data.files[0].destination)));
 });
+
+test('media verification rejects an LFS pointer and accepts the exact manifest payload', async (t) => {
+  const data = await fixture(t);
+  const file = data.files[0];
+  const payload = Buffer.from('preserved source bytes');
+  const pointer = [
+    'version https://git-lfs.github.com/spec/v1',
+    `oid sha256:${file.sha256}`,
+    `size ${file.bytes}`,
+    '',
+  ].join('\n');
+
+  await writeFile(join(data.root, file.destination), pointer);
+  const pointerResult = verify(data);
+  assert.equal(pointerResult.status, 1);
+  assert.equal(pointerResult.report.verified_entries, 0);
+  assert.ok(pointerResult.report.errors.some(error => error.includes(file.destination)));
+
+  await writeFile(join(data.root, file.destination), payload);
+  const payloadResult = verify(data);
+  assert.equal(payloadResult.status, 0);
+  assert.equal(payloadResult.report.verified_entries, 1);
+  assert.equal(payloadResult.report.total_entries, 1);
+  assert.deepEqual(payloadResult.report.errors, []);
+});
