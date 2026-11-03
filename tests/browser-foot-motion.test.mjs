@@ -6,6 +6,7 @@ import os from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { runExteriorMotionCapture } from '../scripts/capture-exterior-motion.mjs';
 import { inspectPng, validateBrowserFootMotionReport } from '../scripts/validate-browser-foot-motion.mjs';
 
 const VALIDATOR_PATH = fileURLToPath(new URL('../scripts/validate-browser-foot-motion.mjs', import.meta.url));
@@ -291,4 +292,68 @@ test('an incomplete failed run cannot pass by reusing screenshots from an earlie
   assert.match(errors, /status must be "passed"/);
   assert.match(errors, /expected exactly one thrust\/brace capture \(found 0\)/);
   assert.match(errors, /screenshot paths must resolve to runs\/current-generation/);
+});
+
+test('browser startup failures replace the prior receipt and cannot pass evidence validation', async t => {
+  const root = await mkdtemp(join(os.tmpdir(), 'browser-startup-failure-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+
+  const failureCases = [
+    {
+      name: 'browser launch',
+      chromium: {
+        launch: async () => {
+          throw new Error('synthetic launch failure');
+        },
+      },
+    },
+    {
+      name: 'page initialization',
+      cleanupFailure: 'synthetic context cleanup failure',
+      chromium: {
+        launch: async () => ({
+          version: () => 'mock-browser',
+          newContext: async () => ({
+            newPage: async () => {
+              throw new Error('synthetic page initialization failure');
+            },
+            close: async () => {
+              throw new Error('synthetic context cleanup failure');
+            },
+          }),
+          close: async () => {},
+        }),
+      },
+    },
+  ];
+
+  for (const [index, failureCase] of failureCases.entries()) {
+    const outputDirectory = join(root, String(index));
+    await mkdir(outputDirectory, { recursive: true });
+    const reportPath = join(outputDirectory, 'motion-demonstration.json');
+    await writeFile(reportPath, JSON.stringify({ generationId: 'previous-success', status: 'passed' }));
+
+    const report = await runExteriorMotionCapture({
+      chromium: failureCase.chromium,
+      outputDirectory,
+    });
+    const savedReport = JSON.parse(await readFile(reportPath, 'utf8'));
+
+    assert.equal(report.status, 'failed', failureCase.name);
+    assert.match(report.generationId, /^[A-Za-z0-9-]+$/);
+    assert.notEqual(report.generationId, 'previous-success');
+    assert.match(report.failure, new RegExp(`synthetic ${failureCase.name === 'browser launch'
+      ? 'launch'
+      : 'page initialization'} failure`));
+    if (failureCase.cleanupFailure) {
+      assert.match(report.failure, new RegExp(failureCase.cleanupFailure));
+    }
+    assert.equal(savedReport.generationId, report.generationId);
+    assert.equal(savedReport.status, 'failed');
+    assert.deepEqual(savedReport.captures, []);
+
+    const validationErrors = await validateBrowserFootMotionReport(savedReport, reportPath);
+    assert.ok(validationErrors.some(error => error.includes('status must be "passed"')));
+    assert.notDeepEqual(validationErrors, []);
+  }
 });
