@@ -540,6 +540,64 @@ function thresholdRevisionFor(snapshot) {
   return `sha256-${createHash('sha256').update(canonicalSnapshot).digest('hex')}`;
 }
 
+export function createApprovedThresholdSnapshot({ approvedAt, approvalEvidence, thresholds }) {
+  const snapshot = {
+    approvedAt,
+    approvalEvidence,
+    thresholds: Array.isArray(thresholds)
+      ? thresholds.map((threshold) => ({
+        metric: threshold?.metric,
+        operator: threshold?.operator,
+        limit: threshold?.limit,
+      }))
+      : thresholds,
+  };
+  snapshot.revision = thresholdRevisionFor(snapshot);
+  const errors = validateThresholdSnapshots({ approvedThresholdRevisions: [snapshot] });
+  if (errors.length) {
+    throw new TypeError(`Cannot create approved threshold snapshot: ${errors.join(' ')}`);
+  }
+  return snapshot;
+}
+
+export function appendApprovedThresholdRevision(receipt, approval) {
+  if (!receipt || typeof receipt !== 'object' || Array.isArray(receipt)) {
+    throw new TypeError('Receipt must be a JSON object.');
+  }
+  const policy = receipt.performancePolicy;
+  if (!policy || typeof policy !== 'object' || Array.isArray(policy)) {
+    throw new TypeError('Receipt performancePolicy must be an object.');
+  }
+  const existing = policy.approvedThresholdRevisions === undefined
+    ? []
+    : policy.approvedThresholdRevisions;
+  if (!Array.isArray(existing)) {
+    throw new TypeError('performancePolicy.approvedThresholdRevisions must be an array.');
+  }
+  const existingErrors = validateThresholdSnapshots({ approvedThresholdRevisions: existing });
+  if (existingErrors.length) {
+    throw new TypeError(`Existing approved threshold revisions are invalid: ${existingErrors.join(' ')}`);
+  }
+
+  const snapshot = createApprovedThresholdSnapshot(approval);
+  if (existing.some((revision) => revision.revision === snapshot.revision)) {
+    throw new TypeError('This approved threshold revision is already recorded.');
+  }
+
+  const updated = structuredClone(receipt);
+  updated.performancePolicy.thresholdClassification = 'APPROVED';
+  updated.performancePolicy.thresholdsStatus = 'APPROVED';
+  updated.performancePolicy.approvedAt = snapshot.approvedAt;
+  updated.performancePolicy.approvalEvidence = snapshot.approvalEvidence;
+  updated.performancePolicy.approvedThresholdRevisions = [...existing, snapshot];
+
+  const receiptErrors = validateDevicePerformanceReceipt(updated);
+  if (receiptErrors.length) {
+    throw new TypeError(`Updated receipt is invalid: ${receiptErrors.join(' ')}`);
+  }
+  return updated;
+}
+
 function validateThresholdSnapshots(policy) {
   const errors = [];
   const snapshots = policy?.approvedThresholdRevisions;

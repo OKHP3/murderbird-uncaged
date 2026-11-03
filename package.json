@@ -11,6 +11,7 @@
     "dev": "node scripts/prepare-cg-release.mjs && vite",
     "build": "node scripts/prepare-cg-release.mjs && vite build && node scripts/write-release-manifest.mjs",
     "preview": "vite preview",
+    "approve:performance-thresholds": "node scripts/approve-device-performance-thresholds.mjs",
     "audit:foot-motion": "node scripts/validate-browser-foot-motion.mjs",
     "test:foot-motion": "node --test tests/browser-foot-motion.test.mjs",
     "technology:report": "node scripts/check-technology-versions.mjs",

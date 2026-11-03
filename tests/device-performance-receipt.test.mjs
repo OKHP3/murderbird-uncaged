@@ -1,13 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readFile, readdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   archivedBrowserCaptureConditionsDigest,
   archivedBrowserTimingDigest,
+  appendApprovedThresholdRevision,
   createArchivedBrowserTimingRebaseline,
+  createApprovedThresholdSnapshot,
   validateArchivedBrowserTimingArchive,
   validateArchivedBrowserCaptureConditions,
   validateArchivedBrowserTimingMeasurements,
@@ -590,19 +593,77 @@ function withApprovedVerdict(status = 'PASS', timings = { medianFrameMs: 16.7 })
 }
 
 function createThresholdSnapshot(approvedAt, approvalEvidence, thresholds) {
-  const snapshot = { approvedAt, approvalEvidence, thresholds };
-  const canonicalSnapshot = JSON.stringify([
-    approvedAt,
-    approvalEvidence,
-    thresholds.map((threshold) => [
-      threshold?.metric,
-      threshold?.operator,
-      threshold?.limit,
-    ]),
-  ]);
-  snapshot.revision = `sha256-${createHash('sha256').update(canonicalSnapshot).digest('hex')}`;
-  return snapshot;
+  return createApprovedThresholdSnapshot({ approvedAt, approvalEvidence, thresholds });
 }
+
+test('approval command appends a validated revision without changing verdict-linked limits', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'approved-performance-thresholds-'));
+  const receiptPath = join(directory, 'browser-validation.json');
+  const approvalPath = join(directory, 'approval.json');
+  const projectRoot = fileURLToPath(new URL('..', import.meta.url));
+  const commandPath = join(projectRoot, 'scripts/approve-device-performance-thresholds.mjs');
+  try {
+    const before = withApprovedVerdict();
+    const previousSnapshots = structuredClone(before.performancePolicy.approvedThresholdRevisions);
+    const previousThresholdRevision = before.targetDevicePerformance.thresholdRevision;
+    const approval = {
+      approvedAt: '2026-10-13T10:06:00Z',
+      approvalEvidence: 'docs/revised-performance-target-approval.md',
+      thresholds: [
+        {
+          metric: 'representativeFrameTimings.medianFrameMs',
+          operator: '<=',
+          limit: 15,
+        },
+      ],
+    };
+    await writeFile(receiptPath, `${JSON.stringify(before, null, 2)}\n`);
+    await writeFile(approvalPath, `${JSON.stringify(approval, null, 2)}\n`);
+
+    execFileSync(process.execPath, [commandPath, approvalPath, receiptPath], {
+      cwd: projectRoot,
+      encoding: 'utf8',
+    });
+
+    const after = JSON.parse(await readFile(receiptPath, 'utf8'));
+    assert.deepEqual(after.performancePolicy.approvedThresholdRevisions.slice(0, -1), previousSnapshots);
+    assert.equal(after.targetDevicePerformance.thresholdRevision, previousThresholdRevision);
+    assert.deepEqual(after.performancePolicy.approvedThresholdRevisions.at(-1), createApprovedThresholdSnapshot(approval));
+    assert.deepEqual(validateDevicePerformanceReceipt(after), []);
+    assert.equal(after.targetDevicePerformance.status, 'PASS');
+    assert.deepEqual(
+      after.performancePolicy.approvedThresholdRevisions[0].thresholds,
+      [{ metric: 'representativeFrameTimings.medianFrameMs', operator: '<=', limit: 16.7 }],
+    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('approval append rejects invalid metadata and leaves the receipt unchanged', () => {
+  const before = withApprovedVerdict();
+  const input = structuredClone(before);
+  assert.throws(
+    () => appendApprovedThresholdRevision(input, {
+      approvedAt: 'not-a-time',
+      approvalEvidence: 'docs/approval.md',
+      thresholds: [{ metric: 'representativeFrameTimings.medianFrameMs', operator: '<=', limit: 15 }],
+    }),
+    /Cannot create approved threshold snapshot/,
+  );
+  assert.deepEqual(input, before);
+
+  const malformedHistory = structuredClone(before);
+  malformedHistory.performancePolicy.approvedThresholdRevisions = null;
+  assert.throws(
+    () => appendApprovedThresholdRevision(malformedHistory, {
+      approvedAt: '2026-10-13T10:06:00Z',
+      approvalEvidence: 'docs/approval.md',
+      thresholds: [{ metric: 'representativeFrameTimings.medianFrameMs', operator: '<=', limit: 15 }],
+    }),
+    /approvedThresholdRevisions must be an array/,
+  );
+});
 
 test('an approval label alone cannot substantiate PASS or FAIL', () => {
   for (const status of ['PASS', 'FAIL']) {
@@ -647,22 +708,16 @@ test('approved limits must identify unique actual metrics and valid numeric comp
     null,
   ]) {
     const candidate = withApprovedVerdict();
-    const revision = createThresholdSnapshot(
-      candidate.performancePolicy.approvedAt,
-      candidate.performancePolicy.approvalEvidence,
-      [threshold],
-    );
+    const revision = structuredClone(candidate.performancePolicy.approvedThresholdRevisions[0]);
+    revision.thresholds = [threshold];
     candidate.performancePolicy.approvedThresholdRevisions = [revision];
     candidate.targetDevicePerformance.thresholdRevision = revision.revision;
     assert.match(validateDevicePerformanceReceipt(candidate).join('\n'), /each approved threshold/);
   }
   const candidate = withApprovedVerdict();
   const snapshot = candidate.performancePolicy.approvedThresholdRevisions[0];
-  const duplicateMetrics = createThresholdSnapshot(
-    snapshot.approvedAt,
-    snapshot.approvalEvidence,
-    [...snapshot.thresholds, snapshot.thresholds[0]],
-  );
+  const duplicateMetrics = structuredClone(snapshot);
+  duplicateMetrics.thresholds = [...snapshot.thresholds, snapshot.thresholds[0]];
   candidate.performancePolicy.approvedThresholdRevisions = [duplicateMetrics];
   candidate.targetDevicePerformance.thresholdRevision = duplicateMetrics.revision;
   assert.match(validateDevicePerformanceReceipt(candidate).join('\n'), /each approved threshold/);
