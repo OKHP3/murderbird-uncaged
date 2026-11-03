@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { buildTriangleSurface, measureSurfaceClearance, measureSurfaceContacts, measureSweptSurfaceClearance } from '../scripts/triangle-clearance.mjs';
+import { createEraMechanisms } from '../src/scene/era-mechanisms.js';
 
 function triangleSurface(name, triangles) {
   const root = new THREE.Group();
@@ -110,6 +111,56 @@ test('mutated source geometry is rejected before a distant interval can be certi
  const root=new THREE.Group();root.name='moving';const m=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,1,0,0,0,1,0],3)));root.add(m);
  const start=buildTriangleSurface(root);m.geometry.attributes.position.setX(0,.2);const end=buildTriangleSurface(root);const obstacle=surface('obstacle',[20]);
  assert.throws(()=>measureSweptSurfaceClearance(start,end,obstacle,obstacle),/source geometry changed/);
+});
+
+test('a zero-length Mechanic knee link fails with its visible component named',()=>{
+ const scene=new THREE.Scene(),model=new THREE.Group();model.name='murderbird';scene.add(model);
+ const nodes={};
+ for(const name of ['body','neck','head','jaw','left-foot','right-mantle','right-wing-shield','left-thigh','right-thigh','left-shin','right-shin','power-core','processing']){
+  const node=new THREE.Group();node.name=name;model.add(node);nodes[name]=node;
+ }
+ const mechanisms=createEraMechanisms({scene,model,nodes,rest:{}});mechanisms.setEra('mechanic');
+ const gearbox=mechanisms.getPart('drive'),shin=nodes['left-shin'];
+ const mechanismGroup=scene.getObjectByName('era-mechanic-mechanisms');
+ model.updateMatrixWorld(true);
+ const zeroLengthKnee=gearbox.localToWorld(new THREE.Vector3(.4,-.16+.067,.035));
+ const pose=offset=>{
+  model.updateMatrixWorld(true);
+  shin.position.copy(shin.parent.worldToLocal(zeroLengthKnee.clone().add(offset)));
+  mechanisms.tick(0,{}, {camAngle:0,mechanicalPhase:0},{open:0,separation:0});
+  scene.updateMatrixWorld(true);
+  return buildTriangleSurface(mechanismGroup);
+ };
+ const extended=pose(new THREE.Vector3(.01,0,0)),collapsed=pose(new THREE.Vector3());
+ const sleeveName='mechanic-left-slotted-knee-link-sleeve';
+ assert.ok(extended.articulated.meshes.some(mesh=>mesh.name===sleeveName&&mesh.triangles.length>0));
+ assert.ok(!collapsed.articulated.meshes.some(mesh=>mesh.name===sleeveName),
+  'the zero-length sleeve must be absent from the visible collision surface');
+ const obstacle=surface('stationary-toe-obstacle',[5]);
+ assert.throws(()=>measureSweptSurfaceClearance(extended,collapsed,obstacle,obstacle,
+  {minimumSeparationMeters:.002}),
+ /leg-drive component "mechanic-left-slotted-knee-link-sleeve" became hidden .*visible meshes only.*split the sweep/i);
+ mechanisms.dispose();
+});
+
+test('equal triangle totals still report a leg-drive part disappearing as another appears',()=>{
+ const root=new THREE.Group();root.name='swapping-leg-drive';
+ const makePart=name=>{
+  const mesh=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',
+   new THREE.Float32BufferAttribute([0,0,0,1,0,0,0,1,0],3)));
+  mesh.name=name;mesh.userData.clearanceComponent='leg-drive';root.add(mesh);return mesh;
+ };
+ const steady=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',
+  new THREE.Float32BufferAttribute([2,0,0,3,0,0,2,1,0],3)));
+ steady.name='persistent-mechanism';root.add(steady);
+ const disappearing=makePart('mechanic-link-before-zero');
+ const appearing=makePart('mechanic-link-after-zero');appearing.visible=false;
+ const before=buildTriangleSurface(root);
+ disappearing.visible=false;appearing.visible=true;
+ const after=buildTriangleSurface(root),obstacle=surface('obstacle',[10]);
+ assert.equal(before.triangles.length,after.triangles.length);
+ assert.throws(()=>measureSweptSurfaceClearance(before,after,obstacle,obstacle),
+  /"mechanic-link-before-zero" became hidden .*"mechanic-link-after-zero" appeared/);
 });
 
 const MIN_TOE_CLEARANCE_METERS=.002;

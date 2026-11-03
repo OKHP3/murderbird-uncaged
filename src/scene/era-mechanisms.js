@@ -110,6 +110,11 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
     o.userData.link = true;
     return o;
   }
+  function legDriveSegment(parent, name, radius, m) {
+    const o = dynamicSegment(parent, name, radius, m);
+    o.userData.clearanceComponent = 'leg-drive';
+    return o;
+  }
   function setSegment(o, from, to) {
     const delta = new THREE.Vector3().subVectors(to, from);
     const length = delta.length();
@@ -226,10 +231,10 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
   cylinder(sequencingCam,'mechanic-cam-hub',.027,.08,darkIron,[0,0,0],'x');
   const mechanicLinks = ['left', 'right'].map((side, i) => ({
     side,
-    crank: dynamicSegment(mechanic, `mechanic-${side}-crank-link`, .021, brass),
+    crank: legDriveSegment(mechanic, `mechanic-${side}-crank-link`, .021, brass),
     pin: sphere(mechanic, `mechanic-${side}-crank-pin`, .033, bronze, [0, 0, 0]),
-    loadSleeve: dynamicSegment(mechanic, `mechanic-${side}-slotted-knee-link-sleeve`, .020, darkIron),
-    loadSlider: dynamicSegment(mechanic, `mechanic-${side}-slotted-knee-link-slider`, .010, brass),
+    loadSleeve: legDriveSegment(mechanic, `mechanic-${side}-slotted-knee-link-sleeve`, .020, darkIron),
+    loadSlider: legDriveSegment(mechanic, `mechanic-${side}-slotted-knee-link-slider`, .010, brass),
     thigh: find(side + '-thigh'),
     shin: find(side + '-shin'),
     sign: i === 0 ? 1 : -1,
@@ -247,8 +252,8 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
     const sign = i === 0 ? 1 : -1;
     const thigh = find(side + '-thigh');
     const shin = find(side + '-shin');
-    const housing = dynamicSegment(builder, `builder-${side}-linear-actuator-sleeve`, .044, ceramic);
-    const piston = dynamicSegment(builder, `builder-${side}-actuator-rod`, .018, copper);
+    const housing = legDriveSegment(builder, `builder-${side}-linear-actuator-sleeve`, .044, ceramic);
+    const piston = legDriveSegment(builder, `builder-${side}-actuator-rod`, .018, copper);
     const conduitOuter = ['a','b','c'].map(label => dynamicSegment(builder, `builder-${side}-power-conduit-${label}`, .018, darkIron));
     const conduitInner = dynamicSegment(builder, `builder-${side}-copper-conduit`, .008, copper);
     return { side, sign, thigh, shin, housing, piston, conduitOuter, conduitInner };

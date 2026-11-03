@@ -85,7 +85,13 @@ export function buildTriangleSurface(root, { exclude = null, includeMesh = null,
             });
           }
           chain.reverse();
-          mesh = { uuid: object.uuid, name: object.name || object.uuid, chain, triangles: [] };
+          mesh = {
+            uuid: object.uuid,
+            name: object.name || object.uuid,
+            clearanceComponent: object.userData?.clearanceComponent ?? null,
+            chain,
+            triangles: [],
+          };
           articulatedMeshes.set(object.uuid, mesh);
         }
         mesh.triangles.push({ index: identity, vertices: localPoints });
@@ -202,6 +208,50 @@ function hasStableArticulatedHierarchy(first, second) {
   });
 }
 
+function visibleComponentTransition(first, second) {
+  if (!first.articulated || !second.articulated) return null;
+  const firstMeshes = new Map(first.articulated.meshes.map(mesh => [mesh.uuid, mesh]));
+  const secondMeshes = new Map(second.articulated.meshes.map(mesh => [mesh.uuid, mesh]));
+  const transitions = [];
+  for (const [uuid, mesh] of firstMeshes) {
+    const other = secondMeshes.get(uuid);
+    const firstCount = mesh.triangles.length;
+    const secondCount = other?.triangles.length ?? 0;
+    if (firstCount !== secondCount) {
+      transitions.push({
+        name: mesh.name,
+        component: mesh.clearanceComponent ?? other?.clearanceComponent ?? null,
+        from: firstCount,
+        to: secondCount,
+      });
+    }
+  }
+  for (const [uuid, mesh] of secondMeshes) {
+    if (firstMeshes.has(uuid)) continue;
+    transitions.push({
+      name: mesh.name,
+      component: mesh.clearanceComponent,
+      from: 0,
+      to: mesh.triangles.length,
+    });
+  }
+  return transitions;
+}
+
+function topologyTransitionError(first, second) {
+  const transitions = visibleComponentTransition(first, second);
+  if (!transitions?.length) return null;
+  const details = transitions.slice(0, 5).map(({ name, component, from, to }) => {
+    const direction = from === 0 ? 'appeared' : to === 0 ? 'became hidden' : 'changed visible triangle count';
+    const kind = component === 'leg-drive' ? 'leg-drive component' : 'visible component';
+    return `${kind} "${name}" ${direction} (${from} to ${to} triangles)`;
+  }).join('; ');
+  const remaining = transitions.length > 5 ? `; and ${transitions.length - 5} more component transition(s)` : '';
+  return new Error(
+    `Cannot sweep ${first.name}: ${details}${remaining}. Collision surfaces include visible meshes only; split the sweep at this visibility change or keep the component visible throughout the interval.`,
+  );
+}
+
 function interpolateTransformChain(first, second, amount) {
   if (first.length !== second.length) throw new Error('Cannot interpolate articulated surface: hierarchy changed between poses');
   return first.map((start, index) => {
@@ -230,13 +280,15 @@ function interpolateArticulatedSurface(first, second, amount) {
   const firstMeshes = first.articulated.meshes;
   const secondMeshes = second.articulated.meshes;
   if (firstMeshes.length !== secondMeshes.length) {
-    throw new Error(`Cannot sweep ${first.name}: mesh topology changed between poses`);
+    throw topologyTransitionError(first, second)
+      ?? new Error(`Cannot sweep ${first.name}: mesh topology changed between poses`);
   }
   const triangles = [];
   const meshes = firstMeshes.map((startMesh, meshIndex) => {
     const endMesh = secondMeshes[meshIndex];
     if (startMesh.uuid !== endMesh.uuid || startMesh.triangles.length !== endMesh.triangles.length) {
-      throw new Error(`Cannot sweep ${first.name}: mesh identity changed between poses`);
+      throw topologyTransitionError(first, second)
+        ?? new Error(`Cannot sweep ${first.name}: mesh identity changed between poses`);
     }
     const chain = interpolateTransformChain(startMesh.chain, endMesh.chain, amount);
     const matrixWorld = articulatedWorldMatrix(chain);
@@ -652,10 +704,14 @@ export function measureSweptSurfaceClearance(firstStart, firstEnd, secondStart, 
       || endTimeSeconds < startTimeSeconds) throw new Error('Invalid sweep threshold or times');
   for (const [start,end] of [[firstStart,firstEnd],[secondStart,secondEnd]]) {
     if (!start.triangles.length || start.name !== end.name || start.triangles.length !== end.triangles.length) {
-      throw new Error('Cannot sweep: surface topology changed or is empty');
+      throw topologyTransitionError(start, end)
+        ?? new Error('Cannot sweep: surface topology changed or is empty');
     }
     const sharedMesh = start.articulated?.meshes.some(mesh => end.articulated?.meshes.some(other => other.uuid === mesh.uuid));
-    if (sharedMesh && !hasStableArticulatedHierarchy(start,end)) throw new Error('Cannot sweep: articulated hierarchy changed');
+    if (sharedMesh && !hasStableArticulatedHierarchy(start,end)) {
+      throw topologyTransitionError(start, end)
+        ?? new Error('Cannot sweep: articulated hierarchy changed');
+    }
     // Validate identities and immutable source geometry before any bound may return clear.
     interpolateSurface(start,end,0);
   }

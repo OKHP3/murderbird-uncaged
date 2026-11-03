@@ -8,6 +8,7 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { createEraController } from '../src/scene/era-controller.js';
 import { createEraMechanisms } from '../src/scene/era-mechanisms.js';
 import { createEraMotion } from '../src/scene/era-motion.js';
+import { buildTriangleSurface, measureSweptSurfaceClearance } from './triangle-clearance.mjs';
 
 // Structural reconciliation regression. It intentionally loads the versioned
 // v1 GLB and writes to a new receipt path, leaving the Stage Two receipts intact.
@@ -190,6 +191,54 @@ function verifyMechanicTurn() {
   return { maxYaw, steps: metrics.steps, maxFootError, routineRunning: run.machine.getSnapshot().routineRunning };
 }
 
+function verifyLegDriveVisibilityTransition() {
+  const run = createRun();
+  run.mechanisms.setEra('mechanic');
+  const gearbox = run.mechanisms.getPart('drive');
+  const shin = run.model.getObjectByName('left-shin');
+  const mechanismGroup = run.scene.getObjectByName('era-mechanic-mechanisms');
+  assert.ok(gearbox && shin?.parent && mechanismGroup, 'Mechanic leg-drive fixture is incomplete');
+
+  run.model.updateMatrixWorld(true);
+  const kneeTarget = gearbox.localToWorld(new THREE.Vector3(.4, -.16 + .067, .035));
+  const placeKnee = offset => {
+    run.model.updateMatrixWorld(true);
+    shin.position.copy(shin.parent.worldToLocal(kneeTarget.clone().add(offset)));
+    run.mechanisms.tick(0, {}, { camAngle: 0, mechanicalPhase: 0 }, { open: 0, separation: 0 });
+    run.scene.updateMatrixWorld(true);
+    return buildTriangleSurface(mechanismGroup);
+  };
+  const visiblePose = placeKnee(new THREE.Vector3(.01, 0, 0));
+  const zeroLengthPose = placeKnee(new THREE.Vector3());
+  const sleeve = visiblePose.articulated.meshes.find(mesh =>
+    mesh.name === 'mechanic-left-slotted-knee-link-sleeve');
+  const hiddenSleeve = zeroLengthPose.articulated.meshes.find(mesh =>
+    mesh.name === 'mechanic-left-slotted-knee-link-sleeve');
+  assert.ok(sleeve?.triangles.length, 'leg-drive sleeve was not visible before reaching zero length');
+  assert.equal(hiddenSleeve, undefined, 'zero-length leg-drive sleeve remained in the visible collision surface');
+
+  const obstacleRoot = new THREE.Group();
+  obstacleRoot.name = 'stationary-toe-obstacle';
+  obstacleRoot.add(new THREE.Mesh(new THREE.BufferGeometry().setAttribute(
+    'position', new THREE.Float32BufferAttribute([0, 0, 5, .2, 0, 5, 0, .2, 5], 3),
+  )));
+  const obstacle = buildTriangleSurface(obstacleRoot);
+  assert.throws(
+    () => measureSweptSurfaceClearance(visiblePose, zeroLengthPose, obstacle, obstacle, {
+      minimumSeparationMeters: .002,
+    }),
+    /leg-drive component "mechanic-left-slotted-knee-link-sleeve" became hidden .*visible meshes only.*split the sweep/i,
+  );
+  run.mechanisms.dispose();
+  return {
+    component: 'mechanic-left-slotted-knee-link-sleeve',
+    visibleBeforeZeroLength: true,
+    excludedAfterZeroLength: true,
+    transitionRejectedWithActionableReport: true,
+    minimumSeparationMeters: .002,
+  };
+}
+
 function verifyPowerInspectionLanding() {
   const run = createRun();
   assert.equal(run.machine.requestPowerMove('jump'), true);
@@ -231,6 +280,7 @@ async function main() {
   check('three-front-rails-use-articulated-cervical-contact-through-recovery', verifyThreeRailContact);
   check('maker-five-controls-have-visible-structural-response', verifyMakerChannels);
   check('mechanic-turn-retains-grounded-motion-without-builder-contact', verifyMechanicTurn);
+  check('zero-length-leg-drive-visibility-transition-is-actionable', verifyLegDriveVisibilityTransition);
   check('jump-and-thrust-inspection-wait-for-safe-pose', verifyPowerInspectionLanding);
   OUTPUT.status = OUTPUT.checks.every(item => item.status === 'passed') ? 'passed' : 'failed';
   OUTPUT.report = REPORT_PATH;
