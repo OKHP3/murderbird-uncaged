@@ -451,6 +451,55 @@ async function sha256(file) {
   return createHash('sha256').update(await readFile(file)).digest('hex');
 }
 
+async function checkSavedReport() {
+  let report;
+  try {
+    report = JSON.parse(await readFile(reportPath, 'utf8'));
+  } catch (error) {
+    throw new Error(`Could not read clearance report "${reportPath}": ${error.message}`);
+  }
+
+  const inputs = ['candidate', 'baseline'];
+  const checks = await Promise.all(inputs.map(async name => {
+    const source = report[name];
+    if (!source || typeof source.blend !== 'string' ||
+        typeof source.sha256 !== 'string' || !/^[a-f\d]{64}$/i.test(source.sha256)) {
+      throw new Error(
+        `Clearance report "${reportPath}" has no valid ${name}.blend path and SHA-256.`,
+      );
+    }
+
+    const file = path.resolve(ROOT, source.blend);
+    try {
+      const currentSha256 = await sha256(file);
+      return {
+        input: name,
+        blend: source.blend,
+        recordedSha256: source.sha256.toLowerCase(),
+        currentSha256,
+        matches: currentSha256 === source.sha256.toLowerCase(),
+      };
+    } catch (error) {
+      return {
+        input: name,
+        blend: source.blend,
+        recordedSha256: source.sha256.toLowerCase(),
+        currentSha256: null,
+        matches: false,
+        error: error.message,
+      };
+    }
+  }));
+  const stale = checks.some(check => !check.matches);
+  const result = {
+    status: stale ? 'stale' : 'verified',
+    report: path.relative(ROOT, reportPath),
+    inputs: checks,
+  };
+  console.log(JSON.stringify(result, null, 2));
+  if (stale) process.exitCode = 1;
+}
+
 async function main() {
   requireBlenderVersion();
   const tempDir = await mkdtemp(path.join(os.tmpdir(), 'chest-profile-clearance-'));
@@ -600,4 +649,8 @@ async function main() {
   }
 }
 
-await main();
+if (args.includes('--check-report')) {
+  await checkSavedReport();
+} else {
+  await main();
+}

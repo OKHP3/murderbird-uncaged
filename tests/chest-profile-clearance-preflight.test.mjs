@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -34,6 +35,84 @@ async function makeReport(t, directory) {
   t.after(() => rm(report, { force: true }));
   return { report, original };
 }
+
+async function makeSourceFixture(t, directory) {
+  const baseline = path.join(directory, 'baseline.blend');
+  const candidate = path.join(directory, 'candidate.blend');
+  const report = path.join(directory, 'clearance.json');
+  const baselineBytes = 'baseline model bytes';
+  const candidateBytes = 'candidate model bytes';
+  await Promise.all([
+    writeFile(baseline, baselineBytes),
+    writeFile(candidate, candidateBytes),
+  ]);
+  const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+  const receipt = {
+    status: 'passed-relative-to-baseline',
+    candidate: {blend: candidate, sha256: hash(candidateBytes)},
+    baseline: {blend: baseline, sha256: hash(baselineBytes)},
+  };
+  const original = `${JSON.stringify(receipt, null, 2)}\n`;
+  await writeFile(report, original);
+  return {baseline, candidate, report, original};
+}
+
+test('checks a saved clearance report without invoking Blender or changing it', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-check-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const fixture = await makeSourceFixture(t, directory);
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-report', '--report', fixture.report,
+    '--blender-bin', path.join(directory, 'must-not-run'),
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 0, result.stderr);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.status, 'verified');
+  assert.deepEqual(output.inputs.map(input => input.matches), [true, true]);
+  assert.equal(await readFile(fixture.report, 'utf8'), fixture.original);
+});
+
+test('labels either changed source model as stale without changing the report', async t => {
+  for (const input of ['candidate', 'baseline']) {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-stale-'));
+    t.after(() => rm(directory, {recursive: true, force: true}));
+    const fixture = await makeSourceFixture(t, directory);
+    await writeFile(fixture[input], `${input} model changed`);
+
+    const result = spawnSync(process.execPath, [
+      VERIFIER, '--check-report', '--report', fixture.report,
+    ], {cwd: ROOT, encoding: 'utf8'});
+
+    assert.equal(result.status, 1);
+    const output = JSON.parse(result.stdout);
+    assert.equal(output.status, 'stale');
+    assert.deepEqual(
+      output.inputs.filter(item => !item.matches).map(item => item.input),
+      [input],
+    );
+    assert.equal(await readFile(fixture.report, 'utf8'), fixture.original);
+  }
+});
+
+test('labels a missing recorded source model as stale', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-missing-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const fixture = await makeSourceFixture(t, directory);
+  await rm(fixture.candidate);
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-report', '--report', fixture.report,
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 1);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.status, 'stale');
+  assert.equal(output.inputs.find(item => item.input === 'candidate').matches, false);
+  assert.match(output.inputs.find(item => item.input === 'candidate').error, /ENOENT/);
+  assert.equal(await readFile(fixture.report, 'utf8'), fixture.original);
+});
 
 test('rejects an old --blender-bin even when BLENDER_BIN is new enough', async t => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-preflight-'));
