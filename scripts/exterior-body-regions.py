@@ -649,9 +649,20 @@ def build(ctx):
         # A small plate over each toe keeps the compact mechanical bird foot
         # mass readable. Front talon tips remain uncovered and floor clear.
         for toe, x in enumerate((-.078, 0, .078), 1):
+            sheath_length = .132
             o = plate(label.title() + ' toe sheath ' + str(toe),
-                      (x, -.112, .050), .052 if toe != 2 else .058, .132,
+                      (x, -.112, .050), .052 if toe != 2 else .058, sheath_length,
                       mats['edge'], toes, (0, 0, 0))
+            o['toeSheathOwner'] = o.name
+            o['toeSheathPartKind'] = 'plate'
+            for detail in o.children:
+                if 'rivet' in detail.name.lower():
+                    # The generic plate primitive places rivets near its
+                    # narrow tip; move these into the broad center of sheaths.
+                    detail.location.y += .34 * sheath_length
+                detail['toeSheathOwner'] = o.name
+                detail['toeSheathPartKind'] = (
+                    'rivet' if 'rivet' in detail.name.lower() else 'edge')
             mark(o, 'foot', 'edge')
 
     # Refit the anatomical-left repair as a later replacement around the same
