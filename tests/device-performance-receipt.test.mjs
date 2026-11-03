@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   archivedBrowserCaptureConditionsDigest,
@@ -434,6 +435,223 @@ test('every browser capture validates provenance before saving its report', asyn
     assert.match(source, /createBrowserTimingProvenance\(/, `${scriptName}: missing provenance`);
     assert.notEqual(validationIndex, -1, `${scriptName}: missing pre-write validation`);
     assert.ok(reportWriteIndex > validationIndex, `${scriptName}: report is written before validation`);
+  }
+});
+
+test('all browser capture scripts save provenance on failed runs and reject missing or invalid provenance', async () => {
+  const projectRoot = fileURLToPath(new URL('..', import.meta.url));
+  const fixtureRoot = await mkdtemp(join(tmpdir(), 'browser-receipt-capture-'));
+  const mockPlaywrightPath = join(fixtureRoot, 'playwright-stub.mjs');
+  const scriptNames = browserCaptureScripts;
+  const moduleNames = [
+    ...scriptNames,
+    'browser-timing-provenance.mjs',
+    'validate-device-performance-receipt.mjs',
+  ];
+  const sourceScripts = join(fixtureRoot, 'scripts');
+  const captureCwds = new Map();
+  const mockPlaywright = `
+const modelUrl = 'http://127.0.0.1:5174/assets/models/capture-fixture.glb';
+const modelBytes = Buffer.concat([Buffer.from('glTF'), Buffer.alloc(8)]);
+const modelResponse = {
+  url: () => modelUrl,
+  ok: () => true,
+  status: () => 200,
+  body: async () => modelBytes,
+};
+const chromium = {
+  async launch() {
+    return {
+      version: () => 'fixture-browser',
+      async newPage() {
+        let currentUrl = '';
+        const listeners = new Map();
+        return {
+          on(event, listener) {
+            const registered = listeners.get(event) ?? [];
+            registered.push(listener);
+            listeners.set(event, registered);
+          },
+          async goto(url) {
+            currentUrl = url;
+            for (const listener of listeners.get('response') ?? []) listener(modelResponse);
+          },
+          async route() {},
+          locator() {
+            return {
+              count: async () => 0,
+              waitFor: async () => {},
+              screenshot: async () => {},
+            };
+          },
+          async evaluate(fn) {
+            const source = String(fn);
+            if (source.includes('typeof window.__uncaged')) return 'object';
+            if (source.includes('modelUrl')) return modelUrl;
+            if (source.includes('timeOrigin')) return { timeOrigin: 1, href: currentUrl };
+            if (source.includes('__uncaged.metrics().kind')) return 'webgl';
+            if (source.includes('__uncaged.metrics()')) return { modelUrl, kind: 'webgl' };
+            return { snapshot: null, metrics: null };
+          },
+          mainFrame() { return this; },
+          async close() {},
+        };
+      },
+      async close() {},
+    };
+  },
+};
+export { chromium };
+`;
+
+  try {
+    await mkdir(sourceScripts, { recursive: true });
+    for (const moduleName of moduleNames) {
+      await copyFile(
+        resolve(projectRoot, 'scripts', moduleName),
+        join(sourceScripts, moduleName),
+      );
+    }
+    await writeFile(mockPlaywrightPath, mockPlaywright);
+
+    for (const [scriptName, modelVersion, inventoryName, modelName] of [
+      ['verify-alignment-v3-browser.mjs', 'uncaged-alignment-v3', 'alignment-inventory.json', 'murderbird-alignment-v3.glb'],
+      ['verify-alignment-v4-browser.mjs', 'uncaged-alignment-v4', 'alignment-inventory.json', 'murderbird-alignment-v4.glb'],
+      ['verify-neutral-v2-browser.mjs', 'uncaged-neutral-v2', 'neutral-inventory.json', 'murderbird-neutral-v2.glb'],
+    ]) {
+      const cwd = join(fixtureRoot, 'cwd', scriptName);
+      const modelDirectory = join(cwd, 'assets', 'models', modelVersion);
+      await mkdir(join(cwd, 'src', 'scene'), { recursive: true });
+      await mkdir(modelDirectory, { recursive: true });
+      const assetsDirectory = join(projectRoot, 'assets', 'models', modelVersion);
+      for (const filename of [inventoryName, modelName]) {
+        await copyFile(join(assetsDirectory, filename), join(modelDirectory, filename));
+      }
+      const previewFixture = Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQeQAAAAASUVORK5CYII=',
+        'base64',
+      );
+      for (const era of ['maker', 'mechanic', 'builder']) {
+        await writeFile(join(modelDirectory, `${era}-preview.png`), previewFixture);
+      }
+      const inventoryPath = join(modelDirectory, inventoryName);
+      const inventory = JSON.parse(await readFile(inventoryPath, 'utf8'));
+      for (const era of ['maker', 'mechanic', 'builder']) {
+        const sourcePath = `assets/models/${modelVersion}/${era}-preview.png`;
+        const bytes = await readFile(join(modelDirectory, `${era}-preview.png`));
+        const record = inventory.generatedFiles.find((file) => file.path === sourcePath);
+        assert.ok(record, `${scriptName}: inventory record for ${era} preview`);
+        record.bytes = bytes.length;
+        record.sha256 = createHash('sha256').update(bytes).digest('hex');
+      }
+      await writeFile(inventoryPath, `${JSON.stringify(inventory, null, 2)}\n`);
+      const fallbackEntries = ['maker', 'mechanic', 'builder']
+        .map((era) => `  ${era}: new URL('../../assets/models/${modelVersion}/${era}-preview.png', import.meta.url),`)
+        .join('\n');
+      await writeFile(
+        join(cwd, 'src', 'scene', 'fallback.js'),
+        `export const previews = {\n${fallbackEntries}\n};\n`,
+      );
+      captureCwds.set(scriptName, cwd);
+    }
+
+    function runCapture(scriptPath, outputDir, cwd) {
+      return spawnSync(
+        process.execPath,
+        [scriptPath, mockPlaywrightPath],
+        {
+          cwd,
+          encoding: 'utf8',
+          timeout: 20_000,
+          env: { ...process.env, UNCAGED_AUDIT: outputDir },
+        },
+      );
+    }
+
+    for (const scriptName of scriptNames) {
+      const outputDir = join(fixtureRoot, 'valid', scriptName);
+      const result = runCapture(
+        join(projectRoot, 'scripts', scriptName),
+        outputDir,
+        captureCwds.get(scriptName) ?? projectRoot,
+      );
+      const reportPath = join(outputDir, 'browser-validation.json');
+      const reportExists = await readFile(reportPath, 'utf8').then(() => true, () => false);
+
+      assert.equal(
+        reportExists,
+        true,
+        `${scriptName}: failed browser validation should still save its receipt\n${result.stdout}\n${result.stderr}`,
+      );
+      assert.notEqual(result.status, 0, `${scriptName}: the controlled browser fixture must fail a real check`);
+      assert.match(`${result.stdout}\n${result.stderr}`, /fixture|Expected values|AssertionError|assert/i,
+        `${scriptName}: expected a controlled validation failure`);
+
+      const report = JSON.parse(await readFile(reportPath, 'utf8'));
+      assert.ok(
+        report.status === 'failed'
+          || report.checks?.some((check) => check.status === 'failed')
+          || report.error
+          || report.failure,
+        `${scriptName}: saved receipt must retain its failed validation result`,
+      );
+      assert.ok(report.timingEvidenceProvenance, `${scriptName}: saved receipt lost timing provenance`);
+      assert.deepEqual(
+        validateBrowserTimingProvenance({ ...report, performance: [{ fps: 60 }] }),
+        [],
+        `${scriptName}: saved timing provenance must validate when timing samples are present`,
+      );
+      assert.doesNotThrow(
+        () => assertValidBrowserTimingReport(report),
+        `${scriptName}: the complete saved report must pass the write guard`,
+      );
+    }
+
+    for (const [mode, mutateHelper] of [
+      ['missing', (source) => {
+        const start = source.indexOf('export function createBrowserTimingProvenance(');
+        const end = source.indexOf('\nexport function assertValidBrowserTimingReport', start);
+        assert.ok(start >= 0 && end > start, 'provenance constructor boundaries found');
+        return `${source.slice(0, start)}export function createBrowserTimingProvenance() { return undefined; }\n${source.slice(end)}`;
+      }],
+      ['invalid', (source) => source.replace(
+        'hardwarePerformanceEligible: false,',
+        'hardwarePerformanceEligible: true,',
+      )],
+    ]) {
+      const modeRoot = join(fixtureRoot, mode);
+      const modeScripts = join(modeRoot, 'scripts');
+      await mkdir(modeScripts, { recursive: true });
+      for (const scriptName of scriptNames) {
+        await copyFile(join(sourceScripts, scriptName), join(modeScripts, scriptName));
+      }
+      await copyFile(
+        join(sourceScripts, 'validate-device-performance-receipt.mjs'),
+        join(modeScripts, 'validate-device-performance-receipt.mjs'),
+      );
+      const helper = await readFile(join(sourceScripts, 'browser-timing-provenance.mjs'), 'utf8');
+      const mutatedHelper = mutateHelper(helper);
+      assert.notEqual(mutatedHelper, helper, `${mode}: test mutation must change the guard input`);
+      await writeFile(join(modeScripts, 'browser-timing-provenance.mjs'), mutatedHelper);
+
+      for (const scriptName of scriptNames) {
+        const outputDir = join(fixtureRoot, mode, 'output', scriptName);
+        const result = runCapture(
+          join(modeScripts, scriptName),
+          outputDir,
+          captureCwds.get(scriptName) ?? projectRoot,
+        );
+        const reportPath = join(outputDir, 'browser-validation.json');
+        const reportExists = await readFile(reportPath, 'utf8').then(() => true, () => false);
+
+        assert.notEqual(result.status, 0, `${scriptName}: ${mode} provenance must fail the script`);
+        assert.equal(reportExists, false, `${scriptName}: ${mode} provenance must prevent the report write`);
+        assert.match(`${result.stdout}\n${result.stderr}`, /provenance|Refusing to write/i,
+          `${scriptName}: ${mode} failure should identify the provenance guard`);
+      }
+    }
+  } finally {
+    await rm(fixtureRoot, { recursive: true, force: true });
   }
 });
 

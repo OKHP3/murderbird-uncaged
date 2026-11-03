@@ -93,6 +93,28 @@ function assertModelIdentityProvenance(report) {
     return;
   }
 
+  if (identity && typeof identity === 'object' && !Array.isArray(identity)
+    && typeof identity.path === 'string'
+    && typeof identity.url !== 'string') {
+    if (report.modelIdentityRequired === true) {
+      throw new Error('Model-backed browser reports must record the browser-loaded model identity.');
+    }
+    if (identity.path.trim().length === 0
+      || identity.path.startsWith('/')
+      || identity.path.split(/[\\/]/).includes('..')
+      || !Number.isSafeInteger(identity.bytes)
+      || identity.bytes < 12
+      || !/^[a-f0-9]{64}$/.test(identity.sha256)) {
+      throw new Error('Local source model identity must include a project-relative path, byte count, and SHA-256.');
+    }
+    const provenance = report.timingEvidenceProvenance;
+    if (!provenance.candidate.includes(identity.path)
+      || !provenance.candidate.includes(`SHA-256 ${identity.sha256}`)) {
+      throw new Error('Timing candidate does not match the path and SHA-256 of the local source model.');
+    }
+    return;
+  }
+
   assertValidLoadedModelIdentity(identity);
   const provenance = report.timingEvidenceProvenance;
   const expectedCandidate = createModelCandidateLabel(report.candidateLabel, identity);
