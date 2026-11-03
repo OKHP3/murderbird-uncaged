@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { loadRigidValidation } from './load-rigid-validation.mjs';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { createEraController } from '../src/scene/era-controller.js';
-import { createEraMechanisms } from '../src/scene/era-mechanisms.js';
+import { createEraMechanisms, TOE_LEG_DRIVE_MESHES } from '../src/scene/era-mechanisms.js';
 import { createEraMotion } from '../src/scene/era-motion.js';
 import { buildTriangleSurface, measureSweptSurfaceClearance } from './triangle-clearance.mjs';
 
@@ -191,6 +191,46 @@ function verifyMechanicTurn() {
   return { maxYaw, steps: metrics.steps, maxFootError, routineRunning: run.machine.getSnapshot().routineRunning };
 }
 
+function verifyToeLegDriveInventory() {
+  const observed = {};
+  for (const era of ['maker', 'mechanic', 'builder']) {
+    const run = createRun();
+    run.machine.setEra(era);
+    run.mechanisms.setEra(era);
+    run.advanceFor(.1);
+
+    const surfaceRoot = run.scene.getObjectByName(`${era}-toe-leg-drive`);
+    assert.ok(surfaceRoot, `${era} toe-leg-drive clearance surface is missing`);
+    const meshes = [];
+    surfaceRoot.traverse(object => {
+      if (object.isMesh) meshes.push(object);
+    });
+    const meshNames = meshes.map(object => object.name).sort();
+    assert.deepEqual(
+      meshNames,
+      [...TOE_LEG_DRIVE_MESHES[era]].sort(),
+      `${era} toe-leg-drive surface mesh inventory changed`,
+    );
+
+    const visibleNames = meshes.filter(object => {
+      for (let current = object; current && current !== surfaceRoot.parent; current = current.parent) {
+        if (!current.visible) return false;
+      }
+      return true;
+    }).map(object => object.name).sort();
+    const surface = buildTriangleSurface(surfaceRoot);
+    const clearanceNames = surface.articulated.meshes.map(mesh => mesh.name).sort();
+    assert.deepEqual(
+      clearanceNames,
+      visibleNames,
+      `${era} clearance surface omitted a visible toe-leg-drive mesh`,
+    );
+    observed[era] = { expected: meshNames, visible: clearanceNames };
+    run.mechanisms.dispose();
+  }
+  return { eras: observed, unrelatedMechanismsExcluded: true };
+}
+
 function verifyLegDriveVisibilityTransition() {
   const run = createRun();
   run.mechanisms.setEra('mechanic');
@@ -280,6 +320,7 @@ async function main() {
   check('three-front-rails-use-articulated-cervical-contact-through-recovery', verifyThreeRailContact);
   check('maker-five-controls-have-visible-structural-response', verifyMakerChannels);
   check('mechanic-turn-retains-grounded-motion-without-builder-contact', verifyMechanicTurn);
+  check('toe-clearance-surfaces-match-era-leg-drive-inventories', verifyToeLegDriveInventory);
   check('zero-length-leg-drive-visibility-transition-is-actionable', verifyLegDriveVisibilityTransition);
   check('jump-and-thrust-inspection-wait-for-safe-pose', verifyPowerInspectionLanding);
   OUTPUT.status = OUTPUT.checks.every(item => item.status === 'passed') ? 'passed' : 'failed';
