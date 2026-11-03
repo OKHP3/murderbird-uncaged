@@ -19,7 +19,10 @@ import {
 } from '../scripts/validate-device-performance-receipt.mjs';
 import {
   assertValidBrowserTimingReport,
+  createLoadedModelIdentity,
+  createModelCandidateLabel,
   createBrowserTimingProvenance,
+  observeLoadedModelResponses,
   UNVERIFIED_BROWSER_DEVICE,
 } from '../scripts/browser-timing-provenance.mjs';
 
@@ -326,6 +329,93 @@ test('browser timing reports are rejected before writing when provenance is abse
     () => assertValidBrowserTimingReport(report),
     /Refusing to write invalid browser timing report/,
   );
+});
+
+test('model-backed timing reports bind the candidate to the exact loaded GLB bytes', () => {
+  const bytes = Buffer.alloc(16);
+  bytes.write('glTF', 0, 'ascii');
+  const identity = createLoadedModelIdentity(
+    'http://127.0.0.1:5174/assets/models/example.glb',
+    bytes,
+  );
+  const candidateLabel = 'Exterior v1 candidate';
+  const report = {
+    candidateLabel,
+    modelIdentityRequired: true,
+    modelIdentity: identity,
+    loadedModelIdentities: { dev: identity },
+    timingEvidenceProvenance: createBrowserTimingProvenance(
+      createModelCandidateLabel(candidateLabel, identity),
+    ),
+    performance: [{ fps: 60 }],
+  };
+
+  assert.equal(identity.sourcePath, 'assets/models/example.glb');
+  assert.equal(identity.bytes, bytes.length);
+  assert.match(identity.sha256, /^[a-f0-9]{64}$/);
+  assert.doesNotThrow(() => assertValidBrowserTimingReport(report));
+
+  const candidateMismatch = structuredClone(report);
+  candidateMismatch.timingEvidenceProvenance.candidate = 'Exterior v1 candidate';
+  assert.throws(
+    () => assertValidBrowserTimingReport(candidateMismatch),
+    /does not match the URL and SHA-256/,
+  );
+
+  const loadedModelMismatch = structuredClone(report);
+  loadedModelMismatch.loadedModelIdentities.production = {
+    ...identity,
+    sha256: '0'.repeat(64),
+  };
+  assert.throws(
+    () => assertValidBrowserTimingReport(loadedModelMismatch),
+    /does not match the reported candidate identity/,
+  );
+});
+
+test('model-backed timing reports cannot omit the browser-loaded identity', () => {
+  assert.throws(
+    () => assertValidBrowserTimingReport({
+      candidateLabel: 'Exterior v1 candidate',
+      modelIdentityRequired: true,
+      timingEvidenceProvenance: createBrowserTimingProvenance('Pending loaded model identity'),
+      performance: [{ fps: 60 }],
+    }),
+    /without the loaded model identity/,
+  );
+});
+
+test('model response watcher fingerprints the exact browser response and rejects another URL', async () => {
+  const bytes = Buffer.alloc(16);
+  bytes.write('glTF', 0, 'ascii');
+  const url = 'http://127.0.0.1:5174/assets/models/example.glb';
+  let onResponse;
+  const capture = observeLoadedModelResponses({
+    on(event, listener) {
+      assert.equal(event, 'response');
+      onResponse = listener;
+    },
+  });
+  onResponse({
+    url: () => url,
+    ok: () => true,
+    body: async () => bytes,
+  });
+
+  const identity = await capture(url);
+  assert.equal(identity.sha256, createLoadedModelIdentity(url, bytes).sha256);
+  await assert.rejects(capture(`${url}?different=1`), /did not load the reported model URL/);
+});
+
+test('exterior and three-era captures hash actual GLB responses before reporting provenance', async () => {
+  for (const scriptName of ['verify-exterior-browser.mjs', 'verify-era-browser.mjs']) {
+    const source = await readFile(new URL(`../scripts/${scriptName}`, import.meta.url), 'utf8');
+    assert.match(source, /observeLoadedModelResponses\(/, `${scriptName}: must observe the loaded browser response`);
+    assert.match(source, /modelIdentityRequired:\s*true|modelIdentityRequired\s*=\s*true/,
+      `${scriptName}: must require exact model provenance`);
+    assert.match(source, /createModelCandidateLabel\(/, `${scriptName}: must bind provenance to the loaded model`);
+  }
+  assert.equal(typeof observeLoadedModelResponses, 'function');
 });
 
 test('every browser capture validates provenance before saving its report', async () => {

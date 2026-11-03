@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { assertValidBrowserTimingReport, createBrowserTimingProvenance } from './browser-timing-provenance.mjs';
+import {
+  assertValidBrowserTimingReport,
+  createBrowserTimingProvenance,
+  createModelCandidateLabel,
+  observeLoadedModelResponses,
+} from './browser-timing-provenance.mjs';
 
 if (!process.argv[2]) throw new Error('Pass the already installed Playwright entry module as argv[2].');
 const { chromium } = await import(pathToFileURL(process.argv[2]).href);
@@ -13,7 +18,8 @@ for(const value of [devUrl,productionUrl])if(!['127.0.0.1','localhost'].includes
 const outputDir=path.resolve(process.env.UNCAGED_AUDIT||'assets/audit/exterior-v1');
 await mkdir(outputDir,{recursive:true});
 const browser=await chromium.launch({headless:false});
-const report={generatedAt:new Date().toISOString(),devUrl,productionUrl,browser:browser.version(),timingEvidenceProvenance:createBrowserTimingProvenance('Era-specific exterior v1 candidate; exact model identity is not recorded by this capture script'),status:'running',checks:[],errors:[],screenshots:[],performance:[],blockedRequests:[],stubbedAnalyticsRequests:[],lifecycle:{}};
+const candidateLabel='Era-specific exterior v1 candidate';
+const report={generatedAt:new Date().toISOString(),devUrl,productionUrl,browser:browser.version(),candidateLabel,modelIdentityRequired:true,modelIdentity:null,loadedModelIdentities:{},timingEvidenceProvenance:createBrowserTimingProvenance('Pending loaded model identity'),status:'running',checks:[],errors:[],screenshots:[],performance:[],blockedRequests:[],stubbedAnalyticsRequests:[],lifecycle:{}};
 const pages=[];
 const lifecycleByPage=new Map();
 
@@ -96,12 +102,19 @@ async function samplePerformance(page,era,scenario,milliseconds=8000,exercise){
 
 try{
   const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});pages.push(page);observe(page,'dev');
+  const captureDevModel=observeLoadedModelResponses(page);
   await page.goto(devUrl);await page.locator('#loading').waitFor({state:'hidden',timeout:30000});
+  const devMetrics=await page.evaluate(()=>__uncaged.metrics());
+  const devModelIdentity=await captureDevModel(devMetrics.modelUrl);
+  report.modelIdentity=devModelIdentity;
+  report.loadedModelIdentities.dev=devModelIdentity;
+  report.timingEvidenceProvenance=createBrowserTimingProvenance(createModelCandidateLabel(candidateLabel,devModelIdentity));
   await beginStablePage(page,'dev');
   await check(page,'exterior metadata, PBR textures and local model load',async()=>{
     assert.equal(await page.locator('#scene canvas').count(),1);
     assert.equal(await page.evaluate(()=>typeof window.__uncaged.reviewCamera),'function');
     const m=await page.evaluate(()=>__uncaged.metrics());
+    assert.equal(m.modelUrl,devModelIdentity.url,'runtime model URL differs from the captured GLB response');
     assert.equal(m.kind,'webgl');assert(m.exterior.taggedObjectCount>0,'GLB should expose era-tagged exterior surfaces');
     assert(m.exterior.textures.count>0,'model PBR textures loaded');
     assert(m.exterior.textures.normalMapCount>0,'at least one tangent normal texture loaded');
@@ -109,7 +122,7 @@ try{
     const modelResource=await page.evaluate(url=>{const entry=performance.getEntriesByType('resource').find(value=>value.name===url);return entry?{transferBytes:entry.transferSize,encodedBytes:entry.encodedBodySize,decodedBytes:entry.decodedBodySize}:null;},m.modelUrl);
     assert(modelResource,'browser resource timing includes the local GLB');
     assert(modelResource.decodedBytes<=18*1024*1024,'combined GLB exceeds 18 MiB');
-    return {modelUrl:m.modelUrl,modelResource,exterior:m.exterior,performance:m.performance};
+    return {modelUrl:m.modelUrl,modelIdentity:devModelIdentity,modelResource,exterior:m.exterior,performance:m.performance};
   });
 
   for(const era of ['maker','mechanic','builder']){
@@ -229,11 +242,17 @@ try{
 
   await check(page,'production preview has no development review API',async()=>{
     const production=await browser.newPage({viewport:{width:1280,height:900}});pages.push(production);observe(production,'production');
+    const captureProductionModel=observeLoadedModelResponses(production);
     await production.goto(productionUrl);await production.locator('#loading').waitFor({state:'hidden',timeout:30000});
     await beginStablePage(production,'production');
     assert.equal(await production.evaluate(()=>typeof window.__uncaged),'undefined');
     assert.equal(await production.locator('#scene canvas').count(),1);
-    return {title:await production.title(),developmentHook:await production.evaluate(()=>typeof window.__uncaged)};
+    const productionModelIdentity=await captureProductionModel();
+    report.loadedModelIdentities.production=productionModelIdentity;
+    assert.equal(productionModelIdentity.sourcePath,devModelIdentity.sourcePath,'production loaded a different model path than development');
+    assert.equal(productionModelIdentity.bytes,devModelIdentity.bytes,'production loaded a different model size than development');
+    assert.equal(productionModelIdentity.sha256,devModelIdentity.sha256,'production loaded different model bytes than development');
+    return {title:await production.title(),developmentHook:await production.evaluate(()=>typeof window.__uncaged),modelIdentity:productionModelIdentity};
   });
   await check(page,'production fallback renders the era-specific local previews',async()=>{
     const fallback=await browser.newPage({viewport:{width:1280,height:900}});pages.push(fallback);observe(fallback,'illustrated-fallback');
@@ -266,11 +285,11 @@ try{
   assert.equal(report.errors.length,0,'browser console/page errors found');
 }catch(error){report.status='failed';report.error=String(error?.stack||error);throw error;}
 finally{
+  await Promise.all(pages.map(page=>page.close().catch(()=>{})));
+  await browser.close();
   assertValidBrowserTimingReport(report);
   const manifestPath=path.join(outputDir,'screenshot-manifest.json');
   await writeFile(manifestPath,JSON.stringify(report.screenshots,null,2)+'\n');
   await writeFile(path.join(outputDir,'browser-validation.json'),JSON.stringify(report,null,2)+'\n');
-  await Promise.all(pages.map(page=>page.close().catch(()=>{})));
-  await browser.close();
 }
 console.log(JSON.stringify({status:report.status,screenshots:report.screenshots.length,performance:report.performance,outputDir},null,2));
