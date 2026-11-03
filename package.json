@@ -8,6 +8,7 @@
     "node": ">=24 <27"
   },
   "scripts": {
+    "restore:media": "python3 scripts/restore-media-import.py",
     "dev": "node scripts/prepare-cg-release.mjs && vite",
     "build": "node scripts/prepare-cg-release.mjs && vite build && node scripts/write-release-manifest.mjs",
     "preview": "vite preview",
