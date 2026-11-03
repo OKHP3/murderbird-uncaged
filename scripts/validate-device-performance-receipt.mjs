@@ -1,5 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -535,15 +535,43 @@ function thresholdRevisionFor(snapshot) {
   const canonicalSnapshot = JSON.stringify([
     snapshot?.approvedAt,
     snapshot?.approvalEvidence,
+    snapshot?.approvalEvidenceSha256,
     thresholds,
   ]);
   return `sha256-${createHash('sha256').update(canonicalSnapshot).digest('hex')}`;
 }
 
-export function createApprovedThresholdSnapshot({ approvedAt, approvalEvidence, thresholds }) {
+function approvalEvidenceDigest(reference, projectRoot = PROJECT_ROOT) {
+  if (typeof reference !== 'string' || !reference.trim() || isAbsolute(reference)) {
+    throw new TypeError('Approval evidence must be a project-relative file path.');
+  }
+  const root = realpathSync(resolve(projectRoot));
+  const candidate = resolve(root, reference);
+  const relativeCandidate = relative(root, candidate);
+  if (relativeCandidate === '..' || relativeCandidate.startsWith(`..${process.platform === 'win32' ? '\\' : '/'}`)
+    || isAbsolute(relativeCandidate)) {
+    throw new TypeError('Approval evidence must be inside the project root.');
+  }
+  const evidencePath = realpathSync(candidate);
+  const relativeEvidence = relative(root, evidencePath);
+  if (relativeEvidence === '..'
+    || relativeEvidence.startsWith(`..${process.platform === 'win32' ? '\\' : '/'}`)
+    || isAbsolute(relativeEvidence)) {
+    throw new TypeError('Approval evidence must resolve inside the project root.');
+  }
+  return `sha256-${createHash('sha256').update(readFileSync(evidencePath)).digest('hex')}`;
+}
+
+export function createApprovedThresholdSnapshot({
+  approvedAt,
+  approvalEvidence,
+  thresholds,
+  projectRoot = PROJECT_ROOT,
+}) {
   const snapshot = {
     approvedAt,
     approvalEvidence,
+    approvalEvidenceSha256: approvalEvidenceDigest(approvalEvidence, projectRoot),
     thresholds: Array.isArray(thresholds)
       ? thresholds.map((threshold) => ({
         metric: threshold?.metric,
@@ -553,7 +581,10 @@ export function createApprovedThresholdSnapshot({ approvedAt, approvalEvidence, 
       : thresholds,
   };
   snapshot.revision = thresholdRevisionFor(snapshot);
-  const errors = validateThresholdSnapshots({ approvedThresholdRevisions: [snapshot] });
+  const errors = validateThresholdSnapshots(
+    { approvedThresholdRevisions: [snapshot] },
+    projectRoot,
+  );
   if (errors.length) {
     throw new TypeError(`Cannot create approved threshold snapshot: ${errors.join(' ')}`);
   }
@@ -598,7 +629,7 @@ export function appendApprovedThresholdRevision(receipt, approval) {
   return updated;
 }
 
-function validateThresholdSnapshots(policy) {
+function validateThresholdSnapshots(policy, projectRoot = PROJECT_ROOT) {
   const errors = [];
   const snapshots = policy?.approvedThresholdRevisions;
   // Existing proposals and unscored observations have no approved revisions yet.
@@ -624,6 +655,19 @@ function validateThresholdSnapshots(policy) {
     }
     if (!present(snapshot.approvalEvidence)) {
       errors.push('performancePolicy: each approved threshold revision requires an approval evidence reference.');
+    } else {
+      if (typeof snapshot.approvalEvidenceSha256 !== 'string'
+        || !/^sha256-[a-f0-9]{64}$/.test(snapshot.approvalEvidenceSha256)) {
+        errors.push('performancePolicy: each approved threshold revision requires a sha256 approval evidence content hash.');
+      }
+      try {
+        const currentDigest = approvalEvidenceDigest(snapshot.approvalEvidence, projectRoot);
+        if (snapshot.approvalEvidenceSha256 !== currentDigest) {
+          errors.push('performancePolicy: approval evidence file contents do not match the recorded approval evidence hash.');
+        }
+      } catch (error) {
+        errors.push(`performancePolicy: approval evidence file is missing or invalid (${error.message}).`);
+      }
     }
     if (!Array.isArray(snapshot.thresholds) || snapshot.thresholds.length === 0) {
       errors.push('performancePolicy: each approved threshold revision requires a non-empty thresholds list.');
@@ -644,7 +688,7 @@ function validateThresholdSnapshots(policy) {
       seenMetrics.add(metric);
     }
     if (revision !== thresholdRevisionFor(snapshot)) {
-      errors.push('performancePolicy: approved threshold revision does not match its recorded approval timestamp, evidence, and threshold values.');
+      errors.push('performancePolicy: approved threshold revision does not match its recorded approval timestamp, evidence reference, evidence hash, and threshold values.');
     }
   }
   return errors;
@@ -717,7 +761,7 @@ function validateVerdictComparison(record, policy, label, status) {
  * Checks that ASUS performance claims are backed by verified, on-device evidence,
  * while keeping cloud/software and historical evidence explicitly ineligible.
  */
-export function validateDevicePerformanceReceipt(receipt) {
+export function validateDevicePerformanceReceipt(receipt, { projectRoot = PROJECT_ROOT } = {}) {
   const errors = [];
   if (!receipt || typeof receipt !== 'object' || Array.isArray(receipt)) {
     return ['Receipt must be a JSON object.'];
@@ -728,7 +772,7 @@ export function validateDevicePerformanceReceipt(receipt) {
   if (!policy || typeof policy !== 'object') {
     errors.push('performancePolicy: proposed thresholds and their source must be explicitly recorded.');
   } else {
-    errors.push(...validateThresholdSnapshots(policy));
+    errors.push(...validateThresholdSnapshots(policy, projectRoot));
     const classification = String(policy.thresholdClassification ?? '').trim().toUpperCase();
     const approved = classification === 'APPROVED';
     const statusText = String(policy.thresholdsStatus ?? '').toUpperCase();

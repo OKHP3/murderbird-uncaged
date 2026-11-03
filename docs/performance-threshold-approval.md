@@ -8,12 +8,14 @@ npm run approve:performance-thresholds -- approval.json [receipt.json]
 
 The receipt defaults to `assets/audit/exterior-v1/geometry-correction-2026-09-27/browser-validation.json`. The command validates the approval input and the full updated receipt before writing. It appends a new immutable snapshot, keeps earlier snapshots intact, and does not change any recorded verdict's `thresholdRevision` or measurements. If validation fails, it leaves the receipt unchanged.
 
+`approvalEvidence` must point to an existing file inside the project, using a project-relative path. The receipt records that file's SHA-256 content hash in the immutable snapshot, and validation rejects a missing file or changed contents. Preserve the approved evidence file; changing it requires a new approval record and threshold revision.
+
 Create an approval JSON file with the exact approval timestamp, evidence reference, and limits that were authorized:
 
 ```json
 {
   "approvedAt": "2026-11-03T12:00:00Z",
-  "approvalEvidence": "docs/performance-target-approval.md",
+  "approvalEvidence": "assets/audit/exterior-v1/threshold-approval-record.md",
   "thresholds": [
     {
       "metric": "representativeFrameTimings.medianFrameMs",

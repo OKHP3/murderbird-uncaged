@@ -479,7 +479,7 @@ test('PASS/FAIL is accepted only with measured evidence and documented threshold
   });
   candidate.performancePolicy.thresholdClassification = 'APPROVED';
   candidate.performancePolicy.thresholdsStatus = 'APPROVED';
-  candidate.performancePolicy.approvalEvidence = 'docs/performance-target-approval.md';
+  candidate.performancePolicy.approvalEvidence = 'docs/performance-threshold-approval.md';
   candidate.performancePolicy.approvedAt = '2026-10-13T10:00:00Z';
   const snapshot = createThresholdSnapshot(
     candidate.performancePolicy.approvedAt,
@@ -501,6 +501,48 @@ test('PASS/FAIL is accepted only with measured evidence and documented threshold
     validateDevicePerformanceReceipt(candidate).join('\n'),
     /threshold approval must be recorded before the measured run/,
   );
+});
+
+test('approved threshold snapshots verify the approval evidence file and its content hash', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'performance-approval-evidence-'));
+  const evidencePath = join(directory, 'approval.md');
+  const candidate = withMeasuredAsusResult({
+    status: 'PASS',
+    measuredAt: '2026-10-13T10:05:00Z',
+    comparisonEvidence: 'example-comparison.json',
+  });
+  try {
+    await writeFile(evidencePath, 'Owner approved the performance thresholds on 2026-10-13.\n');
+    const snapshot = createApprovedThresholdSnapshot({
+      approvedAt: '2026-10-13T10:00:00Z',
+      approvalEvidence: 'approval.md',
+      thresholds: [{ metric: 'representativeFrameTimings.medianFrameMs', operator: '<=', limit: 16.7 }],
+      projectRoot: directory,
+    });
+    assert.match(snapshot.approvalEvidenceSha256, /^sha256-[a-f0-9]{64}$/);
+    candidate.performancePolicy.thresholdClassification = 'APPROVED';
+    candidate.performancePolicy.thresholdsStatus = 'APPROVED';
+    candidate.performancePolicy.approvalEvidence = snapshot.approvalEvidence;
+    candidate.performancePolicy.approvedAt = snapshot.approvedAt;
+    candidate.performancePolicy.approvedThresholdRevisions = [snapshot];
+    candidate.targetDevicePerformance.thresholdRevision = snapshot.revision;
+
+    assert.deepEqual(validateDevicePerformanceReceipt(candidate, { projectRoot: directory }), []);
+
+    await writeFile(evidencePath, 'Approval withdrawn; threshold record changed.\n');
+    assert.match(
+      validateDevicePerformanceReceipt(candidate, { projectRoot: directory }).join('\n'),
+      /approval evidence file contents do not match the recorded approval evidence hash/,
+    );
+
+    await rm(evidencePath);
+    assert.match(
+      validateDevicePerformanceReceipt(candidate, { projectRoot: directory }).join('\n'),
+      /approval evidence file is missing or invalid/,
+    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });
 
 test('V37 deployment authorization and owner likeness acceptance remain independent', () => {
@@ -580,7 +622,7 @@ function withApprovedVerdict(status = 'PASS', timings = { medianFrameMs: 16.7 })
   });
   Object.assign(candidate.performancePolicy, {
     thresholdClassification: 'APPROVED', thresholdsStatus: 'APPROVED',
-    approvalEvidence: 'example-approval.md', approvedAt: '2026-10-13T10:00:00Z',
+    approvalEvidence: 'docs/performance-threshold-approval.md', approvedAt: '2026-10-13T10:00:00Z',
   });
   const snapshot = createThresholdSnapshot(
     candidate.performancePolicy.approvedAt,
@@ -608,7 +650,7 @@ test('approval command appends a validated revision without changing verdict-lin
     const previousThresholdRevision = before.targetDevicePerformance.thresholdRevision;
     const approval = {
       approvedAt: '2026-10-13T10:06:00Z',
-      approvalEvidence: 'docs/revised-performance-target-approval.md',
+      approvalEvidence: 'docs/performance-threshold-approval.md',
       thresholds: [
         {
           metric: 'representativeFrameTimings.medianFrameMs',
@@ -646,7 +688,7 @@ test('approval append rejects invalid metadata and leaves the receipt unchanged'
   assert.throws(
     () => appendApprovedThresholdRevision(input, {
       approvedAt: 'not-a-time',
-      approvalEvidence: 'docs/approval.md',
+      approvalEvidence: 'docs/performance-threshold-approval.md',
       thresholds: [{ metric: 'representativeFrameTimings.medianFrameMs', operator: '<=', limit: 15 }],
     }),
     /Cannot create approved threshold snapshot/,
@@ -658,7 +700,7 @@ test('approval append rejects invalid metadata and leaves the receipt unchanged'
   assert.throws(
     () => appendApprovedThresholdRevision(malformedHistory, {
       approvedAt: '2026-10-13T10:06:00Z',
-      approvalEvidence: 'docs/approval.md',
+      approvalEvidence: 'docs/performance-threshold-approval.md',
       thresholds: [{ metric: 'representativeFrameTimings.medianFrameMs', operator: '<=', limit: 15 }],
     }),
     /approvedThresholdRevisions must be an array/,
@@ -744,7 +786,7 @@ test('verdict criteria come from the referenced snapshot, not later proposal edi
   candidate.performancePolicy.approvedThresholdRevisions[0].thresholds[0].limit = 9999;
   assert.match(
     validateDevicePerformanceReceipt(candidate).join('\n'),
-    /approved threshold revision does not match its recorded approval timestamp, evidence, and threshold values/,
+    /approved threshold revision does not match its recorded approval timestamp, evidence reference, evidence hash, and threshold values/,
   );
 });
 
