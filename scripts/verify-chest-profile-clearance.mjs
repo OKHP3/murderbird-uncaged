@@ -456,19 +456,41 @@ async function checkSavedReport() {
   try {
     report = JSON.parse(await readFile(reportPath, 'utf8'));
   } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error(
+        `Clearance report "${reportPath}" is not valid JSON: ${error.message}`,
+      );
+    }
     throw new Error(`Could not read clearance report "${reportPath}": ${error.message}`);
   }
 
+  if (!report || typeof report !== 'object' || Array.isArray(report)) {
+    throw new Error(`Clearance report "${reportPath}" must contain a JSON object.`);
+  }
+
   const inputs = ['candidate', 'baseline'];
-  const checks = await Promise.all(inputs.map(async name => {
+  const sources = inputs.map(name => {
     const source = report[name];
-    if (!source || typeof source.blend !== 'string' ||
-        typeof source.sha256 !== 'string' || !/^[a-f\d]{64}$/i.test(source.sha256)) {
+    if (!source || typeof source !== 'object' || Array.isArray(source)) {
       throw new Error(
-        `Clearance report "${reportPath}" has no valid ${name}.blend path and SHA-256.`,
+        `Clearance report "${reportPath}" is missing the ${name} input record.`,
       );
     }
+    if (typeof source.blend !== 'string' || !source.blend.trim()) {
+      throw new Error(
+        `Clearance report "${reportPath}" must include a non-empty ${name}.blend path.`,
+      );
+    }
+    if (typeof source.sha256 !== 'string' || !/^[a-f\d]{64}$/i.test(source.sha256)) {
+      throw new Error(
+        `Clearance report "${reportPath}" must include a valid 64-character hexadecimal ` +
+        `${name}.sha256 hash.`,
+      );
+    }
+    return {name, source};
+  });
 
+  const checks = await Promise.all(sources.map(async ({name, source}) => {
     const file = path.resolve(ROOT, source.blend);
     try {
       const currentSha256 = await sha256(file);
@@ -650,7 +672,12 @@ async function main() {
 }
 
 if (args.includes('--check-report')) {
-  await checkSavedReport();
+  try {
+    await checkSavedReport();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 } else {
   await main();
 }

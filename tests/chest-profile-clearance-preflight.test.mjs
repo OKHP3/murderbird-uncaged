@@ -114,6 +114,54 @@ test('labels a missing recorded source model as stale', async t => {
   assert.equal(await readFile(fixture.report, 'utf8'), fixture.original);
 });
 
+test('rejects invalid JSON without changing the saved report', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-invalid-json-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const report = path.join(directory, 'clearance.json');
+  const original = '{"candidate": ';
+  await writeFile(report, original);
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-report', '--report', report,
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /is not valid JSON/);
+  assert.match(result.stderr, /clearance\.json/);
+  assert.equal(await readFile(report, 'utf8'), original);
+});
+
+test('rejects incomplete candidate and baseline receipt fields without changing the report', async t => {
+  const cases = [
+    {input: 'candidate', field: 'blend', value: undefined, expected: /non-empty candidate\.blend path/},
+    {input: 'baseline', field: 'blend', value: '', expected: /non-empty baseline\.blend path/},
+    {input: 'candidate', field: 'sha256', value: undefined, expected: /valid 64-character hexadecimal candidate\.sha256 hash/},
+    {input: 'baseline', field: 'sha256', value: undefined, expected: /valid 64-character hexadecimal baseline\.sha256 hash/},
+    {input: 'candidate', field: 'sha256', value: 'not-a-sha256', expected: /valid 64-character hexadecimal candidate\.sha256 hash/},
+    {input: 'baseline', field: 'sha256', value: 'not-a-sha256', expected: /valid 64-character hexadecimal baseline\.sha256 hash/},
+  ];
+
+  for (const {input, field, value, expected} of cases) {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-incomplete-'));
+    t.after(() => rm(directory, {recursive: true, force: true}));
+    const fixture = await makeSourceFixture(t, directory);
+    const receipt = JSON.parse(fixture.original);
+    if (value === undefined) delete receipt[input][field];
+    else receipt[input][field] = value;
+    const original = `${JSON.stringify(receipt, null, 2)}\n`;
+    await writeFile(fixture.report, original);
+
+    const result = spawnSync(process.execPath, [
+      VERIFIER, '--check-report', '--report', fixture.report,
+    ], {cwd: ROOT, encoding: 'utf8'});
+
+    assert.equal(result.status, 1, `${input}.${field}: ${result.stderr}`);
+    assert.match(result.stderr, expected);
+    assert.match(result.stderr, /clearance\.json/);
+    assert.equal(await readFile(fixture.report, 'utf8'), original);
+  }
+});
+
 test('rejects an old --blender-bin even when BLENDER_BIN is new enough', async t => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-preflight-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
