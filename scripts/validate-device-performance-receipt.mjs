@@ -644,29 +644,50 @@ function validateAsusRunEvidence(record, label) {
     return [...errors, `${label}: rawRunEvidence must stay inside the repository.`];
   }
 
+  let rawEvidence;
+  try {
+    rawEvidence = readFileSync(resolvedPath, 'utf8');
+  } catch (error) {
+    return [...errors, `${label}: rawRunEvidence file "${evidencePath}" could not be read (${error.message}).`];
+  }
+
   let capture;
   try {
-    capture = JSON.parse(readFileSync(resolvedPath, 'utf8'));
+    capture = JSON.parse(rawEvidence);
   } catch (error) {
-    return [...errors, `${label}: rawRunEvidence could not be read as JSON (${error.message}).`];
+    return [
+      ...errors,
+      `${label}: rawRunEvidence file "${evidencePath}" contains malformed JSON (${error.message}).`,
+    ];
   }
 
   if (!capture || typeof capture !== 'object' || Array.isArray(capture)
     || capture.schema !== ASUS_RUN_EVIDENCE_SCHEMA) {
-    return [...errors, `${label}: rawRunEvidence must use the ${ASUS_RUN_EVIDENCE_SCHEMA} format.`];
+    return [
+      ...errors,
+      `${label}: rawRunEvidence file "${evidencePath}" must use the ${ASUS_RUN_EVIDENCE_SCHEMA} format.`,
+    ];
   }
   if (typeof capture.representativeWorkload !== 'string'
     || !present(capture.representativeWorkload)) {
-    errors.push(`${label}: rawRunEvidence representativeWorkload must be a non-empty string.`);
+    errors.push(
+      `${label}: rawRunEvidence file "${evidencePath}" representativeWorkload must be a non-empty string.`,
+    );
   } else if (capture.representativeWorkload !== record.representativeWorkload) {
-    errors.push(`${label}: representativeWorkload does not match rawRunEvidence.`);
+    errors.push(
+      `${label}: representativeWorkload does not match rawRunEvidence file "${evidencePath}".`,
+    );
   }
   if (typeof capture.observedDurationSeconds !== 'number'
     || !Number.isFinite(capture.observedDurationSeconds)
     || capture.observedDurationSeconds <= 0) {
-    errors.push(`${label}: rawRunEvidence observedDurationSeconds must be a positive number.`);
+    errors.push(
+      `${label}: rawRunEvidence file "${evidencePath}" observedDurationSeconds must be a positive number.`,
+    );
   } else if (capture.observedDurationSeconds !== record.observedDurationSeconds) {
-    errors.push(`${label}: observedDurationSeconds does not match rawRunEvidence.`);
+    errors.push(
+      `${label}: observedDurationSeconds does not match rawRunEvidence file "${evidencePath}".`,
+    );
   }
 
   const captureViewport = capture.viewportCssPixels;
@@ -674,17 +695,25 @@ function validateAsusRunEvidence(record, label) {
   if (!captureViewport || typeof captureViewport !== 'object' || Array.isArray(captureViewport)
     || !Number.isFinite(captureViewport.width) || captureViewport.width <= 0
     || !Number.isFinite(captureViewport.height) || captureViewport.height <= 0) {
-    errors.push(`${label}: rawRunEvidence viewportCssPixels must record positive CSS-pixel width and height.`);
+    errors.push(
+      `${label}: rawRunEvidence file "${evidencePath}" viewportCssPixels must record positive CSS-pixel width and height.`,
+    );
   } else if (captureViewport.width !== receiptViewport?.width
     || captureViewport.height !== receiptViewport?.height) {
-    errors.push(`${label}: viewportCssPixels does not match rawRunEvidence.`);
+    errors.push(
+      `${label}: viewportCssPixels does not match rawRunEvidence file "${evidencePath}".`,
+    );
   }
   if (typeof capture.devicePixelRatio !== 'number'
     || !Number.isFinite(capture.devicePixelRatio)
     || capture.devicePixelRatio <= 0) {
-    errors.push(`${label}: rawRunEvidence devicePixelRatio must be a positive number.`);
+    errors.push(
+      `${label}: rawRunEvidence file "${evidencePath}" devicePixelRatio must be a positive number.`,
+    );
   } else if (capture.devicePixelRatio !== record.devicePixelRatio) {
-    errors.push(`${label}: devicePixelRatio does not match rawRunEvidence.`);
+    errors.push(
+      `${label}: devicePixelRatio does not match rawRunEvidence file "${evidencePath}".`,
+    );
   }
   return errors;
 }
