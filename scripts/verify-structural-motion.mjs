@@ -274,6 +274,54 @@ function verifyToeContactWindowGrouping() {
   };
 }
 
+function verifySimultaneousToeTriangleContacts() {
+  const makeSurface = (name, zValues) => {
+    const root = new THREE.Group();
+    root.name = name;
+    zValues.forEach((z, index) => {
+      const mesh = new THREE.Mesh(new THREE.BufferGeometry().setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute([
+          index * 2, 0, z,
+          index * 2 + .2, 0, z,
+          index * 2, .2, z,
+        ], 3),
+      ));
+      mesh.name = `${name}-toe-${index}`;
+      root.add(mesh);
+    });
+    return buildTriangleSurface(root);
+  };
+  const result = measureSweptSurfaceClearance(
+    makeSurface('moving-toes', [-.5, -.5]),
+    makeSurface('moving-toes', [.5, .5]),
+    makeSurface('toe-obstacles', [0, 0]),
+    makeSurface('toe-obstacles', [0, 0]),
+    { minimumSeparationMeters: .002, startTimeSeconds: 3, endTimeSeconds: 4 },
+  );
+  assert.equal(result.status, 'violation');
+  assert.equal(result.violations.length, 2, 'simultaneous toe contacts must each appear exactly once');
+  assert.deepEqual(result.violations.map(issue => issue.closestTriangles), [
+    [
+      { mesh: 'moving-toes-toe-0', triangle: 0 },
+      { mesh: 'toe-obstacles-toe-0', triangle: 0 },
+    ],
+    [
+      { mesh: 'moving-toes-toe-1', triangle: 1 },
+      { mesh: 'toe-obstacles-toe-1', triangle: 1 },
+    ],
+  ]);
+  assert.ok(result.violations.every(issue =>
+    issue.timeIntervalSeconds[0] <= 3.5
+    && issue.timeIntervalSeconds[1] >= 3.5
+    && Number.isFinite(issue.minimumSeparationMeters)));
+  return {
+    distinctTrianglePairs: result.violations.length,
+    collisionTimeSeconds: result.violations.map(issue => issue.detectedAtSeconds),
+    minimumSeparationsMeters: result.violations.map(issue => issue.minimumSeparationMeters),
+  };
+}
+
 function verifyLegDriveVisibilityTransition() {
   const run = createRun();
   run.mechanisms.setEra('mechanic');
@@ -365,6 +413,7 @@ async function main() {
   check('mechanic-turn-retains-grounded-motion-without-builder-contact', verifyMechanicTurn);
   check('toe-clearance-surfaces-match-era-leg-drive-inventories', verifyToeLegDriveInventory);
   check('toe-contact-windows-group-across-adjacent-motion-frames', verifyToeContactWindowGrouping);
+  check('simultaneous-toe-triangle-contacts-are-listed-once', verifySimultaneousToeTriangleContacts);
   check('zero-length-leg-drive-visibility-transition-is-actionable', verifyLegDriveVisibilityTransition);
   check('jump-and-thrust-inspection-wait-for-safe-pose', verifyPowerInspectionLanding);
   OUTPUT.status = OUTPUT.checks.every(item => item.status === 'passed') ? 'passed' : 'failed';
