@@ -70,6 +70,7 @@ test('checks a saved clearance report without invoking Blender or changing it', 
   assert.equal(result.status, 0, result.stderr);
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'verified');
+  assert.deepEqual(Object.keys(output).sort(), ['inputs', 'report', 'status']);
   assert.deepEqual(output.inputs.map(input => input.matches), [true, true]);
   assert.equal(await readFile(fixture.report, 'utf8'), fixture.original);
 });
@@ -100,6 +101,7 @@ test('checks an explicit receipt list and reports verified, stale, and unreadabl
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'unreadable');
   assert.equal(output.receiptCount, 3);
+  assert.deepEqual(output.statusCounts, {verified: 1, stale: 1, unreadable: 1});
   assert.deepEqual(output.reports.map(report => report.status), [
     'verified', 'stale', 'unreadable',
   ]);
@@ -123,6 +125,41 @@ test('checks an explicit receipt list and reports verified, stale, and unreadabl
   assert.equal(await readFile(stale.candidate, 'utf8'), 'candidate model bytes');
   assert.equal(await readFile(verified.baseline, 'utf8'), 'baseline model bytes');
   assert.equal(await readFile(stale.baseline, 'utf8'), 'baseline model changed');
+});
+
+test('counts every receipt when a batch contains only one status', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-status-counts-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+
+  const verifiedDir = path.join(directory, 'verified');
+  const staleDir = path.join(directory, 'stale');
+  await Promise.all([mkdir(verifiedDir), mkdir(staleDir)]);
+  const verified = await makeSourceFixture(t, verifiedDir);
+  const stale = await makeSourceFixture(t, staleDir);
+  const unreadable = path.join(directory, 'unreadable.json');
+  await writeFile(unreadable, '{"candidate": ');
+  await writeFile(stale.baseline, 'baseline model changed');
+
+  for (const [report, status] of [
+    [verified.report, 'verified'],
+    [stale.report, 'stale'],
+    [unreadable, 'unreadable'],
+  ]) {
+    const result = spawnSync(process.execPath, [
+      VERIFIER, '--check-reports', '--report', report,
+    ], {cwd: ROOT, encoding: 'utf8'});
+
+    assert.equal(result.status, status === 'verified' ? 0 : 1, result.stderr);
+    const output = JSON.parse(result.stdout);
+    assert.equal(output.status, status);
+    assert.equal(output.receiptCount, 1);
+    assert.deepEqual(output.statusCounts, {
+      verified: status === 'verified' ? 1 : 0,
+      stale: status === 'stale' ? 1 : 0,
+      unreadable: status === 'unreadable' ? 1 : 0,
+    });
+    assert.deepEqual(output.reports.map(item => item.status), [status]);
+  }
 });
 
 test('checks receipts from a manifest relative to its folder without changing inputs', async t => {
@@ -151,6 +188,7 @@ test('checks receipts from a manifest relative to its folder without changing in
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'unreadable');
   assert.equal(output.receiptCount, 3);
+  assert.deepEqual(output.statusCounts, {verified: 1, stale: 1, unreadable: 1});
   assert.deepEqual(output.reports.map(report => report.status), [
     'verified', 'stale', 'unreadable',
   ]);
@@ -188,6 +226,7 @@ test('checks JSON receipts in a directory and ignores other files', async t => {
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'verified');
   assert.equal(output.receiptCount, 2);
+  assert.deepEqual(output.statusCounts, {verified: 2, stale: 0, unreadable: 0});
   assert.deepEqual(output.reports.map(report => path.basename(report.report)), [
     'clearance.json', 'second.json',
   ]);

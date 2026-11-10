@@ -601,7 +601,14 @@ async function checkSavedReports() {
     : reports.some(report => report.status === 'stale')
       ? 'stale'
       : 'verified';
-  console.log(JSON.stringify({status, receiptCount: reports.length, reports}, null, 2));
+  const statusCounts = {verified: 0, stale: 0, unreadable: 0};
+  for (const report of reports) statusCounts[report.status] += 1;
+  console.log(JSON.stringify({
+    status,
+    receiptCount: reports.length,
+    statusCounts,
+    reports,
+  }, null, 2));
   if (status !== 'verified') process.exitCode = 1;
 }
 
