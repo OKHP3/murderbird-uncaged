@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   archivedBrowserCaptureConditionsDigest,
@@ -141,6 +141,95 @@ test('archived browser timing values are frozen while provenance remains editabl
     ).join('\n'),
     /archived browser timing values differ from the frozen baseline/,
   );
+});
+
+test('nested archived browser reports must appear in both frozen baselines', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'nested-browser-archive-'));
+  const auditDirectory = join(directory, 'audit');
+  const reportDirectory = join(auditDirectory, 'new-run', 'nested');
+  const reportPath = join(reportDirectory, 'browser-validation.json');
+  const timingBaselinePath = join(directory, 'timing-baseline.json');
+  const captureConditionsBaselinePath = join(directory, 'capture-conditions-baseline.json');
+  const archivePath = relative(process.cwd(), reportPath).split('\\').join('/');
+
+  try {
+    await mkdir(reportDirectory, { recursive: true });
+    await writeFile(reportPath, `${JSON.stringify(historicalReceipt, null, 2)}\n`);
+
+    const timingBaseline = {
+      [archivePath]: archivedBrowserTimingDigest(historicalReceipt),
+    };
+    const captureConditionsBaseline = {
+      [archivePath]: archivedBrowserCaptureConditionsDigest(historicalReceipt),
+    };
+    const validate = () => validateArchivedBrowserTimingArchive({
+      auditDirectory,
+      baselinePath: timingBaselinePath,
+      captureConditionsBaselinePath,
+    });
+    const writeBaselines = async (timing, captureConditions) => {
+      await writeFile(timingBaselinePath, `${JSON.stringify(timing, null, 2)}\n`);
+      await writeFile(
+        captureConditionsBaselinePath,
+        `${JSON.stringify(captureConditions, null, 2)}\n`,
+      );
+    };
+
+    await writeBaselines({}, {});
+    let errors = (await validate()).join('\n');
+    assert.ok(errors.includes(`${archivePath}: browser-validation report is not recorded in the frozen timing baseline.`));
+    assert.ok(errors.includes(`${archivePath}: browser-validation report is not recorded in the frozen capture-conditions baseline.`));
+
+    await writeBaselines(timingBaseline, {});
+    errors = (await validate()).join('\n');
+    assert.doesNotMatch(errors, /not recorded in the frozen timing baseline/);
+    assert.ok(errors.includes(`${archivePath}: browser-validation report is not recorded in the frozen capture-conditions baseline.`));
+
+    await writeBaselines({}, captureConditionsBaseline);
+    errors = (await validate()).join('\n');
+    assert.ok(errors.includes(`${archivePath}: browser-validation report is not recorded in the frozen timing baseline.`));
+    assert.doesNotMatch(errors, /not recorded in the frozen capture-conditions baseline/);
+
+    await writeBaselines(timingBaseline, captureConditionsBaseline);
+    assert.deepEqual(await validate(), []);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('removing a nested baseline-covered browser report reports its archive path', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'removed-browser-archive-'));
+  const auditDirectory = join(directory, 'audit');
+  const reportDirectory = join(auditDirectory, 'historical-run', 'nested');
+  const reportPath = join(reportDirectory, 'browser-validation.json');
+  const timingBaselinePath = join(directory, 'timing-baseline.json');
+  const captureConditionsBaselinePath = join(directory, 'capture-conditions-baseline.json');
+  const archivePath = relative(process.cwd(), reportPath).split('\\').join('/');
+
+  try {
+    await mkdir(reportDirectory, { recursive: true });
+    await writeFile(reportPath, `${JSON.stringify(historicalReceipt, null, 2)}\n`);
+    await writeFile(timingBaselinePath, `${JSON.stringify({
+      [archivePath]: archivedBrowserTimingDigest(historicalReceipt),
+    }, null, 2)}\n`);
+    await writeFile(captureConditionsBaselinePath, `${JSON.stringify({
+      [archivePath]: archivedBrowserCaptureConditionsDigest(historicalReceipt),
+    }, null, 2)}\n`);
+    await rm(reportPath);
+
+    const errors = (await validateArchivedBrowserTimingArchive({
+      auditDirectory,
+      baselinePath: timingBaselinePath,
+      captureConditionsBaselinePath,
+    })).join('\n');
+    assert.equal(
+      errors.split(`${archivePath}: archived browser-validation report is missing.`).length - 1,
+      2,
+      'both frozen baselines should identify the missing nested report by path',
+    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });
 
 test('intentional timing rebaselines retain a reason and readable before/after measurements', () => {
