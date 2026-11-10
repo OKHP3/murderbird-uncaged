@@ -571,6 +571,14 @@ async function checkSavedReport() {
 
 async function checkSavedReports() {
   const reportPaths = options('--report').map(file => path.resolve(ROOT, file));
+  for (const manifest of options('--reports-manifest')) {
+    const manifestPath = path.resolve(ROOT, manifest);
+    const contents = await readFile(manifestPath, 'utf8');
+    reportPaths.push(...contents.split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(Boolean)
+      .map(file => path.resolve(path.dirname(manifestPath), file)));
+  }
   const reportDirectories = options('--reports-dir');
   for (const directory of reportDirectories) {
     const absoluteDirectory = path.resolve(ROOT, directory);
@@ -582,7 +590,8 @@ async function checkSavedReports() {
   }
   if (reportPaths.length === 0) {
     throw new Error(
-      'Batch checking requires at least one --report path or a --reports-dir containing JSON receipts.',
+      'Batch checking requires at least one --report path, --reports-manifest file, ' +
+      'or a --reports-dir containing JSON receipts.',
     );
   }
 

@@ -125,6 +125,50 @@ test('checks an explicit receipt list and reports verified, stale, and unreadabl
   assert.equal(await readFile(stale.baseline, 'utf8'), 'baseline model changed');
 });
 
+test('checks receipts from a manifest relative to its folder without changing inputs', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-manifest-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const verifiedDir = path.join(directory, 'verified');
+  const staleDir = path.join(directory, 'stale');
+  await Promise.all([mkdir(verifiedDir), mkdir(staleDir)]);
+  const verified = await makeSourceFixture(t, verifiedDir);
+  const stale = await makeSourceFixture(t, staleDir);
+  await writeFile(stale.candidate, 'candidate model changed');
+  const unreadable = path.join(directory, 'unreadable.json');
+  const unreadableOriginal = '{"candidate": ';
+  await writeFile(unreadable, unreadableOriginal);
+  const manifest = path.join(directory, 'receipts.txt');
+  const manifestOriginal =
+    '\n  verified/clearance.json  \r\nstale/clearance.json\nunreadable.json\n';
+  await writeFile(manifest, manifestOriginal);
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-reports', '--reports-manifest', manifest,
+    '--blender-bin', path.join(directory, 'must-not-run'),
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 1, result.stderr);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.status, 'unreadable');
+  assert.equal(output.receiptCount, 3);
+  assert.deepEqual(output.reports.map(report => report.status), [
+    'verified', 'stale', 'unreadable',
+  ]);
+  assert.deepEqual(output.reports.map(report => path.basename(report.report)), [
+    'clearance.json', 'clearance.json', 'unreadable.json',
+  ]);
+  assert.match(output.reports[2].error, /is not valid JSON/);
+
+  assert.equal(await readFile(manifest, 'utf8'), manifestOriginal);
+  assert.equal(await readFile(verified.report, 'utf8'), verified.original);
+  assert.equal(await readFile(stale.report, 'utf8'), stale.original);
+  assert.equal(await readFile(unreadable, 'utf8'), unreadableOriginal);
+  assert.equal(await readFile(verified.candidate, 'utf8'), 'candidate model bytes');
+  assert.equal(await readFile(stale.candidate, 'utf8'), 'candidate model changed');
+  assert.equal(await readFile(verified.baseline, 'utf8'), 'baseline model bytes');
+  assert.equal(await readFile(stale.baseline, 'utf8'), 'baseline model bytes');
+});
+
 test('checks JSON receipts in a directory and ignores other files', async t => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-directory-'));
   t.after(() => rm(directory, {recursive: true, force: true}));
