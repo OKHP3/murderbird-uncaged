@@ -686,6 +686,109 @@ export function measureSurfaceContacts(first, second, { minimumSeparationMeters 
     || a.closestTriangles[1].triangle - b.closestTriangles[1].triangle);
 }
 
+/**
+ * Collapse one contact carried across consecutive motion-frame reports while
+ * keeping separate scenarios, surfaces, triangle pairs, and contact windows.
+ */
+export function groupAdjacentMotionContactWindows(entries) {
+  if (!Array.isArray(entries)) throw new Error('Contact-window entries must be an array');
+  const timeToleranceSeconds = 1e-9;
+  const groupsByIdentity = new Map();
+  const groups = [];
+
+  const orderedEntries = [...entries].sort((a, b) => {
+    const identity = entry => JSON.stringify([
+      entry?.scenario,
+      entry?.surfaces,
+      entry?.closestTriangles,
+    ]);
+    return identity(a).localeCompare(identity(b))
+      || (a?.motionFrameIndex ?? -1) - (b?.motionFrameIndex ?? -1)
+      || (a?.timeIntervalSeconds?.[0] ?? -Infinity) - (b?.timeIntervalSeconds?.[0] ?? -Infinity);
+  });
+
+  for (const entry of orderedEntries) {
+    const [start, end] = entry?.timeIntervalSeconds ?? [];
+    if (typeof entry?.surfaces !== 'string' || !entry.surfaces
+        || typeof entry.scenario !== 'string' || !entry.scenario
+        || !Number.isInteger(entry.motionFrameIndex) || entry.motionFrameIndex < 0
+        || typeof entry.stage !== 'string' || !entry.stage
+        || !Array.isArray(entry.closestTriangles) || entry.closestTriangles.length !== 2
+        || !Number.isFinite(start) || !Number.isFinite(end) || end < start
+        || !Number.isFinite(entry.minimumSeparationMeters) || entry.minimumSeparationMeters < 0) {
+      throw new Error('Contact-window entry is missing valid scenario, stage, frame, surface, triangle, or measurement data');
+    }
+    for (const triangle of entry.closestTriangles) {
+      if (typeof triangle?.mesh !== 'string' || !Number.isInteger(triangle.triangle)) {
+        throw new Error('Contact-window triangle identity is invalid');
+      }
+    }
+
+    const identity = JSON.stringify([
+      entry.scenario,
+      entry.surfaces,
+      entry.closestTriangles,
+    ]);
+    const candidates = groupsByIdentity.get(identity) ?? [];
+    const previous = [...candidates].reverse().find(group =>
+      group.motionFrameRange[1] + 1 === entry.motionFrameIndex
+      && Math.abs(start - group.timeIntervalSeconds[1]) <= timeToleranceSeconds);
+
+    if (!previous) {
+      const group = {
+        ...entry,
+        timeIntervalSeconds: [start, end],
+        motionFrameRange: [entry.motionFrameIndex, entry.motionFrameIndex],
+        stageRange: { start: entry.stage, end: entry.stage, stages: [entry.stage] },
+        intervalEvidenceKinds: Object.hasOwn(entry, 'intervalEvidence') ? [entry.intervalEvidence] : [],
+        contributingMotionFrames: 1,
+        frameEvidence: [{
+          motionFrameIndex: entry.motionFrameIndex,
+          stage: entry.stage,
+          timeIntervalSeconds: [start, end],
+          minimumSeparationMeters: entry.minimumSeparationMeters,
+          ...(Object.hasOwn(entry, 'intervalEvidence') ? { intervalEvidence: entry.intervalEvidence } : {}),
+          ...(Object.hasOwn(entry, 'detectedAtSeconds') ? { detectedAtSeconds: entry.detectedAtSeconds } : {}),
+        }],
+      };
+      delete group.motionFrameIndex;
+      delete group.stage;
+      delete group.intervalEvidence;
+      groups.push(group);
+      candidates.push(group);
+      groupsByIdentity.set(identity, candidates);
+      continue;
+    }
+
+    previous.timeIntervalSeconds[1] = Math.max(previous.timeIntervalSeconds[1], end);
+    previous.motionFrameRange[1] = entry.motionFrameIndex;
+    previous.stageRange.end = entry.stage;
+    if (!previous.stageRange.stages.includes(entry.stage)) previous.stageRange.stages.push(entry.stage);
+    if (Object.hasOwn(entry, 'intervalEvidence')
+        && !previous.intervalEvidenceKinds.includes(entry.intervalEvidence)) {
+      previous.intervalEvidenceKinds.push(entry.intervalEvidence);
+    }
+    previous.contributingMotionFrames += 1;
+    previous.frameEvidence.push({
+      motionFrameIndex: entry.motionFrameIndex,
+      stage: entry.stage,
+      timeIntervalSeconds: [start, end],
+      minimumSeparationMeters: entry.minimumSeparationMeters,
+      ...(Object.hasOwn(entry, 'intervalEvidence') ? { intervalEvidence: entry.intervalEvidence } : {}),
+      ...(Object.hasOwn(entry, 'detectedAtSeconds') ? { detectedAtSeconds: entry.detectedAtSeconds } : {}),
+    });
+    if (entry.minimumSeparationMeters < previous.minimumSeparationMeters) {
+      previous.minimumSeparationMeters = entry.minimumSeparationMeters;
+      if (Object.hasOwn(entry, 'detectedAtSeconds')) previous.detectedAtSeconds = entry.detectedAtSeconds;
+    }
+  }
+
+  return groups.sort((a, b) => a.timeIntervalSeconds[0] - b.timeIntervalSeconds[0]
+    || a.scenario.localeCompare(b.scenario)
+    || a.surfaces.localeCompare(b.surfaces)
+    || JSON.stringify(a.closestTriangles).localeCompare(JSON.stringify(b.closestTriangles)));
+}
+
 function singleTriangleSurface(surface, triangle) {
   const mesh = surface.articulated?.meshes.find(value => value.uuid === triangle.meshUuid);
   return { name: surface.name, triangles: [triangle], tree: buildTree([triangle]),

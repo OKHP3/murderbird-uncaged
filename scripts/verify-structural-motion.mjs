@@ -8,7 +8,11 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { createEraController } from '../src/scene/era-controller.js';
 import { createEraMechanisms, TOE_LEG_DRIVE_MESHES } from '../src/scene/era-mechanisms.js';
 import { createEraMotion } from '../src/scene/era-motion.js';
-import { buildTriangleSurface, measureSweptSurfaceClearance } from './triangle-clearance.mjs';
+import {
+  buildTriangleSurface,
+  groupAdjacentMotionContactWindows,
+  measureSweptSurfaceClearance,
+} from './triangle-clearance.mjs';
 
 // Structural reconciliation regression. It intentionally loads the versioned
 // v1 GLB and writes to a new receipt path, leaving the Stage Two receipts intact.
@@ -231,6 +235,45 @@ function verifyToeLegDriveInventory() {
   return { eras: observed, unrelatedMechanismsExcluded: true };
 }
 
+function verifyToeContactWindowGrouping() {
+  const makeEntry = (motionFrameIndex, stage, start, end, minimumSeparationMeters) => ({
+    scenario: 'Builder toe sweep',
+    stage,
+    motionFrameIndex,
+    surfaces: 'builder-toe-leg-drive / floor',
+    closestTriangles: [
+      { mesh: 'builder-toe-shell', triangle: 4 },
+      { mesh: 'floor', triangle: 0 },
+    ],
+    timeIntervalSeconds: [start, end],
+    minimumSeparationMeters,
+  });
+  const grouped = groupAdjacentMotionContactWindows([
+    makeEntry(0, 'approach', 0, .1, .0015),
+    makeEntry(1, 'contact', .1, .2, .0007),
+  ]);
+  assert.equal(grouped.length, 1, 'adjacent toe contact frames were not grouped');
+  assert.equal(grouped[0].scenario, 'Builder toe sweep');
+  assert.deepEqual(grouped[0].timeIntervalSeconds, [0, .2]);
+  assert.equal(grouped[0].minimumSeparationMeters, .0007);
+  assert.deepEqual(grouped[0].stageRange, {
+    start: 'approach',
+    end: 'contact',
+    stages: ['approach', 'contact'],
+  });
+  const separateScenario = groupAdjacentMotionContactWindows([
+    makeEntry(2, 'contact', .2, .3, .0006),
+    { ...makeEntry(3, 'contact', .3, .4, .0005), scenario: 'Mechanic toe sweep' },
+  ]);
+  assert.equal(separateScenario.length, 2, 'distinct scenarios were merged into one contact window');
+  return {
+    adjacentFramesGrouped: grouped[0].contributingMotionFrames,
+    scenarioBoundariesPreserved: separateScenario.length === 2,
+    fullTimeBounds: grouped[0].timeIntervalSeconds,
+    stageRange: grouped[0].stageRange,
+  };
+}
+
 function verifyLegDriveVisibilityTransition() {
   const run = createRun();
   run.mechanisms.setEra('mechanic');
@@ -321,6 +364,7 @@ async function main() {
   check('maker-five-controls-have-visible-structural-response', verifyMakerChannels);
   check('mechanic-turn-retains-grounded-motion-without-builder-contact', verifyMechanicTurn);
   check('toe-clearance-surfaces-match-era-leg-drive-inventories', verifyToeLegDriveInventory);
+  check('toe-contact-windows-group-across-adjacent-motion-frames', verifyToeContactWindowGrouping);
   check('zero-length-leg-drive-visibility-transition-is-actionable', verifyLegDriveVisibilityTransition);
   check('jump-and-thrust-inspection-wait-for-safe-pose', verifyPowerInspectionLanding);
   OUTPUT.status = OUTPUT.checks.every(item => item.status === 'passed') ? 'passed' : 'failed';

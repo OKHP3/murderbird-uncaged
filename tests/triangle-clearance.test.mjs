@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { buildTriangleSurface, measureSurfaceClearance, measureSurfaceContacts, measureSweptSurfaceClearance } from '../scripts/triangle-clearance.mjs';
+import {
+  buildTriangleSurface,
+  groupAdjacentMotionContactWindows,
+  measureSurfaceClearance,
+  measureSurfaceContacts,
+  measureSweptSurfaceClearance,
+} from '../scripts/triangle-clearance.mjs';
 import { createEraMechanisms } from '../src/scene/era-mechanisms.js';
 
 function triangleSurface(name, triangles) {
@@ -90,6 +96,94 @@ test('separated windows do not acquire a broad interval over a known clear gap',
  const r=sweep([0,-.01,-.02],[.02,.01,0]);
  assert.ok(!r.violations.some(v=>v.timeIntervalSeconds[0]<=.25 && v.timeIntervalSeconds[1]>=.25));
 });
+function contactWindow({
+  scenario = 'left toe / floor',
+  surfaces = 'toe / floor',
+  movingTriangle = 3,
+  motionFrameIndex,
+  stage = 'contact',
+  start,
+  end,
+  separation,
+}) {
+  return {
+    scenario,
+    surfaces,
+    closestTriangles: [
+      { mesh: 'toe-shell', triangle: movingTriangle },
+      { mesh: 'floor', triangle: 0 },
+    ],
+    motionFrameIndex,
+    stage,
+    timeIntervalSeconds: [start, end],
+    minimumSeparationMeters: separation,
+    detectedAtSeconds: end,
+    intervalEvidence: 'bounded-contact-span',
+  };
+}
+
+test('adjacent motion-frame contacts group with complete scenario, stage, time, and minimum evidence', () => {
+  const grouped = groupAdjacentMotionContactWindows([
+    contactWindow({ motionFrameIndex: 14, stage: 'recovery', start: 2.2, end: 2.3, separation: .0011 }),
+    contactWindow({ motionFrameIndex: 12, stage: 'approach', start: 2, end: 2.1, separation: .0014 }),
+    contactWindow({ motionFrameIndex: 13, stage: 'contact', start: 2.1, end: 2.2, separation: .0008 }),
+  ]);
+
+  assert.equal(grouped.length, 1);
+  assert.equal(grouped[0].scenario, 'left toe / floor');
+  assert.equal(grouped[0].surfaces, 'toe / floor');
+  assert.deepEqual(grouped[0].closestTriangles, [
+    { mesh: 'toe-shell', triangle: 3 },
+    { mesh: 'floor', triangle: 0 },
+  ]);
+  assert.deepEqual(grouped[0].timeIntervalSeconds, [2, 2.3]);
+  assert.equal(grouped[0].minimumSeparationMeters, .0008);
+  assert.equal(grouped[0].detectedAtSeconds, 2.2);
+  assert.deepEqual(grouped[0].intervalEvidenceKinds, ['bounded-contact-span']);
+  assert.deepEqual(grouped[0].motionFrameRange, [12, 14]);
+  assert.deepEqual(grouped[0].stageRange, {
+    start: 'approach',
+    end: 'recovery',
+    stages: ['approach', 'contact', 'recovery'],
+  });
+  assert.equal(grouped[0].contributingMotionFrames, 3);
+  assert.deepEqual(grouped[0].frameEvidence.map(evidence => [
+    evidence.motionFrameIndex,
+    evidence.timeIntervalSeconds,
+    evidence.minimumSeparationMeters,
+    evidence.intervalEvidence,
+    evidence.detectedAtSeconds,
+  ]), [
+    [12, [2, 2.1], .0014, 'bounded-contact-span', 2.1],
+    [13, [2.1, 2.2], .0008, 'bounded-contact-span', 2.2],
+    [14, [2.2, 2.3], .0011, 'bounded-contact-span', 2.3],
+  ]);
+});
+
+test('contact-window gaps, triangle changes, surface changes, and scenarios remain distinct', () => {
+  const entries = [
+    contactWindow({ motionFrameIndex: 0, start: 0, end: 1, separation: .001 }),
+    contactWindow({ motionFrameIndex: 1, start: 1, end: 2, separation: .0009 }),
+    contactWindow({ motionFrameIndex: 3, start: 2, end: 3, separation: .0008 }),
+    contactWindow({ motionFrameIndex: 4, movingTriangle: 4, start: 3, end: 4, separation: .0007 }),
+    contactWindow({ motionFrameIndex: 5, scenario: 'right toe / floor', start: 4, end: 5, separation: .0006 }),
+    contactWindow({ motionFrameIndex: 6, surfaces: 'toe / rail', start: 5, end: 6, separation: .0005 }),
+    contactWindow({ motionFrameIndex: 7, start: 6.01, end: 7, separation: .0004 }),
+  ];
+  const grouped = groupAdjacentMotionContactWindows(entries);
+
+  assert.equal(grouped.length, 6);
+  assert.deepEqual(grouped.map(entry => entry.motionFrameRange), [
+    [0, 1], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7],
+  ]);
+  assert.deepEqual(grouped[0].timeIntervalSeconds, [0, 2]);
+  assert.equal(grouped[1].closestTriangles[0].triangle, 3);
+  assert.equal(grouped[2].closestTriangles[0].triangle, 4);
+  assert.equal(grouped[3].scenario, 'right toe / floor');
+  assert.equal(grouped[4].surfaces, 'toe / rail');
+  assert.deepEqual(grouped[5].timeIntervalSeconds, [6.01, 7]);
+});
+
 test('depth-limited unproven intervals remain uncertain, including each pair',()=>{
  const obstacle=surface('obstacle',[0,0]);
  const r=measureSweptSurfaceClearance(surface('moving',[-.07,-.07]),surface('moving',[.13,.13]),obstacle,obstacle,{minimumSeparationMeters:.002,maximumDepth:0});
