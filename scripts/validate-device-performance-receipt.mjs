@@ -9,7 +9,7 @@ const DEFAULT_TIMING_BASELINE = 'tests/fixtures/archived-browser-timing-baseline
 const DEFAULT_CAPTURE_CONDITIONS_BASELINE = 'tests/fixtures/archived-browser-capture-conditions-baseline.json';
 const DEFAULT_AUDIT_DIRECTORY = 'assets/audit';
 const PROJECT_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const ASUS_RUN_EVIDENCE_SCHEMA = 'asus-browser-run/v1';
+const ASUS_RUN_EVIDENCE_SCHEMA = 'asus-browser-run/v2';
 export const BROWSER_TIMING_CONTEXT_SCHEMA = 'browser-timing-context/v1';
 const UNMEASURED_STATUSES = new Set([
   'PROPOSED',
@@ -593,6 +593,10 @@ function getRenderer(record) {
     ?? null;
 }
 
+function getDevice(record) {
+  return record.device ?? record.deviceUsed ?? null;
+}
+
 function validateWorkloadConditions(record, label) {
   const errors = [];
   if (typeof record.representativeWorkload !== 'string'
@@ -667,6 +671,23 @@ function validateAsusRunEvidence(record, label) {
       ...errors,
       `${label}: rawRunEvidence file "${evidencePath}" must use the ${ASUS_RUN_EVIDENCE_SCHEMA} format.`,
     ];
+  }
+  const identityFields = [
+    ['device', getDevice(record), getDevice(capture)],
+    ['browser', record.browser, capture.browser],
+    ['browserVersion', record.browserVersion, capture.browserVersion],
+    ['selected renderer', getRenderer(record), getRenderer(capture)],
+  ];
+  for (const [field, receiptValue, captureValue] of identityFields) {
+    if (!present(captureValue) || typeof captureValue !== 'string') {
+      errors.push(
+        `${label}: rawRunEvidence file "${evidencePath}" ${field} must be a non-empty string.`,
+      );
+    } else if (!present(receiptValue) || typeof receiptValue !== 'string') {
+      errors.push(`${label}: ${field} must be recorded to match rawRunEvidence.`);
+    } else if (captureValue.trim() !== receiptValue.trim()) {
+      errors.push(`${label}: ${field} does not match rawRunEvidence file "${evidencePath}".`);
+    }
   }
   if (typeof capture.representativeWorkload !== 'string'
     || !present(capture.representativeWorkload)) {
@@ -1052,7 +1073,7 @@ export function validateDevicePerformanceReceipt(receipt, { projectRoot = PROJEC
       }
     }
 
-    const device = String(record.device ?? record.deviceUsed ?? '').trim();
+    const device = String(getDevice(record) ?? '').trim();
     if (!/\bASUS\b/i.test(device)) {
       errors.push(`${label}: a performance result must identify the ASUS device used.`);
     }

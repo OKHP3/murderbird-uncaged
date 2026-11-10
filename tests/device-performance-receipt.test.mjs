@@ -1054,6 +1054,23 @@ test('measured ASUS receipt conditions fail when they disagree with raw-run evid
   }
 });
 
+test('measured ASUS receipts reject device and browser identity conflicts with raw capture', () => {
+  const mismatches = [
+    ['device', 'ASUS ROG Ally'],
+    ['browser', 'Firefox'],
+    ['browserVersion', '153.0.1'],
+    ['webglRenderer', 'ANGLE (NVIDIA, GeForce RTX)'],
+  ];
+  for (const [field, value] of mismatches) {
+    const candidate = withMeasuredAsusResult({ [field]: value });
+    assert.match(
+      validateDevicePerformanceReceipt(candidate).join('\n'),
+      /does not match rawRunEvidence/,
+      field,
+    );
+  }
+});
+
 test('measured ASUS receipts require a readable, referenced raw-run evidence file', () => {
   for (const overrides of [
     { rawRunEvidence: undefined },
@@ -1098,7 +1115,7 @@ test('measured ASUS receipts reject unsupported raw-run evidence schemas by file
   const directory = await mkdtemp(join(projectRoot, 'tests/.asus-run-evidence-'));
   const evidencePath = relative(projectRoot, join(directory, 'unsupported.json')).split('\\').join('/');
   const unsupportedCapture = {
-    schema: 'asus-browser-run/v2',
+    schema: 'asus-browser-run/v1',
     representativeWorkload: 'Run the representative exterior review interaction continuously.',
     observedDurationSeconds: 120,
     viewportCssPixels: { width: 1440, height: 900 },
@@ -1114,14 +1131,14 @@ test('measured ASUS receipts reject unsupported raw-run evidence schemas by file
     const errors = validateDevicePerformanceReceipt(candidate).join('\n');
     assert.match(
       errors,
-      new RegExp(`rawRunEvidence file "${evidencePath}" must use the asus-browser-run/v1 format`),
+      new RegExp(`rawRunEvidence file "${evidencePath}" must use the asus-browser-run/v2 format`),
     );
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
 });
 
-test('measured ASUS receipts reject missing or invalid raw capture conditions', async () => {
+test('measured ASUS receipts reject missing or invalid raw capture conditions and identity', async () => {
   const projectRoot = fileURLToPath(new URL('..', import.meta.url));
   const directory = await mkdtemp(join(projectRoot, 'tests/.asus-run-evidence-'));
   const evidencePath = relative(projectRoot, join(directory, 'conditions.json')).split('\\').join('/');
@@ -1130,6 +1147,10 @@ test('measured ASUS receipts reject missing or invalid raw capture conditions', 
     import.meta.url,
   ), 'utf8'));
   const invalidConditions = [
+    ['device', undefined, /device must be a non-empty string/],
+    ['browser', undefined, /browser must be a non-empty string/],
+    ['browserVersion', undefined, /browserVersion must be a non-empty string/],
+    ['webglRenderer', undefined, /selected renderer must be a non-empty string/],
     ['representativeWorkload', undefined, /representativeWorkload must be a non-empty string/],
     ['representativeWorkload', '', /representativeWorkload must be a non-empty string/],
     ['observedDurationSeconds', undefined, /observedDurationSeconds must be a positive number/],
