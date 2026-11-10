@@ -315,8 +315,15 @@ export function createArchivedBrowserTimingRebaseline(beforeReceipt, afterReceip
       `Rebaseline reason must be ${MIN_REBASELINE_REASON_LENGTH}-${MAX_REBASELINE_REASON_LENGTH} characters.`,
     );
   }
+  if (!beforeReceipt || typeof beforeReceipt !== 'object' || Array.isArray(beforeReceipt)
+    || !afterReceipt || typeof afterReceipt !== 'object' || Array.isArray(afterReceipt)) {
+    throw new TypeError('Timing rebaseline reports must be JSON objects.');
+  }
   const before = timingSnapshot(beforeReceipt);
   const after = timingSnapshot(afterReceipt);
+  if (before.measurements.length === 0 || after.measurements.length === 0) {
+    throw new TypeError('Timing rebaseline reports must both contain numeric timing values.');
+  }
   if (before.digest === after.digest) {
     throw new TypeError('A timing rebaseline must change at least one numeric timing value.');
   }

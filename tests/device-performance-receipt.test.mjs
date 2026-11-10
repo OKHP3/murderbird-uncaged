@@ -417,6 +417,98 @@ test('timing rebaseline records require a concise reason and internally consiste
   );
 });
 
+test('timing rebaseline command appends a correction and preserves frozen history', async () => {
+  const directory = await mkdtemp(join(process.cwd(), 'assets', 'audit', '.timing-rebaseline-'));
+  const archivePath = relative(process.cwd(), join(directory, 'browser-validation.json')).split('\\').join('/');
+  const reportPath = join(directory, 'browser-validation.json');
+  const priorPath = join(directory, 'prior.json');
+  const baselinePath = join(directory, 'baseline.json');
+  const original = structuredClone(historicalReceipt);
+  original.performance[0].frameMsP50 -= 1;
+  const prior = structuredClone(historicalReceipt);
+  const corrected = structuredClone(historicalReceipt);
+  corrected.performance[0].frameMsP50 += 1;
+  const previousRecord = createArchivedBrowserTimingRebaseline(
+    original,
+    prior,
+    'Corrected the original archived sample from source evidence.',
+  );
+  const baseline = {
+    [archivePath]: {
+      digest: archivedBrowserTimingDigest(original),
+      rebaselines: [previousRecord],
+    },
+  };
+
+  try {
+    await writeFile(priorPath, `${JSON.stringify(prior, null, 2)}\n`);
+    await writeFile(reportPath, `${JSON.stringify(corrected, null, 2)}\n`);
+    await writeFile(baselinePath, `${JSON.stringify(baseline, null, 2)}\n`);
+    const result = spawnSync(process.execPath, [
+      'scripts/record-archived-browser-timing-rebaseline.mjs',
+      '--report', reportPath,
+      '--prior', priorPath,
+      '--reason', 'Corrected the archived sample to match the source capture.',
+      '--baseline', baselinePath,
+    ], { encoding: 'utf8' });
+
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+    const updated = JSON.parse(await readFile(baselinePath, 'utf8'))[archivePath];
+    assert.equal(updated.digest, baseline[archivePath].digest);
+    assert.deepEqual(updated.rebaselines.slice(0, -1), baseline[archivePath].rebaselines);
+    assert.equal(updated.rebaselines.length, 2);
+    assert.equal(
+      updated.rebaselines.at(-1).before.digest,
+      archivedBrowserTimingDigest(prior),
+    );
+    assert.equal(
+      updated.rebaselines.at(-1).after.digest,
+      archivedBrowserTimingDigest(corrected),
+    );
+    assert.deepEqual(
+      validateArchivedBrowserTimingMeasurements({ [archivePath]: corrected }, {
+        [archivePath]: updated,
+      }),
+      [],
+    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('timing rebaseline command rejects invalid and unchanged reports without editing baseline', async () => {
+  const directory = await mkdtemp(join(process.cwd(), 'assets', 'audit', '.timing-rebaseline-'));
+  const archivePath = relative(process.cwd(), join(directory, 'browser-validation.json')).split('\\').join('/');
+  const reportPath = join(directory, 'browser-validation.json');
+  const priorPath = join(directory, 'prior.json');
+  const baselinePath = join(directory, 'baseline.json');
+  const prior = structuredClone(historicalReceipt);
+  const invalid = structuredClone(historicalReceipt);
+  invalid.timingEvidenceProvenance = undefined;
+  const baseline = { [archivePath]: archivedBrowserTimingDigest(prior) };
+  const baselineContents = `${JSON.stringify(baseline, null, 2)}\n`;
+
+  try {
+    await writeFile(priorPath, `${JSON.stringify(prior, null, 2)}\n`);
+    await writeFile(baselinePath, baselineContents);
+
+    for (const report of [invalid, prior]) {
+      await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+      const result = spawnSync(process.execPath, [
+        'scripts/record-archived-browser-timing-rebaseline.mjs',
+        '--report', reportPath,
+        '--prior', priorPath,
+        '--reason', 'Corrected the archived sample to match the source capture.',
+        '--baseline', baselinePath,
+      ], { encoding: 'utf8' });
+      assert.notEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
+      assert.equal(await readFile(baselinePath, 'utf8'), baselineContents);
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 test('archived browser capture conditions are frozen separately from timing and provenance', () => {
   const archivePath = 'assets/audit/exterior-v1/browser-validation.json';
   const baseline = {
