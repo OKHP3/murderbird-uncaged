@@ -84,6 +84,13 @@ def build(ctx):
     def mk_loft(name, sections, material, parent, *, region, role='shell', segments=24, start=0, span=math.tau, thickness=.008, eras='maker,mechanic,builder'):
         return tagged_call(loft, name, sections, material, parent, region=region, role=role, eras=eras, segments=segments, start=start, span=span, thickness=thickness)
 
+    def strengthen_neck_cladding(sections):
+        # Broaden only the visible cervical shell envelope; rig nodes,
+        # bearings, rail centers and head attachments remain unchanged.
+        scale = 1.10
+        return [(z, cy, rx * scale, ry * scale)
+                for z, cy, rx, ry in sections]
+
     # A single swept cranial hood hugs the curved crown and occiput. Shallow
     # surface patches are projected onto its measured loft rings below; this
     # avoids detached leaf-shaped plates while keeping visible panel breaks.
@@ -111,7 +118,9 @@ def build(ctx):
             cy, rx, ry = interpolate_ring(z)
             row_t = (z - z_low) / max(z_high - z_low, 1e-6)
             center = (angle_start + angle_end) * .5 + drift * row_t
-            taper = .64 + .36 * math.sin(math.pi * row_t)
+            # Broad, shallow overlap scales read as a swept crown rather than
+            # a set of long ribs running from brow to occiput.
+            taper = .45 + .55 * math.sin(math.pi * row_t)
             half_span = (angle_end - angle_start) * .5 * taper
             a0 = center - half_span
             a1 = center + half_span
@@ -150,12 +159,14 @@ def build(ctx):
         return patch
 
     for side in (-1, 1):
-        crown_patch('Cranial brow-to-crown swept plate', side, .16, .68, [.045, .075, .110, .148, .181], .94)
-        crown_patch('Cranial temple-to-rear swept plate', side, .73, 1.28, [.060, .091, .127, .165, .198], .88)
-        crown_patch('Cranial rear occipital swept plate', side, 1.42, 1.98, [.060, .093, .128, .164, .199, .222], .78)
-        crown_patch('Cranial trailing overlap plate', side, 2.00, 2.42, [.065, .100, .138, .177, .210, .231], .55)
-        crown_patch('Cranial high rear crown plate', side, .52, 2.54, [.174, .196, .218, .237, .246], .36)
-    crown_patch('Cranial swept crest plate', 1, -.22, .22, [.048, .082, .120, .158, .198, .230, .246], .75)
+        crown_patch('Cranial brow swept scale', side, .08, .91, [.060, .074, .089, .103, .116], .18)
+        crown_patch('Cranial forward crown overlap scale', side, .30, 1.20, [.094, .108, .122, .136, .149], .22)
+        crown_patch('Cranial middle crown overlap scale', side, .75, 1.69, [.126, .140, .154, .168, .181], .18)
+        crown_patch('Cranial rear crown overlap scale', side, 1.30, 2.23, [.151, .165, .179, .193, .206], .12)
+        crown_patch('Cranial trailing crown scale', side, 1.86, 2.58, [.173, .187, .201, .215, .228], .08)
+    crown_patch('Cranial central crest front scale', 1, -.34, .34, [.050, .068, .086, .104, .122], .10)
+    crown_patch('Cranial central crest middle scale', 1, -.42, .42, [.105, .123, .141, .159, .177], .14)
+    crown_patch('Cranial central crest rear scale', 1, -.48, .48, [.160, .178, .196, .214, .232], .12)
 
     # A short formed brow bridge closes the hood around the upper bill root.
     mk_loft('Head brow bridge', [
@@ -208,13 +219,14 @@ def build(ctx):
         (-.157, .064, .091, .18),
         (-.103, .060, .057, .12),
     ]
+    bill_width_scale = .50
     lateral_slices = [-1.0, -.66, -.33, 0.0, .33, .66, 1.0]
     verts = []
     for lateral in lateral_slices:
         convex = 1.0 - lateral * lateral
         for y, z, half_width, weight in profile:
             # The negative-Y offset creates a gently crowned forged face.
-            verts.append((lateral * half_width, y - .018 * convex * weight, z))
+            verts.append((lateral * half_width * bill_width_scale, y - .018 * convex * weight, z))
     count = len(profile)
     faces = []
     for layer in range(len(lateral_slices) - 1):
@@ -258,13 +270,13 @@ def build(ctx):
         def cap_point(weights, ids):
             y = sum(profile[idx][0] * weight for idx, weight in zip(ids, weights))
             z = sum(profile[idx][1] * weight for idx, weight in zip(ids, weights))
-            width = sum(profile[idx][2] * weight for idx, weight in zip(ids, weights))
+            width = sum(profile[idx][2] * weight for idx, weight in zip(ids, weights)) * bill_width_scale
             key = (round(y, 8), round(z, 8))
             if key in point_cache:
                 return point_cache[key]
             dist = edge_distance(y, z)
             ratio = min(dist / .075, 1.0)
-            bulge = .012 * ratio * (2.0 - ratio)
+            bulge = .005 * ratio * (2.0 - ratio)
             idx = len(verts)
             verts.append((side * (width + bulge), y, z))
             point_cache[key] = idx
@@ -311,7 +323,7 @@ def build(ctx):
 
     def side_profile_point(index, side, offset=.002):
         y, z, width, _curve = profile[index]
-        return (side * (width + offset), y, z)
+        return (side * (width * bill_width_scale + offset), y, z)
 
     for side in (-1, 1):
         for title, indices in [('brow cheek division', [1, 2, 3]),
@@ -347,9 +359,9 @@ def build(ctx):
     # while preserving a clear forward mandible opening.
     for side in (-1, 1):
         cheek_verts = [
-            (side * .101, -.018, .031), (side * .142, -.060, .028),
-            (side * .146, -.112, -.008), (side * .124, -.159, -.042),
-            (side * .086, -.126, -.065), (side * .080, -.060, -.052),
+            (side * .097, -.026, .031), (side * .130, -.060, .029),
+            (side * .130, -.105, -.003), (side * .107, -.143, -.032),
+            (side * .080, -.122, -.052), (side * .075, -.064, -.044),
         ]
         cheek = mk_mesh('Open cheek rear backing plate', cheek_verts,
                         [(0, 1, 2, 3, 4, 5)], mats['shell'], head,
@@ -373,27 +385,27 @@ def build(ctx):
 
     # Segment cross-rings follow the S-shaped axis; overlapping axial spans
     # keep the external form continuous while leaving the base service wedge.
-    mk_loft('Cervical lower curved shingle', [
+    mk_loft('Cervical lower curved shingle', strengthen_neck_cladding([
         (-.018, .016, .081, .081), (.002, .010, .102, .096),
         (.047, -.006, .120, .109), (.105, -.055, .128, .113),
         (.151, -.090, .116, .106), (.174, -.102, .094, .087),
-    ], mats['shell'], neck, region='neck', role='shell', thickness=.014,
+    ]), mats['shell'], neck, region='neck', role='shell', thickness=.014,
        segments=28, start=-math.pi / 2 + .40, span=math.tau - .80)
-    mk_loft('Cervical middle curved shingle', [
+    mk_loft('Cervical middle curved shingle', strengthen_neck_cladding([
         (.148, -.088, .085, .079), (.165, -.102, .108, .101),
         (.211, -.135, .123, .113), (.259, -.162, .114, .106),
         (.286, -.180, .093, .085),
-    ], mats['shell'], neck, region='neck', role='shell', thickness=.014, segments=28)
-    mk_loft('Cervical middle upper overlap shingle', [
+    ]), mats['shell'], neck, region='neck', role='shell', thickness=.014, segments=28)
+    mk_loft('Cervical middle upper overlap shingle', strengthen_neck_cladding([
         (.264, -.170, .078, .073), (.279, -.182, .100, .092),
         (.317, -.194, .109, .098), (.350, -.199, .100, .091),
         (.369, -.199, .080, .073),
-    ], mats['frame'], neck, region='neck', role='frame', thickness=.012, segments=28)
-    mk_loft('Cervical upper curved shingle', [
+    ]), mats['frame'], neck, region='neck', role='frame', thickness=.012, segments=28)
+    mk_loft('Cervical upper curved shingle', strengthen_neck_cladding([
         (.346, -.198, .073, .071), (.361, -.199, .094, .087),
         (.388, -.200, .102, .092), (.414, -.200, .092, .084),
         (.429, -.200, .073, .068),
-    ], mats['shell'], neck, region='neck', role='shell', thickness=.013, segments=28)
+    ]), mats['shell'], neck, region='neck', role='shell', thickness=.013, segments=28)
 
     # A short skull-attached socket overlaps the neck shingle across the top
     # hinge. Because it follows the head transform, the joint remains visibly
@@ -407,7 +419,7 @@ def build(ctx):
     # Short oblique plates overlap the smooth cervical shells and follow the
     # S-curve upward. They remain on the neck rig, stop before the skull joint,
     # and avoid the negative-X lower service aperture.
-    neck_rings = [
+    neck_rings = strengthen_neck_cladding([
         (-.018, .016, .081, .081), (.002, .010, .102, .096),
         (.047, -.006, .120, .109), (.105, -.055, .128, .113),
         (.151, -.090, .116, .106), (.174, -.102, .094, .087),
@@ -416,7 +428,7 @@ def build(ctx):
         (.350, -.199, .100, .091), (.369, -.199, .080, .073),
         (.388, -.200, .102, .092), (.414, -.200, .092, .084),
         (.429, -.200, .073, .068),
-    ]
+    ])
 
     def neck_ring_at(z):
         for a, b in zip(neck_rings, neck_rings[1:]):

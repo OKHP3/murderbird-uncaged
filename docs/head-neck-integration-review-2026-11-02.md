@@ -30,3 +30,11 @@ All six images show the head, bill, optic, expanded neck cladding, and neck-to-b
 - **Not tested:** articulation, collision clearance, native-scene production readiness, or approval of the complete exterior.
 
 The integration result is **PASS for the preserved expanded candidate in the reviewed still views**. It does not change the accepted head likeness or establish that the main-branch export currently contains this candidate.
+
+## Active model integration — 2026-11-10
+
+The reviewed head-and-neck source is now active in the rebuilt exterior. `scripts/exterior-head-neck.py` matches the exact source hash recorded above (`5cdea79dbf00a2e89db3f6d72ae2bf0fc656b2f9099440d733d0e428fe60b4ae`), preserving the approved head and the 10% expanded neck envelope. The active build pipeline and body-region source were retained unchanged; their SHA-256 hashes are `b6b5ccfcb78647d6033922f36d4c00d283407bfe192445d46936f8177a9e9ec3` and `2156393aa61d57bcd9659a875858bfb1f8b40838c131b895ae4a1e55def427af`, respectively.
+
+Blender 5.2.2 rebuilt the combined runtime model from the active source set and the preserved structural base. The combined GLB is 16,800,268 bytes with SHA-256 `3a962cb82b2e4c3fe3c474185d678276528e1f99e07e8a260a389fe48bc2e307`. The matching editable scene and Maker, Mechanic, and Builder exports were also rebuilt; `assets/models/uncaged-exterior-v1/exterior-inventory.json` now records their hashes and the 1,341 exported parts. Regenerated texture hashes match the previous inventory.
+
+This is source/export integration, not a new likeness approval or a new visual, articulation, or collision review. The 2026-11-02 still-view finding remains scoped to the preserved candidate, and approval of the complete exterior remains pending.
