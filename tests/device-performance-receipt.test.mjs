@@ -372,6 +372,57 @@ test('intentional timing rebaselines retain a reason and readable before/after m
   assert.match(mismatch, /Current measurements: \[.*performance\.0\.frameMsP50 = 12/);
 });
 
+test('successive timing rebaselines preserve history and reject a broken intermediate step', () => {
+  const archivePath = 'assets/audit/exterior-v1/browser-validation.json';
+  const reports = [structuredClone(historicalReceipt)];
+  for (let index = 0; index < 3; index += 1) {
+    const next = structuredClone(reports.at(-1));
+    next.performance[0].frameMsP50 += 1;
+    reports.push(next);
+  }
+  const rebaselines = reports.slice(1).map((report, index) => (
+    createArchivedBrowserTimingRebaseline(
+      reports[index],
+      report,
+      `Corrected archived timing step ${index + 1} from source evidence.`,
+    )
+  ));
+  const baseline = {
+    [archivePath]: {
+      digest: archivedBrowserTimingDigest(reports[0]),
+      rebaselines,
+    },
+  };
+  const validateChain = (records) => validateArchivedBrowserTimingMeasurements(
+    { [archivePath]: reports.at(-1) },
+    { [archivePath]: { ...baseline[archivePath], rebaselines: records } },
+  ).join('\n');
+  const assertHistoryError = (errors, step) => {
+    assert.ok(errors.includes(`${archivePath}: timing rebaseline ${step}`), errors);
+    assert.match(errors, /before digest does not continue the frozen timing history|valid, readable before\/after timing snapshots/);
+  };
+
+  assert.deepEqual(validateArchivedBrowserTimingMeasurements(
+    { [archivePath]: reports.at(-1) },
+    baseline,
+  ), []);
+
+  const editedIntermediate = structuredClone(rebaselines);
+  editedIntermediate[1].after.measurements[0].value += 0.25;
+  assertHistoryError(validateChain(editedIntermediate), 2);
+
+  assertHistoryError(validateChain([
+    rebaselines[0],
+    rebaselines[2],
+  ]), 2);
+
+  assertHistoryError(validateChain([
+    rebaselines[0],
+    rebaselines[2],
+    rebaselines[1],
+  ]), 2);
+});
+
 test('timing rebaseline records require a concise reason and internally consistent snapshots', () => {
   const before = structuredClone(historicalReceipt);
   const after = structuredClone(historicalReceipt);
