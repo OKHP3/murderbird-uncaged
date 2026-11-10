@@ -31,6 +31,14 @@ All six images show the head, bill, optic, expanded neck cladding, and neck-to-b
 
 The integration result is **PASS for the preserved expanded candidate in the reviewed still views**. It does not change the accepted head likeness or establish that the main-branch export currently contains this candidate.
 
+## Repeatable evidence check
+
+Run `npm run audit:head-neck` after changing the head/neck source or before relying on this saved review. The checker verifies all six assembled images (side and three-quarter for Maker, Mechanic, and Builder), each image's SHA-256, the required `head` and `neck` region evidence, the visual-review checklist, and the exact source/export hashes pinned to every view. Missing or stale evidence fails with the era and view named.
+
+The visual checklist records a human judgment; the script does not use image recognition to decide whether cladding actually obscures a feature. The head/neck source hash is compared with the current source. This receipt's combined GLB was temporary and was not retained, so a normal run warns that it cannot rehash that export. When the exact reviewed GLB is available, verify it too with `npm run audit:head-neck -- --export path/to/reviewed.glb`. Supplying a different or newer export fails rather than silently reusing these images.
+
+The receipt is archival evidence for the export hash recorded in it, not a visual inspection of the later active combined export. A successful receipt check must not be described as a visual review of a different export.
+
 ## Active model integration — 2026-11-10
 
 The reviewed head-and-neck source is now active in the rebuilt exterior. `scripts/exterior-head-neck.py` matches the exact source hash recorded above (`5cdea79dbf00a2e89db3f6d72ae2bf0fc656b2f9099440d733d0e428fe60b4ae`), preserving the approved head and the 10% expanded neck envelope. The active build pipeline and body-region source were retained unchanged; their SHA-256 hashes are `b6b5ccfcb78647d6033922f36d4c00d283407bfe192445d46936f8177a9e9ec3` and `2156393aa61d57bcd9659a875858bfb1f8b40838c131b895ae4a1e55def427af`, respectively.
