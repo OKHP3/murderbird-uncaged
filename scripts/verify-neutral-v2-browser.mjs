@@ -191,7 +191,7 @@ try{
      await page.locator('#separation').fill('0');await page.waitForFunction(()=>__uncaged.metrics().separation<.01,undefined,{timeout:5000});await reassemble(page);
     await setPaused(page,true);
     const perf=await page.evaluate(()=>__uncaged.metrics().performance);
-    report.performance.push({era,...perf});
+    report.performance.push({era,scenario:'settled era exterior',...perf});
   }
 
   await page.locator('[data-era="maker"]').click();await waitEra(page,'maker');

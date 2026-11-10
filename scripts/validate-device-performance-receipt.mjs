@@ -10,6 +10,7 @@ const DEFAULT_CAPTURE_CONDITIONS_BASELINE = 'tests/fixtures/archived-browser-cap
 const DEFAULT_AUDIT_DIRECTORY = 'assets/audit';
 const PROJECT_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ASUS_RUN_EVIDENCE_SCHEMA = 'asus-browser-run/v1';
+export const BROWSER_TIMING_CONTEXT_SCHEMA = 'browser-timing-context/v1';
 const UNMEASURED_STATUSES = new Set([
   'PROPOSED',
   'NOT RUN',
@@ -100,6 +101,151 @@ function hasBrowserTimingData(value) {
 
 function isArchivedBrowserTimingKey(key) {
   return BROWSER_TIMING_KEYS.has(key) || /^(?:frameMs|fps)P\d+$/.test(key);
+}
+
+const INTERPRETATION_FIELDS = ['browserVersion', 'renderer', 'viewport', 'workload'];
+
+function isExplicitlyUnknown(value) {
+  return typeof value === 'string'
+    && /^(?:UNKNOWN|NOT\s+(?:RECORDED|VERIFIED|AVAILABLE|RUN)|UNSPECIFIED|N\/A|NONE)(?:\b|$)/i
+      .test(value.trim());
+}
+
+function fieldStatus(value, validate) {
+  if (value === undefined || value === null) return 'missing';
+  if (isExplicitlyUnknown(value) || !validate(value)) return 'unknown';
+  return 'recorded';
+}
+
+function isBrowserVersion(value) {
+  return typeof value === 'string'
+    && present(value)
+    && /\d+(?:\.\d+){1,}/.test(value);
+}
+
+function isRenderer(value) {
+  return typeof value === 'string' && present(value);
+}
+
+function isViewport(value) {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    && Number.isFinite(value.width) && value.width > 0
+    && Number.isFinite(value.height) && value.height > 0;
+}
+
+function isWorkload(value) {
+  return typeof value === 'string' && present(value);
+}
+
+/**
+ * Summarize interpretation context for each numeric browser timing sample.
+ * Reports without the current context schema remain explicitly LEGACY.
+ */
+export function inspectBrowserTimingInterpretationContext(receipt) {
+  const provenance = receipt?.timingEvidenceProvenance;
+  const schema = provenance?.interpretationContextSchema;
+  const classification = schema === BROWSER_TIMING_CONTEXT_SCHEMA
+    ? 'EXPECTED'
+    : schema === undefined ? 'LEGACY' : 'INVALID';
+  const samples = [];
+
+  const visit = (value, path = [], inherited = {}) => {
+    if (!value || typeof value !== 'object') return;
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => visit(item, [...path, index], inherited));
+      return;
+    }
+
+    const local = { ...inherited };
+    for (const key of ['representativeWorkload', 'workload', 'scenario']) {
+      if (Object.hasOwn(value, key)) {
+        local.workload = value[key];
+        break;
+      }
+    }
+    if (local.workload === undefined && path.includes('checkpoints')
+      && typeof value.stage === 'string' && present(value.stage)) {
+      local.workload = value.stage;
+    }
+    if (local.workload === undefined
+      && path.includes('checks')
+      && typeof value.name === 'string'
+      && present(value.name)) {
+      local.workload = value.name;
+    }
+
+    const hasTiming = Object.entries(value).some(([key, child]) => (
+      isArchivedBrowserTimingKey(key) && hasNumericTimingValue(child)
+    ));
+    if (hasTiming) {
+      const contextValue = value.performance
+        && typeof value.performance === 'object'
+        && !Array.isArray(value.performance)
+        ? value.performance
+        : value;
+      const browserVersion = value.browserVersion
+        ?? receipt.browserVersion
+        ?? (isBrowserVersion(receipt.browser) ? receipt.browser : undefined);
+      const renderer = contextValue.renderer
+        ?? getRenderer(contextValue)
+        ?? getRenderer(receipt);
+      const viewport = value.viewportCssPixels
+        ?? value.viewport
+        ?? contextValue.viewportCssPixels
+        ?? contextValue.viewport
+        ?? receipt.viewportCssPixels;
+      const workload = value.representativeWorkload
+        ?? value.workload
+        ?? value.scenario
+        ?? local.workload;
+      const values = { browserVersion, renderer, viewport, workload };
+      const validators = {
+        browserVersion: isBrowserVersion,
+        renderer: isRenderer,
+        viewport: isViewport,
+        workload: isWorkload,
+      };
+      const fields = Object.fromEntries(INTERPRETATION_FIELDS.map((field) => [
+        field,
+        fieldStatus(values[field], validators[field]),
+      ]));
+      samples.push({ path: path.length ? path.join('.') : 'root', fields });
+    }
+
+    for (const [key, child] of Object.entries(value)) {
+      if (hasTiming && key === 'performance' && child && typeof child === 'object'
+        && !Array.isArray(child)
+        && Object.entries(child).some(([childKey, childValue]) => (
+          isArchivedBrowserTimingKey(childKey) && hasNumericTimingValue(childValue)
+        ))) {
+        continue;
+      }
+      if (child && typeof child === 'object') visit(child, [...path, key], local);
+    }
+  };
+  visit(receipt);
+
+  return { classification, samples };
+}
+
+export function validateBrowserTimingInterpretationContext(receipt, label = 'browser report') {
+  const context = inspectBrowserTimingInterpretationContext(receipt);
+  const errors = [];
+  if (context.classification === 'INVALID') {
+    errors.push(`${label}: interpretationContextSchema must be ${BROWSER_TIMING_CONTEXT_SCHEMA}.`);
+  }
+  if (context.classification !== 'EXPECTED') return errors;
+
+  for (const sample of context.samples) {
+    for (const [field, status] of Object.entries(sample.fields)) {
+      if (status === 'missing' || status === 'unknown') {
+        errors.push(
+          `${label} ${sample.path}: ${field} is ${status}; expected browser timing context must identify it.`,
+        );
+      }
+    }
+  }
+  return errors;
 }
 
 function archivedBrowserTimingMeasurements(receipt) {
@@ -338,6 +484,16 @@ async function findBrowserValidationReports(directory) {
   return reports;
 }
 
+export async function inspectArchivedBrowserTimingInterpretationContext({
+  auditDirectory = resolve(DEFAULT_AUDIT_DIRECTORY),
+} = {}) {
+  const archive = await findBrowserValidationReports(auditDirectory);
+  return Object.fromEntries(
+    Object.entries(archive).sort(([left], [right]) => left.localeCompare(right))
+      .map(([path, report]) => [path, inspectBrowserTimingInterpretationContext(report)]),
+  );
+}
+
 export async function validateArchivedBrowserTimingArchive({
   auditDirectory = resolve(DEFAULT_AUDIT_DIRECTORY),
   baselinePath = resolve(DEFAULT_TIMING_BASELINE),
@@ -351,6 +507,9 @@ export async function validateArchivedBrowserTimingArchive({
   return [
     ...validateArchivedBrowserTimingMeasurements(archive, baseline),
     ...validateArchivedBrowserCaptureConditions(archive, captureConditionsBaseline),
+    ...Object.entries(archive).flatMap(([path, report]) => (
+      validateBrowserTimingInterpretationContext(report, path)
+    )),
   ];
 }
 
@@ -372,6 +531,10 @@ export function validateBrowserTimingProvenance(receipt) {
   if (!['HISTORICAL', 'CURRENT'].includes(provenance.temporalClassification)) {
     errors.push('timingEvidenceProvenance: temporalClassification must be HISTORICAL or CURRENT.');
   }
+  errors.push(...validateBrowserTimingInterpretationContext(
+    receipt,
+    'timingEvidenceProvenance',
+  ));
   if (!present(provenance.device)) {
     errors.push('timingEvidenceProvenance: device must be identified or explicitly marked as not recorded.');
   }
@@ -944,6 +1107,27 @@ async function runCli() {
     for (const error of archiveErrors) console.error(`- ${error}`);
     process.exitCode = 1;
     return;
+  }
+  const contextReports = await inspectArchivedBrowserTimingInterpretationContext();
+  for (const [path, context] of Object.entries(contextReports)) {
+    if (context.classification !== 'LEGACY') continue;
+    const totals = Object.fromEntries(INTERPRETATION_FIELDS.map((field) => [
+      field,
+      { missing: 0, unknown: 0 },
+    ]));
+    for (const sample of context.samples) {
+      for (const [field, status] of Object.entries(sample.fields)) {
+        if (status === 'missing' || status === 'unknown') totals[field][status] += 1;
+      }
+    }
+    const gaps = INTERPRETATION_FIELDS.flatMap((field) => {
+      const { missing, unknown } = totals[field];
+      return [
+        missing ? `${field} missing in ${missing} sample(s)` : null,
+        unknown ? `${field} explicitly unknown in ${unknown} sample(s)` : null,
+      ].filter(Boolean);
+    });
+    if (gaps.length) console.warn(`WARN ${path}: LEGACY timing context; ${gaps.join('; ')}.`);
   }
   console.log(`PASS ${receiptPath}: receipt evidence and archived browser timing and capture conditions are valid.`);
 }

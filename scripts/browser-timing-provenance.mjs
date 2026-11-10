@@ -1,5 +1,8 @@
 import { createHash } from 'node:crypto';
-import { validateBrowserTimingProvenance } from './validate-device-performance-receipt.mjs';
+import {
+  BROWSER_TIMING_CONTEXT_SCHEMA,
+  validateBrowserTimingProvenance,
+} from './validate-device-performance-receipt.mjs';
 
 export const UNVERIFIED_BROWSER_DEVICE =
   'NOT RECORDED — browser environment does not verify physical device identity';
@@ -144,6 +147,7 @@ export function createBrowserTimingProvenance(candidate) {
 
   return {
     temporalClassification: 'CURRENT',
+    interpretationContextSchema: BROWSER_TIMING_CONTEXT_SCHEMA,
     device: UNVERIFIED_BROWSER_DEVICE,
     candidate,
     hardwarePerformanceEligible: false,

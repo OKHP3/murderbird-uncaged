@@ -7,15 +7,18 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  BROWSER_TIMING_CONTEXT_SCHEMA,
   archivedBrowserCaptureConditionsDigest,
   archivedBrowserTimingDigest,
   appendApprovedThresholdRevision,
   createArchivedBrowserTimingRebaseline,
   createApprovedThresholdSnapshot,
+  inspectArchivedBrowserTimingInterpretationContext,
   validateArchivedBrowserTimingArchive,
   validateArchivedBrowserCaptureConditions,
   validateArchivedBrowserTimingMeasurements,
   validateBrowserTimingProvenance,
+  validateBrowserTimingInterpretationContext,
   validateDevicePerformanceReceipt,
 } from '../scripts/validate-device-performance-receipt.mjs';
 import {
@@ -192,6 +195,103 @@ test('nested archived browser reports must appear in both frozen baselines', asy
 
     await writeBaselines(timingBaseline, captureConditionsBaseline);
     assert.deepEqual(await validate(), []);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('nested browser reports distinguish complete, incomplete, unknown, and legacy timing context', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'nested-browser-context-'));
+  const auditDirectory = join(directory, 'assets', 'audit');
+  const timingBaselinePath = join(directory, 'timing-baseline.json');
+  const captureConditionsBaselinePath = join(directory, 'capture-conditions-baseline.json');
+  const timingBaseline = {};
+  const captureConditionsBaseline = {};
+  const complete = {
+    timingEvidenceProvenance: {
+      interpretationContextSchema: BROWSER_TIMING_CONTEXT_SCHEMA,
+    },
+    browser: 'Chrome 152.0.7977.64',
+    performance: [{
+      scenario: 'steady exterior interaction',
+      renderer: 'ANGLE (Intel, Intel Arc)',
+      viewport: { width: 1440, height: 900 },
+      frameMsP50: 16.7,
+    }],
+  };
+  const incomplete = structuredClone(complete);
+  delete incomplete.browser;
+  delete incomplete.performance[0].scenario;
+  const unknown = structuredClone(complete);
+  unknown.browserVersion = 'UNKNOWN';
+  unknown.performance[0].renderer = 'UNKNOWN';
+  unknown.performance[0].viewport = 'NOT RECORDED';
+  unknown.performance[0].workload = 'NOT RECORDED';
+  const legacy = structuredClone(complete);
+  delete legacy.timingEvidenceProvenance.interpretationContextSchema;
+
+  try {
+    for (const [name, report] of [
+      ['runs/complete/nested', complete],
+      ['runs/incomplete/nested', incomplete],
+      ['runs/unknown/nested', unknown],
+      ['runs/legacy/nested', legacy],
+    ]) {
+      const reportDirectory = join(auditDirectory, name);
+      await mkdir(reportDirectory, { recursive: true });
+      const reportPath = join(reportDirectory, 'browser-validation.json');
+      await writeFile(
+        reportPath,
+        `${JSON.stringify(report, null, 2)}\n`,
+      );
+      const archivePath = relative(process.cwd(), reportPath).split('\\').join('/');
+      timingBaseline[archivePath] = archivedBrowserTimingDigest(report);
+      captureConditionsBaseline[archivePath] = archivedBrowserCaptureConditionsDigest(report);
+    }
+    await writeFile(timingBaselinePath, `${JSON.stringify(timingBaseline, null, 2)}\n`);
+    await writeFile(
+      captureConditionsBaselinePath,
+      `${JSON.stringify(captureConditionsBaseline, null, 2)}\n`,
+    );
+
+    const reports = await inspectArchivedBrowserTimingInterpretationContext({ auditDirectory });
+    const completeEntry = Object.entries(reports).find(([path]) => path.includes('/complete/'))?.[1];
+    const incompleteEntry = Object.entries(reports).find(([path]) => path.includes('/incomplete/'))?.[1];
+    const unknownEntry = Object.entries(reports).find(([path]) => path.includes('/unknown/'))?.[1];
+    const legacyEntry = Object.entries(reports).find(([path]) => path.includes('/legacy/'))?.[1];
+
+    assert.equal(completeEntry.classification, 'EXPECTED');
+    assert.deepEqual(
+      completeEntry.samples[0].fields,
+      {
+        browserVersion: 'recorded',
+        renderer: 'recorded',
+        viewport: 'recorded',
+        workload: 'recorded',
+      },
+    );
+    const archiveErrors = (await validateArchivedBrowserTimingArchive({
+      auditDirectory,
+      baselinePath: timingBaselinePath,
+      captureConditionsBaselinePath,
+    })).join('\n');
+    assert.match(archiveErrors, /incomplete.*browserVersion is missing/);
+    assert.match(archiveErrors, /incomplete.*workload is missing/);
+    assert.match(archiveErrors, /unknown.*browserVersion is unknown/);
+    assert.match(archiveErrors, /unknown.*renderer is unknown/);
+    assert.match(archiveErrors, /unknown.*viewport is unknown/);
+    assert.match(archiveErrors, /unknown.*workload is unknown/);
+    assert.doesNotMatch(
+      archiveErrors,
+      /\/runs\/complete\/.*(?:browserVersion|renderer|viewport|workload) is/,
+    );
+    assert.equal(incompleteEntry.classification, 'EXPECTED');
+    assert.equal(unknownEntry.classification, 'EXPECTED');
+    assert.equal(legacyEntry.classification, 'LEGACY');
+    assert.deepEqual(
+      validateBrowserTimingInterpretationContext(legacy).map((error) => error),
+      [],
+    );
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
@@ -394,11 +494,19 @@ test('new browser timing reports receive current, explicitly unknown, hardware-i
 
   assert.deepEqual(report.timingEvidenceProvenance, {
     temporalClassification: 'CURRENT',
+    interpretationContextSchema: BROWSER_TIMING_CONTEXT_SCHEMA,
     device: UNVERIFIED_BROWSER_DEVICE,
     candidate: 'Test candidate',
     hardwarePerformanceEligible: false,
     reason: 'Newly captured browser timings are current to this run, but are not verified physical-device performance evidence.',
   });
+  report.browser = 'Chrome 152.0.7977.64';
+  report.performance = [{
+    scenario: 'steady exterior interaction',
+    renderer: 'ANGLE (Intel, Intel Arc)',
+    viewport: { width: 1440, height: 900 },
+    fps: 60,
+  }];
   assert.doesNotThrow(() => assertValidBrowserTimingReport(report));
 });
 
@@ -437,7 +545,13 @@ test('model-backed timing reports bind the candidate to the exact loaded GLB byt
     timingEvidenceProvenance: createBrowserTimingProvenance(
       createModelCandidateLabel(candidateLabel, identity),
     ),
-    performance: [{ fps: 60 }],
+    browser: 'Chrome 152.0.7977.64',
+    performance: [{
+      scenario: 'steady exterior interaction',
+      renderer: 'ANGLE (Intel, Intel Arc)',
+      viewport: { width: 1440, height: 900 },
+      fps: 60,
+    }],
   };
 
   assert.equal(identity.sourcePath, 'assets/models/example.glb');
@@ -551,7 +665,7 @@ const modelResponse = {
 const chromium = {
   async launch() {
     return {
-      version: () => 'fixture-browser',
+      version: () => '152.0.7977.64',
       async newPage() {
         let currentUrl = '';
         const listeners = new Map();
@@ -686,7 +800,15 @@ export { chromium };
       );
       assert.ok(report.timingEvidenceProvenance, `${scriptName}: saved receipt lost timing provenance`);
       assert.deepEqual(
-        validateBrowserTimingProvenance({ ...report, performance: [{ fps: 60 }] }),
+        validateBrowserTimingProvenance({
+          ...report,
+          performance: [{
+            scenario: 'fixture performance sample',
+            renderer: 'ANGLE (Intel, Intel Arc)',
+            viewport: { width: 1440, height: 900 },
+            fps: 60,
+          }],
+        }),
         [],
         `${scriptName}: saved timing provenance must validate when timing samples are present`,
       );
