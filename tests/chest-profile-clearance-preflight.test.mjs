@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -72,6 +72,84 @@ test('checks a saved clearance report without invoking Blender or changing it', 
   assert.equal(output.status, 'verified');
   assert.deepEqual(output.inputs.map(input => input.matches), [true, true]);
   assert.equal(await readFile(fixture.report, 'utf8'), fixture.original);
+});
+
+test('checks an explicit receipt list and reports verified, stale, and unreadable results', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-batch-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const verifiedDir = path.join(directory, 'verified');
+  const staleDir = path.join(directory, 'stale');
+  await Promise.all([mkdir(verifiedDir), mkdir(staleDir)]);
+  const verified = await makeSourceFixture(t, verifiedDir);
+  const stale = await makeSourceFixture(t, staleDir);
+  await writeFile(stale.baseline, 'baseline model changed');
+  const unreadable = path.join(directory, 'unreadable.json');
+  const unreadableOriginal = '{"candidate": ';
+  await writeFile(unreadable, unreadableOriginal);
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER,
+    '--check-reports',
+    '--report', verified.report,
+    '--report', stale.report,
+    '--report', unreadable,
+    '--blender-bin', path.join(directory, 'must-not-run'),
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 1, result.stderr);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.status, 'unreadable');
+  assert.equal(output.receiptCount, 3);
+  assert.deepEqual(output.reports.map(report => report.status), [
+    'verified', 'stale', 'unreadable',
+  ]);
+  assert.deepEqual(output.reports[0].inputs.map(input => input.status), [
+    'verified', 'verified',
+  ]);
+  assert.deepEqual(output.reports[1].inputs.map(input => input.status), [
+    'verified', 'stale',
+  ]);
+  assert.deepEqual(output.reports[2].inputs.map(input => input.status), [
+    'unreadable', 'unreadable',
+  ]);
+  assert.deepEqual(output.reports[1].inputs.map(input => input.input), [
+    'candidate', 'baseline',
+  ]);
+  assert.match(output.reports[2].error, /is not valid JSON/);
+  assert.equal(await readFile(verified.report, 'utf8'), verified.original);
+  assert.equal(await readFile(stale.report, 'utf8'), stale.original);
+  assert.equal(await readFile(unreadable, 'utf8'), unreadableOriginal);
+  assert.equal(await readFile(verified.candidate, 'utf8'), 'candidate model bytes');
+  assert.equal(await readFile(stale.candidate, 'utf8'), 'candidate model bytes');
+  assert.equal(await readFile(verified.baseline, 'utf8'), 'baseline model bytes');
+  assert.equal(await readFile(stale.baseline, 'utf8'), 'baseline model changed');
+});
+
+test('checks JSON receipts in a directory and ignores other files', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-directory-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const reportsDirectory = path.join(directory, 'receipts');
+  await mkdir(reportsDirectory);
+  const fixtureA = await makeSourceFixture(t, reportsDirectory);
+  const secondReport = path.join(reportsDirectory, 'second.json');
+  await writeFile(secondReport, fixtureA.original);
+  const unrelated = path.join(reportsDirectory, 'notes.txt');
+  await writeFile(unrelated, 'not a receipt');
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-reports', '--reports-dir', reportsDirectory,
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 0, result.stderr);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.status, 'verified');
+  assert.equal(output.receiptCount, 2);
+  assert.deepEqual(output.reports.map(report => path.basename(report.report)), [
+    'clearance.json', 'second.json',
+  ]);
+  assert.equal(await readFile(fixtureA.report, 'utf8'), fixtureA.original);
+  assert.equal(await readFile(secondReport, 'utf8'), fixtureA.original);
+  assert.equal(await readFile(unrelated, 'utf8'), 'not a receipt');
 });
 
 test('labels either changed source model as stale without changing the report', async t => {

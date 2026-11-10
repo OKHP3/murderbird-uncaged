@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import * as THREE from 'three';
@@ -32,6 +32,16 @@ const args = process.argv.slice(2);
 function option(name, fallback) {
   const index = args.indexOf(name);
   return index < 0 ? fallback : args[index + 1];
+}
+function options(name) {
+  const values = [];
+  for (let index = 0; index < args.length; index += 1) {
+    if (args[index] === name && args[index + 1] && !args[index + 1].startsWith('--')) {
+      values.push(args[index + 1]);
+      index += 1;
+    }
+  }
+  return values;
 }
 const baselineBlend = path.resolve(option('--baseline-blend', DEFAULT_BASELINE));
 const candidateBlend = path.resolve(option('--candidate-blend', DEFAULT_CANDIDATE));
@@ -451,51 +461,76 @@ async function sha256(file) {
   return createHash('sha256').update(await readFile(file)).digest('hex');
 }
 
-async function checkSavedReport() {
+function unreadableInput(name, error, source = {}) {
+  return {
+    input: name,
+    status: 'unreadable',
+    blend: typeof source.blend === 'string' ? source.blend : null,
+    recordedSha256: typeof source.sha256 === 'string' ? source.sha256.toLowerCase() : null,
+    currentSha256: null,
+    matches: null,
+    error,
+  };
+}
+
+async function verifySavedReport(savedReportPath) {
+  const reportName = path.relative(ROOT, savedReportPath);
   let report;
   try {
-    report = JSON.parse(await readFile(reportPath, 'utf8'));
+    report = JSON.parse(await readFile(savedReportPath, 'utf8'));
   } catch (error) {
-    if (error instanceof SyntaxError) {
-      throw new Error(
-        `Clearance report "${reportPath}" is not valid JSON: ${error.message}`,
-      );
-    }
-    throw new Error(`Could not read clearance report "${reportPath}": ${error.message}`);
+    const message = error instanceof SyntaxError
+      ? `Clearance report "${savedReportPath}" is not valid JSON: ${error.message}`
+      : `Could not read clearance report "${savedReportPath}": ${error.message}`;
+    return {
+      status: 'unreadable',
+      report: reportName,
+      inputs: ['candidate', 'baseline'].map(name => unreadableInput(name, message)),
+      error: message,
+    };
   }
 
   if (!report || typeof report !== 'object' || Array.isArray(report)) {
-    throw new Error(`Clearance report "${reportPath}" must contain a JSON object.`);
+    const message = `Clearance report "${savedReportPath}" must contain a JSON object.`;
+    return {
+      status: 'unreadable',
+      report: reportName,
+      inputs: ['candidate', 'baseline'].map(name => unreadableInput(name, message)),
+      error: message,
+    };
   }
 
-  const inputs = ['candidate', 'baseline'];
-  const sources = inputs.map(name => {
+  const checks = await Promise.all(['candidate', 'baseline'].map(async name => {
     const source = report[name];
     if (!source || typeof source !== 'object' || Array.isArray(source)) {
-      throw new Error(
-        `Clearance report "${reportPath}" is missing the ${name} input record.`,
+      return unreadableInput(
+        name,
+        `Clearance report "${savedReportPath}" is missing the ${name} input record.`,
+        source || {},
       );
     }
     if (typeof source.blend !== 'string' || !source.blend.trim()) {
-      throw new Error(
-        `Clearance report "${reportPath}" must include a non-empty ${name}.blend path.`,
+      return unreadableInput(
+        name,
+        `Clearance report "${savedReportPath}" must include a non-empty ${name}.blend path.`,
+        source,
       );
     }
     if (typeof source.sha256 !== 'string' || !/^[a-f\d]{64}$/i.test(source.sha256)) {
-      throw new Error(
-        `Clearance report "${reportPath}" must include a valid 64-character hexadecimal ` +
-        `${name}.sha256 hash.`,
+      return unreadableInput(
+        name,
+        `Clearance report "${savedReportPath}" must include a valid 64-character hexadecimal ` +
+          `${name}.sha256 hash.`,
+        source,
       );
     }
-    return {name, source};
-  });
 
-  const checks = await Promise.all(sources.map(async ({name, source}) => {
     const file = path.resolve(ROOT, source.blend);
     try {
       const currentSha256 = await sha256(file);
       return {
         input: name,
+        status: currentSha256 === source.sha256.toLowerCase() ? 'verified' : 'stale',
         blend: source.blend,
         recordedSha256: source.sha256.toLowerCase(),
         currentSha256,
@@ -504,6 +539,7 @@ async function checkSavedReport() {
     } catch (error) {
       return {
         input: name,
+        status: 'stale',
         blend: source.blend,
         recordedSha256: source.sha256.toLowerCase(),
         currentSha256: null,
@@ -512,14 +548,52 @@ async function checkSavedReport() {
       };
     }
   }));
-  const stale = checks.some(check => !check.matches);
-  const result = {
-    status: stale ? 'stale' : 'verified',
-    report: path.relative(ROOT, reportPath),
+  const status = checks.some(check => check.status === 'unreadable')
+    ? 'unreadable'
+    : checks.some(check => check.status === 'stale')
+      ? 'stale'
+      : 'verified';
+  const error = checks.find(check => check.status === 'unreadable')?.error;
+  return {
+    status,
+    report: reportName,
     inputs: checks,
+    ...(error ? {error} : {}),
   };
+}
+
+async function checkSavedReport() {
+  const result = await verifySavedReport(reportPath);
+  if (result.status === 'unreadable') throw new Error(result.error);
   console.log(JSON.stringify(result, null, 2));
-  if (stale) process.exitCode = 1;
+  if (result.status === 'stale') process.exitCode = 1;
+}
+
+async function checkSavedReports() {
+  const reportPaths = options('--report').map(file => path.resolve(ROOT, file));
+  const reportDirectories = options('--reports-dir');
+  for (const directory of reportDirectories) {
+    const absoluteDirectory = path.resolve(ROOT, directory);
+    const entries = await readdir(absoluteDirectory, {withFileTypes: true});
+    reportPaths.push(...entries
+      .filter(entry => entry.isFile() && /\.json$/i.test(entry.name))
+      .map(entry => path.join(absoluteDirectory, entry.name))
+      .sort());
+  }
+  if (reportPaths.length === 0) {
+    throw new Error(
+      'Batch checking requires at least one --report path or a --reports-dir containing JSON receipts.',
+    );
+  }
+
+  const reports = await Promise.all(reportPaths.map(verifySavedReport));
+  const status = reports.some(report => report.status === 'unreadable')
+    ? 'unreadable'
+    : reports.some(report => report.status === 'stale')
+      ? 'stale'
+      : 'verified';
+  console.log(JSON.stringify({status, receiptCount: reports.length, reports}, null, 2));
+  if (status !== 'verified') process.exitCode = 1;
 }
 
 async function main() {
@@ -671,7 +745,14 @@ async function main() {
   }
 }
 
-if (args.includes('--check-report')) {
+if (args.includes('--check-reports')) {
+  try {
+    await checkSavedReports();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+} else if (args.includes('--check-report')) {
   try {
     await checkSavedReport();
   } catch (error) {
