@@ -609,6 +609,10 @@ async function checkSavedReports() {
     statusCounts,
     reports,
   }, null, 2));
+  console.error(
+    `Receipt totals: verified=${statusCounts.verified}, stale=${statusCounts.stale}, ` +
+    `unreadable=${statusCounts.unreadable} (${reports.length} total).`,
+  );
   if (status !== 'verified') process.exitCode = 1;
 }
 

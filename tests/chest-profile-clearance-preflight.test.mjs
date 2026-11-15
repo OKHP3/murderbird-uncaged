@@ -68,6 +68,7 @@ test('checks a saved clearance report without invoking Blender or changing it', 
   ], {cwd: ROOT, encoding: 'utf8'});
 
   assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'verified');
   assert.deepEqual(Object.keys(output).sort(), ['inputs', 'report', 'status']);
@@ -98,6 +99,10 @@ test('checks an explicit receipt list and reports verified, stale, and unreadabl
   ], {cwd: ROOT, encoding: 'utf8'});
 
   assert.equal(result.status, 1, result.stderr);
+  assert.equal(
+    result.stderr.trim(),
+    'Receipt totals: verified=1, stale=1, unreadable=1 (3 total).',
+  );
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'unreadable');
   assert.equal(output.receiptCount, 3);
@@ -150,6 +155,10 @@ test('counts every receipt when a batch contains only one status', async t => {
     ], {cwd: ROOT, encoding: 'utf8'});
 
     assert.equal(result.status, status === 'verified' ? 0 : 1, result.stderr);
+    assert.equal(result.stderr.trim(),
+      `Receipt totals: verified=${status === 'verified' ? 1 : 0}, ` +
+        `stale=${status === 'stale' ? 1 : 0}, ` +
+        `unreadable=${status === 'unreadable' ? 1 : 0} (1 total).`);
     const output = JSON.parse(result.stdout);
     assert.equal(output.status, status);
     assert.equal(output.receiptCount, 1);
@@ -172,6 +181,10 @@ test('counts a missing receipt as unreadable and identifies its path', async t =
   ], {cwd: ROOT, encoding: 'utf8'});
 
   assert.equal(result.status, 1, result.stderr);
+  assert.equal(
+    result.stderr.trim(),
+    'Receipt totals: verified=0, stale=0, unreadable=1 (1 total).',
+  );
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'unreadable');
   assert.equal(output.receiptCount, 1);
@@ -245,6 +258,10 @@ test('checks JSON receipts in a directory and ignores other files', async t => {
   ], {cwd: ROOT, encoding: 'utf8'});
 
   assert.equal(result.status, 0, result.stderr);
+  assert.equal(
+    result.stderr.trim(),
+    'Receipt totals: verified=2, stale=0, unreadable=0 (2 total).',
+  );
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'verified');
   assert.equal(output.receiptCount, 2);
