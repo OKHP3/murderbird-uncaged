@@ -162,6 +162,28 @@ test('counts every receipt when a batch contains only one status', async t => {
   }
 });
 
+test('counts a missing receipt as unreadable and identifies its path', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-missing-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const missingReceipt = path.join(directory, 'missing-clearance.json');
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-reports', '--report', missingReceipt,
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 1, result.stderr);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.status, 'unreadable');
+  assert.equal(output.receiptCount, 1);
+  assert.deepEqual(output.statusCounts, {verified: 0, stale: 0, unreadable: 1});
+  assert.deepEqual(output.reports.map(report => report.status), ['unreadable']);
+  assert.equal(output.statusCounts.unreadable,
+    output.reports.filter(report => report.status === 'unreadable').length);
+  assert.equal(output.reports[0].report, path.relative(ROOT, missingReceipt));
+  assert.ok(output.reports[0].error.includes(missingReceipt));
+  assert.match(output.reports[0].error, /ENOENT/);
+});
+
 test('checks receipts from a manifest relative to its folder without changing inputs', async t => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-manifest-'));
   t.after(() => rm(directory, {recursive: true, force: true}));
