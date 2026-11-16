@@ -100,13 +100,14 @@ test('checks an explicit receipt list and reports verified, stale, and unreadabl
 
   assert.equal(result.status, 1, result.stderr);
   assert.deepEqual(result.stderr.trim().split('\n'), [
-    'Receipt totals: verified=1, stale=1, unreadable=1 (3 total).',
+    'Receipt totals: verified=1, stale=1, unreadable=1 (3 unique total; 0 duplicate path(s) skipped).',
     `Receipt needs attention (stale): ${path.relative(ROOT, stale.report)}`,
     `Receipt needs attention (unreadable): ${path.relative(ROOT, unreadable)}`,
   ]);
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'unreadable');
   assert.equal(output.receiptCount, 3);
+  assert.equal(output.duplicateReceiptCount, 0);
   assert.deepEqual(output.statusCounts, {verified: 1, stale: 1, unreadable: 1});
   assert.deepEqual(output.reports.map(report => report.status), [
     'verified', 'stale', 'unreadable',
@@ -159,7 +160,7 @@ test('counts every receipt when a batch contains only one status', async t => {
     const expectedStderr = [
       `Receipt totals: verified=${status === 'verified' ? 1 : 0}, ` +
         `stale=${status === 'stale' ? 1 : 0}, ` +
-        `unreadable=${status === 'unreadable' ? 1 : 0} (1 total).`,
+        `unreadable=${status === 'unreadable' ? 1 : 0} (1 unique total; 0 duplicate path(s) skipped).`,
       ...(status === 'verified' ? [] : [
         `Receipt needs attention (${status}): ${path.relative(ROOT, report)}`,
       ]),
@@ -188,7 +189,7 @@ test('counts a missing receipt as unreadable and identifies its path', async t =
 
   assert.equal(result.status, 1, result.stderr);
   assert.deepEqual(result.stderr.trim().split('\n'), [
-    'Receipt totals: verified=0, stale=0, unreadable=1 (1 total).',
+    'Receipt totals: verified=0, stale=0, unreadable=1 (1 unique total; 0 duplicate path(s) skipped).',
     `Receipt needs attention (unreadable): ${path.relative(ROOT, missingReceipt)}`,
   ]);
   const output = JSON.parse(result.stdout);
@@ -229,6 +230,7 @@ test('checks receipts from a manifest relative to its folder without changing in
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'unreadable');
   assert.equal(output.receiptCount, 3);
+  assert.equal(output.duplicateReceiptCount, 0);
   assert.deepEqual(output.statusCounts, {verified: 1, stale: 1, unreadable: 1});
   assert.deepEqual(output.reports.map(report => report.status), [
     'verified', 'stale', 'unreadable',
@@ -266,11 +268,12 @@ test('checks JSON receipts in a directory and ignores other files', async t => {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(
     result.stderr.trim(),
-    'Receipt totals: verified=2, stale=0, unreadable=0 (2 total).',
+    'Receipt totals: verified=2, stale=0, unreadable=0 (2 unique total; 0 duplicate path(s) skipped).',
   );
   const output = JSON.parse(result.stdout);
   assert.equal(output.status, 'verified');
   assert.equal(output.receiptCount, 2);
+  assert.equal(output.duplicateReceiptCount, 0);
   assert.deepEqual(output.statusCounts, {verified: 2, stale: 0, unreadable: 0});
   assert.deepEqual(output.reports.map(report => path.basename(report.report)), [
     'clearance.json', 'second.json',
@@ -278,6 +281,58 @@ test('checks JSON receipts in a directory and ignores other files', async t => {
   assert.equal(await readFile(fixtureA.report, 'utf8'), fixtureA.original);
   assert.equal(await readFile(secondReport, 'utf8'), fixtureA.original);
   assert.equal(await readFile(unrelated, 'utf8'), 'not a receipt');
+});
+
+test('counts a repeated direct receipt path once and reports the skipped duplicate', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-direct-duplicate-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const fixture = await makeSourceFixture(t, directory);
+  const normalizedAlias =
+    `${path.dirname(fixture.report)}${path.sep}.${path.sep}${path.basename(fixture.report)}`;
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-reports',
+    '--report', fixture.report,
+    '--report', normalizedAlias,
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr.trim(),
+    'Receipt totals: verified=1, stale=0, unreadable=0 (1 unique total; 1 duplicate path(s) skipped).');
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.receiptCount, 1);
+  assert.equal(output.duplicateReceiptCount, 1);
+  assert.deepEqual(output.statusCounts, {verified: 1, stale: 0, unreadable: 0});
+  assert.equal(output.reports.length, 1);
+  assert.equal(output.reports[0].report, path.relative(ROOT, fixture.report));
+});
+
+test('counts repeated manifest receipt paths once in batch totals and details', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-manifest-duplicate-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const fixture = await makeSourceFixture(t, directory);
+  const manifest = path.join(directory, 'receipts.txt');
+  const manifestOriginal = [
+    'clearance.json',
+    './nested/../clearance.json',
+  ].join('\n') + '\n';
+  await writeFile(manifest, manifestOriginal);
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-reports', '--reports-manifest', manifest,
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr.trim(),
+    'Receipt totals: verified=1, stale=0, unreadable=0 (1 unique total; 1 duplicate path(s) skipped).');
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.receiptCount, 1);
+  assert.equal(output.duplicateReceiptCount, 1);
+  assert.deepEqual(output.statusCounts, {verified: 1, stale: 0, unreadable: 0});
+  assert.equal(output.reports.length, 1);
+  assert.equal(output.reports[0].report, path.relative(ROOT, fixture.report));
+  assert.equal(await readFile(manifest, 'utf8'), manifestOriginal);
+  assert.equal(await readFile(fixture.report, 'utf8'), fixture.original);
 });
 
 test('labels either changed source model as stale without changing the report', async t => {

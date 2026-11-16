@@ -595,7 +595,12 @@ async function checkSavedReports() {
     );
   }
 
-  const reports = await Promise.all(reportPaths.map(verifySavedReport));
+  // Count a receipt path once per batch, even when it appears through multiple
+  // input sources. Paths are deduplicated after resolution; the first occurrence
+  // determines its position and the report details retain that resolved path.
+  const uniqueReportPaths = [...new Set(reportPaths)];
+  const duplicateReceiptCount = reportPaths.length - uniqueReportPaths.length;
+  const reports = await Promise.all(uniqueReportPaths.map(verifySavedReport));
   const status = reports.some(report => report.status === 'unreadable')
     ? 'unreadable'
     : reports.some(report => report.status === 'stale')
@@ -606,12 +611,14 @@ async function checkSavedReports() {
   console.log(JSON.stringify({
     status,
     receiptCount: reports.length,
+    duplicateReceiptCount,
     statusCounts,
     reports,
   }, null, 2));
   console.error(
     `Receipt totals: verified=${statusCounts.verified}, stale=${statusCounts.stale}, ` +
-    `unreadable=${statusCounts.unreadable} (${reports.length} total).`,
+    `unreadable=${statusCounts.unreadable} (${reports.length} unique total; ` +
+    `${duplicateReceiptCount} duplicate path(s) skipped).`,
   );
   for (const report of reports) {
     if (report.status !== 'verified') {
