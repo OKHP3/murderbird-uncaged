@@ -613,6 +613,11 @@ async function checkSavedReports() {
     `Receipt totals: verified=${statusCounts.verified}, stale=${statusCounts.stale}, ` +
     `unreadable=${statusCounts.unreadable} (${reports.length} total).`,
   );
+  for (const report of reports) {
+    if (report.status !== 'verified') {
+      console.error(`Receipt needs attention (${report.status}): ${report.report}`);
+    }
+  }
   if (status !== 'verified') process.exitCode = 1;
 }
 
