@@ -1,6 +1,6 @@
 ---
 title: "MurderBird goal — cinematic visual likeness first"
-last_updated: "2026-10-05T22:41:46.655Z"
+last_updated: "2026-10-23T16:05:45.017402+00:00"
 timezone: "America/Chicago"
 status: "delegation-initial-tranche-verified"
 canonical_path: "goal.md"
@@ -16,6 +16,24 @@ The root-level `goal.md` on GitHub `main` is the canonical shared goal: https://
 Cross-system commentary lives in GitHub issue #14: https://github.com/OKHP3/murderbird-uncaged/issues/14 . Name the system, exact goal commit reviewed, affected section and proposed change. Comments are proposals; the owner’s directions and integrator-reviewed goal revisions govern execution. Do not treat another agent’s comment as owner approval.
 
 Read the current goal before assigning or starting work. Systems can fetch GitHub and read `origin/main:goal.md` without checking out or merging `main` into a divergent workspace. Confirm the exact reviewed revision. CG implementation remains on its separate track; the shared goal on `main` does not promote unapproved models.
+
+## October 23 owner exception — prototype production closeout
+
+For Prototype MurderBird Exhibit (`01a0e13f-9459-72b3-a1ec-015b73ff89dc`), the owner explicitly chose: **“Authorize the documented historical exception, then finish safe cleanup and archive.”** This retires verification of the original October 4/5 15 plus 2 Replit contribution set as a prerequisite to closing this thread. Its contribution coverage remains **UNVERIFIED — OWNER-AUTHORIZED EXCEPTION**, permanently documented rather than represented as recovered or integrated. The unavailable backup is not assumed lost everywhere.
+
+Keep all available recovery bundles, exact file copies, archive refs, shared LFS cache and the recovered historical GLB. Complete final integration/readbacks and recoverable cleanup of this thread's proven-owned inactive worktrees, then archive the thread. This exception does not close the shared CG program or accept likeness, strict normals, human/device checks, engineering or a paid Replit mode. The [production-thread receipt](docs/handoffs/thread-closeout-2026-10-23.md) records the preserved history and the final verification boundary.
+
+## October 23 owner decision — legacy continuation superseded
+
+Owner decision in legacy chat `01a10507-f84d-77c3-b675-847cae773211`: “Treat this legacy continuation as superseded; keep unfinished likeness work in the current CG program.” This explicitly supersedes that chat's unfinished head/neck/compact-shoulder continuation from partial Milestone2b, including its later three-million-token/two-hour request. It closes the legacy assignment without claiming the missing successor was implemented.
+
+The current CG program retains the unfinished source-likeness work under its existing reference authority, selected-task controls and acceptance gates. Source likeness remains **UNMET** and owner artistic acceptance **PENDING**. No model, budget consumption, new allocation, animation, mechanics or release acceptance is inferred from this administrative closeout. Frozen engineering and historical CG assets remain preserved. See the [legacy closeout and owner-decision addendum](docs/handoffs/prototype-thread-closeout-f84d-2026-10-23.md). Other active production/recovery threads keep their own obligations and status.
+
+## Owner disposition — interrupted cinematic origin study
+
+On October 23 the owner explicitly chose: **“Close this study as superseded; preserve the shared CG program.”** This closes the interrupted Milestone 2b continuation in chat `01a10507-b0ba-7251-a487-40ef123c587f`; it does not close or replace the shared CG program described below. The unused earlier three-million-token/two-hour continuation is not an automatic restart instruction.
+
+The study and its partial checkpoints remain preserved. Whole-bird source likeness stays **UNMET**, artistic acceptance **PENDING**, and the shared program retains its existing owners, reference hierarchy and gates. No new render, candidate promotion, engineering approval or broader publication is implied. The fork’s technical verifier repair and verification evidence remain in [its closeout receipt](docs/handoffs/cinematic-origin-closeout-2026-10-23.md). Other chats retain their own integration and historical-recovery obligations; this disposition neither certifies nor cancels them.
 
 ## October 5 owner allocation — executable delegation series
 
@@ -177,7 +195,7 @@ Owner proportion correction within Milestone 1b: narrow torso cross-section by 1
 
 Owner avian stance correction within Milestone 1b: legs attach into the lower third of the torso, rather than beneath its bottom. The lower rear torso forms a compact tail/counterweight to the head. Preserve flightless avian anatomy and planted feet; no engineering analysis is requested.
 
-Latest Milestone 1b rendered evidence lives on the [CG checkpoint branch](https://github.com/OKHP3/murderbird-uncaged/tree/codex/cinematic-vfx-milestone01b/assets/audit/cinematic-cg-milestone01b). Owner artistic acceptance remains pending; stop after the revised avian stance comparison.
+Latest Milestone 1b rendered evidence lives on the [preserved CG checkpoint](https://github.com/OKHP3/murderbird-uncaged/tree/5eeacc07ebce2d46ca7784c477e6dba454d00135/assets/audit/cinematic-cg-milestone01b). Owner artistic acceptance remains pending; stop after the revised avian stance comparison.
 
 ## Milestone 1c — revised geometry into cinematic character
 

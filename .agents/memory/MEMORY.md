@@ -1,5 +1,9 @@
-- [Exterior source/output alignment](exterior-source-output-drift.md) — compare frozen geometry with a clean pre-edit source rebuild before attributing regenerated differences to a regional change.
+- [Exterior source/output alignment](exterior-source-output-drift.md) — verify task-specific source against the frozen export; render historical candidates in isolation and label them distinctly from main.
 - [WebGL preview limitation](webgl-preview.md) — the Replit screenshot browser may lack WebGL even when a normal Chromium session can render the 3D exhibit.
 - [ImageMagick SVG transparency](imagemagick-svg-transparency.md) — set the SVG reader background to none before loading it, or transparent regions may render white during compositing.
 - [.replit configuration edits](dot-replit-editing.md) — direct patches are blocked; stage complete TOML and use the validator callback only when a config change is needed.
 - [Mobile CDP testing](mobile-cdp-testing.md) — force instant scrolling before measuring touch targets; smooth-scroll animation can leave stale viewport coordinates.
+- [Historical task artifacts](historical-task-artifacts.md) — task references may point to files removed from current main; inspect Git history and preserve that availability boundary.
+- [Blender source/export compatibility](blender-source-export-compatibility.md) — verify native file version before opening; a compatible current GLB can support export-level finish review without claiming native-scene validation.
+- [Browser QA runtime](browser-qa-runtime.md) — when Playwright's managed browser is absent, use the verified system Chromium and injected Playwright module.
+- [Portable npm lock URLs](portable-npm-lock-urls.md) — keep lockfile tarball URLs on the public npm registry when Replit's firewall rewrites them during package updates.

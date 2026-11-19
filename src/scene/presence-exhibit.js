@@ -188,6 +188,18 @@ export async function createExhibit(container, updateMarker, { onReach, onContex
     });
     return {currentEra:era,taggedObjectCount:exteriorSurfaces.length,byEra,surfaceObjects,textures:{count:textures.length,normalMapCount:exteriorNormalMaps.size,estimatedDecodedMipmapBytes:decodedMipmapBytes,images:textures}};
   }
+  function footToeVisibility() {
+    return Object.fromEntries(['left','right'].map(side=>{
+      const foot=model.getObjectByName(`${side}-foot`),toes=model.getObjectByName(`${side}-toes`);
+      if(!foot||!toes)throw new Error(`Runtime model is missing the ${side} foot or toe group.`);
+      const state=root=>{
+        let renderedMeshCount=0;
+        root.traverse(object=>{if(object.isMesh&&effectiveVisibility(object))renderedMeshCount++;});
+        return {visible:effectiveVisibility(root),renderedMeshCount};
+      };
+      return [side,{foot:state(foot),toes:state(toes)}];
+    }));
+  }
   const markerNodes = {
     beak: ['head', [0,-.035,.28]], joint:['body',[.28,.6,.07]],
     shell:['breastplate',[.245,-.19,.01]], drive:['winding-drive',[.13,0,0]],
@@ -279,7 +291,7 @@ export async function createExhibit(container, updateMarker, { onReach, onContex
     return {
       kind:'webgl',modelUrl,era,open,separation,frameCount,meanFps:frameTimes.length/frameTimes.reduce((a,b)=>a+b,0),
       performance:{renderer:rendererName,softwareRenderer:Boolean(softwareRenderer),viewport:{width:lastWidth,height:lastHeight,bufferWidth:canvas.width,bufferHeight:canvas.height,pixelRatio:renderer.getPixelRatio()},frameMsP50:frameP50===null?null:frameP50*1000,frameMsP95:frameP95===null?null:frameP95*1000,fpsP50:frameP50>0?1/frameP50:null,fpsP05:frameP95>0?1/frameP95:null,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,gpuTextures:renderer.info.memory.textures},
-      exterior:exteriorMetrics(),review:{lighting:lightingMode,camera:camera.position.toArray(),target:controls.target.toArray()},
+      exterior:exteriorMetrics(),footToeVisibility:footToeVisibility(),review:{lighting:lightingMode,camera:camera.position.toArray(),target:controls.target.toArray()},
       tip:worldTip.toArray(),headFront:contactBounds.setFromObject(nodes.head,true).max.z,
       wingAngles:{leftShoulder:nodes['left-mantle'].rotation.x,leftElbow:nodes['left-wing-shield'].rotation.x,rightShoulder:nodes['right-mantle'].rotation.x,rightElbow:nodes['right-wing-shield'].rotation.x},
       wingBounds:{left:new THREE.Box3().setFromObject(nodes['left-mantle'],true),right:new THREE.Box3().setFromObject(nodes['right-mantle'],true)},contactPlane:FRONT,

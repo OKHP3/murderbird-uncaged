@@ -2,9 +2,11 @@
 
 Run in Blender. Region modules change geometry before this pipeline assigns
 era-specific surface history. Existing manual output edits cause a hard stop.
+Set MURDERBIRD_CHEST_SCOPE_BASELINE_BLEND to a clean pre-edit source-scene
+rebuild to enforce chest-only scope; optionally set MURDERBIRD_CHEST_SCOPE_REPORT.
 """
 from pathlib import Path
-import ast, hashlib, json, math, random, runpy
+import ast, hashlib, json, math, os, random, runpy
 import bpy, bmesh
 import numpy as np
 from mathutils import Vector, Matrix
@@ -13,6 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/models/uncaged-exterior-v1';OUT.mkdir(exist_ok=True,parents=True)
 BASE=ROOT/'assets/models/uncaged-structure-v1/murderbird-structure-v1.blend'
 BASE_SHA='9859c1044fe035f140448b23cef477eb9fb3cc4daa8aaf42837ebb8d7dba7541'
+scope_validation=None
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 assert digest(BASE)==BASE_SHA,'Structural source changed; reconcile before generation'
 receipt=OUT/'exterior-inventory.json'
@@ -163,6 +166,8 @@ def default_role(o):
     if any(s in n for s in ['plate','shield','cover','armor','guard','shell']):return 'shell'
     return 'frame'
 inventory=[]
+toe_sheath_plates={}
+toe_sheath_detail_worlds={}
 # Apply modifiers while source objects are still separate, then project each
 # rigid face at a stable scale into its region/role tile. Bevels get own islands.
 source_meshes=[o for o in bpy.data.objects if o.type=='MESH']
@@ -190,20 +195,56 @@ for o in source_meshes:
         for li in poly.loop_indices:
             co=coords[o.data.loops[li].vertex_index];a=.03+.94*(co[axes[0]]-mins[axes[0]])/scale;b=.03+.94*(co[axes[1]]-mins[axes[1]])/scale
             uv.data[li].uv=((col+a)/4,(row+b)/4)
-    # Detach descendants before replacing objects; every fastener retains its
-    # local assembly and inherits its source plate's region/eligibility metadata.
-    for child in list(o.children):
-        world=child.matrix_world.copy()
-        for key,val in [('region',region),('surfaceRole',default_role(child)),('exteriorEras',','.join(eras))]:
-            if key not in child:child[key]=val
-        child.parent=o.parent;child.matrix_world=world
-    source_name=o.name;world=o.matrix_world.copy();parent=o.parent
+    # Preserve toe-sheath ownership in the authored scene. The plate is copied
+    # once per era, then its edge rods and rivets are copied under that era's
+    # plate rather than flattened onto the general toe assembly.
+    toe_owner=o.get('toeSheathOwner')
+    toe_kind=o.get('toeSheathPartKind')
+    if toe_owner and toe_kind=='plate':
+        for child in list(o.children):
+            toe_sheath_detail_worlds[child]=child.matrix_world.copy()
+            for key,val in [('region',region),('surfaceRole',default_role(child)),('exteriorEras',','.join(eras))]:
+                if key not in child:child[key]=val
+    else:
+        # Other fasteners retain their existing rigid assembly parent.
+        for child in list(o.children):
+            world=child.matrix_world.copy()
+            for key,val in [('region',region),('surfaceRole',default_role(child)),('exteriorEras',','.join(eras))]:
+                if key not in child:child[key]=val
+            child.parent=o.parent;child.matrix_world=world
+    source_name=o.name;world=toe_sheath_detail_worlds.get(o,o.matrix_world.copy());parent=o.parent
     for era in eras:
-        copy=o.copy();copy.data=o.data.copy();bpy.context.collection.objects.link(copy);copy.name=f'{source_name} [{era}]';copy.parent=parent;copy.matrix_world=world
+        copy=o.copy();copy.data=o.data.copy();bpy.context.collection.objects.link(copy);copy.name=f'{source_name} [{era}]'
+        if toe_owner and toe_kind in {'edge','rivet'}:
+            copy.parent=toe_sheath_plates[(toe_owner,era)]
+        else:
+            copy.parent=parent
+        copy.matrix_world=world
         copy.data.materials.clear();copy.data.materials.append(finish(era,role));copy['region']=region;copy['surfaceRole']=role;copy['exteriorEras']=era;copy['inheritedPart']=source_name
+        if toe_owner:
+            copy['toeSheathOwner']=toe_owner;copy['toeSheathPartKind']=toe_kind
+        if toe_owner and toe_kind=='plate':
+            toe_sheath_plates[(toe_owner,era)]=copy
         copy.hide_render=era!='builder';copy.hide_set(era!='builder')
-        inventory.append({'part':source_name,'era':era,'region':region,'role':role,'attachment':parent.name if parent else None,'vertices':len(copy.data.vertices),'uvTile':tile})
+        attachment=toe_owner if toe_owner and toe_kind in {'edge','rivet'} else parent.name if parent else None
+        entry={'part':source_name,'era':era,'region':region,'role':role,'attachment':attachment,'vertices':len(copy.data.vertices),'uvTile':tile}
+        if toe_owner:
+            entry['toeSheathOwner']=toe_owner;entry['toeSheathPartKind']=toe_kind
+        inventory.append(entry)
     bpy.data.objects.remove(o,do_unlink=True)
+if len(toe_sheath_plates)!=18:
+    raise RuntimeError(f'Expected 18 era-specific toe sheath plates, found {len(toe_sheath_plates)}')
+for (owner,era),plate_obj in toe_sheath_plates.items():
+    for kind,expected in [('edge',8),('rivet',2)]:
+        details=[o for o in bpy.data.objects
+                 if o.get('toeSheathOwner')==owner
+                 and o.get('toeSheathPartKind')==kind
+                 and o.get('exteriorEras')==era]
+        context=f'{era} {owner}'
+        if len(details)!=expected:
+            raise RuntimeError(f'{context}: expected {expected} authored {kind} details, found {len(details)}')
+        if any(detail.parent!=plate_obj for detail in details):
+            raise RuntimeError(f'{context}: an authored {kind} detail is not parented to its sheath plate')
 root=bpy.data.objects['murderbird'];root['status']='Three exterior construction states v1; owner artistic review pending';root['base-source']=str(BASE.relative_to(ROOT));root['base-sha256']=BASE_SHA
 root['surface-pipeline']='Stable regional planar UV islands; seven 1024px PBR maps; rigid geometry; era eligibility extras'
 head=bpy.data.objects['head'];bpy.context.scene.render.fps=30;bpy.context.scene.frame_start=1;bpy.context.scene.frame_end=31
@@ -214,6 +255,26 @@ blend_path=OUT/'murderbird-exterior-v1.blend'
 blend_pending=OUT/'.building-murderbird-exterior-v1.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(blend_pending))
 blend_pending.replace(blend_path)
+# Optional regression guard: compare this freshly generated source scene to a
+# clean pre-edit rebuild before creating joined runtime exports.
+scope_baseline=os.environ.get('MURDERBIRD_CHEST_SCOPE_BASELINE_BLEND')
+if scope_baseline:
+    scope=runpy.run_path(str(ROOT/'scripts/chest-profile-scope.py'))
+    proposed_scene=scope['capture_scene'](bpy)
+    baseline_path=scope['resolve_path'](ROOT,scope_baseline)
+    if not baseline_path.is_file():
+        raise FileNotFoundError(f'Chest-profile scope baseline is missing: {baseline_path}')
+    bpy.ops.wm.open_mainfile(filepath=str(baseline_path))
+    baseline_scene=scope['capture_scene'](bpy)
+    scope_validation=scope['compare_scenes'](baseline_scene,proposed_scene)
+    report_value=os.environ.get('MURDERBIRD_CHEST_SCOPE_REPORT')
+    report_path=scope['resolve_path'](ROOT,report_value) if report_value else OUT/'chest-profile-scope.json'
+    scope['write_report'](report_path,scope_validation)
+    print(scope['summary'](scope_validation))
+    if not scope_validation['pass']:
+        raise RuntimeError(scope['summary'](scope_validation))
+    # Continue the ordinary export pipeline with the candidate, not baseline.
+    bpy.ops.wm.open_mainfile(filepath=str(blend_path))
 # Batch only objects with identical attachment, era and region. Independently
 # opening covers and toe groups remain distinct transforms through export.
 groups={}
@@ -222,12 +283,18 @@ for o in list(bpy.context.scene.objects):
     o.hide_set(False);o.hide_render=False
     p=o.parent
     while p and p.type!='EMPTY':p=p.parent
-    groups.setdefault((p,o.get('exteriorEras'),o.get('region')),[]).append(o)
-for (parent,era,region),objs in groups.items():
+    groups.setdefault((p,o.get('exteriorEras'),o.get('region'),
+                       o.get('toeSheathOwner'),o.get('toeSheathPartKind')),[]).append(o)
+for (parent,era,region,toe_owner,toe_kind),objs in groups.items():
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs:
         w=o.matrix_world.copy();o.parent=parent;o.matrix_world=w;o.select_set(True)
-    bpy.context.view_layer.objects.active=objs[0];bpy.ops.object.join();o=bpy.context.object;o.name=f'{parent.name}-{region}-{era}';o['exteriorEras']=era;o['region']=region
+    bpy.context.view_layer.objects.active=objs[0];bpy.ops.object.join();o=bpy.context.object
+    o.name=f'{parent.name}-{region}-{era}'
+    if toe_owner:
+        o.name+=f'-{toe_owner.lower().replace(" ","-")}-{toe_kind}'
+        o['toeSheathOwner']=toe_owner;o['toeSheathPartKind']=toe_kind
+    o['exteriorEras']=era;o['region']=region
 def export(path,selection=False):
     pending=path.with_name('.building-'+path.name)
     bpy.ops.export_scene.gltf(filepath=str(pending),export_format='GLB',export_yup=True,export_apply=True,export_extras=True,export_cameras=False,export_lights=False,export_animations=True,export_animation_mode='ACTIONS',export_frame_range=True,use_selection=selection,export_tangents=True)
@@ -240,5 +307,5 @@ for era in ERAS:
 # Historical iteration snapshots are preserved inputs, never regeneration targets.
 generated=[p for p in OUT.iterdir() if p.is_file() and p.suffix in {'.blend','.glb'}]
 generated.extend(p for p in texture_dir.iterdir() if p.is_file())
-receipt.write_text(json.dumps({'base':str(BASE.relative_to(ROOT)),'baseSha256':BASE_SHA,'status':'Implemented local exterior proposal, owner artistic acceptance pending','makerMoment':'Newly fabricated, before immersion; dark oiled bronze with restrained tool relief, no water deposits','regions':region_notes,'parts':inventory,'textureBudget':{'images':7,'width':SIZE,'height':SIZE,'decodedRgbaWithMipsMiB':7*SIZE*SIZE*4*4/3/1024**2,'limitMiB':48,'bundleTransferLimitMiB':18},'generatedFiles':[{'path':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(generated)]},indent=2)+'\n')
+receipt.write_text(json.dumps({'base':str(BASE.relative_to(ROOT)),'baseSha256':BASE_SHA,'status':'Implemented local exterior proposal, owner artistic acceptance pending','makerMoment':'Newly fabricated, before immersion; dark oiled bronze with restrained tool relief, no water deposits','regions':region_notes,'parts':inventory,'chestProfileScopeCheck':scope_validation,'textureBudget':{'images':7,'width':SIZE,'height':SIZE,'decodedRgbaWithMipsMiB':7*SIZE*SIZE*4*4/3/1024**2,'limitMiB':48,'bundleTransferLimitMiB':18},'generatedFiles':[{'path':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(generated)]},indent=2)+'\n')
 print('EXTERIOR_V1_EXPORT',len(inventory),'parts',OUT)

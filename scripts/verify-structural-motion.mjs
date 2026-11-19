@@ -6,8 +6,13 @@ import * as THREE from 'three';
 import { loadRigidValidation } from './load-rigid-validation.mjs';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { createEraController } from '../src/scene/era-controller.js';
-import { createEraMechanisms } from '../src/scene/era-mechanisms.js';
+import { createEraMechanisms, TOE_LEG_DRIVE_MESHES } from '../src/scene/era-mechanisms.js';
 import { createEraMotion } from '../src/scene/era-motion.js';
+import {
+  buildTriangleSurface,
+  groupAdjacentMotionContactWindows,
+  measureSweptSurfaceClearance,
+} from './triangle-clearance.mjs';
 
 // Structural reconciliation regression. It intentionally loads the versioned
 // v1 GLB and writes to a new receipt path, leaving the Stage Two receipts intact.
@@ -190,6 +195,181 @@ function verifyMechanicTurn() {
   return { maxYaw, steps: metrics.steps, maxFootError, routineRunning: run.machine.getSnapshot().routineRunning };
 }
 
+function verifyToeLegDriveInventory() {
+  const observed = {};
+  for (const era of ['maker', 'mechanic', 'builder']) {
+    const run = createRun();
+    run.machine.setEra(era);
+    run.mechanisms.setEra(era);
+    run.advanceFor(.1);
+
+    const surfaceRoot = run.scene.getObjectByName(`${era}-toe-leg-drive`);
+    assert.ok(surfaceRoot, `${era} toe-leg-drive clearance surface is missing`);
+    const meshes = [];
+    surfaceRoot.traverse(object => {
+      if (object.isMesh) meshes.push(object);
+    });
+    const meshNames = meshes.map(object => object.name).sort();
+    assert.deepEqual(
+      meshNames,
+      [...TOE_LEG_DRIVE_MESHES[era]].sort(),
+      `${era} toe-leg-drive surface mesh inventory changed`,
+    );
+
+    const visibleNames = meshes.filter(object => {
+      for (let current = object; current && current !== surfaceRoot.parent; current = current.parent) {
+        if (!current.visible) return false;
+      }
+      return true;
+    }).map(object => object.name).sort();
+    const surface = buildTriangleSurface(surfaceRoot);
+    const clearanceNames = surface.articulated.meshes.map(mesh => mesh.name).sort();
+    assert.deepEqual(
+      clearanceNames,
+      visibleNames,
+      `${era} clearance surface omitted a visible toe-leg-drive mesh`,
+    );
+    observed[era] = { expected: meshNames, visible: clearanceNames };
+    run.mechanisms.dispose();
+  }
+  return { eras: observed, unrelatedMechanismsExcluded: true };
+}
+
+function verifyToeContactWindowGrouping() {
+  const makeEntry = (motionFrameIndex, stage, start, end, minimumSeparationMeters) => ({
+    scenario: 'Builder toe sweep',
+    stage,
+    motionFrameIndex,
+    surfaces: 'builder-toe-leg-drive / floor',
+    closestTriangles: [
+      { mesh: 'builder-toe-shell', triangle: 4 },
+      { mesh: 'floor', triangle: 0 },
+    ],
+    timeIntervalSeconds: [start, end],
+    minimumSeparationMeters,
+  });
+  const grouped = groupAdjacentMotionContactWindows([
+    makeEntry(0, 'approach', 0, .1, .0015),
+    makeEntry(1, 'contact', .1, .2, .0007),
+  ]);
+  assert.equal(grouped.length, 1, 'adjacent toe contact frames were not grouped');
+  assert.equal(grouped[0].scenario, 'Builder toe sweep');
+  assert.deepEqual(grouped[0].timeIntervalSeconds, [0, .2]);
+  assert.equal(grouped[0].minimumSeparationMeters, .0007);
+  assert.deepEqual(grouped[0].stageRange, {
+    start: 'approach',
+    end: 'contact',
+    stages: ['approach', 'contact'],
+  });
+  const separateScenario = groupAdjacentMotionContactWindows([
+    makeEntry(2, 'contact', .2, .3, .0006),
+    { ...makeEntry(3, 'contact', .3, .4, .0005), scenario: 'Mechanic toe sweep' },
+  ]);
+  assert.equal(separateScenario.length, 2, 'distinct scenarios were merged into one contact window');
+  return {
+    adjacentFramesGrouped: grouped[0].contributingMotionFrames,
+    scenarioBoundariesPreserved: separateScenario.length === 2,
+    fullTimeBounds: grouped[0].timeIntervalSeconds,
+    stageRange: grouped[0].stageRange,
+  };
+}
+
+function verifySimultaneousToeTriangleContacts() {
+  const makeSurface = (name, zValues) => {
+    const root = new THREE.Group();
+    root.name = name;
+    zValues.forEach((z, index) => {
+      const mesh = new THREE.Mesh(new THREE.BufferGeometry().setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute([
+          index * 2, 0, z,
+          index * 2 + .2, 0, z,
+          index * 2, .2, z,
+        ], 3),
+      ));
+      mesh.name = `${name}-toe-${index}`;
+      root.add(mesh);
+    });
+    return buildTriangleSurface(root);
+  };
+  const result = measureSweptSurfaceClearance(
+    makeSurface('moving-toes', [-.5, -.5]),
+    makeSurface('moving-toes', [.5, .5]),
+    makeSurface('toe-obstacles', [0, 0]),
+    makeSurface('toe-obstacles', [0, 0]),
+    { minimumSeparationMeters: .002, startTimeSeconds: 3, endTimeSeconds: 4 },
+  );
+  assert.equal(result.status, 'violation');
+  assert.equal(result.violations.length, 2, 'simultaneous toe contacts must each appear exactly once');
+  assert.deepEqual(result.violations.map(issue => issue.closestTriangles), [
+    [
+      { mesh: 'moving-toes-toe-0', triangle: 0 },
+      { mesh: 'toe-obstacles-toe-0', triangle: 0 },
+    ],
+    [
+      { mesh: 'moving-toes-toe-1', triangle: 1 },
+      { mesh: 'toe-obstacles-toe-1', triangle: 1 },
+    ],
+  ]);
+  assert.ok(result.violations.every(issue =>
+    issue.timeIntervalSeconds[0] <= 3.5
+    && issue.timeIntervalSeconds[1] >= 3.5
+    && Number.isFinite(issue.minimumSeparationMeters)));
+  return {
+    distinctTrianglePairs: result.violations.length,
+    collisionTimeSeconds: result.violations.map(issue => issue.detectedAtSeconds),
+    minimumSeparationsMeters: result.violations.map(issue => issue.minimumSeparationMeters),
+  };
+}
+
+function verifyLegDriveVisibilityTransition() {
+  const run = createRun();
+  run.mechanisms.setEra('mechanic');
+  const gearbox = run.mechanisms.getPart('drive');
+  const shin = run.model.getObjectByName('left-shin');
+  const mechanismGroup = run.scene.getObjectByName('era-mechanic-mechanisms');
+  assert.ok(gearbox && shin?.parent && mechanismGroup, 'Mechanic leg-drive fixture is incomplete');
+
+  run.model.updateMatrixWorld(true);
+  const kneeTarget = gearbox.localToWorld(new THREE.Vector3(.4, -.16 + .067, .035));
+  const placeKnee = offset => {
+    run.model.updateMatrixWorld(true);
+    shin.position.copy(shin.parent.worldToLocal(kneeTarget.clone().add(offset)));
+    run.mechanisms.tick(0, {}, { camAngle: 0, mechanicalPhase: 0 }, { open: 0, separation: 0 });
+    run.scene.updateMatrixWorld(true);
+    return buildTriangleSurface(mechanismGroup);
+  };
+  const visiblePose = placeKnee(new THREE.Vector3(.01, 0, 0));
+  const zeroLengthPose = placeKnee(new THREE.Vector3());
+  const sleeve = visiblePose.articulated.meshes.find(mesh =>
+    mesh.name === 'mechanic-left-slotted-knee-link-sleeve');
+  const hiddenSleeve = zeroLengthPose.articulated.meshes.find(mesh =>
+    mesh.name === 'mechanic-left-slotted-knee-link-sleeve');
+  assert.ok(sleeve?.triangles.length, 'leg-drive sleeve was not visible before reaching zero length');
+  assert.equal(hiddenSleeve, undefined, 'zero-length leg-drive sleeve remained in the visible collision surface');
+
+  const obstacleRoot = new THREE.Group();
+  obstacleRoot.name = 'stationary-toe-obstacle';
+  obstacleRoot.add(new THREE.Mesh(new THREE.BufferGeometry().setAttribute(
+    'position', new THREE.Float32BufferAttribute([0, 0, 5, .2, 0, 5, 0, .2, 5], 3),
+  )));
+  const obstacle = buildTriangleSurface(obstacleRoot);
+  assert.throws(
+    () => measureSweptSurfaceClearance(visiblePose, zeroLengthPose, obstacle, obstacle, {
+      minimumSeparationMeters: .002,
+    }),
+    /leg-drive component "mechanic-left-slotted-knee-link-sleeve" became hidden .*visible meshes only.*split the sweep/i,
+  );
+  run.mechanisms.dispose();
+  return {
+    component: 'mechanic-left-slotted-knee-link-sleeve',
+    visibleBeforeZeroLength: true,
+    excludedAfterZeroLength: true,
+    transitionRejectedWithActionableReport: true,
+    minimumSeparationMeters: .002,
+  };
+}
+
 function verifyPowerInspectionLanding() {
   const run = createRun();
   assert.equal(run.machine.requestPowerMove('jump'), true);
@@ -231,6 +411,10 @@ async function main() {
   check('three-front-rails-use-articulated-cervical-contact-through-recovery', verifyThreeRailContact);
   check('maker-five-controls-have-visible-structural-response', verifyMakerChannels);
   check('mechanic-turn-retains-grounded-motion-without-builder-contact', verifyMechanicTurn);
+  check('toe-clearance-surfaces-match-era-leg-drive-inventories', verifyToeLegDriveInventory);
+  check('toe-contact-windows-group-across-adjacent-motion-frames', verifyToeContactWindowGrouping);
+  check('simultaneous-toe-triangle-contacts-are-listed-once', verifySimultaneousToeTriangleContacts);
+  check('zero-length-leg-drive-visibility-transition-is-actionable', verifyLegDriveVisibilityTransition);
   check('jump-and-thrust-inspection-wait-for-safe-pose', verifyPowerInspectionLanding);
   OUTPUT.status = OUTPUT.checks.every(item => item.status === 'passed') ? 'passed' : 'failed';
   OUTPUT.report = REPORT_PATH;

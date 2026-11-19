@@ -8,6 +8,12 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import {
+  assertValidBrowserTimingReport,
+  createBrowserTimingProvenance,
+  createModelCandidateLabel,
+  observeLoadedModelResponses,
+} from './browser-timing-provenance.mjs';
 
 if (!process.argv[2]) throw new Error('Pass the existing Playwright entry module as argv[2].');
 const { chromium } = await import(pathToFileURL(process.argv[2]).href);
@@ -28,6 +34,11 @@ const report = {
   devUrl,
   productionUrl,
   browser: browser.version(),
+  candidateLabel: 'Three-era construction review candidate',
+  modelIdentityRequired: true,
+  modelIdentity: null,
+  loadedModelIdentities: {},
+  timingEvidenceProvenance: createBrowserTimingProvenance('Pending loaded model identity'),
   checks: [],
   errors: [],
   screenshots: [],
@@ -66,10 +77,26 @@ async function check(page, name, fn) {
 
 async function setup(page, url = devUrl, label = 'dev') {
   observe(page, label);
+  const captureModel = observeLoadedModelResponses(page);
   // Keep unrelated analytics outside this local QA run.
   await page.route('**/*googletagmanager.com/**', route => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   await page.goto(url);
   await page.locator('#loading').waitFor({ state: 'hidden', timeout: 30000 });
+  if (label !== 'illustrated fallback') {
+    const modelUrl = await page.evaluate(() => window.__uncaged?.metrics?.()?.modelUrl ?? null);
+    const modelIdentity = await captureModel(modelUrl || undefined);
+    report.loadedModelIdentities[label] = modelIdentity;
+    if (label === 'dev') {
+      report.modelIdentity = modelIdentity;
+      report.timingEvidenceProvenance = createBrowserTimingProvenance(
+        createModelCandidateLabel(report.candidateLabel, modelIdentity),
+      );
+    } else {
+      assert.equal(modelIdentity.sourcePath, report.modelIdentity.sourcePath, `${label} loaded a different model path`);
+      assert.equal(modelIdentity.bytes, report.modelIdentity.bytes, `${label} loaded a different model size`);
+      assert.equal(modelIdentity.sha256, report.modelIdentity.sha256, `${label} loaded different model bytes`);
+    }
+  }
 }
 
 async function waitEra(page, era) {
@@ -400,6 +427,7 @@ try {
   console.error(error.message);
 } finally {
   await browser.close();
+  assertValidBrowserTimingReport(report);
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
   console.log(JSON.stringify({ reportPath, checks: report.checks.map(({ name, status }) => ({ name, status })), errors: report.errors.length }, null, 2));
 }
