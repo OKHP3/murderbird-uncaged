@@ -6,3 +6,4 @@
 - [Historical task artifacts](historical-task-artifacts.md) — task references may point to files removed from current main; inspect Git history and preserve that availability boundary.
 - [Blender source/export compatibility](blender-source-export-compatibility.md) — verify native file version before opening; a compatible current GLB can support export-level finish review without claiming native-scene validation.
 - [Browser QA runtime](browser-qa-runtime.md) — when Playwright's managed browser is absent, use the verified system Chromium and injected Playwright module.
+- [Portable npm lock URLs](portable-npm-lock-urls.md) — keep lockfile tarball URLs on the public npm registry when Replit's firewall rewrites them during package updates.
