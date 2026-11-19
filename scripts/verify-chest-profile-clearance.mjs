@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import * as THREE from 'three';
@@ -595,10 +595,25 @@ async function checkSavedReports() {
     );
   }
 
-  // Count a receipt path once per batch, even when it appears through multiple
-  // input sources. Paths are deduplicated after resolution; the first occurrence
-  // determines its position and the report details retain that resolved path.
-  const uniqueReportPaths = [...new Set(reportPaths)];
+  // Count each existing receipt file once, including aliases reached through
+  // symlinks. Keep the first listed path for report details. Missing receipts
+  // fall back to their resolved input path so identical missing paths still
+  // deduplicate without hiding distinct unreadable paths.
+  const uniqueReportPaths = [];
+  const seenReceiptIdentities = new Set();
+  for (const reportPath of reportPaths) {
+    let identity = reportPath;
+    try {
+      identity = await realpath(reportPath);
+    } catch (error) {
+      if (!['EACCES', 'ELOOP', 'ENOENT', 'ENOTDIR', 'EPERM'].includes(error.code)) {
+        throw error;
+      }
+    }
+    if (seenReceiptIdentities.has(identity)) continue;
+    seenReceiptIdentities.add(identity);
+    uniqueReportPaths.push(reportPath);
+  }
   const duplicateReceiptCount = reportPaths.length - uniqueReportPaths.length;
   const reports = await Promise.all(uniqueReportPaths.map(verifySavedReport));
   const status = reports.some(report => report.status === 'unreadable')

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -305,6 +305,33 @@ test('counts a repeated direct receipt path once and reports the skipped duplica
   assert.deepEqual(output.statusCounts, {verified: 1, stale: 0, unreadable: 0});
   assert.equal(output.reports.length, 1);
   assert.equal(output.reports[0].report, path.relative(ROOT, fixture.report));
+});
+
+test('counts a receipt reached through its real path and symlink only once', async t => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'chest-clearance-report-symlink-'));
+  t.after(() => rm(directory, {recursive: true, force: true}));
+  const fixture = await makeSourceFixture(t, directory);
+  const symlinkedReport = path.join(directory, 'receipt-alias.json');
+  await symlink(fixture.report, symlinkedReport);
+
+  const result = spawnSync(process.execPath, [
+    VERIFIER, '--check-reports',
+    '--report', fixture.report,
+    '--report', symlinkedReport,
+  ], {cwd: ROOT, encoding: 'utf8'});
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr.trim(),
+    'Receipt totals: verified=1, stale=0, unreadable=0 (1 unique total; 1 duplicate path(s) skipped).');
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.status, 'verified');
+  assert.equal(output.receiptCount, 1);
+  assert.equal(output.duplicateReceiptCount, 1);
+  assert.deepEqual(output.statusCounts, {verified: 1, stale: 0, unreadable: 0});
+  assert.equal(output.reports.length, 1);
+  assert.equal(output.reports[0].report, path.relative(ROOT, fixture.report));
+  assert.equal(output.reports[0].status, 'verified');
+  assert.equal(await readFile(fixture.report, 'utf8'), fixture.original);
 });
 
 test('counts repeated manifest receipt paths once in batch totals and details', async t => {
