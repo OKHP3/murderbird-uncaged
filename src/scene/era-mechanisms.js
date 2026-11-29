@@ -12,33 +12,6 @@ const MECHANISM_INVENTORY = Object.freeze([
   Object.freeze({ id: 'builder-power-actuation', eras: Object.freeze(['builder']), role: 'fictional supply, distribution, leg/wing/cervical actuators; sensing and processing are separately gated' }),
 ]);
 
-export const TOE_LEG_DRIVE_MESHES = Object.freeze({
-  maker: Object.freeze([
-    'maker-control-line-leg-outer',
-    'maker-control-rod-leg-joint',
-    'maker-control-horn-leg',
-    'maker-guide-support-leg',
-    'maker-guide-pulley-leg',
-    'maker-joint-attachment-leg',
-  ]),
-  mechanic: Object.freeze([
-    'mechanic-left-crank-link',
-    'mechanic-left-crank-pin',
-    'mechanic-left-slotted-knee-link-sleeve',
-    'mechanic-left-slotted-knee-link-slider',
-    'mechanic-right-crank-link',
-    'mechanic-right-crank-pin',
-    'mechanic-right-slotted-knee-link-sleeve',
-    'mechanic-right-slotted-knee-link-slider',
-  ]),
-  builder: Object.freeze([
-    'builder-left-linear-actuator-sleeve',
-    'builder-left-actuator-rod',
-    'builder-right-linear-actuator-sleeve',
-    'builder-right-actuator-rod',
-  ]),
-});
-
 /** Era-specific, explicitly reconstructed motion systems for the shared bird rig. */
 export function createEraMechanisms({ scene, model, nodes, rest }) {
   const madeGeometry = new Set();
@@ -137,11 +110,6 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
     o.userData.link = true;
     return o;
   }
-  function legDriveSegment(parent, name, radius, m) {
-    const o = dynamicSegment(parent, name, radius, m);
-    o.userData.clearanceComponent = 'leg-drive';
-    return o;
-  }
   function setSegment(o, from, to) {
     const delta = new THREE.Vector3().subVectors(to, from);
     const length = delta.length();
@@ -181,7 +149,6 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
   const maker = eraGroups.maker;
   scene.remove(maker);
   root.add(maker);
-  const makerToeLegDrive = group(maker, 'maker-toe-leg-drive');
   const makerBase = box(maker, 'maker-wide-floor-base', [.94, .10, .76], wood, [0, .055, -.49]);
   for (const x of [-.37, .37]) for (const z of [-.75, -.23]) {
     const foot = box(maker, 'maker-base-foot', [.12, .06, .12], darkIron, [x, .035, z]);
@@ -212,21 +179,18 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
   const controlOffsets=[[.065,.015,.045],[-.095,-.10,.10],[-.07,0,-.16],[-.16,.06,.02],[-.18,-.06,.20]]
     .map((offset, index) => makerSockets[index]?.point
       ?? point(layout?.makerControlOffsets?.[leverInputs[index]], offset));
-  const makerLines = makerTargets.map((target, i) => {
-    const parent = i === 0 ? makerToeLegDrive : maker;
-    return {
-      target,
-      first: dynamicSegment(parent, `maker-control-line-${leverInputs[i]}-outer`, .009, rope),
-      second: dynamicSegment(parent, `maker-control-rod-${leverInputs[i]}-joint`, .013, bronze),
-      horn: dynamicSegment(parent, `maker-control-horn-${leverInputs[i]}`, .013, brass),
-      guidePost: dynamicSegment(parent, `maker-guide-support-${leverInputs[i]}`, .014, darkIron),
-      pulley: sphere(parent, `maker-guide-pulley-${leverInputs[i]}`, .025, brass, [0, 0, 0]),
-      attachment: sphere(parent, `maker-joint-attachment-${leverInputs[i]}`, .026, brass, [0, 0, 0]),
-      guide: new THREE.Vector3(),
-      from: new THREE.Vector3(),
-      end: new THREE.Vector3(),
-    };
-  });
+  const makerLines = makerTargets.map((target, i) => ({
+    target,
+    first: dynamicSegment(maker, `maker-control-line-${leverInputs[i]}-outer`, .009, rope),
+    second: dynamicSegment(maker, `maker-control-rod-${leverInputs[i]}-joint`, .013, bronze),
+    horn: dynamicSegment(maker, `maker-control-horn-${leverInputs[i]}`, .013, brass),
+    guidePost: dynamicSegment(maker, `maker-guide-support-${leverInputs[i]}`, .014, darkIron),
+    pulley:sphere(maker,`maker-guide-pulley-${leverInputs[i]}`,.025,brass,[0,0,0]),
+    attachment:sphere(maker,`maker-joint-attachment-${leverInputs[i]}`,.026,brass,[0,0,0]),
+    guide: new THREE.Vector3(),
+    from: new THREE.Vector3(),
+    end: new THREE.Vector3(),
+  }));
 
   // A short, hinged rear feather plate keeps the same compact bird outline in every era.
   const tail = group(body, 'compact-articulated-tail', point(layout?.tailPosition, [0, .20, -.31]));
@@ -238,7 +202,6 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
 
   // Mechanic: wound spring -> reduction pair -> cross-shaft -> articulated hip cranks.
   const mechanic = eraGroups.mechanic;
-  const mechanicToeLegDrive = group(mechanic, 'mechanic-toe-leg-drive');
   const gearbox = group(body, 'mechanic-lower-transmission', point(layout?.transmissionPosition, [0, 0, 0]));
   const spring = group(gearbox, 'mechanic-mainspring-barrel', [-.17, .08, .035]);
   const springShell=cylinder(spring, 'mainspring-drum', .115, .20, darkIron, [0, 0, 0], 'x');
@@ -263,10 +226,10 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
   cylinder(sequencingCam,'mechanic-cam-hub',.027,.08,darkIron,[0,0,0],'x');
   const mechanicLinks = ['left', 'right'].map((side, i) => ({
     side,
-    crank: legDriveSegment(mechanicToeLegDrive, `mechanic-${side}-crank-link`, .021, brass),
-    pin: sphere(mechanicToeLegDrive, `mechanic-${side}-crank-pin`, .033, bronze, [0, 0, 0]),
-    loadSleeve: legDriveSegment(mechanicToeLegDrive, `mechanic-${side}-slotted-knee-link-sleeve`, .020, darkIron),
-    loadSlider: legDriveSegment(mechanicToeLegDrive, `mechanic-${side}-slotted-knee-link-slider`, .010, brass),
+    crank: dynamicSegment(mechanic, `mechanic-${side}-crank-link`, .021, brass),
+    pin: sphere(mechanic, `mechanic-${side}-crank-pin`, .033, bronze, [0, 0, 0]),
+    loadSleeve: dynamicSegment(mechanic, `mechanic-${side}-slotted-knee-link-sleeve`, .020, darkIron),
+    loadSlider: dynamicSegment(mechanic, `mechanic-${side}-slotted-knee-link-slider`, .010, brass),
     thigh: find(side + '-thigh'),
     shin: find(side + '-shin'),
     sign: i === 0 ? 1 : -1,
@@ -274,7 +237,6 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
 
   // Builder: existing story power/processing nodes feed visible distribution and link actuators.
   const builder = eraGroups.builder;
-  const builderToeLegDrive = group(builder, 'builder-toe-leg-drive');
   // Protected lateral service space, beside the independently opening power
   // package. Keep this separate from cognition and accessible in inspection.
   const distribution = group(body, 'builder-power-distribution-manifold', point(layout?.distributionPosition, [-.21, .29, .07]));
@@ -285,8 +247,8 @@ export function createEraMechanisms({ scene, model, nodes, rest }) {
     const sign = i === 0 ? 1 : -1;
     const thigh = find(side + '-thigh');
     const shin = find(side + '-shin');
-    const housing = legDriveSegment(builderToeLegDrive, `builder-${side}-linear-actuator-sleeve`, .044, ceramic);
-    const piston = legDriveSegment(builderToeLegDrive, `builder-${side}-actuator-rod`, .018, copper);
+    const housing = dynamicSegment(builder, `builder-${side}-linear-actuator-sleeve`, .044, ceramic);
+    const piston = dynamicSegment(builder, `builder-${side}-actuator-rod`, .018, copper);
     const conduitOuter = ['a','b','c'].map(label => dynamicSegment(builder, `builder-${side}-power-conduit-${label}`, .018, darkIron));
     const conduitInner = dynamicSegment(builder, `builder-${side}-copper-conduit`, .008, copper);
     return { side, sign, thigh, shin, housing, piston, conduitOuter, conduitInner };

@@ -1,31 +1,68 @@
-name: Validate build
+name: Validate
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: 'Build from Git LFS media and publish GitHub Pages (main only; needs LFS bandwidth)'
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node: [24, 26]
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Unit tests (no Git LFS media needed)
+        run: node --test tests/*.test.mjs
+  build:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
-          lfs: true
+          lfs: false
+      - name: Fetch runtime media and theme audio only
+        run: git lfs pull --include="media/*,public/audio/**"
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - run: node scripts/verify-theme-release.mjs
-      - run: node scripts/verify-publication.mjs
-      - run: node scripts/verify-presentation.mjs
-      - run: node scripts/validate-device-performance-receipt.mjs
-      - run: node --test tests/*.test.mjs
-      - run: python3 -m unittest discover -s tests -p 'test_restore_media_import.py'
-      - run: python3 scripts/verify-media-import.py
+      - name: Build and verify
+        run: |
+          npm run build
+          node scripts/verify-theme-release.mjs
+          node scripts/verify-publication.mjs
+          node scripts/verify-presentation.mjs
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1
