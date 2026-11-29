@@ -32,23 +32,11 @@ At rest each plate is its reference image. Nothing was modeled. One monocular de
 
 The plate images sit under `public/` and outside the Git LFS patterns, so they are ordinary Git blobs of about 2.8 MB in total. They add nothing to LFS storage or bandwidth.
 
-## Publishing while the LFS budget is exhausted
+## Publication and verification
 
-The standard publication (`Validate build` with `publish_pages`) rebuilds the whole site and needs the LFS asset cache, which cannot be filled while the repository is over its LFS budget. Because `public/` is copied into every build, the plates will ship with any future standard publication automatically.
+The plates ship with a full Pages build because they are tracked under `public/`. An owner-approved [manual overlay](../.github/workflows/publish-plates-overlay.yml) can also deliver them using the published base without fetching Git LFS. The [release guide](release-source-of-truth.md) describes both workflows, their distinct inputs and how to verify the deployed revision.
 
-Until then, **Publish Living Plates overlay** adds the plates to the site that is already live:
-
-1. It downloads every file named in the live `release.json`, and stops unless each one matches its recorded size and SHA-256 and the live revision equals `expected_base_revision`.
-2. It copies `public/plates/` beside those files and writes `plates/overlay.json`, which names the base revision, the overlay revision and each plate file's hash.
-3. It deploys that tree to GitHub Pages.
-
-The exhibit, folio, CG viewer and `release.json` are republished unchanged. The run is manual, on `main` only, and requires `expected_revision` to equal the commit being published, the same gate the standard publication uses. It downloads nothing from Git LFS.
-
-To run it: Actions, **Publish Living Plates overlay**, Run workflow on `main`, paste the current `main` commit SHA as `expected_revision`.
-
-The overlay also changes exactly three base files so visitors can reach the plates: `index.html` and `folio.html` gain a small inline script that adds a Living Plates link to the existing main navigation, and `sitemap.xml` gains the folio and plates entries. `scripts/plates-overlay-patch.mjs` holds the allowlist. Each patch inserts fixed text after one exact anchor, and the run stops if an anchor is missing or repeated or the route is already present. `plates/overlay.json` records each changed file under `patchedBaseFiles` with its base hash and its published size and hash. Every other base file stays byte-identical. The same link is part of the exhibit and folio navigation source, so a later standard build carries it without the patch.
-
-After an overlay publication the live site is the base release plus `plates/` and the three patched navigation files. `release.json` still describes the base build only; `plates/overlay.json` describes the addition. A later standard publication replaces both with one ordinary build.
+The [overlay assembler](../scripts/assemble-plates-overlay.mjs) verifies the base against `release.json`, applies the allowed changes and writes `plates/overlay.json`. On November 29 the live manifest listed six patched base files: `index.html`, `folio.html`, `sitemap.xml`, `cg.html` and the built exhibit and CG JavaScript files. The first three carry navigation changes. The overlay also carries the v1.1 copy corrections. Use the manifest's per-file hashes to verify what visitors receive.
 
 ## Rebuilding the layers
 
@@ -59,6 +47,6 @@ python3 scripts/build-living-plates.py
 
 The reference images must be hydrated from Git LFS first. Depth inference is not guaranteed bit-identical across machines, so rebuilt layers can differ slightly from the committed ones; update the provenance record if they are replaced.
 
-## Verification status
+## Original authoring checks
 
 Checked in headless Chromium with software rendering at phone and desktop sizes: all four plates, era switching, the depth survey, capture mode and the provoke reaction on each plate, with no script errors. Frame rate on real hardware was not measured, and the reaction sounds were not auditioned on real hardware. The Node test suite gives the same result before and after this change on an LFS-pointer checkout: 141 pass and 9 fail, the 9 needing hydrated model payloads. The CI asset plan is unchanged at 499 objects. `npm run build` and the publication verifiers were not run, because the authoring environment held LFS pointers only. No existing build input, verifier or test was modified; tracked files under `public/` are admitted by `scripts/verify-publication.mjs` as they are.

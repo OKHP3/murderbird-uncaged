@@ -1,4 +1,8 @@
-# Bounded LFS downloads and release validation
+# Historical LFS cache and release validation plan
+
+**Current guidance, November 29, 2026.** Use the [release guide](release-source-of-truth.md) and [Validate workflow](../.github/workflows/validate.yml) for current commands and inputs. Unit tests run on Node 24 with LFS smudging disabled. Full manual publication fetches `media/*` and `public/audio/**`. The [Replit post-merge hook](../scripts/post-merge.sh) also runs an explicit LFS pull. The Living Plates keyboard review uses the tracked plate assets and allows no LFS transfers.
+
+The sections below preserve the superseded cache design, historical byte counts and activation procedure. Their commands and approval inputs applied to that earlier implementation.
 
 Git LFS storage, download bandwidth, and successful publication are separate measurements. This workflow reduces repeated downloads; it does not reclaim hosted storage or reset consumed bandwidth.
 

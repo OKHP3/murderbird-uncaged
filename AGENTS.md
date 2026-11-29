@@ -2,7 +2,7 @@
 
 **Current shared goal:** read the root-level [goal.md](goal.md) before assigning, reviewing or starting work. Its YAML front matter records `last_updated`; use GitHub `main` for the latest shared revision. Cross-system review and commentary: [issue #14](https://github.com/OKHP3/murderbird-uncaged/issues/14).
 
-**Project frozen (November 13, 2026).** MurderBird: Uncaged closed at v1.0 by owner direction, with likeness parked and not accepted. Do not open branches, pull requests or worker threads, and do not resume packets or milestones, without a new explicit owner authorization naming scope, budget and stop rule. See the closeout section at the top of [goal.md](goal.md).
+**Current status (November 29, 2026).** The November 13 v1.0 closeout parked whole-bird likeness. Jamie kept v1.1 as the final public exhibit on November 27. The [November 29 owner direction](goal.md#november-29-living-plates-keyboard-review) authorizes one Living Plates keyboard fix in Replit Free mode through branch or patch review. Other work requires fresh owner authorization naming scope, budget and stop rule.
 
 These instructions govern work in this repository only. They do not replace or modify OverKill Hill P³ universal governance. Read [the repository boundaries](records/repository-boundaries.md), [the asset guide](records/README.md), and [NOTICE.md](NOTICE.md) before migrating or publishing MurderBird material.
 
@@ -32,11 +32,11 @@ These instructions govern work in this repository only. They do not replace or m
 
 ## Changes and verification
 
-- Use [the incremental delivery workflow](records/incremental-delivery.md) for short visual checkpoints, bounded parallel work, and confirmed remote synchronization.
+- The September [incremental delivery mandate](records/incremental-delivery.md) is historical. Use the scope and stop rule in the current owner decision.
 
 - Preserve the existing Vite, Three.js, and Web Audio architecture. Do not add dependencies or turn this exhibit into a general publishing or backend application without a separately scoped request.
 - Keep changes small and limited to the requested asset, story, or exhibit scope. Use lowercase kebab-case for new ordinary files and directories; retain tool-required names and established source paths.
-- For app or asset-reference changes, run `npm ci` and `npm run build`. Review the emitted `dist/` paths and confirm referenced assets resolve. For scene changes, check both the WebGL scene and the illustrated fallback; see `.agents/memory/webgl-preview.md`.
+- For app or asset-reference changes, run `npm ci` and `npm run build`. Review the emitted `dist/` paths and confirm referenced assets resolve. For the November 29 keyboard review, if the required LFS inputs are missing, report the full build as blocked and complete the independent Plates tests and private browser checks described in [replit.md](replit.md). For scene changes, check both the WebGL scene and the illustrated fallback; see `.agents/memory/webgl-preview.md`.
 - Report which files changed, what evidence supports their provenance and status, and which checks actually ran. Separate local verification from remote CI, deployment, and human acceptance.
 
 ## Project agent skills
