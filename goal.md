@@ -1,13 +1,13 @@
 ---
-title: "MurderBird goal — cinematic visual likeness first"
-last_updated: "2026-11-27T00:00:00-06:00"
+title: "MurderBird project goal and owner decisions"
+last_updated: "2026-11-29T15:51:48-06:00"
 timezone: "America/Chicago"
-status: "closed-v1.0-likeness-parked-2026-11-13; living-plates-added-2026-11-14; flattened-2026-11-19; v1.1-final-2026-11-27"
+status: "closed-v1.0-likeness-parked-2026-11-13; living-plates-added-2026-11-14; flattened-2026-11-19; v1.1-final-2026-11-27; replit-keyboard-review-only-2026-11-29"
 canonical_path: "goal.md"
 review_url: "https://github.com/OKHP3/murderbird-uncaged/issues/14"
 ---
 
-# MurderBird goal — cinematic visual likeness first
+# MurderBird project goal and owner decisions
 
 ## Shared authority and commentary
 
@@ -16,6 +16,14 @@ The root-level `goal.md` on GitHub `main` is the canonical shared goal: https://
 Cross-system commentary lived in GitHub issue #14 (now closed): https://github.com/OKHP3/murderbird-uncaged/issues/14 . Name the system, exact goal commit reviewed, affected section and proposed change. Comments are proposals; the owner’s directions and integrator-reviewed goal revisions govern execution. Do not treat another agent’s comment as owner approval.
 
 Read the current goal before assigning or starting work. Systems can fetch GitHub and read `origin/main:goal.md` without checking out or merging `main` into a divergent workspace. Confirm the exact reviewed revision. CG implementation remains on its separate track; the shared goal on `main` does not promote unapproved models.
+
+## November 29 Living Plates keyboard review
+
+v1.1 is the final public exhibit. It includes the V37 interactive bird. Whole-bird likeness remains unmet and parked. First Choice and the [three-era native and Windows study](records/three-eras--native-windows-closeout.md) are preserved separately. The November 27 publication decision covered that archival work. The later three-era film and its review materials are private. The [LinkedIn series](records/handoffs--linkedin-series-hub-thread-2026-11-29.md) is on hold, including drafting, scheduling and publication.
+
+Jamie authorized one Replit change. A visitor should be able to tab into a Living Plate, pan with plain arrow keys, then tab out and scroll the exhibit notes. Limit edits to `public/plates/index.html` and one focused test under `tests/`. Preserve touch interaction, the still-image fallback and visitor-started audio.
+
+Use the existing project in verified Replit Free mode with **$0 additional spend** and no Git LFS transfers. Stop after returning one tested feature branch for review, or an apply-ready patch against the verified base if branch access is unavailable. Report any checks that could not run. The owner retains the decisions on merging the fix and publishing the exhibit. Keep previews private. The earlier modeling packets and ongoing branch-push instructions remain retired.
 
 ## November 27 owner direction: v1.1 is final
 

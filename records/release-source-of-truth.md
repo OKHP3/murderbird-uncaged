@@ -1,26 +1,31 @@
 # Release source of truth
 
-`OKHP3/murderbird-uncaged` **main** is the integration source. GitHub Pages is the public host. The exhibit, folio, review gallery, icons, and sharing metadata ship together from one Actions artifact. Replit is a development preview and does not publish this application.
+GitHub `OKHP3/murderbird-uncaged` owns the source on `main`. GitHub Pages serves the final v1.1 exhibit, which uses V37. Replit is for private development and review. See the [current owner decision](../goal.md#november-29-living-plates-keyboard-review) for the keyboard fix and its stop rule.
 
-## Verify a release
+## What runs on GitHub
 
-1. Read `release.json` from the public site and record its full `revision`.
-2. Verify the Pages deployment run succeeded for that exact revision, not merely for a preceding commit.
-3. Compare the served files with the manifest's byte counts and SHA-256 hashes. It covers every emitted file except the manifest itself.
-4. Check the WebGL exhibit, illustrated fallback, folio, review gallery and `cg.html` assessment viewer in the browser. Verify its requested static 3D model and labeled native-render fallback separately. Hash parity alone does not establish usable interactions.
-5. Keep technical publication status separate from artistic acceptance.
+| Event | Result |
+| --- | --- |
+| Pull request or push to `main` | [Validate](../.github/workflows/validate.yml) installs locked dependencies on Node 24 with LFS smudging disabled and runs `node --test tests/*.test.mjs`. Build and deploy are skipped. |
+| Approved manual full publication | Dispatch **Validate** on `main` with `publish_pages=true`. After tests, the build fetches `media/*` and `public/audio/**` through Git LFS, runs `npm ci` and `npm run build` on Node 24, then runs the theme, publication and presentation verifiers. The deploy job publishes that verified `dist/` artifact. |
+| Approved manual Living Plates overlay | [Publish Living Plates overlay](../.github/workflows/publish-plates-overlay.yml) requires `main`, its exact approved SHA as `expected_revision`, and the live base SHA as `expected_base_revision`. It checks the published base, applies the allowed navigation and copy edits, adds the tracked plates and deploys that tree without Git LFS. |
 
-Local builds record whether tracked or untracked changes existed at build time. CI release builds must be clean. The manifest contains only public output paths and hashes, never local filesystem paths or archive inventories.
+The two publication workflows require a separate owner decision. The full workflow takes one Boolean input. The overlay takes the expected source and base revisions. The [historical LFS cache plan](lfs-downloads.md) records an earlier workflow.
 
-The `Validate build` workflow now owns validation and the dependent Pages deployment. It hydrates the bounded required LFS set once, runs Node 24 and Node 26 in that workspace, and publishes its validated output. Normal runs require verified local/cache payloads; cold-cache fills require explicit dispatch after zero-spending enforcement and allowance are verified. See [bounded LFS downloads](lfs-downloads.md), including the main-only manual publication option. The older separate Pages build workflow is retired by this change.
+## Verify what visitors receive
 
-For local boundary checks, `scripts/verify-publication.mjs` reads the emitted manifest's current path inventory, verifies each listed file's byte count and hash, and checks the active exhibit model and three era previews against the current model inventory's recorded hashes. Historical review media is checked by its separate pinned inventory. The retired exterior-v1 validator's former fixed checkpoint count is not a current release requirement.
+1. Read the live [release manifest](https://okhp3.github.io/murderbird-uncaged/release.json) for the full base revision. When an overlay is present, also read the [overlay manifest](https://okhp3.github.io/murderbird-uncaged/plates/overlay.json). Check that `baseRevision` matches the release manifest and record `overlayRevision`.
+2. Find the successful GitHub Pages deployment for the overlay SHA, or for the base SHA on a plain full release. Record its run and compare it with the repository tip before calling anything live.
+3. Check served file sizes and SHA-256 hashes. Use the overlay's `files` for added plates and `patchedBaseFiles` for modified base files. Use `release.json` for all other base files.
+4. Exercise the affected route in a browser. A full release review covers the WebGL exhibit, still fallback, Living Plates, folio, gallery and CG assessment, including the static model and native-render fallback. Record browser and device checks separately from owner acceptance.
+
+Verified November 29, 2026: Pages served base `914956e32b5496600652ed2406b8a80e0eb1f857` with overlay `ac1570aba21092e88f0f8930c21587b7a0695499`. The [overlay deployment](https://github.com/OKHP3/murderbird-uncaged/actions/runs/46079964192) succeeded. The [November 29 validation run](https://github.com/OKHP3/murderbird-uncaged/actions/runs/46280118388) at `85a21be8cf37b64b33d1a6bf27f04ea73b122e84` passed its unit tests and skipped build and deploy.
 
 ## October 4 retained CG assessment delivery
 
 The owner authorized publication of the retained three-loop CG improvements. `media/cg-publication.json` pins the exact selected source files, public paths, byte counts and hashes. `scripts/prepare-cg-release.mjs` verifies the full selection before emitting the ignored `public/cg/` derivatives; development and build commands prepare them from preserved source files. The publication validator requires the emitted `cg/` inventory to match that allowlist exactly. Editable native sources, audit records and provenance stay outside the build.
 
-`cg.html` presents the three static retained04 models, neutral/exhibit native views, pinned references and cumulative comparisons. GLB loading is requested by the visitor, and era changes release the previous viewer. V37 retains the existing animated interaction rig and illustrated fallback. One release manifest covers both routes, but their capabilities and model identities remain distinct. Source likeness and owner artistic acceptance remain pending; neither technical delivery nor synchronization closes that gate.
+`cg.html` presents the three static retained04 models, neutral/exhibit native views, pinned references and cumulative comparisons. GLB loading is requested by the visitor, and era changes release the previous viewer. V37 retains the existing animated interaction rig and illustrated fallback. One release manifest covers both routes, but their capabilities and model identities remain distinct. The November 27 owner decision retained this assessment and parked whole-bird likeness as unmet.
 
 ## September 27 reconciliation
 
