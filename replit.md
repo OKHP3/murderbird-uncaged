@@ -8,15 +8,17 @@ Owner instruction, September 29, 2026: all Replit communication and execution mu
 
 ## Current exhibit
 
-The active release is Version 37, authorized as the standalone production exhibit on September 29, 2026. Its browser model is `media/v37-murderbird-whole-character.glb`; the matching Maker, Mechanic, and Builder fallback images are in that same directory. The editable Blender source is preserved alongside them. `media/production-v37.json` records the exact runtime asset hashes, and `records/production-v37.md` records scope and verification.
+The final public release is v1.1. V37 supplies its interactive model, `media/v37-murderbird-whole-character.glb`. Its Maker, Mechanic and Advanced fallback filenames and hashes are pinned in [the V37 manifest](media/production-v37.json). Older filenames and internal identifiers use `builder` for Advanced.
 
 The visitor experience presents the three eras, reversible inspection and assembly, a story folio, and visitor-started Iron Verdict. It is a clean exhibit experience: do not add the discarded-study timeline or a legacy comparison gallery. Keep the existing Vite, Three.js, and Web Audio architecture. The earlier open-ended modeling loop remains stopped. Do not redesign the character or regenerate the released model as part of Replit setup or synchronization.
 
-## Current operating goal — September 29, 2026
+## Authorized keyboard fix
 
-Follow [the incremental visual delivery mandate](records/incremental-delivery.md): improve resemblance to the selected character references through small visible wins, bounded parallel assignments, lighter checks during development, and frequent coherent commits and GitHub branch pushes. V37 remains the production foundation; final likeness is unresolved. This instruction update alone does not start a modeling task. Take only a specifically assigned increment, confirm its branch/SHA and owned paths, and avoid duplicating Codex or Claude's work.
+Read the [November 29 decision](goal.md#november-29-living-plates-keyboard-review) on canonical GitHub `main`. In the existing Replit project, verify Free mode, the remote, exact base SHA, working tree, local-only commits and any overlapping branches or pull requests. Report the current keyboard behavior and intended paths before editing. Preserve any work already in progress.
 
-GitHub is the shared exchange point. Fetch each assigned checkpoint and confirm the exact SHA before working. After an integrated `main` update, inspect local changes and divergence, preserve local-only work, update deliberately, and confirm Replit's branch/SHA. A feature-branch push does not update the production exhibit. Keep publication and final artistic acceptance separate from development checkpoints.
+Limit the change to `public/plates/index.html` and one focused test under `tests/`. Give the WebGL plate a visible keyboard focus indicator and brief instructions. Its existing pan should respond to plain arrows only while the viewer has focus. Tab out in either direction and allow normal scrolling and browser shortcuts elsewhere. Keep all four plates, touch controls, reduced motion, opt-in theme playback and the still-image fallback usable. The fallback should skip the inactive camera control.
+
+Return one tested feature branch in this repository or an apply-ready patch from the verified base. Include the diff, test results, browser and viewport checks, and any limitations. Stop for review. Keep the film and its review materials private and LinkedIn on hold. The retired September likeness work, native production and public release are outside this assignment.
 
 The three eras are Maker, Mechanic, and Advanced (the internal `builder` identifier remains for compatibility). Maker is the newly fabricated, anchored construct operated through external controls, with dark optics. Mechanic uses limited stepped mechanical movement without advanced sensing. Advanced adds coordinated actuation, sensing, and separate power and processing. Preserve the flightless compact balance-and-shield wings and the anatomical left shoulder's restricted travel. The July reference controls head identity only; consult `records/creative-authority.md` and the scoped reference records before any later creative work.
 
@@ -26,14 +28,14 @@ Iron Verdict v3 is an owner-accepted synthesized sung performance. No human voca
 
 If the Agent is waiting for input and its response form is hidden, use a direct message to ask it to restate the specific question and choices. Answer that request within the authorized assignment in verified Free mode and confirm the acknowledgment. Do not guess the hidden question or retry unrelated completion work. Leave genuine human approval to the owner.
 
-For a local Replit development preview, install dependencies with `npm ci` and run `npm run dev -- --host 0.0.0.0 --port 5000`. This does not publish the application or prove that Replit is synchronized with GitHub. Do not invent a sync script; use the project's actual Git integration and inspect its configured remote and commit.
+For this fix, serve only `public/` on loopback (for example, `python3 -m http.server 5000 --bind 127.0.0.1 --directory public`) and open `/plates/` in a private browser session. The plate images and vendored Three.js are ordinary Git files. The configured Project run button starts the full Vite app, which prepares CG assets. The [post-merge hook](scripts/post-merge.sh) explicitly runs `git lfs pull` despite the workspace's skip-smudge setting. Avoid that hook and LFS transfers for this assignment.
 
 GitHub `origin/main` is canonical. Before integrating it into an existing Replit checkout, inspect its current branch, working-tree changes, local-only commits, and remote tips, then fetch and compare histories. Preserve dirty files and both divergent tips before resolving divergence. Integrate deliberately after review; never force-push, reset away local work, or remove the `gitsafe-backup` remote. If commits diverge, retain recoverable refs and compare their content before choosing an integration path.
 
-The runtime model and matching fallback images are Git LFS assets. Hydrate only the runtime files needed for preview; do not fetch every historical study or source asset. Preserve the complete source tree and its history in Git without turning all archived binaries into preview downloads.
+Full-exhibit previews use Git LFS media. For the keyboard fix, run the full build and verifiers only when the required files are already available and verified locally. If inputs are missing, record the blocked check and complete the independent Plates tests and private browser review.
 
 The existing connector status note dates from September 26, 2026 and reported unauthorized access at that time. It is historical evidence only; verify current Replit authorization and inspect the live checkout before claiming present access, synchronization, or parity. A Replit preview remains development-only even when its files match GitHub.
 
 ## Release checks
 
-For app or asset-reference changes, follow `AGENTS.md`: run `npm ci` and `npm run build`, inspect `dist/` for intended runtime files, and confirm referenced assets resolve. A local build does not establish GitHub Pages delivery. For publication claims, verify the successful Pages deployment and exact deployed SHA and manifest. Keep local checks, remote deployment, and human acceptance as separate evidence.
+Use Node 24 for the focused test and `node --test tests/*.test.mjs`. On a checkout with the required media, follow [the release checks](records/release-source-of-truth.md) and inspect `dist/`. A keyboard review handoff needs its own browser evidence. Keep unrun build checks and physical-device testing visible in the report.

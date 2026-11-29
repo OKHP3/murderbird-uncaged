@@ -100,7 +100,6 @@ body {
 .eras button:hover { border-color: var(--dust); }
 .eras button[aria-pressed="true"] { border-color: var(--ember); color: var(--bronze); box-shadow: inset 0 -3px 0 var(--ember); }
 .eras button:focus-visible, .tools button:focus-visible { outline: 2px solid var(--verdigris); outline-offset: 2px; }
-#stage:focus-visible, #placard:focus-visible { outline: 3px solid var(--verdigris); outline-offset: -5px; }
 .label h1 {
   font-family: var(--display); font-weight: 700; text-transform: uppercase;
   font-size: 46px; line-height: 0.95; letter-spacing: 0.01em; margin: 4px 0 10px; text-wrap: balance; color: #efe2c4;
@@ -138,7 +137,6 @@ body.capture #stage::after { background: linear-gradient(180deg, rgba(5,4,3,0.5)
   body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 53fr) minmax(0, 47fr); }
   #placard { border-left: 0; border-top: 1px solid var(--seam); padding: 12px 16px 12px; gap: 9px; }
   .method { display: none; }
-  #plate-controls { display: block; }
   .method.rights { display: block; font-size: 11px; }
   .tools .row { grid-template-columns: repeat(4, auto); gap: 6px; }
   .tools button { padding: 8px 6px; font-size: 10.5px; letter-spacing: 0.05em; }
@@ -154,7 +152,7 @@ body.capture #stage::after { background: linear-gradient(180deg, rgba(5,4,3,0.5)
 </style>
 </head>
 <body>
-<main id="stage" aria-label="Interactive plate" aria-describedby="plate-controls">
+<main id="stage" aria-label="Interactive plate. Drag to look around. Tap to provoke the bird.">
   <canvas id="gl"></canvas>
   <div id="flare" aria-hidden="true"></div>
   <div id="status" role="status">Loading plate</div>
@@ -164,7 +162,7 @@ body.capture #stage::after { background: linear-gradient(180deg, rgba(5,4,3,0.5)
     <p>Looking around needs WebGL, which this browser has turned off. This is the still plate.</p>
   </div>
 </main>
-<aside id="placard" tabindex="0" aria-label="Exhibit notes and controls">
+<aside id="placard">
   <div class="brand"><b>MurderBird: Uncaged</b><span>Living plates</span></div>
   <nav class="eras" aria-label="Plates">
     <button type="button" data-scene="canon" aria-pressed="true"><i>0</i>Canon</button>
@@ -196,8 +194,7 @@ body.capture #stage::after { background: linear-gradient(180deg, rgba(5,4,3,0.5)
       <a href="../audio/iron-verdict-v3/lyrics.txt">Iron Verdict lyrics</a>
       <a href="https://overkillhill.com/writings/murderbird/">Origin story</a>
     </nav>
-    <p class="method" id="plate-controls">Drag to look around or tap to provoke. Tab to the plate and use arrow keys to look around; Tab or Shift+Tab leaves the plate.</p>
-    <p class="method">Each era answers the only way it can: a pulled lever, a slipped spring, a choice. At rest the view is the reference image. Depth comes from one monocular estimate per plate, split into a front and a back layer so the background can slide behind the bird. Iron Verdict is a synthesized sung performance and plays only when you start it.</p>
+    <p class="method">Drag the plate to look around it, or tap it and each era answers the only way it can: a pulled lever, a slipped spring, a choice. At rest the view is the reference image. Depth comes from one monocular estimate per plate, split into a front and a back layer so the background can slide behind the bird. Iron Verdict is a synthesized sung performance and plays only when you start it.</p>
     <p class="method rights">Created and directed by Jamie Hill / OverKill Hill P&sup3;. MurderBird character, art, story and music: all rights reserved.</p>
   </div>
 </aside>
@@ -243,7 +240,6 @@ body.capture #stage::after { background: linear-gradient(180deg, rgba(5,4,3,0.5)
     var fb = document.getElementById("fallback"), back = document.getElementById("still-back"), front = document.getElementById("still-front");
     fb.style.display = "grid"; canvas.style.display = "none"; statusEl.textContent = "";
     stage.setAttribute("aria-label", "Still plate. Looking around needs WebGL, which this browser has turned off.");
-    document.getElementById("plate-controls").textContent = "Choose a plate with the era buttons. Play theme starts the music. Looking around, depth survey, rest and provoke need WebGL.";
     function still(id) {
       if (!SCENES[id]) id = "canon";
       var s = SCENES[id];
@@ -269,7 +265,6 @@ body.capture #stage::after { background: linear-gradient(180deg, rgba(5,4,3,0.5)
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: "high-performance" }); }
   catch (e) { stillPlates(); return; }
-  stage.setAttribute("tabindex", "0");
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x050403, 1);
   var scene3 = new THREE.Scene();
@@ -515,9 +510,7 @@ body.capture #stage::after { background: linear-gradient(180deg, rgba(5,4,3,0.5)
     endDrag(); if (tap) provoke(false);
   });
   stage.addEventListener("pointercancel", endDrag);
-  stage.addEventListener("keydown", function (ev) {
-    if (document.activeElement !== stage || ev.target !== stage || ev.defaultPrevented || ev.isComposing ||
-        ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  window.addEventListener("keydown", function (ev) {
     var step = 0.25, used = true;
     if (ev.key === "ArrowLeft") view.tx = Math.max(-1, view.tx - step);
     else if (ev.key === "ArrowRight") view.tx = Math.min(1, view.tx + step);
