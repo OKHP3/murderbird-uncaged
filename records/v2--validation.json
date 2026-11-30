@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-11-29T18:02:13-06:00",
+  "checks": [
+    {
+      "command": "npm ci",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": ".local/v2/preflight/checks/install.log",
+      "log_sha256": "3292f41d8647b8691f774667ebfc7b10dc76a2046a60838f09f9483dd9f87e05"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": ".local/v2/preflight/checks/build.log",
+      "log_sha256": "86b0d6f8e202cb5b9194b972bb86936435ffffc10ba3789811eace43f6a58289"
+    },
+    {
+      "command": "node --test tests/*.test.mjs",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": ".local/v2/preflight/checks/tests.log",
+      "log_sha256": "2c1cc17a8b401287102a688e916f568c61b4170aa0f4560b903d71c04f7ca467"
+    },
+    {
+      "command": "node scripts/verify-theme-release.mjs",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": ".local/v2/preflight/checks/theme.log",
+      "log_sha256": "5b86812340c7e518c5b504cda5b8786c1068e131f07bb45d4ecd8bb1186ce704"
+    },
+    {
+      "command": "node scripts/verify-publication.mjs",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": ".local/v2/preflight/checks/publication.log",
+      "log_sha256": "5f4a1ac31f6c622f3e14bbbea7b72fafad326c63daa416cf97f608c4adc75834"
+    },
+    {
+      "command": "node scripts/verify-presentation.mjs",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": ".local/v2/preflight/checks/presentation.log",
+      "log_sha256": "2ab521043319989bfd9f0920a4fef69fd0b56e6e2d0cd7905115b1552da19fb1"
+    }
+  ],
+  "tests": {
+    "passed": 66,
+    "failed": 0
+  },
+  "dist": {
+    "files": 169,
+    "bytes": 411083249,
+    "private_or_v2_entries": [],
+    "inventory_sha256": "f2c1da615615ef127f4c1e3ddc65aef0be627ab4e67d898f615dcb6e0a43ed91",
+    "revision": "f0c6a906b7c450295e900f006a95977ea090942f",
+    "working_tree_dirty": true,
+    "baseline_emitted_byte_identity": "NOT RUN: W7 must compare a clean canonical build; revision metadata is not hidden or normalized."
+  },
+  "warnings": [
+    "Existing Vite chunk exceeds 500 kB.",
+    "Blender audio/mount warnings did not prevent native open.",
+    "Actual mode, billed credits and mode share are UNKNOWN."
+  ],
+  "publication": "NOT RUN / NOT AUTHORIZED",
+  "documentation_checks": {
+    "links_and_json": "PASS",
+    "verbatim_brief_cmp": "PASS",
+    "whitespace": "PASS with git -c core.whitespace=cr-at-eol diff --cached --check; default check flags preserved CRLF in verbatim owner attachment",
+    "protected_path_diff": "PASS / empty"
+  },
+  "browser_ui": {
+    "scope": "Root exhibit initial viewport only; no v2 UI exists in W0",
+    "status": "PASS",
+    "viewport": "1280x720",
+    "observed": "Exhibit header, navigation, Advanced bird view and era controls visible",
+    "recovery": "Initial screenshot encountered Vite Outdated Optimize Dep 504 responses after npm ci. Restarted the existing Start application workflow once; subsequent capture loaded normally.",
+    "limitations": "No interaction, keyboard, mobile, physical-GPU or artistic acceptance check. Software WebGL warnings and ReadPixels stalls remain visible."
+  }
+}

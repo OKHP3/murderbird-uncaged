@@ -1,6 +1,6 @@
 # MurderBird v2 execution plan
 
-**Status: proposed task plan; awaiting owner go and task activation.** Revised November 29, 2026, from `attached_assets/Pasted--MurderBird-Uncaged-v2-look-first-rebuild-Replit-handof_1795989225381.txt`.
+**Status: owner approved “Revised plan as written” on November 29, 2026; W0 activated only. Remaining tasks wait for individual owner activation.** Revised November 29, 2026, from `attached_assets/Pasted--MurderBird-Uncaged-v2-look-first-rebuild-Replit-handof_1795989225381.txt`. Verbatim preserved source: [owner brief](v2-replit-brief-2026-11-29.md). See the [W0 receipt](v2--authorization-baseline-2026-11-29.md) for actual checks and deviations from the intended first-commit order.
 
 ## Goal and controlling authority
 

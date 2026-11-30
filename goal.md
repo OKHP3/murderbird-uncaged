@@ -1,8 +1,8 @@
 ---
 title: "MurderBird project goal and owner decisions"
-last_updated: "2026-11-29T15:51:48-06:00"
+last_updated: "2026-11-29T18:02:13-06:00"
 timezone: "America/Chicago"
-status: "closed-v1.0-likeness-parked-2026-11-13; living-plates-added-2026-11-14; flattened-2026-11-19; v1.1-final-2026-11-27; replit-keyboard-review-only-2026-11-29"
+status: "v1.1-final; likeness-unmet; v2-look-first-window-authorized-2026-11-29; keyboard-review-separate"
 canonical_path: "goal.md"
 review_url: "https://github.com/OKHP3/murderbird-uncaged/issues/14"
 ---
@@ -16,6 +16,23 @@ The root-level `goal.md` on GitHub `main` is the canonical shared goal: https://
 Cross-system commentary lived in GitHub issue #14 (now closed): https://github.com/OKHP3/murderbird-uncaged/issues/14 . Name the system, exact goal commit reviewed, affected section and proposed change. Comments are proposals; the owner’s directions and integrator-reviewed goal revisions govern execution. Do not treat another agent’s comment as owner approval.
 
 Read the current goal before assigning or starting work. Systems can fetch GitHub and read `origin/main:goal.md` without checking out or merging `main` into a divergent workspace. Confirm the exact reviewed revision. CG implementation remains on its separate track; the shared goal on `main` does not promote unapproved models.
+
+## November 29 owner authorization: v2 look-first rebuild (Replit, seven days)
+
+On November 29, Jamie explicitly selected **“Revised plan as written”** when asked which v2 authorization governs this task. This approves [the revised execution plan](records/v2-look-first-execution-plan.md), rather than the superseded M0 proposal. The [verbatim owner handoff](records/v2-replit-brief-2026-11-29.md) supplies section 0:
+
+> "Proceed using the paid version and maximizing the credits available to it over the course of the next seven days, once again limited use of the paid power mode. Plan, identify all the tasks to complete, then delegate to multiple agents. Check with GitHub and make sure the information is all checked and current."
+
+- **Scope:** a separate, look-first v2 candidate judged against all seven pinned references. Likeness before mechanics; no engineering, rigging, fitment or physics. v1.1 remains the final live release. V37, the CG assessment, folio, Living Plates, Iron Verdict, runtime/source media, `atelier/` originals, private film, archives and the separate keyboard review remain untouched.
+- **Window:** November 29 through December 6, 2026, ending **23:59 America/Chicago**. The temporary mode exception expires December 7 at 00:00 Chicago even if unfinished.
+- **Modes:** for this v2 window only, Power is authorized by default, including activated background tasks. Max is allowed only for a named, justified escalation after two unsuccessful Power attempts and at most 20% of actual window spend. No Max work is scheduled. Standing Free-only instructions resume afterward and remain applicable to unrelated work. Authorization is not proof of the actual selected mode.
+- **Budget:** retain the original **$30 aggregate ceiling**. Latest owner report: **about $25 remaining**, with the owner watching usage; subtract all subsequent work. Reserve **$2.50** for closeout; provisional ordinary daily ceiling **$2.81**, recalculated at each owner checkpoint. W0's allocation is **$1.50**, including coordination and verification. These are maximums, not consumption targets or verified current balances. Billed spend and actual mode share remain **UNKNOWN** unless the owner supplies readings. Never substitute elapsed time or tokens for billed credits.
+- **Stop:** deadline, low/uncertain headroom, closeout reserve, owner stop, missing/mismatched reference, two non-improving iterations, unavailable required input, conflicting canonical changes, or an irreversible/billing requirement. No purchases, allowance, overage, billing changes, dependencies or LFS transfers are authorized.
+- **Dispatch:** at most five background tasks, with disjoint paths, no nested delegation and only after individual owner activation. This authorization task ends at W0; it does not activate W1–W8.
+- **Publication:** none. Use only `replit/v2-look-first-20261129` or explicitly assigned task branches. No history rewrite, ref deletion, main merge, Pages/overlay workflow or Replit deployment. The revised handoff supersedes the old early-M0-PR requirement: open one final **draft candidate PR** after integration/QA, for owner review only.
+- **Acceptance:** likeness remains **UNMET / NOT ACCEPTED**. Only the owner may accept a visual result. Approval of this plan is not acceptance of a candidate.
+
+Receipts, checks, preservation evidence and remaining unknowns: [W0 authorization record](records/v2--authorization-baseline-2026-11-29.md), [usage ledger](records/v2-ledger.md), and [worker briefs](records/v2--worker-briefs.md).
 
 ## November 29 Living Plates keyboard review
 
