@@ -6,6 +6,16 @@ This repository contains the standalone static Vite, Three.js, and Web Audio exh
 
 Owner instruction, September 29, 2026: all Replit communication and execution must use **Free mode only**. Verify Free mode before submitting a reply or starting work. Always decline requests to use Power or Max. Do not select, authorize, or recommend a paid-mode fallback, purchase an upgrade, or change billing. If Free mode is unavailable or reaches a limit, preserve the current work, decline paid modes, and report the actual blocker. This rule supersedes Free-first or escalation guidance in any skill or earlier handoff.
 
+### November 29–December 6 temporary v2 exception
+
+Jamie explicitly approved **“Revised plan as written”** on November 29, 2026. For the bounded v2 work in [the verbatim handoff](records/v2-replit-brief-2026-11-29.md) and [approved execution plan](records/v2-look-first-execution-plan.md), Power is authorized by default. Max is limited to a named escalation after two unsuccessful Power attempts and at most **20% of actual window spend**; none is scheduled. This dated owner exception supersedes Rule one above and the matching Free-only line in `AGENTS.md` **only for authorized v2 work inside this window**. It does not change the user's cross-project standing rule.
+
+The exception ends **December 6, 2026 at 23:59 America/Chicago**; **Free-only resumes December 7 at 00:00**, automatically, including unfinished work. Keep this dated note as history. No billing, plan, overage or allowance setting may change. Actual selected mode and billed use are not observable to this agent and must not be claimed as verified.
+
+The original $30 ceiling remains. Latest owner checkpoint is **about $25 remaining**, owner-monitored, less subsequent usage; $2.50 is reserved for closeout and $2.81 is the provisional ordinary daily ceiling. See [the ledger](records/v2-ledger.md) for allocations, unknowns and stops. Stop if headroom is uncertain, reserve/deadline is reached or the owner stops work. Do not spend merely to exhaust credits.
+
+This task records W0 only; no modeling or worker launch. Remaining tasks wait for owner activation, at most five background tasks, no nested delegation. v1.1, the separate Free-only keyboard review, private film, archive refs/bundle and source originals stay unchanged. No LFS transfer, purchase, dependency addition, merge or publication. The revised plan requires a final draft candidate PR, not an early authorization PR. Only the owner can accept likeness.
+
 ## Current exhibit
 
 The final public release is v1.1. V37 supplies its interactive model, `media/v37-murderbird-whole-character.glb`. Its Maker, Mechanic and Advanced fallback filenames and hashes are pinned in [the V37 manifest](media/production-v37.json). Older filenames and internal identifiers use `builder` for Advanced.
