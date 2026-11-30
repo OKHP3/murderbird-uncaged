@@ -11,9 +11,9 @@ When driving a phone-emulated page with Chromium DevTools Protocol, touch events
 
 Native keyboard-scroll checks need an independent scrollable control, paired key-down/key-up events and complete native/Windows key codes. Do not treat an uncancelled event or a programmatic scroll as proof that a native arrow scrolled.
 
-**Why:** Earlier browser automation dispatched unhandled arrows without moving either the exhibit notes or a minimal native control. A fresh run with complete key codes verified actual scrolling; the application did not need a workaround.
+**Why:** Earlier browser automation dispatched unhandled arrows without moving either the exhibit notes or a minimal native control. One fresh run with complete key codes verified actual scrolling; that is not a general guarantee that another browser harness will reproduce it.
 
-**How to apply:** Require measured native scroll displacement and a passing control before classifying a keyboard failure as an application defect.
+**How to apply:** Require measured native scroll displacement in the actual page as well as a passing control. A passing control alone does not clear a zero-scroll app result; keep the discrepancy explicit rather than relaxing the assertion or changing app behavior merely to satisfy automation.
 
 When a local QA server changes its asset source under the same URL, disable or clear the browser cache before testing binary playback.
 
