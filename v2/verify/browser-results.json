@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "scope": "Built First Choice baseline only. Candidate GLBs absent.",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/155.0.8059.79",
+    "revision": "@a49e2e3d4addfd84e765b52afe230bedb81096db",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36",
+    "jsVersion": "15.5.35.23"
+  },
+  "device": "Linux x86_64 container; emulated viewports, not ASUS or physical mobile",
+  "rendering": "ANGLE/SwiftShader explicitly requested; see observed renderer",
+  "renderer": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Google)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "identity": {
+    "candidate": {
+      "schemaVersion": 1,
+      "id": "first-choice-baseline",
+      "label": "Unchanged First Choice baseline — NOT ACCEPTED",
+      "era": "builder",
+      "path": "atelier/delivery/first-choice.glb",
+      "bytes": 54411132,
+      "sha256": "88ff5f671a7359c04177b77c3dc01630491189f58d24e6bc0d85d7ed98ccd12e",
+      "source": "atelier/delivery/study-manifest.json",
+      "transform": "identity",
+      "pose": "GLB default rest pose; no animation sampled"
+    },
+    "cameraRevision": "w2-cameras-1",
+    "cameraContractSha256": "6e236ba98728c4fc1c433c67c8455000863f7d222db7eac5dc3c2f3134e54aae",
+    "referenceManifestSha256": "50a50857244a2152a1b2db065feba37644b2a36cfe0587a5935241f49527d0a3",
+    "references": [
+      {
+        "id": "locked-canon",
+        "bytes": 195243,
+        "sha256": "645d47c00ff46acae244aecf595608e8f49eb8095f5ca125da6b2eeeb4204114"
+      },
+      {
+        "id": "candidate03",
+        "bytes": 2319632,
+        "sha256": "538c51bcdbf5bfce95a0932fdbbb0f5868b446f4985346d15e6cacd32430e633"
+      },
+      {
+        "id": "july-head",
+        "bytes": 2782772,
+        "sha256": "47658dba6496f2c8594a40ad412a8bfaa087939e90044d1597329a27ca68d4e9"
+      },
+      {
+        "id": "maker",
+        "bytes": 2941763,
+        "sha256": "93966eb269ae9f8d8d00e05e913cbb23f7656204e6f3fdf7fd26e8a39ca0cbb9"
+      },
+      {
+        "id": "mechanic",
+        "bytes": 2453693,
+        "sha256": "0bd7c79510be9eeef024f8861a7576b777a7f5de5710523e8d2ab039d03c65f9"
+      },
+      {
+        "id": "builder",
+        "bytes": 2213537,
+        "sha256": "9430f91e3cd3fc8223297720a0f57ec1c46e9c8245cfba91495e9c362029fea9"
+      },
+      {
+        "id": "first-choice",
+        "bytes": 824339,
+        "sha256": "635f0e1552bac61699c03c8406157207f6230ea817bb1ecaeb3adbb3a7bf8613"
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "Baseline loads, not candidate",
+      "status": "PASS",
+      "detail": {
+        "observedReadyMs": 4136.694477,
+        "candidateId": "first-choice-baseline"
+      }
+    },
+    {
+      "name": "Focused arrows, modifiers and Tab exits",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive layouts",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 1280,
+          "height": 800,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "horizontalOverflow": false
+        }
+      ]
+    },
+    {
+      "name": "Lighting, turntable and reset",
+      "status": "PASS",
+      "detail": {
+        "observation": "2-second RAF intervals during baseline turntable; includes idle callbacks; not GPU frame time",
+        "samples": 2,
+        "medianMs": 1066.6000000000022,
+        "p95Ms": 1066.6000000000022,
+        "maxMs": 1066.6000000000022
+      }
+    },
+    {
+      "name": "Era selection truthfully falls back",
+      "status": "PASS",
+      "detail": "Maker/Mechanic reference art only; no three-era candidate integration claimed"
+    },
+    {
+      "name": "Reduced motion keeps fixed controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Accessibility tree has labelled controls and status",
+      "status": "PASS",
+      "detail": "Chromium accessibility tree only, not a screen reader or WCAG audit"
+    },
+    {
+      "name": "Failed model load and retry recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "WebGL unavailable keeps era references usable",
+      "status": "PASS"
+    }
+  ],
+  "exceptions": []
+}

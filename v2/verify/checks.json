@@ -1,0 +1,321 @@
+{
+  "generatedAt": "2026-12-01T07:13:32.877Z",
+  "overallGate": "FAIL",
+  "candidateBrowserStatus": "BLOCKED",
+  "checks": [
+    {
+      "id": "npm-ci",
+      "command": "npm ci",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/npm-ci.log",
+      "logSha256": "0421fa12146156651ba28b87cf03029b5db9e780f62e410c7c29cd6d6ef63eb9",
+      "tail": [
+        "  run `npm fund` for details",
+        "",
+        "found 0 vulnerabilities",
+        "npm notice",
+        "npm notice New major version of npm available! 11.19.1 -> 12.2.3",
+        "npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3",
+        "npm notice To update run: npm install -g npm@12.2.3",
+        "npm notice"
+      ]
+    },
+    {
+      "id": "root-build",
+      "command": "npm run build",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/build.log",
+      "logSha256": "a1990fac26bb1ddb1d65f7a33064cd254ebcd0d7d0d4978b2292ea2e7348037c",
+      "tail": [
+        "",
+        "[plugin builtin:vite-reporter] ",
+        "(!) Some chunks are larger than 500 kB after minification. Consider:",
+        "- Using dynamic import() to code-split the application",
+        "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+        "✓ built in 1.06s",
+        "Release manifest: e70439d7414e163eb18c4347c44af7639bc93e4b, 168 files (local modified tree)."
+      ]
+    },
+    {
+      "id": "node-tests",
+      "command": "node --test tests/*.test.mjs",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/node-tests.log",
+      "logSha256": "918640ea4a005b0f7863d22e77eb11e4d3b6a8f09adc0db21b368a164e9c7bf3",
+      "tail": [
+        "ℹ tests 74",
+        "ℹ suites 0",
+        "ℹ pass 74",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 419.519187"
+      ]
+    },
+    {
+      "id": "publication",
+      "command": "node scripts/verify-publication.mjs",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/publication.log",
+      "logSha256": "5f4a1ac31f6c622f3e14bbbea7b72fafad326c63daa416cf97f608c4adc75834",
+      "tail": [
+        "Local build boundary verified: 169 files; 16 exact V37 model/fallback/story-media assets. 96 explicitly selected CG assessment assets. This does not verify deployment."
+      ]
+    },
+    {
+      "id": "theme",
+      "command": "node scripts/verify-theme-release.mjs",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/theme.log",
+      "logSha256": "5b86812340c7e518c5b504cda5b8786c1068e131f07bb45d4ecd8bb1186ce704",
+      "tail": [
+        "Theme release verified: 4 hydrated audio files; 169 intended build files."
+      ]
+    },
+    {
+      "id": "presentation",
+      "command": "node scripts/verify-presentation.mjs",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/presentation.log",
+      "logSha256": "2ab521043319989bfd9f0920a4fef69fd0b56e6e2d0cd7905115b1552da19fb1",
+      "tail": [
+        "Presentation verified: provenance hashes, image sizes, icon routes, metadata, JSON-LD and project identity."
+      ]
+    },
+    {
+      "id": "v2-tests",
+      "command": "node --test v2/src/viewer.test.mjs v2/scripts/contracts.test.mjs",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/v2-tests.log",
+      "logSha256": "1d3d277153abd0519b3c75023b45e66fd4e89ffe590c0f2f6be7e66a9ef9f64e",
+      "tail": [
+        "ℹ tests 11",
+        "ℹ suites 0",
+        "ℹ pass 11",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 855.22011"
+      ]
+    },
+    {
+      "id": "canonical-ci",
+      "command": "npm ci (exact canonical worktree)",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/canonical-ci.log",
+      "logSha256": "3292f41d8647b8691f774667ebfc7b10dc76a2046a60838f09f9483dd9f87e05",
+      "tail": [
+        "added 17 packages, and audited 18 packages in 2s",
+        "",
+        "9 packages are looking for funding",
+        "  run `npm fund` for details",
+        "",
+        "found 0 vulnerabilities"
+      ]
+    },
+    {
+      "id": "canonical-build",
+      "command": "npm run build (exact canonical worktree)",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/canonical-build.log",
+      "logSha256": "055b1e4611301f00e295cd415daf52bb26176d0b04462f7614825d3728a490ef",
+      "tail": [
+        "",
+        "[plugin builtin:vite-reporter] ",
+        "(!) Some chunks are larger than 500 kB after minification. Consider:",
+        "- Using dynamic import() to code-split the application",
+        "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+        "✓ built in 1.74s",
+        "Release manifest: ff6262f692d6ef6ab32e75af3b11f562e948b7bd, 168 files (local modified tree)."
+      ]
+    },
+    {
+      "id": "output-comparison",
+      "command": "node v2/verify/compare-output.mjs v2/verify/outputs/canonical/dist dist v2/verify/root-output-comparison.json",
+      "exit": 1,
+      "status": "FAIL",
+      "log": "outputs/comparison.log",
+      "logSha256": "20266dc78a7a050ec0508c3e49b5d5e7b06ac13c8d2e28b58a496c9904dea9f5",
+      "tail": [
+        "      \"candidate\": {",
+        "        \"bytes\": 29009,",
+        "        \"sha256\": \"af5b10d0f1dde57ef548b6281d09a1b7f74dea729cdc4c3af338c0547ff89143\"",
+        "      },",
+        "      \"status\": \"DIFFERENT\"",
+        "    }",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "id": "material-build",
+      "command": "npx --no-install vite build --config v2/vite.config.js",
+      "exit": 1,
+      "status": "BLOCKED",
+      "log": "outputs/v2-candidate.log",
+      "logSha256": "e8138802aa3bd920a03a225a41d1ea1e2de7b146c55eb7a3752ba200611d8fbf",
+      "tail": [
+        "    at unwrapBindingResult (file:///home/runner/workspace/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)",
+        "    at #build (file:///home/runner/workspace/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)",
+        "    at async buildEnvironment (file:///home/runner/workspace/node_modules/vite/dist/node/chunks/node.js:35414:66)",
+        "    at async Object.build (file:///home/runner/workspace/node_modules/vite/dist/node/chunks/node.js:35850:19)",
+        "    at async Object.buildApp (file:///home/runner/workspace/node_modules/vite/dist/node/chunks/node.js:35847:153)",
+        "    at async CAC.<anonymous> (file:///home/runner/workspace/node_modules/vite/dist/node/cli.js:1032:3) {",
+        "  errors: [Getter/Setter]",
+        "}"
+      ]
+    },
+    {
+      "id": "baseline-build",
+      "command": "V2_CANDIDATE_JSON=v2/compare/candidate.json npx --no-install vite build --config v2/vite.config.js",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/v2-baseline.log",
+      "logSha256": "9d2f9a23f3b9546da82b9c6ecfa40a2b2b316bd2399b81edb41deca20d67bca9",
+      "tail": [
+        "v2/dist/v2/reference/candidate03                             2,319.63 kB",
+        "v2/dist/v2/reference/mechanic                                2,453.69 kB",
+        "v2/dist/v2/reference/july-head                               2,782.77 kB",
+        "v2/dist/v2/reference/maker                                   2,941.76 kB",
+        "v2/dist/v2/data/model.glb                                   54,411.13 kB",
+        "v2/dist/v2/src/style.css                                        16.14 kB │ gzip: 4.31 kB",
+        "",
+        "✓ built in 470ms"
+      ]
+    },
+    {
+      "id": "qa-tests",
+      "command": "node --test v2/verify/verification.test.mjs",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/verification-tests.log",
+      "logSha256": "1340e4144465487be0e89bfad32456e365bcd7388f1bf392a2a8f8853897ab9b",
+      "tail": [
+        "ℹ tests 2",
+        "ℹ suites 0",
+        "ℹ pass 2",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 280.376358"
+      ]
+    },
+    {
+      "id": "baseline-browser",
+      "command": "node v2/verify/browser-check.mjs",
+      "exit": 0,
+      "status": "PASS",
+      "log": "outputs/browser-check.log",
+      "logSha256": "9ec43487a74ca3e4e0a2df8426e129f11a797d7f257c698dd70821f4f8eac657",
+      "tail": [
+        "    },",
+        "    {",
+        "      \"name\": \"WebGL unavailable keeps era references usable\",",
+        "      \"status\": \"PASS\"",
+        "    }",
+        "  ],",
+        "  \"exceptions\": []",
+        "}"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "schemaVersion": 1,
+      "id": "surfaces-01-maker",
+      "label": "maker material derivative 01 / NOT ACCEPTED",
+      "era": "maker",
+      "path": "v2/model/materials/outputs/surfaces-01-maker.glb",
+      "bytes": 22734448,
+      "sha256": "d10021ac39997e1ba2cdaef53ce7a77592f662a146418f79b94a0ea7aa17233d",
+      "source": "v2/model/materials/apply-surfaces.py",
+      "transform": "identity",
+      "pose": "Refrozen secondary 01, unchanged geometry and rest pose",
+      "binaryPresent": false,
+      "identityStatus": "BLOCKED: missing bytes; declared size/hash only"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "surfaces-01-mechanic",
+      "label": "mechanic material derivative 01 / NOT ACCEPTED",
+      "era": "mechanic",
+      "path": "v2/model/materials/outputs/surfaces-01-mechanic.glb",
+      "bytes": 25686272,
+      "sha256": "5b877e896a62ad06a2a4bb7db5cfe601157f98bb3f8809cef5e04deb8c0643c7",
+      "source": "v2/model/materials/apply-surfaces.py",
+      "transform": "identity",
+      "pose": "Refrozen secondary 01, unchanged geometry and rest pose",
+      "binaryPresent": false,
+      "identityStatus": "BLOCKED: missing bytes; declared size/hash only"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "surfaces-01-builder",
+      "label": "Advanced material derivative 01 / NOT ACCEPTED",
+      "era": "builder",
+      "path": "v2/model/materials/outputs/surfaces-01-builder.glb",
+      "bytes": 25889168,
+      "sha256": "b0fe078727c7a046c8e0f94bfd5a84ac31adf31038b199bc343f3412feba2b74",
+      "source": "v2/model/materials/apply-surfaces.py",
+      "transform": "identity",
+      "pose": "Refrozen secondary 01, unchanged geometry and rest pose",
+      "binaryPresent": false,
+      "identityStatus": "BLOCKED: missing bytes; declared size/hash only"
+    }
+  ],
+  "separatePreviewProbes": [
+    {
+      "path": "/.git/config",
+      "status": 404
+    },
+    {
+      "path": "/records/v2-ledger.md",
+      "status": 404
+    },
+    {
+      "path": "/v2/model/materials/asset-transfer.json",
+      "status": 404
+    },
+    {
+      "path": "/v2/src/main.js",
+      "status": 200
+    },
+    {
+      "path": "/v2/data/model.glb",
+      "status": 200
+    }
+  ],
+  "rootDevelopmentRouteSmoke": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/folio.html",
+      "status": 200
+    },
+    {
+      "path": "/cg.html",
+      "status": 200
+    },
+    {
+      "path": "/plates/",
+      "status": 200
+    }
+  ],
+  "scope": "Root verifiers pass independently of strict parity. Browser PASS applies only to explicitly selected First Choice baseline; not material candidates. Raw logs and build trees are ignored local evidence."
+}
