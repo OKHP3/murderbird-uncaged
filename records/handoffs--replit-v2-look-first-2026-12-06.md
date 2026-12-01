@@ -72,6 +72,16 @@ nine reports. Every output's declared relative path, size and SHA-256 is in
 the referenced inventory; `v2/manifest.json` associates the source commit
 and marks every missing output unverified. No absent size is called measured.
 
+**CONFIRMED metadata only:** the tracked asset registry contains Library
+registrations for `surface-review.html`, `three-era-models.zip` and
+`three-era-maps-and-review.zip`. This proves registration, not current
+download availability or file identity. No authenticated agent download
+capability was available in the inspected workflow. Replit's
+[Library guidance](https://docs.replit.com/design/library-panel) says the owner
+can browse/download registered assets. Restore both exact archives from there
+to the relative paths in `asset-transfer.json`, then verify pins; if unavailable,
+retain the unresolved producer-workspace recovery requirement.
+
 Retention selection:
 
 1. Locate both exact parts named by `asset-transfer.json` in the producer's
@@ -207,11 +217,28 @@ changes; those are visible in the candidate PR, not attributed to this closeout.
 blockers are resolved, accept this candidate for further review or keep it
 unaccepted. This is not a request to waive preservation or approve publication.
 
+**Immediate unblock:** restore the two exact registered Library archives to
+the workspace, or explicitly close this delivery as incomplete. No artistic
+decision can be supported by the absent all-era evidence.
+
 ## Draft PR receipt
 
 Required title: **v2 look-first rebuild: candidate for owner review (do not merge without owner yes)**.
 
 Target is verified GitHub `main`. No open PR existed at initial query. The
-candidate feature-branch and verified draft PR receipt will be appended after
-creation. No main push, merge, Pages workflow, plates overlay or Replit
-deployment is part of this task.
+candidate feature branch is **`replit/v2-look-first-20261129`**.
+
+**Created and read back:** [draft candidate PR](https://github.com/OKHP3/murderbird-uncaged/pull/112),
+OPEN, `isDraft: true`, exact required title above, head branch
+`replit/v2-look-first-20261129`, base `main`.
+The initial package head was `ba35e7f585e67698dd21beb6e6412c18d8f9985c`;
+this receipt is a subsequent documentation-only commit. The branch also carries
+the two pre-existing integrated material/QA commits above observed remote main.
+The PR openly lists candidate delivery and preservation blockers.
+
+Normal named-feature-branch push succeeded; remote head was verified, and
+remote main remained `3da1f23b3a3d5aa8761ca10f313f675559df1dd6`.
+No main push, merge, Pages workflow, plates overlay or Replit deployment occurred.
+**W8 remains incomplete** because its actual-sheet and candidate-preview
+delivery criterion is unmet. The draft PR preserves the partial package; it
+does not mark the task or candidate accepted.

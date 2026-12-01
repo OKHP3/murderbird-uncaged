@@ -87,7 +87,7 @@ iteration or authorization to spend the reserve.
 | W5 | `v2/model/materials/handoff.md`; actual-bird material evidence reported, all 397 selected outputs missing in this receiving workspace | UNKNOWN |
 | W6 | `v2/src/receipt.md`; one-manifest viewer verified for baseline, no three-era model integration claim | UNKNOWN |
 | W7 | `v2/verify/README.md`; root checks passed historically, literal parity failed, candidate checks blocked | UNKNOWN |
-| W8 | Public inventory and dated handoff prepared; draft PR receipt recorded in handoff after creation | UNKNOWN |
+| W8 | Public inventory and dated handoff prepared; required draft PR created and verified; actual candidate delivery remains incomplete | UNKNOWN |
 
 No invented per-day credit readings or assumption that allocations equal billed
 usage. No Max escalation is documented in the collected receipts; actual billed
