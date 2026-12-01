@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "revision": "w2-cameras-1",
+  "status": "diagnostic only; likeness NOT ACCEPTED",
+  "projection": {"type": "perspective", "fov": 30, "near": 0.025, "far": 75, "width": 600, "height": 720, "pixelRatio": 1},
+  "coordinates": "Native GLB coordinates, metres, Y up. Identity root transform. No auto-fit, recenter, animation or per-candidate crop.",
+  "calibration": "Approximate reference-derived directions, not measured lenses. Native First Choice portrait provides the initial framing scale. Original images remain unmirrored.",
+  "heroes": {
+    "canon": {"reference": "locked-canon", "target": [0, 0.99, 0.07], "azimuth": -65, "elevation": 7, "distance": 4.8, "scope": "whole bird"},
+    "july": {"reference": "july-head", "target": [-0.07, 1.68, 0.27], "azimuth": -72, "elevation": 7, "distance": 1.85, "scope": "head only; reference crop excludes July body"},
+    "maker": {"reference": "maker", "target": [0, 0.99, 0.07], "azimuth": 65, "elevation": 7, "distance": 4.8, "scope": "opposite-facing finish check; not body authority"}
+  },
+  "turntable": {"azimuths": [-180, -135, -90, -45, 0, 45, 90, 135], "target": [0, 0.99, 0.07], "elevation": 7, "distance": 4.8},
+  "lights": {
+    "neutral": {"background": "#30353a", "hemisphere": ["#ffffff", "#525861", 2], "key": ["#ffffff", 4, -3, 5, 4], "fill": ["#dae7ff", 2, 4, 3, -2]},
+    "exhibit": {"background": "#151a1c", "hemisphere": ["#a9c4dc", "#29231c", 1], "key": ["#ffcf91", 5, -3, 5, 4], "fill": ["#8ebeff", 2, 4, 3, -2]}
+  },
+  "maskPolicy": "Normalized top-left rectangle ROIs, not segmented anatomy. Fixed before candidate iteration. Occlusion/background contaminate rectangles. No silhouette IoU or automated likeness scores are claimed.",
+  "referenceRois": {
+    "locked-canon": [0.40, 0, 0.43, 1],
+    "july-head": [0.50, 0.02, 0.47, 0.28],
+    "maker": [0.39, 0, 0.44, 1]
+  },
+  "regions": {
+    "head": {"reference": "july-head", "referenceRoi": [0.50, 0.02, 0.47, 0.28], "candidateRoi": [0, 0, 1, 1], "camera": "july"},
+    "neck": {"reference": "locked-canon", "referenceRoi": [0.59, 0.23, 0.17, 0.21], "candidateRoi": [0.50, 0.35, 0.22, 0.20], "camera": "canon"},
+    "breast": {"reference": "locked-canon", "referenceRoi": [0.55, 0.38, 0.20, 0.26], "candidateRoi": [0.40, 0.40, 0.30, 0.23], "camera": "canon"},
+    "wings": {"reference": "locked-canon", "referenceRoi": [0.42, 0.27, 0.21, 0.34], "candidateRoi": [0.20, 0.40, 0.33, 0.22], "camera": "canon"},
+    "legs": {"reference": "locked-canon", "referenceRoi": [0.44, 0.60, 0.32, 0.26], "candidateRoi": [0.28, 0.63, 0.35, 0.23], "camera": "canon"},
+    "feet": {"reference": "locked-canon", "referenceRoi": [0.43, 0.82, 0.36, 0.16], "candidateRoi": [0.20, 0.83, 0.46, 0.12], "camera": "canon"}
+  }
+}

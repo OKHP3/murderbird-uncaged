@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W2 fixed-camera comparison</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#171c20;color:#e8e9e6;font:15px system-ui}
+  header,nav,footer{padding:14px 24px}h1{font-size:22px;margin:0 0 8px}p{margin:6px 0}
+  nav{display:flex;gap:16px;flex-wrap:wrap;background:#252c31}select,button{padding:8px;color:inherit;background:#303b42;border:1px solid #85949b}
+  main{display:flex;flex-wrap:wrap;gap:20px;padding:20px}figure{margin:0;width:600px;max-width:100%}
+  canvas{width:100%;height:auto;background:#30353a}figcaption{padding:10px 0;min-height:48px}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}#status{color:#f1cf91}label{display:flex;align-items:center;gap:8px}
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<header><h1>Fixed-camera comparison · W2</h1><p>Diagnostic evidence only. Likeness NOT ACCEPTED. Approximate cameras; rectangular regions are not segmentation.</p><p id="status" role="status">Verifying inputs and loading model…</p></header>
+<nav aria-label="Comparison controls">
+<label>Camera <select id="view"><option>canon</option><option>july</option><option>maker</option><option>turntable</option></select></label>
+<label>Lighting <select id="light"><option>neutral</option><option>exhibit</option></select></label>
+<label>Angle <select id="angle"><option>-180</option><option>-135</option><option>-90</option><option>-45</option><option>0</option><option>45</option><option>90</option><option>135</option></select></label>
+</nav>
+<main><figure><canvas id="reference" width="600" height="720" aria-label="Pinned reference image"></canvas><figcaption id="reference-label"></figcaption></figure>
+<figure><canvas id="candidate" width="600" height="720" aria-label="Candidate at fixed camera"></canvas><figcaption id="candidate-label"></figcaption></figure></main>
+<footer><details><summary>Input identity and camera contract</summary><pre id="identity"></pre></details></footer>
+<script type="module" src="/app.js"></script>
+</html>

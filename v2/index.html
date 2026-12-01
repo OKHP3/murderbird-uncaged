@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171c1a">
+    <title>MurderBird — v2 character review</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#review">Skip to review</a>
+    <div class="app-shell">
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="MurderBird v2 review home">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="wordmark-name">MurderBird</span>
+          <span class="wordmark-version">V2 / REVIEW</span>
+        </a>
+        <p class="masthead-note">Character study <span>·</span> Development only</p>
+      </header>
+
+      <main id="review">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-rule"></span> FORM / FINISH INSPECTION</p>
+            <h1 id="page-title">A terror bird,<br><em>forged in three eras.</em></h1>
+          </div>
+          <p class="intro-copy">Inspect the silhouette and surface history of an ancient mechanical predator. Rotate the study; compare its evidence.</p>
+        </section>
+
+        <section class="workbench" aria-label="Character review workspace">
+          <div class="stage-column">
+            <div class="stage-topline">
+              <span class="stage-kicker"><span class="live-dot" aria-hidden="true"></span> SPECIMEN VIEW</span>
+              <span class="stage-coordinate">NATIVE SCALE <b>·</b> IDENTITY TRANSFORM</span>
+            </div>
+            <div id="viewport" class="viewport" aria-label="3D character and reference image viewing stage">
+              <div class="viewport-vignette" aria-hidden="true"></div>
+              <div class="viewport-axis axis-x" aria-hidden="true"></div>
+              <div class="viewport-axis axis-y" aria-hidden="true"></div>
+              <canvas id="model-canvas" hidden aria-label="Unreviewed 3D model"></canvas>
+              <img id="reference-image" src="./reference/builder" alt="Pinned Advanced-era reference art, not a v2 model render">
+              <div class="stage-corner corner-tl" aria-hidden="true"></div>
+              <div class="stage-corner corner-tr" aria-hidden="true"></div>
+              <div class="stage-corner corner-bl" aria-hidden="true"></div>
+              <div class="stage-corner corner-br" aria-hidden="true"></div>
+              <div class="stage-watermark" aria-hidden="true">MB<span> / </span>02</div>
+              <div class="stage-footer"><span>REVIEW STAGE</span><span>CAMERA-LOCKED STUDY</span></div>
+            </div>
+            <div class="stage-underbar">
+              <p id="reference-caption">Reference stills provide visual evidence; Maker and Mechanic are not supplied era models. Their stills appear when a matching model is unavailable.</p>
+              <div class="stage-controls">
+                <button id="turntable" class="control-button turn-button" type="button" aria-pressed="false" disabled>
+                  <span class="turn-icon" aria-hidden="true">↻</span><span>Turntable</span>
+                </button>
+                <button id="reset" class="control-button reset-button" type="button" disabled>Reset view</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspection-panel" aria-label="Review controls and model evidence">
+            <div class="panel-heading">
+              <span class="panel-index">01 — SPECIMEN</span>
+              <span class="panel-rule" aria-hidden="true"></span>
+            </div>
+            <div class="identity-block">
+              <p class="identity-label">CURRENT MODEL</p>
+              <h2 id="model-identity">First Choice baseline</h2>
+              <p id="contract-identity" class="identity-status">NOT A V2 CANDIDATE <span aria-hidden="true">/</span> LIKENESS NOT ACCEPTED</p>
+            </div>
+
+            <div class="control-stack">
+              <div class="field">
+                <label for="era">Era <span class="field-index">01</span></label>
+                <select id="era" name="era" disabled>
+                  <option value="maker">Maker</option>
+                  <option value="mechanic">Mechanic</option>
+                  <option value="builder" selected>Advanced</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="camera">Camera <span class="field-index">02</span></label>
+                <select id="camera" name="camera" disabled>
+                  <option value="canon">Locked canon — full bird</option>
+                  <option value="july">July — head detail</option>
+                  <option value="maker">Maker — finish check</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lighting">Lighting <span class="field-index">03</span></label>
+                <select id="lighting" name="lighting" disabled>
+                  <option value="neutral">Neutral / inspection</option>
+                  <option value="exhibit">Exhibit / warm key</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <div class="status-header"><span class="status-label">ENGINE STATUS</span><span class="status-indicator" aria-hidden="true"></span></div>
+              <p id="status" role="status" aria-live="polite">Preparing review stage…</p>
+              <div class="progress-track" aria-hidden="true"><span id="load-progress"></span></div>
+              <p class="progress-caption"><span>ASSET LOAD</span><span id="render-mode">Waiting</span></p>
+            </div>
+            <p id="era-note" class="era-note">The First Choice baseline is an Advanced-era reference model, shown unchanged for comparison.</p>
+            <button id="retry" class="retry-button" type="button" disabled>Retry model load <span aria-hidden="true">↗</span></button>
+          </aside>
+        </section>
+
+        <section class="evidence-row" aria-label="Review notes and diagnostics">
+          <div class="evidence-item">
+            <span class="evidence-number">A</span>
+            <div><h2>Evidence before verdict</h2><p>Reference framing is fixed for comparison. Images remain contained and unmirrored; a July view is head-only.</p></div>
+          </div>
+          <div class="evidence-item">
+            <span class="evidence-number">B</span>
+            <div><h2>Viewer-only navigation</h2><p id="viewer-help">Use the left and right arrow keys to step the camera by 45°. Press Tab to exit the viewer.</p></div>
+          </div>
+          <div class="diagnostics">
+            <details>
+              <summary><span>Integrity details</span><span class="details-chevron" aria-hidden="true">+</span></summary>
+              <pre id="integrity-details">No integrity report available yet.</pre>
+            </details>
+          </div>
+        </section>
+        <p id="motion-note" class="motion-note">Motion is limited to deliberate inspection controls.</p>
+      </main>
+
+      <footer class="footer">
+        <span>MAKER <i>·</i> MECHANIC <i>·</i> ADVANCED</span>
+        <span>V2 DEVELOPMENT VIEWER <i>—</i> V1.1 UNCHANGED</span>
+      </footer>
+    </div>
+
+    <noscript><p class="noscript-message">JavaScript is off. The image is the pinned Advanced reference, not a model render. Interactive controls are unavailable.</p></noscript>
+    <script type="importmap">
+      {"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

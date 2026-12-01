@@ -1,5 +1,8 @@
-- [Exterior source/output alignment](exterior-source-output-drift.md) — compare frozen geometry with a clean pre-edit source rebuild before attributing regenerated differences to a regional change.
+- [Exterior geometry locks](exterior-source-output-drift.md) — separate source/output drift from edits; pixel-identical silhouettes also constrain exported triangulation.
 - [WebGL preview limitation](webgl-preview.md) — the Replit screenshot browser may lack WebGL even when a normal Chromium session can render the 3D exhibit.
 - [ImageMagick SVG transparency](imagemagick-svg-transparency.md) — set the SVG reader background to none before loading it, or transparent regions may render white during compositing.
 - [.replit configuration edits](dot-replit-editing.md) — direct patches are blocked; stage complete TOML and use the validator callback only when a config change is needed.
 - [Mobile CDP testing](mobile-cdp-testing.md) — force instant scrolling before measuring touch targets; smooth-scroll animation can leave stale viewport coordinates.
+- [Blender command-line receipts](blender-cli-receipts.md) — set an explicit Python error exit code and require a receipt; a loaded scene alone can mask script failure.
+- [Visible neck separation](visible-neck-direction.md) — a thick neck must still visibly separate head and breast; the owner rejected the head-on-breast appearance.
+- [Body mechanics direction](body-mechanics-direction.md) — reference image overrides prose; no tail, concealed bustle, upright body and short gentle-S neck.
