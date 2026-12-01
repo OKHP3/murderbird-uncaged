@@ -1,0 +1,20 @@
+# MurderBird: Uncaged | Consolidated handoff
+
+December 1, 2026. This index brings the existing work together for review. Jamie retains release and artistic approval.
+
+## Where to continue
+
+- Read the [shared goal and owner decisions](../goal.md) before reopening an archived assignment. GitHub `main` is the integration branch. Replit provides a development workspace.
+- Use the [public exhibit](https://okhp3.github.io/murderbird-uncaged/), [Living Plates](https://okhp3.github.io/murderbird-uncaged/plates/) and [release history](https://github.com/OKHP3/murderbird-uncaged/releases) to identify what visitors can access. v1.1 is the final public release and V37 supplies its interactive bird. The [release verification guide](release-source-of-truth.md) distinguishes a source merge from a Pages deployment.
+- The [native motion closeout](three-eras--native-windows-closeout.md), [Windows replay evidence](handoffs--three-era-windows-replay-2026-11-27.md) and [PR #109](https://github.com/OKHP3/murderbird-uncaged/pull/109) preserve the three-era native study and its browser results. The later film and review materials are private.
+- The [First Choice record](handoffs--first-choice-thread-closeout-2026-11-27.md) identifies the published study. Whole-bird likeness remains unaccepted for the public exhibit. For v2, Jamie approved the revised plan and accepted [Checkpoint 10 as the starting shape for secondary visual armor](../v2/model/blockout/owner-build-approval.md). The head outline and chest crease were deferred, and the recorded failed measurements retain their results.
+- Keep LinkedIn drafting, scheduling and publication on hold. See the [rollout status](handoffs--linkedin-series-hub-thread-2026-11-29.md).
+- Use the [archive and file map](handoffs--repository-flatten-closeout-2026-11-19.md) and [repository boundaries](repository-boundaries.md) to locate earlier studies and their sources.
+
+## Consolidation scope
+
+The owner-controlled project register identifies the continuation chat and individual source receipts. It draws on the visible Work project, earlier ChatGPT searches, local and durable Codex listings, and existing project records. These searches provide partial coverage. Private links, conversations, review materials and unverified attachment histories stay outside this index.
+
+During consolidation, the v2 source and development records reached `main` in [the integration commit](https://github.com/OKHP3/murderbird-uncaged/commit/74e3a98f1ce3155ae4e27285a0d3411b8a90caba). The keyboard change was already in its ancestry, but the handler and regression test were absent from its tree. [The two-file restoration](https://github.com/OKHP3/murderbird-uncaged/commit/cb82e0ff2eb07aceedd72bcc4cfaaaafc7aada9a) recovers the reviewed [viewer](../public/plates/index.html) and [keyboard test](../tests/plates-keyboard.test.mjs) byte for byte from `d02439b09055fa80932e4efc93e506f0ad48db63`.
+
+The Replit checkout has a private recovery bundle and archive tags for its earlier tips. The recovery records describe the state of that checkout. Separate task-owned native outputs require their own byte and custody checks. The public release tags are preserved.
