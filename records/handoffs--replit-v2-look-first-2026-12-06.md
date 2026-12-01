@@ -221,6 +221,19 @@ unaccepted. This is not a request to waive preservation or approve publication.
 the workspace, or explicitly close this delivery as incomplete. No artistic
 decision can be supported by the absent all-era evidence.
 
+### Owner-selected restoration attempt — December 1
+
+The owner selected **Restore both Library archives**. Both exact registrations
+and pins were located again, but neither archive exists in the receiving
+workspace or its uploaded assets. Unauthenticated read probes against both
+registered storage objects returned **403**; no access controls were bypassed.
+The documented resource-search callback was not available in this session.
+No bytes were restored, extracted, regenerated or represented as verified.
+Next unblock: owner downloads both registered Library ZIPs and attaches them
+to this chat. On receipt, check the exact transfer pins before safe inspection
+and extraction. The owner selected restoration, not incomplete closeout;
+W8 therefore remains open.
+
 ## Draft PR receipt
 
 Required title: **v2 look-first rebuild: candidate for owner review (do not merge without owner yes)**.
