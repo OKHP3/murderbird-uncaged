@@ -11,7 +11,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "outputs"
 PARENT = OUT / "primary-04.blend"
-PARENT_PIN = "6c26463cf4d74317c3fd170008fbdbc15d6660a07783b0e276a50e6e585898a7"
+PARENT_PIN = "155788ab25124cf9a6880ab68994688880aa0f9b5c23cb5d5d46153e2b71ee78"
 DONOR_PIN = "019949c70a8aaff3314244b5fc222d9332dcaf23a24ff208576d52791395ae95"
 if Path(bpy.data.filepath).resolve() != PARENT or hashlib.sha256(PARENT.read_bytes()).hexdigest() != PARENT_PIN:
     raise RuntimeError("Requires exact preserved primary-04 native")

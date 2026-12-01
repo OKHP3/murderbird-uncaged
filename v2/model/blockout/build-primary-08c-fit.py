@@ -10,7 +10,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "outputs"
 PARENT = OUT / "primary-08.blend"
-PIN = "93e50ab2353aa424e092a245fee21e6e65d741914b02d2a1273d0edbdc6631c4"
+PIN = "94e7e3a707a70b0d2bf34d1b238bf23c69235a0027e614254ed9ea47e59e6e89"
 CONTRACT = ROOT / "v2/compare/contract.json"
 SPEC = ROOT / "v2/model/blockout/silhouette-08-reference.json"
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()

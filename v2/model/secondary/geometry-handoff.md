@@ -1,6 +1,6 @@
 # Geometry handoff — armor build 01
 
-**Source host/date:** Replit task workspace, 2026-11-30.
+**Source host/date:** Replit task workspace, 2026-11-30; rebuilt and refrozen 2026-12-01 (see Refreeze note).
 
 **Status:** frozen secondary-geometry review candidate built from the
 owner-accepted primary 10 shape. **New armor has not been artistically
@@ -29,8 +29,8 @@ Use **`v2/model/secondary/secondary-01.json`** for the comparison/runtime input.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `outputs/secondary-01.blend` | 5,744,910 | `dab487fa402ad11dc2ef2b282009567516fe7b974548df19c6f41a430db42e10` |
-| `outputs/secondary-01.glb` | 16,918,108 | `5f16bf0b6332e9a7fefdd618f2f9a031586b1b7020f23e9b500d422c5e91db24` |
+| `outputs/secondary-01.blend` | 5,742,857 | `da16d9a1c0084783f1f739120a7b6a6c28b150576a2820aefc96457987544045` |
+| `outputs/secondary-01.glb` | 16,917,692 | `62d03d2d2dbf3d81c1d79611afc60b607a59b83516416d7fa633437ff3885adb` |
 
 The `.blend` is editable; the tracked generator and helper sit beside the
 excluded `outputs/` directory. GLBs, natives and captures stay out of Git and
@@ -153,3 +153,7 @@ Known deferred items: the primary head silhouette drift, actual chest crease,
 head-cap surface artifacts and thigh occlusion of part of the wing. The
 underlying chest crease is covered by armor in some views, **not repaired**.
 Rear/neck dark areas intentionally remain unplated by this breast/wing pass.
+
+## Refreeze note, 2026-12-01
+
+The original 2026-11-30 binaries were lost with their task workspace. On the owner's instruction the chain was rebuilt from the tracked scripts in Blender 5.2.2 (primary-02 from the delivered donor through primary-10, then secondary-01). Blender output is not byte-reproducible, so parent pins in build-primary-03 through build-primary-10, prepare-10 and build-secondary-01 were repinned to the rebuilt bytes, and every tracked receipt in the chain was regenerated. The pins above are the rebuilt files. `outputs/secondary-01-build.json`: 82,574 bytes, sha256 `ddb7987d02a7d56547077420bd4787479e2f3faf912e74d075ee1f4619d44928`. The rebuilt secondary-01 still needs the owner's silhouette sign-off.

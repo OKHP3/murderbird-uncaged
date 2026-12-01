@@ -13,13 +13,13 @@ OUT = Path(__file__).resolve().parent / "outputs"
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 PARENT = OUT / "primary-08d-smooth.blend"
 assert Path(bpy.data.filepath).resolve() == PARENT
-assert sha(PARENT) == "04f49b848582838dc0241955160025f224d7468653a5db9584a8adcbaef1aac5"
+assert sha(PARENT) == "1a82b9a0a52db59821cf69a476c4b256bc021c227dd34c5a7c19d7ec3ec23084"
 assert not any((OUT / ("primary-08e"+s)).exists() for s in (".blend",".glb","-build.json"))
 assert not (OUT.parent / "primary-08e.json").exists()
 prior = json.loads((OUT / "primary-08d-smooth-build.json").read_text())
 neck_receipt = json.loads((OUT / "primary-08d-build.json").read_text())
 neck_path = OUT / "primary-08d.blend"
-assert sha(neck_path) == "1d7e2cddc1bfb23c91593b564d0bc6a07efa4a843577f560f05560a6ffc8aa6d"
+assert sha(neck_path) == "fd5e88bf9400343a7fefee6862241c7f5f22ee0c90f0fb03e4135a3e3bee1fba"
 with bpy.data.libraries.load(str(neck_path),link=False) as (src,dst):
     dst.objects = list(src.objects)
 old = next(o for o in dst.objects if o and o.get("v2_regions") == "breast,neck")
@@ -31,7 +31,7 @@ dark = body_old.data.materials[0]
 cx = prior["similarity"]["translationNativeXYZ"][0]
 helper = OUT.parent / "trace-envelope-08e.py"
 shell_helper = OUT.parent / "build-primary-08.py"
-assert sha(shell_helper) == "12a4f560de7ccb21ab0df26afb7528205f3ba32f83cf1cc9633d3b8156a09a52"
+assert sha(shell_helper) == "25689d97d1a81f6ab9353813787de34fce4089faf6296c7fb36cac7e9df5a0d1"
 assert sha(ROOT / "v2/compare/contract.json") == "6e236ba98728c4fc1c433c67c8455000863f7d222db7eac5dc3c2f3134e54aae"
 exec(compile(helper.read_text(),str(helper),"exec"),globals())
 defs = [n for n in ast.parse(shell_helper.read_text()).body if isinstance(n,ast.FunctionDef) and n.name == "shell"]

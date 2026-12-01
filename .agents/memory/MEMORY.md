@@ -6,3 +6,4 @@
 - [Blender command-line receipts](blender-cli-receipts.md) — set an explicit Python error exit code and require a receipt; a loaded scene alone can mask script failure.
 - [Visible neck separation](visible-neck-direction.md) — a thick neck must still visibly separate head and breast; the owner rejected the head-on-breast appearance.
 - [Body mechanics direction](body-mechanics-direction.md) — reference image overrides prose; no tail, concealed bustle, upright body and short gentle-S neck.
+- [Portable texture packing](portable-texture-packing.md) — Blender's lazy image loading can leave a saved native dependent on external files; prove packed bytes after reopen.

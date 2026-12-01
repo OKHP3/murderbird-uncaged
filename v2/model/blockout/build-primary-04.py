@@ -13,7 +13,7 @@ import bpy
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "outputs"
 PARENT = OUT / "primary-03.blend"
-PARENT_PIN = "b56affa40a01078faeee6b0676b8c43a09afd50428fa4a62a39c59a063ba6d69"
+PARENT_PIN = "5c2c49554753770ce57d97ccca5af750831d3f3dc7e2b2923767aaefdd4f677b"
 DONOR_PIN = "019949c70a8aaff3314244b5fc222d9332dcaf23a24ff208576d52791395ae95"
 if Path(bpy.data.filepath).resolve() != PARENT or hashlib.sha256(PARENT.read_bytes()).hexdigest() != PARENT_PIN:
     raise RuntimeError("Requires exact preserved primary-03 native")

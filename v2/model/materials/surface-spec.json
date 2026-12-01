@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSAL; not a whole-bird material acceptance",
+  "tileMetres": 0.18,
+  "normalStrength": 1.0,
+  "regions": {
+    "head": {"seed": 1731, "bronze": [102, 78, 43], "patina": [39, 57, 52], "roughness": 0.43, "relief": 0.00010},
+    "neck": {"seed": 1732, "bronze": [78, 66, 43], "patina": [32, 46, 44], "roughness": 0.53, "relief": 0.00014},
+    "breast": {"seed": 1733, "bronze": [115, 86, 46], "patina": [43, 61, 52], "roughness": 0.47, "relief": 0.00016},
+    "wings": {"seed": 1734, "bronze": [88, 77, 50], "patina": [35, 51, 50], "roughness": 0.50, "relief": 0.00014},
+    "legs": {"seed": 1735, "bronze": [66, 58, 43], "patina": [33, 43, 44], "roughness": 0.54, "relief": 0.00012},
+    "feet": {"seed": 1736, "bronze": [61, 53, 39], "patina": [29, 38, 37], "roughness": 0.58, "relief": 0.00017},
+    "repair": {"seed": 1737, "bronze": [88, 77, 50], "patina": [62, 40, 29], "roughness": 0.73, "relief": 0.00024},
+    "upgrade": {"seed": 1738, "bronze": [48, 51, 49], "patina": [35, 43, 44], "roughness": 0.35, "relief": 0.00005}
+  },
+  "eras": {
+    "maker": {"patinaCoverage": 0.0, "opticSrgb": [8, 10, 10], "opticEmission": 0.0},
+    "mechanic": {"patinaCoverage": 0.68, "opticSrgb": [8, 10, 10], "opticEmission": 0.0},
+    "builder": {"patinaCoverage": 0.68, "opticSrgb": [136, 53, 8], "opticEmission": 0.35}
+  },
+  "limits": [
+    "RGB and physical parameters are proposed, not measured alloy properties.",
+    "AO represents tile-scale surface cavities only, not baked character occlusion.",
+    "Height is editable source and feeds normal generation; no displacement is permitted.",
+    "Maker repair-bridge geometry receives ordinary wing bronze, not industrial corrosion.",
+    "Advanced reuses the exact inherited shell and repair maps; only existing optic housings receive selective upgrades.",
+    "No hidden hardware, new topology, global emission or pale body reset."
+  ]
+}

@@ -10,7 +10,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "outputs"
 PARENT = OUT / "primary-05.blend"
-PARENT_PIN = "4205cc6afe40d7a4bd75ff7c92570f60f25562489b10e236724495f21dd70667"
+PARENT_PIN = "22449f07486dac66ee50bcf7b29a3f9a8e1afe6988dbc052ceed19eeae6fd007"
 DONOR_PIN = "019949c70a8aaff3314244b5fc222d9332dcaf23a24ff208576d52791395ae95"
 ART = ROOT / "public/social-preview.png"
 ART_PIN = "bdeb8dae5034609a502d737afaf6e648bf6e95d95f3121b031b657c6595b84ef"

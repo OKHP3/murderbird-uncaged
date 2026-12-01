@@ -1,0 +1,2712 @@
+{
+  "schemaVersion": 1,
+  "id": "materials-01",
+  "status": "Three-era material review candidate; laboratory approved, whole-bird likeness NOT ACCEPTED",
+  "inputs": {
+    "schemaVersion": 1,
+    "date": "2026-12-01",
+    "authority": "Owner supplied replacement pins and explicitly directed material application and fixed-camera comparisons.",
+    "identity": "Rebuilt from tracked scripts, not the original missing bytes.",
+    "geometryStatus": "Rebuilt secondary silhouette still awaits owner sign-off; material work is explicitly authorized.",
+    "files": [
+      {
+        "path": "v2/model/secondary/outputs/secondary-01.blend",
+        "bytes": 5742857,
+        "sha256": "da16d9a1c0084783f1f739120a7b6a6c28b150576a2820aefc96457987544045"
+      },
+      {
+        "path": "v2/model/secondary/outputs/secondary-01.glb",
+        "bytes": 16917692,
+        "sha256": "62d03d2d2dbf3d81c1d79611afc60b607a59b83516416d7fa633437ff3885adb"
+      },
+      {
+        "path": "v2/model/secondary/outputs/secondary-01-build.json",
+        "bytes": 82574,
+        "sha256": "ddb7987d02a7d56547077420bd4787479e2f3faf912e74d075ee1f4619d44928"
+      }
+    ],
+    "limits": [
+      "These pins supersede only the historical missing-input pins, not geometry/camera locks.",
+      "Rebuild is not represented as recovery of the original output bytes.",
+      "Only v2/model/materials/ is writable by the surface lane."
+    ]
+  },
+  "cameraContractSha256": "6e236ba98728c4fc1c433c67c8455000863f7d222db7eac5dc3c2f3134e54aae",
+  "lookBibleSha256": "2dc7110802c334b9d7104f20b2c211ceee560bb1c2829899407ddb47558b1832",
+  "producerSourceNote": "Exact source hashes bind this delivery. Coordinator must add the eventual producer commit; none is guessed.",
+  "eras": [
+    {
+      "era": "maker",
+      "path": "v2/model/materials/outputs/surfaces-01-maker.glb",
+      "bytes": 22734448,
+      "sha256": "d10021ac39997e1ba2cdaef53ce7a77592f662a146418f79b94a0ea7aa17233d",
+      "nodes": 672,
+      "triangles": 382790,
+      "nativeGeometryExact": true,
+      "exportedOrientedTrianglesAndTransformsExact": true,
+      "embeddedPbrAndOptics": true,
+      "faceUsage": {
+        "legs": 36098,
+        "feet": 44878,
+        "head": 30908,
+        "breast": 43401,
+        "neck": 11683,
+        "optic": 1280,
+        "wings": 29880
+      }
+    },
+    {
+      "era": "mechanic",
+      "path": "v2/model/materials/outputs/surfaces-01-mechanic.glb",
+      "bytes": 25686272,
+      "sha256": "5b877e896a62ad06a2a4bb7db5cfe601157f98bb3f8809cef5e04deb8c0643c7",
+      "nodes": 672,
+      "triangles": 382790,
+      "nativeGeometryExact": true,
+      "exportedOrientedTrianglesAndTransformsExact": true,
+      "embeddedPbrAndOptics": true,
+      "faceUsage": {
+        "legs": 36098,
+        "feet": 44878,
+        "head": 30908,
+        "breast": 43401,
+        "neck": 11683,
+        "optic": 1280,
+        "wings": 29676,
+        "repair": 204
+      }
+    },
+    {
+      "era": "builder",
+      "path": "v2/model/materials/outputs/surfaces-01-builder.glb",
+      "bytes": 25889168,
+      "sha256": "b0fe078727c7a046c8e0f94bfd5a84ac31adf31038b199bc343f3412feba2b74",
+      "nodes": 672,
+      "triangles": 382790,
+      "nativeGeometryExact": true,
+      "exportedOrientedTrianglesAndTransformsExact": true,
+      "embeddedPbrAndOptics": true,
+      "faceUsage": {
+        "legs": 36098,
+        "feet": 44878,
+        "upgrade": 4060,
+        "head": 26848,
+        "breast": 43401,
+        "neck": 11683,
+        "optic": 1280,
+        "wings": 29676,
+        "repair": 204
+      }
+    }
+  ],
+  "editableNatives": [
+    {
+      "era": "maker",
+      "path": "v2/model/materials/outputs/surfaces-01-maker-packed.blend",
+      "bytes": 9831563,
+      "sha256": "5f6ef9b93342822a25784b0e469f5f2b64a6a7e4542fa2d8e87ea70dc15612fc",
+      "meshNodes": 672,
+      "geometryExact": true,
+      "cameraDataAndTransformsExact": true,
+      "packedImages": 24,
+      "faceUsage": {
+        "legs": 36098,
+        "feet": 44878,
+        "head": 30908,
+        "breast": 43401,
+        "neck": 11683,
+        "optic": 1280,
+        "wings": 29880
+      }
+    },
+    {
+      "era": "mechanic",
+      "path": "v2/model/materials/outputs/surfaces-01-mechanic-packed.blend",
+      "bytes": 12567451,
+      "sha256": "bce7b1673490e493b349cb4ef3d503b7815b2fac000f48184fcc4ebd95be360f",
+      "meshNodes": 672,
+      "geometryExact": true,
+      "cameraDataAndTransformsExact": true,
+      "packedImages": 24,
+      "faceUsage": {
+        "legs": 36098,
+        "feet": 44878,
+        "head": 30908,
+        "breast": 43401,
+        "neck": 11683,
+        "optic": 1280,
+        "wings": 29676,
+        "repair": 204
+      }
+    },
+    {
+      "era": "builder",
+      "path": "v2/model/materials/outputs/surfaces-01-builder-packed.blend",
+      "bytes": 12567405,
+      "sha256": "cd1ac42a843e08a82d0d71f3f99d7c85b100d067408c64997a957a24ae0b0c31",
+      "meshNodes": 672,
+      "geometryExact": true,
+      "cameraDataAndTransformsExact": true,
+      "packedImages": 24,
+      "faceUsage": {
+        "legs": 36098,
+        "feet": 44878,
+        "upgrade": 4060,
+        "head": 26848,
+        "breast": 43401,
+        "neck": 11683,
+        "optic": 1280,
+        "wings": 29676,
+        "repair": 204
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "v2/model/materials/README.md",
+      "bytes": 9913,
+      "sha256": "30dc380a87f8d4aa3bf5915c7babc6c9d8dbfa492d5cd79c280f5e4ad34c3b90",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/apply-surfaces.py",
+      "bytes": 10248,
+      "sha256": "eea03db5be95f13eca61953a606c02b9e9f7458d63ffb6e4b6bbe217bcd0bd2b",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/assemble-comparisons.mjs",
+      "bytes": 7911,
+      "sha256": "af3b3b6228cd8fe7a322ce1966249046e742780a6a90ab1e9ce23562c61a814b",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/assemble-report.py",
+      "bytes": 5448,
+      "sha256": "b90b1de23dcebd6c66b612dce64b4591bce2f22d3ccf900664d9de856720474a",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/blocked-receipt.md",
+      "bytes": 5196,
+      "sha256": "893214123764d50c2dbd78c4daa0dd87c32e812714331375d1808933aac25f31",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/capture-comparisons.mjs",
+      "bytes": 11206,
+      "sha256": "ece40077d31247ef25d1a4c1d15bb4affe2c46ee28acbb9ca3caceb02477e7a8",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/check-era-natives.py",
+      "bytes": 4016,
+      "sha256": "3006fb699f890101daf3f5ce54b1278eff40e072d8e5f5fc0d86d05f8b4739b6",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/check-export.py",
+      "bytes": 3475,
+      "sha256": "132f162d9a21a742268fd896f849383e1979d05083451b30fa46de554325f169",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/check-materials.py",
+      "bytes": 7499,
+      "sha256": "8364000821b3aa53a9d05130245d0cd169e36550f38c265b6adf807e3f6637ab",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/input-refreeze.json",
+      "bytes": 1196,
+      "sha256": "188a4f10f330bc359394c9335b99b01367d9c1535bff48f88aa2ebf2175d006f",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/maps.py",
+      "bytes": 6731,
+      "sha256": "8df40f981a6d95004c888f7c946463a212705d03d8920a3e1446c8409fe58a3c",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/owner-approval.md",
+      "bytes": 1543,
+      "sha256": "3488cf89d057b0231796668c67a2237292bc4c077d0fb8aac2d30638efed9a2a",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/pack-natives.py",
+      "bytes": 3556,
+      "sha256": "92fc330363b3fd3a4e7b44af54eba0f56b1c969d4a61c9360b575c3c17a5f63b",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/package-delivery.py",
+      "bytes": 10182,
+      "sha256": "43e6b5a743f8a8fca5d0c984ea5976f9c61096f0ce30ba1b0c37e7dd03285b71",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/render-swatches.py",
+      "bytes": 4856,
+      "sha256": "7ad9668850f4a7cda9dcbac15349d56ed7dc6571593a7419df7d419469f9c77f",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/shaders.py",
+      "bytes": 3276,
+      "sha256": "bcb814d185aa1b73fa6a74245a81fbb203a3a7c69060bfef8a482b20e7776f79",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/surface-assessment.md",
+      "bytes": 4876,
+      "sha256": "4bebfac545ca53a63bcd7533b5fcbb8f57096760e213e9c599c368501e284e0c",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/surface-spec.json",
+      "bytes": 1927,
+      "sha256": "2db61ca414a8917028ab0881064f354f5ff2ae5befa1a21beaaac737da032f8c",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/surfaces-01-builder-candidate.json",
+      "bytes": 450,
+      "sha256": "db30c34c64a26e6bf6646c014e0a52cf1368bf38b6e82f2eb59569ae615e201b",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/surfaces-01-maker-candidate.json",
+      "bytes": 441,
+      "sha256": "d9f8c040b0aa95deaca1ac13b011d196b68aa14495422b2d2d4135a93dfe0a1a",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/surfaces-01-mechanic-candidate.json",
+      "bytes": 453,
+      "sha256": "d0de007854f07144a5fc4d1418426e1e2dfea95e6bedc26edc609f25a42e2ae7",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/verify-delivery.py",
+      "bytes": 5431,
+      "sha256": "b6943dd2f62a378f046413029859ccb58fdc0853a5dfd3996e910bf48acf6e42",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/verify-geometry.mjs",
+      "bytes": 6164,
+      "sha256": "8371c36f604d6cacb5c1a23b176f408509150b55a6793c8448951c5b2b6ba83d",
+      "kind": "editable-source-or-contract"
+    },
+    {
+      "path": "v2/model/materials/outputs/surfaces-01-maker.glb",
+      "bytes": 22734448,
+      "sha256": "d10021ac39997e1ba2cdaef53ce7a77592f662a146418f79b94a0ea7aa17233d",
+      "kind": "runtime-glb"
+    },
+    {
+      "path": "v2/model/materials/outputs/surfaces-01-mechanic.glb",
+      "bytes": 25686272,
+      "sha256": "5b877e896a62ad06a2a4bb7db5cfe601157f98bb3f8809cef5e04deb8c0643c7",
+      "kind": "runtime-glb"
+    },
+    {
+      "path": "v2/model/materials/outputs/surfaces-01-builder.glb",
+      "bytes": 25889168,
+      "sha256": "b0fe078727c7a046c8e0f94bfd5a84ac31adf31038b199bc343f3412feba2b74",
+      "kind": "runtime-glb"
+    },
+    {
+      "path": "v2/model/materials/outputs/surfaces-01-maker-packed.blend",
+      "bytes": 9831563,
+      "sha256": "5f6ef9b93342822a25784b0e469f5f2b64a6a7e4542fa2d8e87ea70dc15612fc",
+      "kind": "portable-native"
+    },
+    {
+      "path": "v2/model/materials/outputs/surfaces-01-mechanic-packed.blend",
+      "bytes": 12567451,
+      "sha256": "bce7b1673490e493b349cb4ef3d503b7815b2fac000f48184fcc4ebd95be360f",
+      "kind": "portable-native"
+    },
+    {
+      "path": "v2/model/materials/outputs/surfaces-01-builder-packed.blend",
+      "bytes": 12567405,
+      "sha256": "cd1ac42a843e08a82d0d71f3f99d7c85b100d067408c64997a957a24ae0b0c31",
+      "kind": "portable-native"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/head-base-color.png",
+      "bytes": 95457,
+      "sha256": "97be338792f282dc684dc4dd203e150eb98020ba88a22fda0f656e141bfc6115",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/head-normal.png",
+      "bytes": 27705,
+      "sha256": "770679cbf6a18526edc42db34a0557306bd97e913f123ee3577c16868bdf3003",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/head-roughness.png",
+      "bytes": 66488,
+      "sha256": "8fab309881b9215d42785a8542565b2f7558d7e8ba1255c158c61d1109b7c8ac",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/head-metallic.png",
+      "bytes": 34499,
+      "sha256": "1807093c80a7a0d065ac7969f1f9597bd644fb92b794883b5db852890cdb574e",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/head-ao.png",
+      "bytes": 49203,
+      "sha256": "62cd8c61b0c5b460934a79d0fc0c92b8c188e225a53d490f06901987a7328769",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/head-height.png",
+      "bytes": 132304,
+      "sha256": "5a5674d0a7e3d579ee04bf1f9fa185c1cd7a89f2eb88a8a32e950437f9f43f8f",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/head-orm.png",
+      "bytes": 95888,
+      "sha256": "e1b5d6f51d29c89f863514ef643455863a336998bd050b4ec9b72a4645981a18",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/neck-base-color.png",
+      "bytes": 85960,
+      "sha256": "01eda29ded30d204c9c15360ec721dba15af2951559728927297213f1630ab01",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/neck-normal.png",
+      "bytes": 33327,
+      "sha256": "7611a44fb36c6b3b901226e10c5807ec9d11caf83a16192c28f21111559f2f43",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/neck-roughness.png",
+      "bytes": 65203,
+      "sha256": "7882063be384216e53a4853a3c993131e3bee1e5ff4fa680ce2a50ce287411e1",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/neck-metallic.png",
+      "bytes": 31971,
+      "sha256": "8902f5bc122cb5fb4758783990b89ad98bfca11c8086765a77f684c976e5af87",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/neck-ao.png",
+      "bytes": 46307,
+      "sha256": "3cca7e18d4505a01ea957cbb3a7a4b35207e6642d5879041c24e26866fe28a5e",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/neck-height.png",
+      "bytes": 128817,
+      "sha256": "67f4c6cf97dd18b701bfed34886e13dad6da1e534e2f546d192638c0931976c2",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/neck-orm.png",
+      "bytes": 92455,
+      "sha256": "5e1a40ab0b50e1f3947ed64c91881c9f206df99b35a39e7e4ba3ced49ddd053c",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/breast-base-color.png",
+      "bytes": 90513,
+      "sha256": "6251455b42107707f48f06eb33e9dd56b8fd5da55bc62e8f0bb57dcda3763243",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/breast-normal.png",
+      "bytes": 30769,
+      "sha256": "f324bec446f572bfa2892dfdb96b1dbfd3531f83a69509089e0d70afbf1785ef",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/breast-roughness.png",
+      "bytes": 58295,
+      "sha256": "575c377dbcc334d69910c4bf63a0b0b10c7d085cc74ffdf8b5a794e046daa2d7",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/breast-metallic.png",
+      "bytes": 32302,
+      "sha256": "c981490f131343355046ed56a88e73dc686a666e46c5a1124db5663fa03a9ea2",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/breast-ao.png",
+      "bytes": 45953,
+      "sha256": "220e4415abf4b77eda074334c10f90127d378c957805a5f43d28f1aebc7058d1",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/breast-height.png",
+      "bytes": 120787,
+      "sha256": "3fef1e51f115af3dedc068a235630d4f21c97c55a6a652709a2a8b3abf4142b3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/breast-orm.png",
+      "bytes": 84514,
+      "sha256": "51e2084bc123ffdb945b1bbce0cc23b9b40f27afd2ae47824caf57c0253772bb",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/wings-base-color.png",
+      "bytes": 62337,
+      "sha256": "d36c03ecddd21ab6c4cf2be9e297d1ca7aa6c30fc2b49472bf3a28629d692d17",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/wings-normal.png",
+      "bytes": 19322,
+      "sha256": "67fdc56e8953281dbda94e101b456db542b65ab6561e2cdac975686c4f9d2ed3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/wings-roughness.png",
+      "bytes": 43183,
+      "sha256": "2822f9940a14341cf5ec0da5a5a76261e42d0fa536bf9e725b91d19ff6936e13",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/wings-metallic.png",
+      "bytes": 23006,
+      "sha256": "0a9fc835c321ffbf7e2c7d0494aabefcf7522d3dfea80361700fed6aa216afde",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/wings-ao.png",
+      "bytes": 32943,
+      "sha256": "21778460c2fb24de29b0ad11bc03fd9e9007715fd32dfd9546b0b611d48f0285",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/wings-height.png",
+      "bytes": 88763,
+      "sha256": "c683a949d24308830a3de87e186beb2d3d77a568e73e8e2edb73d64b0e829c61",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/wings-orm.png",
+      "bytes": 63938,
+      "sha256": "3a5699e55b9e1e8e5c48023e17f32df943379893df8a8c882fe678e44e62d808",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/legs-base-color.png",
+      "bytes": 64043,
+      "sha256": "f114c0513c9bd8bc1aa274957d91c9b4d568e8f6e9feb94b5bf8caeabfe6db17",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/legs-normal.png",
+      "bytes": 15498,
+      "sha256": "edd98bfc5c00637714429f91279bbd7bb9d49b83db5a9fe9f521223a74ae3833",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/legs-roughness.png",
+      "bytes": 50163,
+      "sha256": "ed035e967553c565faa0a2f77e83cde69e65f560b0c9ac82dea178344651f8f6",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/legs-metallic.png",
+      "bytes": 27387,
+      "sha256": "729f4eb4bfb996af594b3540f0b2c85ec8a7dc70bc1c8504a093b137d4d5b949",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/legs-ao.png",
+      "bytes": 39028,
+      "sha256": "d319871551b752c3409fbe7a7dcd31d0605787ddede667961bf962886c6db98e",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/legs-height.png",
+      "bytes": 103071,
+      "sha256": "8b5213fa85b32dc59a89b4d006de0b9193370f2cf5b9207f69ca744ac5968a78",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/legs-orm.png",
+      "bytes": 75499,
+      "sha256": "a34e912beb1fb251c1df6ddb6b3af5b5ed5908b668905f780fb5be9b9d015cbb",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/feet-base-color.png",
+      "bytes": 69948,
+      "sha256": "bef49ca9e6211ec2206cf2ccec1834b18e65ed9d62c19e2ebae1f88d8e98ca50",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/feet-normal.png",
+      "bytes": 29284,
+      "sha256": "32ae0aa88e5af45dfc83647ed5f9cbaf72901efb71f80c92647fb25222e91eac",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/feet-roughness.png",
+      "bytes": 59169,
+      "sha256": "b3a945f0172ecc3a8b524087ca9879c3d093889f8ac7e663a02eb2b47a2b5b23",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/feet-metallic.png",
+      "bytes": 31236,
+      "sha256": "ea978a92f653172e662b48c60341fc6877af2d8f596298f6262ec43daa7d4686",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/feet-ao.png",
+      "bytes": 44335,
+      "sha256": "f988e0388af723af3234cefe08da1bdb83d6c72ce548bb32e4bbc6415929f35d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/feet-height.png",
+      "bytes": 115938,
+      "sha256": "109b9d2c3a108a88adcc8297b2dfdb903cc92af422a04a84bace9c516df568e8",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/feet-orm.png",
+      "bytes": 84496,
+      "sha256": "671460f432d094ca753a00c6f7ea3768b65860c505f4423741360f418a186892",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/repair-base-color.png",
+      "bytes": 84560,
+      "sha256": "bf3e5072c5d232e51e92347602790f79052873cb21bc37d476939b67143220e5",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/repair-normal.png",
+      "bytes": 34334,
+      "sha256": "efc25d0af377d15d8b1be971c26895d8923c3af73c4f6b7785f253a695c726d8",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/repair-roughness.png",
+      "bytes": 64808,
+      "sha256": "5cf4f689708821b131823467d4957ef0af3ac16b3f654a12537463266f2228dd",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/repair-metallic.png",
+      "bytes": 33811,
+      "sha256": "2116b5c750212d81041cd0266da82f59bb23dfa26c1b034ce5a5b504afaa3d72",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/repair-ao.png",
+      "bytes": 48775,
+      "sha256": "4c8aea847e329d99c230d3e4a40654bd3290c7d5df55fc4460a2063cb5d28a2d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/repair-height.png",
+      "bytes": 120697,
+      "sha256": "ba02567c1131350202b24f1e25616ef66c6623a0b89b6b46b6276cfeef39d664",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/repair-orm.png",
+      "bytes": 94437,
+      "sha256": "3007c7b5b9acb22ba660f0814874cbe65cf5d5d211d5a87ae96454dd6829be58",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/upgrade-base-color.png",
+      "bytes": 78311,
+      "sha256": "355ec0ccf245d7e987de3e179c31be3561d75b1274c4a0a96a69d754523bd694",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/upgrade-normal.png",
+      "bytes": 26859,
+      "sha256": "7e842b90444e601427d888003d93a27b8558c2a7b518e66c48dbf23a35332498",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/upgrade-roughness.png",
+      "bytes": 68223,
+      "sha256": "b4250655dfec7c31a9373b346e6be8995525a4c1bf61a297ba388aae4d8d9a93",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/upgrade-metallic.png",
+      "bytes": 31249,
+      "sha256": "6326937bc16ec5d58bc1a353c8aab9a317114ee3c8b00ec359407e0eb9993b0d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/upgrade-ao.png",
+      "bytes": 45345,
+      "sha256": "6eaa2eb650911f74b79fab95821d802a246a2a9dd333b12ab2f6bb751f1071db",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/upgrade-height.png",
+      "bytes": 132387,
+      "sha256": "8ddf8ad44c43430de6e52f4104cc1cec774925e981c00b6baf2d5fc7b7d6a783",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maker/upgrade-orm.png",
+      "bytes": 96409,
+      "sha256": "e42d6669d9f7063c7e105f25596cd030bcdd7940773609700050f39e48d46222",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/head-base-color.png",
+      "bytes": 205217,
+      "sha256": "82e261885a15102e5d5d98b6a6310bbd1a12b62fb18c4523db4d5c4a854ba21f",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/head-normal.png",
+      "bytes": 36760,
+      "sha256": "40079c012bc23ff39572d7a00808f6528454dea553bb0ba584e1f25a3cc5c13f",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/head-roughness.png",
+      "bytes": 106132,
+      "sha256": "776eff433afe66f84cc282685675d130bed26e40271d94b70b182ae86c6e83ea",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/head-metallic.png",
+      "bytes": 140767,
+      "sha256": "300556381682774bc32856fb829ce43d437b70f3c4ad447e2bbec8aafd155b89",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/head-ao.png",
+      "bytes": 80899,
+      "sha256": "cf1f0b43a23c9713c12cbedfffac362db15e32957d6baf65dfc05a5dcd75cb8e",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/head-height.png",
+      "bytes": 163555,
+      "sha256": "3ad574ddc8bfa92ac44dd7c74106f3fe5e2abf313e524d5b19d660b2936f2277",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/head-orm.png",
+      "bytes": 386271,
+      "sha256": "84c533e00cd03c4b2711042fe7ccfe93cae017bace83ac6fa76125f001df1e31",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/neck-base-color.png",
+      "bytes": 169470,
+      "sha256": "0ec1bfd30e4b6024bc7d26472736a988614b0954d2a9f028b3b55cbae9811022",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/neck-normal.png",
+      "bytes": 46287,
+      "sha256": "24d43197c434a1609483bd44391fd3f6d8254bc522929fc8e87f6b9f5a52cfad",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/neck-roughness.png",
+      "bytes": 104812,
+      "sha256": "5e652185986200584601f696e7ec404c48e1af41c070468a350fee8f1f8bcfc3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/neck-metallic.png",
+      "bytes": 146105,
+      "sha256": "afde83d3a0b8a8a8520ac477614e2162add7d956ec93c54a3de6744001ceb7e8",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/neck-ao.png",
+      "bytes": 76524,
+      "sha256": "71b421d7360e8219cc0bca33cecd49203efcaa910a69c0b2a52b2e46c20828fa",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/neck-height.png",
+      "bytes": 159048,
+      "sha256": "5cec6200d71035fd2fb81bd5c833e5e8c669e8933626fd80df29744e3a82c534",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/neck-orm.png",
+      "bytes": 386333,
+      "sha256": "2eaa00acecb19610bcbd03a90c2028f4fa07b715926deebde637ab5a37f37d26",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/breast-base-color.png",
+      "bytes": 195535,
+      "sha256": "9493d7248716e11231d23446f7e142adee2abab7f1ba5d04527eecc4c1228edc",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/breast-normal.png",
+      "bytes": 44171,
+      "sha256": "512661d7a0afa5d2dde07b5e173baae08f858c6cc48eed2abc5a3e7f60eb6812",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/breast-roughness.png",
+      "bytes": 95877,
+      "sha256": "79c541774831ace09f53f7ec35b12de5e4a47160b4b366cea267f7352d105ce6",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/breast-metallic.png",
+      "bytes": 134829,
+      "sha256": "d468f0427ccec5977ae253bae8463ba0964773afc0b483554d39528de89c0df4",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/breast-ao.png",
+      "bytes": 75443,
+      "sha256": "f8c791c93d07ae1ebc0310cf34d9855e930eb2a3bc6b240911b76b3f63907a72",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/breast-height.png",
+      "bytes": 150484,
+      "sha256": "b59f8126af1374d91810b2697a3709b35d2c57f79662c484345367531d1a0a29",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/breast-orm.png",
+      "bytes": 364511,
+      "sha256": "669761b73edc08c2483ba375cd95673435d6d278a3d88f4a7b427fe43316468b",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/wings-base-color.png",
+      "bytes": 186690,
+      "sha256": "cecf4c9f9333ed43ca2759cd111583d4eaab006df299c0d9a0ac96f6f5e7563a",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/wings-normal.png",
+      "bytes": 25217,
+      "sha256": "ef3abc4d8bee17fa8c20a2f9cab170e173387a8dfb8b499ce5ff951f94bc1dde",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/wings-roughness.png",
+      "bytes": 111685,
+      "sha256": "8c0233f8c6287d32c717dfb93c407140a021cfed45a4a5664411c8edde374d46",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/wings-metallic.png",
+      "bytes": 169211,
+      "sha256": "40aeea8253208325de1a7605cf2efaa876d5164ffef259b85096ed87c31ca038",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/wings-ao.png",
+      "bytes": 55802,
+      "sha256": "e01af450585f453bcb53fb1b09d96b5497fe00a842d1ffdbf71394980e7831f8",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/wings-height.png",
+      "bytes": 113381,
+      "sha256": "38618c1df188aa95123d2f9f6251eb4d9d52d9b8b9fba00a8b996e72732fbede",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/wings-orm.png",
+      "bytes": 402898,
+      "sha256": "fb8dff0b947289e39d1dda9fffc7540f416ecf56006ac60ac22c43abfde14e51",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/legs-base-color.png",
+      "bytes": 127166,
+      "sha256": "4f3ba0301cf97e0b811e8dcd2212f2a38cd25e96cc9231088291422593b15d59",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/legs-normal.png",
+      "bytes": 21429,
+      "sha256": "9230f4a8d784028ea72512a2e7ecb425c0c76fecc580064bfdb6e0ddfd8a24e3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/legs-roughness.png",
+      "bytes": 97533,
+      "sha256": "facf49a86194ee0ea4dea0823cec84d0e80d411096567240826b68b1d605a8e5",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/legs-metallic.png",
+      "bytes": 141562,
+      "sha256": "bc6ebd11ff1f2dff23069a6a8aab87bbcdbe21e4b788a4e82fc99c9da5e8588b",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/legs-ao.png",
+      "bytes": 65930,
+      "sha256": "fffe0eb2adc091eeb540c613c508a7b2a2d10b3ef9c9ac0e5cf119be571f2a39",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/legs-height.png",
+      "bytes": 130192,
+      "sha256": "210a475c06450ac2578e7d17df4ca66c73fe11e0f940ecce0ddfc0de300b5a43",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/legs-orm.png",
+      "bytes": 358965,
+      "sha256": "0fcf25440b391c6c504fe9e6aaa8fee82c02f43458ec60494cef7cf655a7556a",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/feet-base-color.png",
+      "bytes": 125098,
+      "sha256": "5e23dca2d1a12734ae79ab02dd439bf627c7a76880ed7a3387c04bf406c84514",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/feet-normal.png",
+      "bytes": 43237,
+      "sha256": "75d1a577d978c7a9d7b71f2c8108a8ad618ea6c14482ae5a1e0460b6c59e9fae",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/feet-roughness.png",
+      "bytes": 94950,
+      "sha256": "ff0445d80393200f3aad3685e6d70e7b237e4d4013c4564b3f2df4579fab09f3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/feet-metallic.png",
+      "bytes": 130510,
+      "sha256": "cb98768b3b279aba96ffe16c8addc012aed9419098c91121514ac0114761c4d3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/feet-ao.png",
+      "bytes": 73372,
+      "sha256": "a9c20ea6a39ef84bed5f66c8a33c8b85a8113361bcf357821ff50ba210138fbe",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/feet-height.png",
+      "bytes": 144887,
+      "sha256": "105e091217384f3c5daa020ef431d3e451399fa6cd61112e172cd2fbc5d7b373",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/feet-orm.png",
+      "bytes": 383032,
+      "sha256": "a9987ddb8ae422738b308126466409440f64211017235637ef992143e805e4e8",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/repair-base-color.png",
+      "bytes": 113016,
+      "sha256": "ba7d14e525183c52216b1522d14d253095da2699b5ff9df979a54230016f9244",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/repair-normal.png",
+      "bytes": 51666,
+      "sha256": "81ef4c51fdd5ea8c6e1f9acdffd065c3b79934bd132bd5cb53369d14a2650c97",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/repair-roughness.png",
+      "bytes": 76364,
+      "sha256": "4e684c3829964823d0c7ef42b9ad49f09eb05590e5e49188534ce891a36b7e55",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/repair-metallic.png",
+      "bytes": 144370,
+      "sha256": "3ddc3657fc1e96804a8d251b1ca96efa34d64e14dd3fc2e76fa1cc1090476c4d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/repair-ao.png",
+      "bytes": 80866,
+      "sha256": "b06440664f461f7bda674948a71bf78c624a5c81e3c37b80c66ce7b2068cafc0",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/repair-height.png",
+      "bytes": 152929,
+      "sha256": "9c3e8c20829d9abc112e94b6f9a09de65510edb4bc25ab58b5dcc07abda1ce4d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/repair-orm.png",
+      "bytes": 398537,
+      "sha256": "32494d72f78236248eff81f9d68f816af3eb1d1d60eff7a27653ae3639c23bb9",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/upgrade-base-color.png",
+      "bytes": 78311,
+      "sha256": "355ec0ccf245d7e987de3e179c31be3561d75b1274c4a0a96a69d754523bd694",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/upgrade-normal.png",
+      "bytes": 26859,
+      "sha256": "7e842b90444e601427d888003d93a27b8558c2a7b518e66c48dbf23a35332498",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/upgrade-roughness.png",
+      "bytes": 68223,
+      "sha256": "b4250655dfec7c31a9373b346e6be8995525a4c1bf61a297ba388aae4d8d9a93",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/upgrade-metallic.png",
+      "bytes": 31249,
+      "sha256": "6326937bc16ec5d58bc1a353c8aab9a317114ee3c8b00ec359407e0eb9993b0d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/upgrade-ao.png",
+      "bytes": 45345,
+      "sha256": "6eaa2eb650911f74b79fab95821d802a246a2a9dd333b12ab2f6bb751f1071db",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/upgrade-height.png",
+      "bytes": 132387,
+      "sha256": "8ddf8ad44c43430de6e52f4104cc1cec774925e981c00b6baf2d5fc7b7d6a783",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/mechanic/upgrade-orm.png",
+      "bytes": 96409,
+      "sha256": "e42d6669d9f7063c7e105f25596cd030bcdd7940773609700050f39e48d46222",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/head-base-color.png",
+      "bytes": 205217,
+      "sha256": "82e261885a15102e5d5d98b6a6310bbd1a12b62fb18c4523db4d5c4a854ba21f",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/head-normal.png",
+      "bytes": 36760,
+      "sha256": "40079c012bc23ff39572d7a00808f6528454dea553bb0ba584e1f25a3cc5c13f",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/head-roughness.png",
+      "bytes": 106132,
+      "sha256": "776eff433afe66f84cc282685675d130bed26e40271d94b70b182ae86c6e83ea",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/head-metallic.png",
+      "bytes": 140767,
+      "sha256": "300556381682774bc32856fb829ce43d437b70f3c4ad447e2bbec8aafd155b89",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/head-ao.png",
+      "bytes": 80899,
+      "sha256": "cf1f0b43a23c9713c12cbedfffac362db15e32957d6baf65dfc05a5dcd75cb8e",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/head-height.png",
+      "bytes": 163555,
+      "sha256": "3ad574ddc8bfa92ac44dd7c74106f3fe5e2abf313e524d5b19d660b2936f2277",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/head-orm.png",
+      "bytes": 386271,
+      "sha256": "84c533e00cd03c4b2711042fe7ccfe93cae017bace83ac6fa76125f001df1e31",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/neck-base-color.png",
+      "bytes": 169470,
+      "sha256": "0ec1bfd30e4b6024bc7d26472736a988614b0954d2a9f028b3b55cbae9811022",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/neck-normal.png",
+      "bytes": 46287,
+      "sha256": "24d43197c434a1609483bd44391fd3f6d8254bc522929fc8e87f6b9f5a52cfad",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/neck-roughness.png",
+      "bytes": 104812,
+      "sha256": "5e652185986200584601f696e7ec404c48e1af41c070468a350fee8f1f8bcfc3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/neck-metallic.png",
+      "bytes": 146105,
+      "sha256": "afde83d3a0b8a8a8520ac477614e2162add7d956ec93c54a3de6744001ceb7e8",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/neck-ao.png",
+      "bytes": 76524,
+      "sha256": "71b421d7360e8219cc0bca33cecd49203efcaa910a69c0b2a52b2e46c20828fa",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/neck-height.png",
+      "bytes": 159048,
+      "sha256": "5cec6200d71035fd2fb81bd5c833e5e8c669e8933626fd80df29744e3a82c534",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/neck-orm.png",
+      "bytes": 386333,
+      "sha256": "2eaa00acecb19610bcbd03a90c2028f4fa07b715926deebde637ab5a37f37d26",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/breast-base-color.png",
+      "bytes": 195535,
+      "sha256": "9493d7248716e11231d23446f7e142adee2abab7f1ba5d04527eecc4c1228edc",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/breast-normal.png",
+      "bytes": 44171,
+      "sha256": "512661d7a0afa5d2dde07b5e173baae08f858c6cc48eed2abc5a3e7f60eb6812",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/breast-roughness.png",
+      "bytes": 95877,
+      "sha256": "79c541774831ace09f53f7ec35b12de5e4a47160b4b366cea267f7352d105ce6",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/breast-metallic.png",
+      "bytes": 134829,
+      "sha256": "d468f0427ccec5977ae253bae8463ba0964773afc0b483554d39528de89c0df4",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/breast-ao.png",
+      "bytes": 75443,
+      "sha256": "f8c791c93d07ae1ebc0310cf34d9855e930eb2a3bc6b240911b76b3f63907a72",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/breast-height.png",
+      "bytes": 150484,
+      "sha256": "b59f8126af1374d91810b2697a3709b35d2c57f79662c484345367531d1a0a29",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/breast-orm.png",
+      "bytes": 364511,
+      "sha256": "669761b73edc08c2483ba375cd95673435d6d278a3d88f4a7b427fe43316468b",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/wings-base-color.png",
+      "bytes": 186690,
+      "sha256": "cecf4c9f9333ed43ca2759cd111583d4eaab006df299c0d9a0ac96f6f5e7563a",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/wings-normal.png",
+      "bytes": 25217,
+      "sha256": "ef3abc4d8bee17fa8c20a2f9cab170e173387a8dfb8b499ce5ff951f94bc1dde",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/wings-roughness.png",
+      "bytes": 111685,
+      "sha256": "8c0233f8c6287d32c717dfb93c407140a021cfed45a4a5664411c8edde374d46",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/wings-metallic.png",
+      "bytes": 169211,
+      "sha256": "40aeea8253208325de1a7605cf2efaa876d5164ffef259b85096ed87c31ca038",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/wings-ao.png",
+      "bytes": 55802,
+      "sha256": "e01af450585f453bcb53fb1b09d96b5497fe00a842d1ffdbf71394980e7831f8",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/wings-height.png",
+      "bytes": 113381,
+      "sha256": "38618c1df188aa95123d2f9f6251eb4d9d52d9b8b9fba00a8b996e72732fbede",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/wings-orm.png",
+      "bytes": 402898,
+      "sha256": "fb8dff0b947289e39d1dda9fffc7540f416ecf56006ac60ac22c43abfde14e51",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/legs-base-color.png",
+      "bytes": 127166,
+      "sha256": "4f3ba0301cf97e0b811e8dcd2212f2a38cd25e96cc9231088291422593b15d59",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/legs-normal.png",
+      "bytes": 21429,
+      "sha256": "9230f4a8d784028ea72512a2e7ecb425c0c76fecc580064bfdb6e0ddfd8a24e3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/legs-roughness.png",
+      "bytes": 97533,
+      "sha256": "facf49a86194ee0ea4dea0823cec84d0e80d411096567240826b68b1d605a8e5",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/legs-metallic.png",
+      "bytes": 141562,
+      "sha256": "bc6ebd11ff1f2dff23069a6a8aab87bbcdbe21e4b788a4e82fc99c9da5e8588b",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/legs-ao.png",
+      "bytes": 65930,
+      "sha256": "fffe0eb2adc091eeb540c613c508a7b2a2d10b3ef9c9ac0e5cf119be571f2a39",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/legs-height.png",
+      "bytes": 130192,
+      "sha256": "210a475c06450ac2578e7d17df4ca66c73fe11e0f940ecce0ddfc0de300b5a43",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/legs-orm.png",
+      "bytes": 358965,
+      "sha256": "0fcf25440b391c6c504fe9e6aaa8fee82c02f43458ec60494cef7cf655a7556a",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/feet-base-color.png",
+      "bytes": 125098,
+      "sha256": "5e23dca2d1a12734ae79ab02dd439bf627c7a76880ed7a3387c04bf406c84514",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/feet-normal.png",
+      "bytes": 43237,
+      "sha256": "75d1a577d978c7a9d7b71f2c8108a8ad618ea6c14482ae5a1e0460b6c59e9fae",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/feet-roughness.png",
+      "bytes": 94950,
+      "sha256": "ff0445d80393200f3aad3685e6d70e7b237e4d4013c4564b3f2df4579fab09f3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/feet-metallic.png",
+      "bytes": 130510,
+      "sha256": "cb98768b3b279aba96ffe16c8addc012aed9419098c91121514ac0114761c4d3",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/feet-ao.png",
+      "bytes": 73372,
+      "sha256": "a9c20ea6a39ef84bed5f66c8a33c8b85a8113361bcf357821ff50ba210138fbe",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/feet-height.png",
+      "bytes": 144887,
+      "sha256": "105e091217384f3c5daa020ef431d3e451399fa6cd61112e172cd2fbc5d7b373",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/feet-orm.png",
+      "bytes": 383032,
+      "sha256": "a9987ddb8ae422738b308126466409440f64211017235637ef992143e805e4e8",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/repair-base-color.png",
+      "bytes": 113016,
+      "sha256": "ba7d14e525183c52216b1522d14d253095da2699b5ff9df979a54230016f9244",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/repair-normal.png",
+      "bytes": 51666,
+      "sha256": "81ef4c51fdd5ea8c6e1f9acdffd065c3b79934bd132bd5cb53369d14a2650c97",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/repair-roughness.png",
+      "bytes": 76364,
+      "sha256": "4e684c3829964823d0c7ef42b9ad49f09eb05590e5e49188534ce891a36b7e55",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/repair-metallic.png",
+      "bytes": 144370,
+      "sha256": "3ddc3657fc1e96804a8d251b1ca96efa34d64e14dd3fc2e76fa1cc1090476c4d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/repair-ao.png",
+      "bytes": 80866,
+      "sha256": "b06440664f461f7bda674948a71bf78c624a5c81e3c37b80c66ce7b2068cafc0",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/repair-height.png",
+      "bytes": 152929,
+      "sha256": "9c3e8c20829d9abc112e94b6f9a09de65510edb4bc25ab58b5dcc07abda1ce4d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/repair-orm.png",
+      "bytes": 398537,
+      "sha256": "32494d72f78236248eff81f9d68f816af3eb1d1d60eff7a27653ae3639c23bb9",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/upgrade-base-color.png",
+      "bytes": 78311,
+      "sha256": "355ec0ccf245d7e987de3e179c31be3561d75b1274c4a0a96a69d754523bd694",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/upgrade-normal.png",
+      "bytes": 26859,
+      "sha256": "7e842b90444e601427d888003d93a27b8558c2a7b518e66c48dbf23a35332498",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/upgrade-roughness.png",
+      "bytes": 68223,
+      "sha256": "b4250655dfec7c31a9373b346e6be8995525a4c1bf61a297ba388aae4d8d9a93",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/upgrade-metallic.png",
+      "bytes": 31249,
+      "sha256": "6326937bc16ec5d58bc1a353c8aab9a317114ee3c8b00ec359407e0eb9993b0d",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/upgrade-ao.png",
+      "bytes": 45345,
+      "sha256": "6eaa2eb650911f74b79fab95821d802a246a2a9dd333b12ab2f6bb751f1071db",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/upgrade-height.png",
+      "bytes": 132387,
+      "sha256": "8ddf8ad44c43430de6e52f4104cc1cec774925e981c00b6baf2d5fc7b7d6a783",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/builder/upgrade-orm.png",
+      "bytes": 96409,
+      "sha256": "e42d6669d9f7063c7e105f25596cd030bcdd7940773609700050f39e48d46222",
+      "kind": "texture-map"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/canon-neutral-candidate.png",
+      "bytes": 251582,
+      "sha256": "0b8425829d469084523b7970764e3480d6f64e793117f96525735180610ef34f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/canon-neutral-reference.png",
+      "bytes": 628454,
+      "sha256": "4aac8acf560b17eb961567bbd338970b14017a7f1987a8e086a64b1cd23a4edf",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/july-neutral-candidate.png",
+      "bytes": 373091,
+      "sha256": "e3369045be4c4c034093be3d4df07f547d15fcb6c369313095712e6cb6f81192",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/july-neutral-reference.png",
+      "bytes": 745135,
+      "sha256": "0926d25ce75e23068af34f42d253e62422972254de3e11ae19a1c4725d3ed1fd",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/maker-neutral-candidate.png",
+      "bytes": 240584,
+      "sha256": "d1003ded968693c4e054a55fe42db31a4fdd80787a2f9280eff5b3d4b11ac264",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/maker-neutral-reference.png",
+      "bytes": 846478,
+      "sha256": "79860895e71de5595672c808070ad6a15774ed3c97dc7e7cd864bc568e07e7aa",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn--180-neutral.png",
+      "bytes": 184953,
+      "sha256": "7f99c8766e7aa5f6de4b3c8f5b9e82a85f03b4ce0907a53ff7452be413d09233",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn--135-neutral.png",
+      "bytes": 230438,
+      "sha256": "e534e35a126c382538f783cb180a9e78b0b5ae1edcd9afeebc5ea2e71efae92d",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn--90-neutral.png",
+      "bytes": 253267,
+      "sha256": "c78e887e6bb7d2bee7096e006fb066beec93399ad057479fce779a6952c74d9b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn--45-neutral.png",
+      "bytes": 238298,
+      "sha256": "8b5abee61944b61936e526365253e8f517814ba15070765bc85f2718c2df430a",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn-0-neutral.png",
+      "bytes": 202201,
+      "sha256": "2f2ab3bd2a2127453390bd3b0351d4a57bcd09d02894ab3eef01b27fd002d75b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn-45-neutral.png",
+      "bytes": 231044,
+      "sha256": "3a3291fe8fea25cfb508fc580b0840e6fc41f1fb07e85a25cf52564fccc8e981",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn-90-neutral.png",
+      "bytes": 237392,
+      "sha256": "5ebf3b89bc85a57cc120797c4c365b3caa543d7c092ee432703ee34fdbf201ec",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn-135-neutral.png",
+      "bytes": 222951,
+      "sha256": "7404ed15e8e08b4bf16bd9903085d5d0193f33533319e543c096ef2ef9ad5d81",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-head-neutral.png",
+      "bytes": 559441,
+      "sha256": "4f92233a2b73f68f006bb05175890d7455ca290cee8f23572f96d98654923d2a",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-neck-neutral.png",
+      "bytes": 426894,
+      "sha256": "b370665ec1e1f70d6b78f1e467e0012cbc06d4e9d6f77eb3b46b67e5682ab463",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-breast-neutral.png",
+      "bytes": 412519,
+      "sha256": "b1981942569c2112ac251a62c72d6384d78940b38ffcc6240a8618d7971f48cc",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-wings-neutral.png",
+      "bytes": 483993,
+      "sha256": "c547b4d294146fa799eb34f8a9ecda6b7dc50d1bf7997b845990dd1e75045410",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-legs-neutral.png",
+      "bytes": 232555,
+      "sha256": "01951f4bec59f19e391e62011ed87d9c87fc1ce4d7c053048bb42f0249872d31",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-feet-neutral.png",
+      "bytes": 170478,
+      "sha256": "f14a1eb6c12c3621660ef79312d4012bd0e8783b7a8a083f9ca0a21f5bb71e69",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/canon-exhibit-candidate.png",
+      "bytes": 266071,
+      "sha256": "bfebe4c646415ad8701f36b891c558dc84090fbb22e8fad2c95d0503ab1f631a",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/canon-exhibit-reference.png",
+      "bytes": 628454,
+      "sha256": "4aac8acf560b17eb961567bbd338970b14017a7f1987a8e086a64b1cd23a4edf",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/july-exhibit-candidate.png",
+      "bytes": 395787,
+      "sha256": "4bf723db1be6da4a67fbc8e5b048f2e1de6b9c15e83fd739d2686fdfe5c51875",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/july-exhibit-reference.png",
+      "bytes": 745135,
+      "sha256": "0926d25ce75e23068af34f42d253e62422972254de3e11ae19a1c4725d3ed1fd",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/maker-exhibit-candidate.png",
+      "bytes": 248871,
+      "sha256": "5776416afa15511fb795acb2f6e70b11ad51ab5ae0adb975d6f8af368139eb90",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/maker-exhibit-reference.png",
+      "bytes": 846478,
+      "sha256": "79860895e71de5595672c808070ad6a15774ed3c97dc7e7cd864bc568e07e7aa",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn--180-exhibit.png",
+      "bytes": 181229,
+      "sha256": "6da4141dab64e3fa9bb3a1dec814c39599c88b049487f9e3115102b068eaf7f6",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn--135-exhibit.png",
+      "bytes": 237115,
+      "sha256": "7f88bc253730eee22b4f6eeb6363b865b89d91038369b476c62bb4f37fb5f17f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn--90-exhibit.png",
+      "bytes": 265034,
+      "sha256": "6e1a7245eeb1c22fe116a51b81102b5c3a83a62e1155968518a59c6b2228b0ad",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn--45-exhibit.png",
+      "bytes": 252420,
+      "sha256": "29dff4194fd5ba63df50ca5eba97f64c4651e9c1b7b39be63f6304673f741b98",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn-0-exhibit.png",
+      "bytes": 214270,
+      "sha256": "d534beaf0c98e057f7c5aa2cdbfa864bf02448c8438f4add49bf162591f769fb",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn-45-exhibit.png",
+      "bytes": 241209,
+      "sha256": "c137dfc46d859c4be0516ec86db4d24ead749263e017efd4a051a1800f64e839",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn-90-exhibit.png",
+      "bytes": 241262,
+      "sha256": "7898393aee1c83d9afc6f5391194894eaa71ababebdb207c734131b08cee8d0d",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/turn-135-exhibit.png",
+      "bytes": 221638,
+      "sha256": "051ff61396a0ce924e44cc53745d597070b662243891d417d35961a5cac68ddc",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-head-exhibit.png",
+      "bytes": 569095,
+      "sha256": "25e63ed03470762de7e293b4074ad980737a886ee1c6b9f7da0186d363c089a8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-neck-exhibit.png",
+      "bytes": 450619,
+      "sha256": "d3389f60b2720c50e6c2296cd9097dfd2cc5f50c297d6a51b2e8e7e89d6ddcb9",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-breast-exhibit.png",
+      "bytes": 435106,
+      "sha256": "27bc0a985300bff1d1a197f2f61963bc6ab65ee3abc2920ff2d0d072c5fcc0be",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-wings-exhibit.png",
+      "bytes": 504511,
+      "sha256": "68737f9791bc18dd703ccd177fdec89708a6f390704fa9fbb3b5a2b1bc400651",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-legs-exhibit.png",
+      "bytes": 241277,
+      "sha256": "80489a1ac385dd24cfa647bb8e290e55f6da1e76995d97db210b91319a9fe0f8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/region-feet-exhibit.png",
+      "bytes": 178520,
+      "sha256": "67d9f49b9e4c277f76e4d943fb72b25e4613d2f88c15e44dc0e88da9240bad80",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/repeat-before.png",
+      "bytes": 251582,
+      "sha256": "0b8425829d469084523b7970764e3480d6f64e793117f96525735180610ef34f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/repeat-after.png",
+      "bytes": 251582,
+      "sha256": "0b8425829d469084523b7970764e3480d6f64e793117f96525735180610ef34f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/repeatability.json",
+      "bytes": 83,
+      "sha256": "b8c5d376c75c873539e5732e9e3373d1c59f658df7ea78309f28576d613271e6",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-0.bin",
+      "bytes": 432000,
+      "sha256": "97c531da1b67b23950a1a6128f579fd7fce77fb07d8a285b1906bb3ce85a75ea",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-1.bin",
+      "bytes": 432000,
+      "sha256": "961722296f4db14cc763cf6f81445575d5330060d34288481854e77db9b5b831",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-2.bin",
+      "bytes": 432000,
+      "sha256": "26cdccfb2b65b01938eb242362ba84b45595133cd98f357c4638baacd1e1c21b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-3.bin",
+      "bytes": 432000,
+      "sha256": "f60e7e9bf797f9d67f6b0b1576031263c51944dce1833cf19a1b37dc7613903b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-4.bin",
+      "bytes": 432000,
+      "sha256": "9e5399c48e3687962ec01a4c63d313264780b6769b7d3e3a91c36bda7b81dc52",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-5.bin",
+      "bytes": 432000,
+      "sha256": "00ffb7d0e9d9c4b2718065264d8fa6cb61de3e31201f47473b6ea538857ce078",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-6.bin",
+      "bytes": 432000,
+      "sha256": "b9e7ea8925ba066373abe860ec561124255526682296df392dac5460a1fe28a3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-7.bin",
+      "bytes": 432000,
+      "sha256": "3fa1fcc9789f5ea26dd0ae30ff52dee7a76d1a78f21a32210069cd1c1b19f8c8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/mask-8.bin",
+      "bytes": 432000,
+      "sha256": "88820cd93b54ee9cb92e3a64dc90a8cf10dc579c427599df47a8dd4a282a9be3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/baseline/receipt.json",
+      "bytes": 22042,
+      "sha256": "9507dcbb59cd5838dad9ed19fa647e540265f6c939e092b0dae1d46e50b68cf7",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/canon-neutral-candidate.png",
+      "bytes": 283677,
+      "sha256": "1b355630e130de7a26764e972f2626f415955b6c4a4fe92dd183a08f36a17db6",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/july-neutral-candidate.png",
+      "bytes": 549236,
+      "sha256": "287ce86c8fc7925e552285df7afd701764720d94b4f49f8a7b35203c2a4c53b2",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/maker-neutral-candidate.png",
+      "bytes": 245362,
+      "sha256": "da8096959ac1daada728f9d14e8a73a934dd3dce6492fc7ca03be93900a042b5",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn--180-neutral.png",
+      "bytes": 203021,
+      "sha256": "09e88807e05d27d14225baa1d99e1816de10057c1eae3db76f61f37d5227504a",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn--135-neutral.png",
+      "bytes": 245403,
+      "sha256": "6017a666e9bb460843dbdfd2c24d77ce8163d5513dde2f92a4da376307495e60",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn--90-neutral.png",
+      "bytes": 287584,
+      "sha256": "417545c814e8968ce7f9fd1f6fde43c77cbc44a720690853c3cd7638760fc286",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn--45-neutral.png",
+      "bytes": 260169,
+      "sha256": "e0f05e75ae02e4b9683f6faee39caaf1d85d46981b83e8954c20036abaca7635",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn-0-neutral.png",
+      "bytes": 212713,
+      "sha256": "a9d8d80073cffd45aa8b1655515d707262380c50c6f55bf4870b483bd198f751",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn-45-neutral.png",
+      "bytes": 239892,
+      "sha256": "0d05b5ffeeae2d352a583984c4a47891a4cdc7e775295c8d7f75388b33d6dd99",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn-90-neutral.png",
+      "bytes": 247869,
+      "sha256": "026529fb9a3205f5a5e7160441c620c406c0649ba90808b95b9dd283125cce87",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn-135-neutral.png",
+      "bytes": 227151,
+      "sha256": "f3839628676a4071f8de3cb5fb594dc31effb3f73778af1962a9ea8ea8b275c7",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-head-neutral.png",
+      "bytes": 616955,
+      "sha256": "f0f92b1d2b0dc533693066d477e12ab5ec2a79ea8d637e4c2082495ca9137d26",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-neck-neutral.png",
+      "bytes": 504283,
+      "sha256": "5bb35ba783b3ddda9dd501458eaa47fb7bdb10bcf26b11095a4a227f004837c3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-breast-neutral.png",
+      "bytes": 445401,
+      "sha256": "41d87854ceed4c425a1cead1cbaedec0ec4de980943fdf5d4e218a9ccfe577b4",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-wings-neutral.png",
+      "bytes": 500868,
+      "sha256": "35771c3ddf3c35d4a4be6d8446c26d665d2fd8fb127fdb29c80bcbb314e59307",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-legs-neutral.png",
+      "bytes": 226317,
+      "sha256": "2b42cf0b70d8ac5bd72d833d4384a74cb1e66a5dfc3f04640382b9fda60d1024",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-feet-neutral.png",
+      "bytes": 171550,
+      "sha256": "b667cba5f48918c9f8dd66c44414745f8de90d8a0699268989e22a1f18c4430f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/canon-exhibit-candidate.png",
+      "bytes": 270566,
+      "sha256": "9dcb4581a8708baa3da4c4596b2ff982a442b6b8bf1b3d05e13cc015d3e64006",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/july-exhibit-candidate.png",
+      "bytes": 517623,
+      "sha256": "19b1881a13667933e5447fc3815a7ece230c83534de8c487b5e3e386d655c9df",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/maker-exhibit-candidate.png",
+      "bytes": 224192,
+      "sha256": "491185650a11017ce4de3a25b0cc03b1b53149b08028abc05765771b7b1c7414",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn--180-exhibit.png",
+      "bytes": 186048,
+      "sha256": "ddbd5556d11feaa9f7e8d60535d5ab1a9885310cd55391d67c70feed60868889",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn--135-exhibit.png",
+      "bytes": 231390,
+      "sha256": "aef9b96d25806c21a9fbce50389697ca5b0ad7343a7c2178c92411eeac1cbc64",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn--90-exhibit.png",
+      "bytes": 273563,
+      "sha256": "b81ab506e63e93c2694c91e680575144878007c07e52ee122ca1b7c07eb292cf",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn--45-exhibit.png",
+      "bytes": 248799,
+      "sha256": "58d7dcafdaea7bd92e7735539274a7e68757284f05cf936a55fbd7af77797b56",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn-0-exhibit.png",
+      "bytes": 204368,
+      "sha256": "65331caafce1b73ad55087057976443e6c96ba9024258f0a83ca5b8c54dff050",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn-45-exhibit.png",
+      "bytes": 222318,
+      "sha256": "e77e1fca0b4b09b6885acf1d9621e4e09a6a6510744179d75654ea056b031bd8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn-90-exhibit.png",
+      "bytes": 221818,
+      "sha256": "6430d2e8bc113408140b4735ebe813938e81e6442e29901d511ed59df3db32e3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/turn-135-exhibit.png",
+      "bytes": 199640,
+      "sha256": "ad72662deae17f21a4713ee7a8dcbb679a66376a4930ca5f90ecf277925415cd",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-head-exhibit.png",
+      "bytes": 605345,
+      "sha256": "c070b5c3789bfc73cfeedde1df1bb2b3f1bbc344f3573dfa55b42b3b9ca02279",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-neck-exhibit.png",
+      "bytes": 499939,
+      "sha256": "80311aa79a0c9419be76bfb4fbf794254e5d6f89e5b4b1cb6d04b0bf7db24bc2",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-breast-exhibit.png",
+      "bytes": 439223,
+      "sha256": "386069b725fd36f1cc2a47e546814b23aca779e5291acdb57f04144d863d5d4d",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-wings-exhibit.png",
+      "bytes": 494092,
+      "sha256": "938895efce5cf26b499e6c2b8b6a310758b0d7f09110e6fa883c11f842539f9d",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-legs-exhibit.png",
+      "bytes": 224160,
+      "sha256": "8c806bf18bed9009184f891885f767058a74ea97a41aa948537f7da68d3f0edd",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/region-feet-exhibit.png",
+      "bytes": 170558,
+      "sha256": "a84c550b77b37277dc69bfa91a21093e042c1f1b21f2090c09cf85c26440d2fc",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/repeat-before.png",
+      "bytes": 283677,
+      "sha256": "1b355630e130de7a26764e972f2626f415955b6c4a4fe92dd183a08f36a17db6",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/repeat-after.png",
+      "bytes": 283677,
+      "sha256": "1b355630e130de7a26764e972f2626f415955b6c4a4fe92dd183a08f36a17db6",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/repeatability.json",
+      "bytes": 83,
+      "sha256": "b8c5d376c75c873539e5732e9e3373d1c59f658df7ea78309f28576d613271e6",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-0.bin",
+      "bytes": 432000,
+      "sha256": "97c531da1b67b23950a1a6128f579fd7fce77fb07d8a285b1906bb3ce85a75ea",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-1.bin",
+      "bytes": 432000,
+      "sha256": "961722296f4db14cc763cf6f81445575d5330060d34288481854e77db9b5b831",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-2.bin",
+      "bytes": 432000,
+      "sha256": "26cdccfb2b65b01938eb242362ba84b45595133cd98f357c4638baacd1e1c21b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-3.bin",
+      "bytes": 432000,
+      "sha256": "f60e7e9bf797f9d67f6b0b1576031263c51944dce1833cf19a1b37dc7613903b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-4.bin",
+      "bytes": 432000,
+      "sha256": "9e5399c48e3687962ec01a4c63d313264780b6769b7d3e3a91c36bda7b81dc52",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-5.bin",
+      "bytes": 432000,
+      "sha256": "00ffb7d0e9d9c4b2718065264d8fa6cb61de3e31201f47473b6ea538857ce078",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-6.bin",
+      "bytes": 432000,
+      "sha256": "b9e7ea8925ba066373abe860ec561124255526682296df392dac5460a1fe28a3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-7.bin",
+      "bytes": 432000,
+      "sha256": "3fa1fcc9789f5ea26dd0ae30ff52dee7a76d1a78f21a32210069cd1c1b19f8c8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/mask-8.bin",
+      "bytes": 432000,
+      "sha256": "88820cd93b54ee9cb92e3a64dc90a8cf10dc579c427599df47a8dd4a282a9be3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/maker/receipt.json",
+      "bytes": 22238,
+      "sha256": "900af3fee8e832b6575a9be6bfbd1731f0c717594b7f7c8c6868a9fb2f5c9aea",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/canon-neutral-candidate.png",
+      "bytes": 310915,
+      "sha256": "7c5d9ced8af8aa15479f39025c1247aee3310b5fbd35ef4843abc3f62596630f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/july-neutral-candidate.png",
+      "bytes": 629714,
+      "sha256": "9059deeec73cf22f5baa6f4384659394936cc7c733d98a39d082b1f3a7d8e5b2",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/maker-neutral-candidate.png",
+      "bytes": 268960,
+      "sha256": "adbcc589b830afedc70c42fe469610301c93b1187e3c526e6f33211348ec8bd0",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn--180-neutral.png",
+      "bytes": 227407,
+      "sha256": "66e850128d5747c21bf0e6dba2c56224c0ffd8bd1d080ccd4ac322cd3f0cb11d",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn--135-neutral.png",
+      "bytes": 267813,
+      "sha256": "83889c84ec140e329bdb226d8ecc77be1b06360e38fc5cf73fe48aa8596216f7",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn--90-neutral.png",
+      "bytes": 313463,
+      "sha256": "32a6d2b7b3b1b54f815fe8f67941bbd09b1f5f1057acbd8ab2617ed356348041",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn--45-neutral.png",
+      "bytes": 286622,
+      "sha256": "195570a77a8fdca63abcae1202a4e72d8837be2356a4c5ea6edbb4da8088df2c",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn-0-neutral.png",
+      "bytes": 229339,
+      "sha256": "13514baecbe68f8811d7166718b7150648e6b7bdd5e60d9253267bdbdb2fd8ec",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn-45-neutral.png",
+      "bytes": 259722,
+      "sha256": "a7b498a94e6d2f55393a75890f59b5c348edd5ed4d0f319dc221bf4609390582",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn-90-neutral.png",
+      "bytes": 274541,
+      "sha256": "764a6033c1f2203fee055796cf954ce1d8000a49dd5262680770c7cd8570dfed",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn-135-neutral.png",
+      "bytes": 257885,
+      "sha256": "172d16944e288a9adf357c8c591ce7c6c0ab9d5647c86ab4a7a371d436d11cfc",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-head-neutral.png",
+      "bytes": 649018,
+      "sha256": "d3d81f4dfc77877ac59580fb45402d8d04f8327e807b36a681ad69b21e777ba4",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-neck-neutral.png",
+      "bytes": 531668,
+      "sha256": "97d8d38fe183a94fbf03eb538ab5e95baabbaa985b79326310aabd30a2d26499",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-breast-neutral.png",
+      "bytes": 466089,
+      "sha256": "9867581f73241de3c7f499a175a7c60fa1d5b3265d7ee0c9b33fd082730279f4",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-wings-neutral.png",
+      "bytes": 519053,
+      "sha256": "07735a02e0b9ca81d89faee465d78527fc55626570fea4c787f9dacd5d558b2d",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-legs-neutral.png",
+      "bytes": 228465,
+      "sha256": "4c9a6686a35a346c203a33bb7d6ad40e6157af933e18b5da877e7a0023b2e6c8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-feet-neutral.png",
+      "bytes": 171679,
+      "sha256": "ee56649528c5117b2b2a73975988928d867b83ef664c119755e5a3b2d4c73328",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/canon-exhibit-candidate.png",
+      "bytes": 288173,
+      "sha256": "0bf86ae6c4c6e0f83172fbee108d802c7e6d853a73f20c67b903ba0cebde1fad",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/july-exhibit-candidate.png",
+      "bytes": 576004,
+      "sha256": "8d93d3d96e63e18c5f547c0b3ce84eed13b23248947fe6faca611b396b6c1d47",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/maker-exhibit-candidate.png",
+      "bytes": 244532,
+      "sha256": "d1dca3f8164680f07ba85a75b9345e51ee2b764a69ea90b927c1a9155e84248e",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn--180-exhibit.png",
+      "bytes": 204453,
+      "sha256": "d56aca50450d00b5397c45133225f406a31399436770a79bdf8a8cc2149e93af",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn--135-exhibit.png",
+      "bytes": 241948,
+      "sha256": "077600693c9bad2c8878d0a1d063720f6a12c2cd67e857c66354c8e9d33db58a",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn--90-exhibit.png",
+      "bytes": 287913,
+      "sha256": "afc4405c4ec4e23f90127f47a66918df599637d97ad52921db095c66b0c32671",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn--45-exhibit.png",
+      "bytes": 267653,
+      "sha256": "6b427ce5fcf584adb94cca51d49ff55f142a77665aa430c5218aa23c50ae0fa0",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn-0-exhibit.png",
+      "bytes": 216434,
+      "sha256": "a6073cf449438affa7915211dce02620d705d5266adb68be612c0902d963e3d3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn-45-exhibit.png",
+      "bytes": 238671,
+      "sha256": "52491a821197d76f58d51ca3a91d23944444937d58825352202fb9a36bda51f7",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn-90-exhibit.png",
+      "bytes": 247505,
+      "sha256": "75c1e050c3379777a47e723dbadb71408e55a516aa9531f315d726f750c37f4e",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/turn-135-exhibit.png",
+      "bytes": 230483,
+      "sha256": "7050172a8eec554b7a8d8097f554603db689976b6c887967dd0713057b24d416",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-head-exhibit.png",
+      "bytes": 627601,
+      "sha256": "eb606971c0cdd1b6e61931a58df49efbebf79dd0573c8627962a2222eb91b4a8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-neck-exhibit.png",
+      "bytes": 524190,
+      "sha256": "a8d9b9024f8330a5c41d1badb403d5baf3ad9e26027dab5a888acb40e7844a8c",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-breast-exhibit.png",
+      "bytes": 454890,
+      "sha256": "1d071d2decd49f0207a2dbec1a6f0143f16472b86d817c0dec0a6ceb44c1084a",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-wings-exhibit.png",
+      "bytes": 505947,
+      "sha256": "0c79cf885d5db5c916668975ce2e3b0119bfd3b587761951a6dd39ad7a037abc",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-legs-exhibit.png",
+      "bytes": 225168,
+      "sha256": "ca6696b7f5f6a3299f311fa9a9c05fccbeef4dc7ddc819bc7bd8abdaff67be5f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/region-feet-exhibit.png",
+      "bytes": 170194,
+      "sha256": "01f9dd126cc30ed15e2ac0aa0e0a1c1dd5585def0ba4c6a90b19c6329f807860",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/repeat-before.png",
+      "bytes": 310915,
+      "sha256": "7c5d9ced8af8aa15479f39025c1247aee3310b5fbd35ef4843abc3f62596630f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/repeat-after.png",
+      "bytes": 310925,
+      "sha256": "178475275e1da8ff79506f17974cd570d6d11b34bba35c941701a5100738719e",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/repeatability.json",
+      "bytes": 84,
+      "sha256": "cbf8ecb93fb01737b957f8fae7ec80a09f4c6a7b2293d19760fbe5e9387e44c7",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-0.bin",
+      "bytes": 432000,
+      "sha256": "97c531da1b67b23950a1a6128f579fd7fce77fb07d8a285b1906bb3ce85a75ea",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-1.bin",
+      "bytes": 432000,
+      "sha256": "961722296f4db14cc763cf6f81445575d5330060d34288481854e77db9b5b831",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-2.bin",
+      "bytes": 432000,
+      "sha256": "26cdccfb2b65b01938eb242362ba84b45595133cd98f357c4638baacd1e1c21b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-3.bin",
+      "bytes": 432000,
+      "sha256": "f60e7e9bf797f9d67f6b0b1576031263c51944dce1833cf19a1b37dc7613903b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-4.bin",
+      "bytes": 432000,
+      "sha256": "9e5399c48e3687962ec01a4c63d313264780b6769b7d3e3a91c36bda7b81dc52",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-5.bin",
+      "bytes": 432000,
+      "sha256": "00ffb7d0e9d9c4b2718065264d8fa6cb61de3e31201f47473b6ea538857ce078",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-6.bin",
+      "bytes": 432000,
+      "sha256": "b9e7ea8925ba066373abe860ec561124255526682296df392dac5460a1fe28a3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-7.bin",
+      "bytes": 432000,
+      "sha256": "3fa1fcc9789f5ea26dd0ae30ff52dee7a76d1a78f21a32210069cd1c1b19f8c8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/mask-8.bin",
+      "bytes": 432000,
+      "sha256": "88820cd93b54ee9cb92e3a64dc90a8cf10dc579c427599df47a8dd4a282a9be3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/mechanic/receipt.json",
+      "bytes": 22254,
+      "sha256": "9fcb5643c525188aedced020fd9f98f912cfabf03a425c2cefe45d8ab98996cd",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/canon-neutral-candidate.png",
+      "bytes": 308100,
+      "sha256": "a24f9039dff27dbd592cc28d251803d424bac258e6333dbb2359e3ed49785ecb",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/july-neutral-candidate.png",
+      "bytes": 612762,
+      "sha256": "f55c10f48545d3956a8b485a63cfdfa6a3392ebc7107de61fb5e63b50d653e95",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/maker-neutral-candidate.png",
+      "bytes": 267474,
+      "sha256": "a0502a2de3e17b1f000db43fc88f2f774913c7556d641f61c5a36192542c8b18",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn--180-neutral.png",
+      "bytes": 226877,
+      "sha256": "9dbb6e847fef872753d419bcb0bb7ae1945f507ff980ccd716ff6941e76445b0",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn--135-neutral.png",
+      "bytes": 266655,
+      "sha256": "ddd5a981b213a84083fe393f93bf84d689f4493ad91eee914ccf1531077564cd",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn--90-neutral.png",
+      "bytes": 311136,
+      "sha256": "4fe3d227c085a1dc8950b4999c96197453908a095d980fb05015f260a24cba66",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn--45-neutral.png",
+      "bytes": 284496,
+      "sha256": "1f4d2e66d30b4685ce06adfb8aff232dbe15fa516aeea0fbc1997877f2d64377",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn-0-neutral.png",
+      "bytes": 229376,
+      "sha256": "a162daedec35255cb05b5b8dd46d5672a1945a44d628f8433c0e9f68ffd3a720",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn-45-neutral.png",
+      "bytes": 258287,
+      "sha256": "c350e4d9c88e8a178c2d760ead44c820288c1434c44923ede61df5a7b5c5291c",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn-90-neutral.png",
+      "bytes": 272466,
+      "sha256": "83370e4049b9832599c80398bebcc023f51af1358c25b3d484515cd9f0c0f685",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn-135-neutral.png",
+      "bytes": 256416,
+      "sha256": "bc2c4bc744b4df253195037d113296c73c7e3d8ccb0aa7dc06c13faafda22665",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-head-neutral.png",
+      "bytes": 641880,
+      "sha256": "e3ab34c112977cc20a0d8b843d3c34c2ffea604c98921818d297116a5ef30afd",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-neck-neutral.png",
+      "bytes": 531668,
+      "sha256": "97d8d38fe183a94fbf03eb538ab5e95baabbaa985b79326310aabd30a2d26499",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-breast-neutral.png",
+      "bytes": 466089,
+      "sha256": "9867581f73241de3c7f499a175a7c60fa1d5b3265d7ee0c9b33fd082730279f4",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-wings-neutral.png",
+      "bytes": 519053,
+      "sha256": "07735a02e0b9ca81d89faee465d78527fc55626570fea4c787f9dacd5d558b2d",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-legs-neutral.png",
+      "bytes": 228465,
+      "sha256": "4c9a6686a35a346c203a33bb7d6ad40e6157af933e18b5da877e7a0023b2e6c8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-feet-neutral.png",
+      "bytes": 171679,
+      "sha256": "ee56649528c5117b2b2a73975988928d867b83ef664c119755e5a3b2d4c73328",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/canon-exhibit-candidate.png",
+      "bytes": 285970,
+      "sha256": "5e42f5a45b96ff9a8716a4214ad0a387f0c42bda976e16004ea4304b7b6ac0a6",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/july-exhibit-candidate.png",
+      "bytes": 561288,
+      "sha256": "c9e5fefc9802fc293599b1c77b34f199a06ac7ddf4f0c735f8774bfccf452974",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/maker-exhibit-candidate.png",
+      "bytes": 243358,
+      "sha256": "1b21ab412c1f376fda17b2f2b80fb8a5e509fe5f11a7c5f223bbb72a5051b0a3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn--180-exhibit.png",
+      "bytes": 203985,
+      "sha256": "fc64ab050d20932322e02a6e2882e37a2e828f0c12666c0932383bf3981ea1c1",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn--135-exhibit.png",
+      "bytes": 240998,
+      "sha256": "67007df0da0c9e4f2a06c4450f3cd2c5f4e5b29e0657fc938e1316b997a99ba1",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn--90-exhibit.png",
+      "bytes": 286055,
+      "sha256": "ffcf3ab44bc8aa70b04da8dd62f0a5ca7e705725c04c241b01e37561c8429c12",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn--45-exhibit.png",
+      "bytes": 266125,
+      "sha256": "48e37cd51a23250868a9672c0c2284405b98abf649738913da034ec05d4dcd89",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn-0-exhibit.png",
+      "bytes": 216529,
+      "sha256": "6f6addc4a35799704a6994b37dae8ad491684dfca44b42edcbfae37b20a6fa36",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn-45-exhibit.png",
+      "bytes": 237565,
+      "sha256": "30e1ec1a519fd6756e7696ddd62ee79ea9bd38253c89c6d8a6c9cfb563e2f2cc",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn-90-exhibit.png",
+      "bytes": 245888,
+      "sha256": "ae924d166e0fe78420759cbd2aad227733a2451659d31e703a21523194e2701d",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/turn-135-exhibit.png",
+      "bytes": 228803,
+      "sha256": "059e44888c5a05351a9855e88e13f08c4c8e0029be3b8a897e5e78aa40aef2fc",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-head-exhibit.png",
+      "bytes": 621902,
+      "sha256": "a85f3390813348dd8646c0a684eeca440cebe4e53a98dc46ece424614b20062f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-neck-exhibit.png",
+      "bytes": 524190,
+      "sha256": "a8d9b9024f8330a5c41d1badb403d5baf3ad9e26027dab5a888acb40e7844a8c",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-breast-exhibit.png",
+      "bytes": 454890,
+      "sha256": "1d071d2decd49f0207a2dbec1a6f0143f16472b86d817c0dec0a6ceb44c1084a",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-wings-exhibit.png",
+      "bytes": 505947,
+      "sha256": "0c79cf885d5db5c916668975ce2e3b0119bfd3b587761951a6dd39ad7a037abc",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-legs-exhibit.png",
+      "bytes": 225168,
+      "sha256": "ca6696b7f5f6a3299f311fa9a9c05fccbeef4dc7ddc819bc7bd8abdaff67be5f",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/region-feet-exhibit.png",
+      "bytes": 170194,
+      "sha256": "01f9dd126cc30ed15e2ac0aa0e0a1c1dd5585def0ba4c6a90b19c6329f807860",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/repeat-before.png",
+      "bytes": 308100,
+      "sha256": "a24f9039dff27dbd592cc28d251803d424bac258e6333dbb2359e3ed49785ecb",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/repeat-after.png",
+      "bytes": 308073,
+      "sha256": "bce3a231bc9a7259399dc0146bbe822c754b6a20ab3abe4bfb836aca15d07fb6",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/repeatability.json",
+      "bytes": 86,
+      "sha256": "2cafc6e0e97dae4d09f0a7958c8458363ff9bdc29d173745bbfe7a5cb0a8ea0a",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-0.bin",
+      "bytes": 432000,
+      "sha256": "97c531da1b67b23950a1a6128f579fd7fce77fb07d8a285b1906bb3ce85a75ea",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-1.bin",
+      "bytes": 432000,
+      "sha256": "961722296f4db14cc763cf6f81445575d5330060d34288481854e77db9b5b831",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-2.bin",
+      "bytes": 432000,
+      "sha256": "26cdccfb2b65b01938eb242362ba84b45595133cd98f357c4638baacd1e1c21b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-3.bin",
+      "bytes": 432000,
+      "sha256": "f60e7e9bf797f9d67f6b0b1576031263c51944dce1833cf19a1b37dc7613903b",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-4.bin",
+      "bytes": 432000,
+      "sha256": "9e5399c48e3687962ec01a4c63d313264780b6769b7d3e3a91c36bda7b81dc52",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-5.bin",
+      "bytes": 432000,
+      "sha256": "00ffb7d0e9d9c4b2718065264d8fa6cb61de3e31201f47473b6ea538857ce078",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-6.bin",
+      "bytes": 432000,
+      "sha256": "b9e7ea8925ba066373abe860ec561124255526682296df392dac5460a1fe28a3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-7.bin",
+      "bytes": 432000,
+      "sha256": "3fa1fcc9789f5ea26dd0ae30ff52dee7a76d1a78f21a32210069cd1c1b19f8c8",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/mask-8.bin",
+      "bytes": 432000,
+      "sha256": "88820cd93b54ee9cb92e3a64dc90a8cf10dc579c427599df47a8dd4a282a9be3",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/builder/receipt.json",
+      "bytes": 22252,
+      "sha256": "047495c9c27dd827081d53a853c507e9120e189b413449dbc09db498edb59bf2",
+      "kind": "fixed-camera-evidence"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/all-eras-neutral.png",
+      "bytes": 392205,
+      "sha256": "8dd03b56bec62d355722d000bd64750a959b2ba9463fdf78d800be963d6997ae",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/all-eras-exhibit.png",
+      "bytes": 384818,
+      "sha256": "5a8c4a84a012e632d3bac70b46cd9bb093524af4b613f73bce2a2ebf54cea786",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/maker-regions-neutral.png",
+      "bytes": 1163308,
+      "sha256": "5eb7a320057d5c3ff2bbac5f648201e5180b2f55280b0242c326e2f8c813cd1d",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/maker-turntable-neutral.png",
+      "bytes": 1181502,
+      "sha256": "d5066449eb3e9b1199cc2392429576f906626a02875f2ab13f9a31bb849cd4da",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/maker-regions-exhibit.png",
+      "bytes": 1189814,
+      "sha256": "1304799efe331454e9e599d78d17bb1b54742c9ca5cd7679dcc5be14e6afb75e",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/maker-turntable-exhibit.png",
+      "bytes": 1162945,
+      "sha256": "453de8a5650f6f954d13d45d727fbed9dad375b120d35d0b856952e44d846881",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/maker-hero.png",
+      "bytes": 1196005,
+      "sha256": "ba3f1831fc42164a14db068db7417950eb113c1360e7e51eb37f770924ec9b24",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/maker-head.png",
+      "bytes": 987692,
+      "sha256": "3a27e99aa9b14f94e328e25f407c93672ee0116f714824ba88b262d048455a65",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/mechanic-regions-neutral.png",
+      "bytes": 1229223,
+      "sha256": "e01df18d7642d42c19861812a74855367d40f466cd3761e2c718572fe638c0bc",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/mechanic-turntable-neutral.png",
+      "bytes": 1224968,
+      "sha256": "bcece5bfaf81b7770c8c1c685d26b8c13c0515c041f64be9edcb4da05ba6648e",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/mechanic-regions-exhibit.png",
+      "bytes": 1236923,
+      "sha256": "03a4c8ec975217cff86baaaa6f1ac8e2ebd52872b02c4a970a36bd817db1b0f3",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/mechanic-turntable-exhibit.png",
+      "bytes": 1196419,
+      "sha256": "c45037a6d7290f924525102d4e9942aeacbead230d2c4c9a7ca9e820e0fef161",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/mechanic-hero.png",
+      "bytes": 1212143,
+      "sha256": "ba3c2a28ff3e1220b3950620a7fd385efd8998751efd099fbce7d6d675779ccd",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/mechanic-head.png",
+      "bytes": 1061065,
+      "sha256": "681baef17a297ac93176e7acb981a27dcd19626b01b57e272c290a7af73fd1c2",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/builder-regions-neutral.png",
+      "bytes": 1226745,
+      "sha256": "442c937c3a854a434084bb4cf89f5324c0dc664b7e5708195bf9b61461859e16",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/builder-turntable-neutral.png",
+      "bytes": 1223148,
+      "sha256": "ea608f605dae356ce30c1f699c11ff8d09cf16d509490f3a4bd87e78d9902f40",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/builder-regions-exhibit.png",
+      "bytes": 1234415,
+      "sha256": "7fe74620642d0f5e72021189bfed072143d3fcc99fc829564c2af7acde8ae409",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/builder-turntable-exhibit.png",
+      "bytes": 1195986,
+      "sha256": "2749801c586e62c28f4b9da8459051c899052b4f5c401bb41e0ac9480c444413",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/builder-hero.png",
+      "bytes": 1210645,
+      "sha256": "190c6baa8d57692e4aa5deafaac285c49084d80b4be6b0c5bf8958bde26d85f0",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/builder-head.png",
+      "bytes": 1047000,
+      "sha256": "d36ca96d278761c981faeb8c1fd8741985919893a591ac78f53ea8073aa45fda",
+      "kind": "comparison-sheet"
+    },
+    {
+      "path": "v2/model/materials/outputs/maps-01/maps-receipt.json",
+      "bytes": 56801,
+      "sha256": "19286fd7d7d5111acbc9cc3293e1b9c1ebc6441293f9067499921a6979c31915",
+      "kind": "receipt-or-report"
+    },
+    {
+      "path": "v2/model/materials/outputs/geometry-check.json",
+      "bytes": 2312,
+      "sha256": "5de8d97426ea5298bdf382a680f880865e9b5f9612f40f4f9afd68f2b2e81a6c",
+      "kind": "receipt-or-report"
+    },
+    {
+      "path": "v2/model/materials/outputs/native-check.json",
+      "bytes": 2350,
+      "sha256": "eec1777c70daf2b744c05968dc8c38dbf110c20e178066fa0bdbf876c54cbea3",
+      "kind": "receipt-or-report"
+    },
+    {
+      "path": "v2/model/materials/outputs/packed-natives.json",
+      "bytes": 15526,
+      "sha256": "f5fe7617b1b633ae18b235dfedb6233ab658ce0d542add7e8ea643584dd98c29",
+      "kind": "receipt-or-report"
+    },
+    {
+      "path": "v2/model/materials/outputs/capture-02/receipt.json",
+      "bytes": 147092,
+      "sha256": "650c1502d06c8e9a3e9d546a4c684d47700c59d8bcfbd16efd19f008c6590210",
+      "kind": "receipt-or-report"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/panels-receipt.json",
+      "bytes": 27908,
+      "sha256": "40c9e1b9a8d54e5cab5b5a837a1ac6c281396baf5eb6f1ca8d50063e5aac6bdb",
+      "kind": "receipt-or-report"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/surface-diagnostics.json",
+      "bytes": 21506,
+      "sha256": "4a7db39bdf4fb4a6354ee7140aa7e83b50a140a72a28e685b5c17a979bfedede",
+      "kind": "receipt-or-report"
+    },
+    {
+      "path": "v2/model/materials/outputs/review-01/regions.csv",
+      "bytes": 3974,
+      "sha256": "9bc31465113b168116ce9488e16e5713dda2368c0b6164209a7d66294c0b7c7a",
+      "kind": "receipt-or-report"
+    },
+    {
+      "path": "v2/model/materials/outputs/surface-review.html",
+      "bytes": 7266834,
+      "sha256": "a5a21c47b1b15f413fc6807b0a1f770c379f6cb6db701dd8e30227dfb38e31a5",
+      "kind": "receipt-or-report"
+    }
+  ],
+  "repeatabilityWarnings": [
+    {
+      "id": "mechanic",
+      "exactReloadPixels": false,
+      "changedPixels": 3,
+      "maxChannelDifference": 3,
+      "beforeSha256": "7c5d9ced8af8aa15479f39025c1247aee3310b5fbd35ef4843abc3f62596630f",
+      "afterSha256": "178475275e1da8ff79506f17974cd570d6d11b34bba35c941701a5100738719e"
+    },
+    {
+      "id": "builder",
+      "exactReloadPixels": false,
+      "changedPixels": 14,
+      "maxChannelDifference": 12,
+      "beforeSha256": "a24f9039dff27dbd592cc28d251803d424bac258e6333dbb2359e3ed49785ecb",
+      "afterSha256": "bce3a231bc9a7259399dc0146bbe822c754b6a20ab3abe4bfb836aca15d07fb6"
+    }
+  ],
+  "iteration": "One material application; two bounded capture attempts; no third capture or extra material iteration.",
+  "retention": "Binary files are excluded from Git and deployment; local bytes require coordinator retention/transfer.",
+  "limits": [
+    "Rebuilt input is not original-byte recovery",
+    "No artistic likeness or rebuilt-silhouette acceptance",
+    "Micro-cavity AO is not character-baked occlusion",
+    "Root/live-exhibit verification belongs to downstream QA"
+  ]
+}
