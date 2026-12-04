@@ -6,15 +6,17 @@ Recorded December 4, 2026. This is a public summary of one recovered image-edit 
 
 The composition request was to remove branding, descriptive text and the background, preserve the existing bird exactly, and place it in an aggressive perch on a retro CRT with a glowing screen, visible wiring and a classic keyboard.
 
-The preserved input and generated candidate were reopened during this review. Their recorded hashes matched the retained copies; both are 1024 × 1536 RGB PNGs.
+The December 10, 2025 request (Central time) is visible in the original conversation. The preserved input and generated candidate match the source-viewer downloads and both versions of the private continuation archive byte for byte. Both files are 1024 × 1536, 8-bit RGB PNGs.
 
 | Requirement | Verified outcome |
 | --- | --- |
 | Remove branding and descriptive text | No wordmark, title or description is visible in the candidate. The recovered input also has no visible text. |
-| Preserve the original bird exactly | Not met. The candidate visibly changes the beak, head, feather outlines, body proportions and feet. No numerical segmentation or pixel-equivalence score is claimed. |
-| Remove residual background | Not met as a transparent cutout. The candidate retains an opaque light field; its PNG has no alpha or transparency chunk. |
+| Preserve the original bird exactly | The candidate changes the beak, feather outlines, proportions and feet. In a 16 × 16 patch inside the source eye, starting at (728, 298) from the top left, 248 of 256 pixel positions have RGB values that occur nowhere in the candidate. The eye alone establishes that the original bird pixels were not preserved exactly. |
+| Remove residual background | The candidate retains a pale field. Its PNG has neither an alpha channel nor a transparency chunk. All 1,572,864 decoded pixels are fully opaque. |
 | CRT composition | Present: a perched bird, amber/orange screen, computer case, looping cables and angled keyboard. |
-| Creative acceptance | No owner acceptance is established by this study's accessible evidence. |
+| Creative acceptance | The next visible owner message concerned migration. The recovered thread contains no artistic approval. |
+
+The preserved generation request allowed a minimal background, disabled transparency and specified a 1024 × 1024 output. The delivered PNG is portrait. The saved request and decoded file establish this discrepancy. The full provider generation record remains unavailable.
 
 The retained candidate is a historical composition experiment. Its olive-toned metal-like plates, circular joints and amber optic describe this image; they do not assign an era or change the project's visual canon. This source supplies no motion, sound, model, engineering or exhibit acceptance.
 
@@ -26,7 +28,7 @@ These public records contain related CRT imagery and prompts:
 - [CRT Sigil prompt and render handoff](threads--murderbird-crt-sigil-prompt-final-render-handoff.md)
 - [Brightened blueprint CRT render](threads--brightened-blueprint-murderbird-crt-render-canon.md)
 
-Their dates, asset descriptions and incomplete lineage do not establish that they capture this same source. Keep the records separate until identity is supported. Similar wording is not a deduplication key.
+The input and output in this study have different hashes from the December image pairs documented in the first two records. The July previews in those records have no verified source checksum tying them to this pair. Similar wording and a shared CRT motif do not establish a common edit history.
 
 ## Story and production alignment
 
@@ -45,7 +47,8 @@ This is a labeling discrepancy, not permission to replace an image or select new
 | Item | Disposition | Next owner and action |
 | --- | --- | --- |
 | Recovered source and candidate | Preserved privately; historical experiment | Jamie: retain both unchanged files and the existing private index. |
-| Complete source history and exact active-thread identity | Unresolved | Jamie or an authorized source verifier: reconcile the original source record and native history, or record explicit acceptance of named evidence gaps. |
+| Source conversation and later closeout | Verified on the visible path | The original conversation reader returned the creative prompt, the later November closeout request and its reply. The saved transcript of the earlier visible exchange also passed its checksum. The private register identifies the separate WORK conversation that received the handoff. |
+| Complete source history | Unresolved | A source verifier needs the native conversation graph, including alternate branches, before claiming complete coverage or archive readiness. |
 | Pixel-perfect composite | Not accepted; no new production commissioned by this audit | Jamie: decide whether to commission a separate edit using the preserved original. |
 | Public reference labels | Open, separate from this CRT edit | Project owner: review the Candidate 03 wording against the pinned reference table before any separately authorized publication. |
 | Repository continuation | This public record and the consolidation index | Reviewer: review the documentation PR; merge and deployment remain separate decisions. |
