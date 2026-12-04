@@ -18,3 +18,7 @@ The owner-controlled project register identifies the continuation chat and indiv
 During consolidation, the v2 source and development records reached `main` in [the integration commit](https://github.com/OKHP3/murderbird-uncaged/commit/74e3a98f1ce3155ae4e27285a0d3411b8a90caba). The keyboard change was already in its ancestry, but the handler and regression test were absent from its tree. [The two-file restoration](https://github.com/OKHP3/murderbird-uncaged/commit/cb82e0ff2eb07aceedd72bcc4cfaaaafc7aada9a) recovers the reviewed [viewer](../public/plates/index.html) and [keyboard test](../tests/plates-keyboard.test.mjs) byte for byte from `d02439b09055fa80932e4efc93e506f0ad48db63`.
 
 The Replit checkout has a private recovery bundle and archive tags for its earlier tips. The recovery records describe the state of that checkout. Separate task-owned native outputs require their own byte and custody checks. The public release tags are preserved.
+
+## December 4 film lead follow-up
+
+The [research and verification notes](handoffs--film-lead-research-2026-12-04.md) preserve the proposed head-outline and motion reviews, the keyboard image-load finding and the public story comparison. The owner-controlled production register holds the private review materials.
