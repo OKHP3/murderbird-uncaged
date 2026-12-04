@@ -1,6 +1,6 @@
 # Iron Verdict music video: LinkedIn post media
 
-Added 2026-12-04 at the owner's request, so the files can be copied from GitHub into the MurderBird LinkedIn series. Not yet posted anywhere as of this date.
+On December 4, 2026, the owner requested GitHub storage for these two files and reserved the LinkedIn posting step for himself.
 
 | File | Bytes | SHA-256 |
 |---|---|---|
@@ -17,17 +17,23 @@ The 2:28 Iron Verdict music video made in the mascot-evolution thread (October 2
 
 ## Provenance
 
-The owner's verified private copy holds the video in two lossless parts because of an upload limit there. On 2026-12-04 both parts and the thumbnail were downloaded and matched their recorded hashes:
+The November 17 delivery archive holds the video in two parts because of an upload limit. On December 4, both archived parts matched the sizes and SHA-256 hashes below. The GitHub cover matched the archived PNG byte for byte.
 
 | Part | Bytes | SHA-256 |
 |---|---|---|
 | part0 (0:00 to 1:20) | 19,134,520 | `6d7e96895311a5a981a0a83300164eac0c622de9aaa94fc8c8903a786137e4d9` |
 | part1 (1:20 to 2:28) | 15,022,035 | `80347b50bb6dd3cedb81a93624902256c93d0ffe7b15bfe4d96bbe900153e845` |
 
-They were rejoined with `ffmpeg -f concat -safe 0 -i list.txt -c copy -movflags +faststart`, a stream copy with no re-encode. The result decodes in full at 147.77 s. Its bytes differ from the never-uploaded original whole file (34,155,127 bytes, SHA-256 `92b3fb1d28ceb1ace52da702f001d8c6cfcbcdb5a5eded2c53b38911ebf9da75`) only by container remux; the audio and video streams are the same.
+The two parts were rejoined with FFmpeg stream copy (`-f concat -safe 0 -i list.txt -c copy -movflags +faststart`). The resulting GitHub MP4 decodes in full and runs 147.771 seconds. Compared with the two archived parts in sequence:
+
+- All 4,432 decoded video frames matched pixel for pixel and in order.
+- All 6,927 encoded AAC packet payloads matched byte for byte and in order.
+- Repeated H.264 headers differed on 23 keyframes. The last audio packet before the join had a recorded duration of 1,009 ticks in the GitHub MP4 and 1,024 in the archived part, a difference of 0.3125 ms at 48 kHz.
+
+The November delivery record lists the original single MP4 as 34,155,127 bytes with SHA-256 `92b3fb1d28ceb1ace52da702f001d8c6cfcbcdb5a5eded2c53b38911ebf9da75`. That file was unavailable for direct comparison. Its recorded hash differs from the GitHub MP4's hash above.
 
 ## Storage
 
-Plain Git objects, not LFS: `.gitattributes` exempts `records/linkedin--*.mp4` and `records/linkedin--*.png` because the repository's LFS budget is exhausted. These files are not exhibit runtime media and are not referenced by the app or copied into `dist/`.
+The plain-Git exception in [the repository attributes](../.gitattributes) names only the two files in the table above. Other MP4s and other PNGs directly under `records/` keep their existing Git LFS rules. The exhibit build excludes both delivery files.
 
 The same two files are also kept in `OKHP3/overkill-hill` under `docs/linkedin/murderbird-series-post-1/`.
