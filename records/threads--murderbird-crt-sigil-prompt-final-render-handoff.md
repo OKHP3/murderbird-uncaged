@@ -27,7 +27,9 @@ This evacuation package preserves the supplied ChatGPT image-edit request and it
 
 The preserved generated PNG from the December 2025 *Bird on CRT computer* conversation is 3,316,834 bytes, with SHA-256 `8aa35f2370dd0afaf51871bebb0d7623983b4afb98b4002c5f90886ecfaba4f9`. The July extract describes a preview and names attachment E003 without a checksum. Its byte identity with the preserved PNG remains unverified.
 
-Decoding all 1,572,864 pixels in the 1024 × 1536 RGBA PNG gave 935,814 fully transparent (alpha 0), 314,501 partially transparent (alpha 1–254), and 322,549 fully opaque (alpha 255). Some fully transparent pixels retain olive RGB values. For example, pixel (100, 100), measured from the top left, is RGBA (64, 63, 19, 0). The earlier olive-field description records the visible preview. Exact edge cleanup, pixel-for-pixel preservation of the source bird, and native edit lineage remain unverified.
+Decoding all 1,572,864 pixels in the 1024 × 1536 RGBA PNG gave 935,814 fully transparent (alpha 0), 314,501 partially transparent (alpha 1–254), and 322,549 fully opaque (alpha 255). Some fully transparent pixels retain olive RGB values. For example, pixel (100, 100), measured from the top left, is RGBA (64, 63, 19, 0). The earlier olive-field description records the visible preview.
+
+The December render failed the request to preserve the source bird pixel for pixel. Three 16 × 16 patches from the input PNG (SHA-256 `4b8f0234fe1e8d4e8e350314b7b480d5d76e22a7390a5db8bba846241da5f6f5`) contained RGB values absent everywhere in the render, including fully transparent pixels. The absent sample counts were 255 of 256 in the eye at (253, 308), 247 in the wing at (554, 728), and 234 in the breast at (310, 716). Each coordinate marks the top-left pixel of a source patch. Exact edge cleanup and native edit lineage remain unverified.
 
 This render remains a historical image-edit experiment. The published story places the physical bird on the workshop floor beside the CRT. The perch is part of the earlier brand imagery. See the [public story and technical brief alignment note](handoffs--thread-consolidation-2026-12-01.md).
 
