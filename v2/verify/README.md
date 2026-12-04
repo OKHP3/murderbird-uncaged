@@ -1,32 +1,6 @@
-**Final custody disposition (December 4):** [Original recovery remains blocked](candidate-recovery-status.md#final-owner-directed-custody-disposition).
-Owner-directed written closeout is complete; original-candidate browser QA was
-not run. First Choice remains baseline only; likeness is NOT ACCEPTED.
-No candidate was selected or promoted. Earlier recovery-wait instructions are
-superseded by that disposition, not evidence of a verification pass.
-
 # Independent exhibit verification
 
-## Subsequent owner-approved preservation resolution
-
-The original report below and `root-output-comparison.json` remain unchanged
-as historical evidence. The owner subsequently approved restoring Vite 8.3.8,
-retaining the exact keyboard fix, and allowing truthful release metadata.
-The fresh root builds pass that explicit contract: **167 identical files,
-no added/missing paths, two approved literal differences**.
-Literal parity remains **FAIL**, not PASS.
-See [preservation resolution](preservation-resolution.md),
-[approved contract](preservation-contract.json),
-[fresh literal comparison](preservation-literal-comparison.json), and
-[contract result](preservation-result.json).
-This resolves only the root-preservation blocker under that contract;
-it does not clear candidate, likeness, release or publication gates.
-
-## Original independent report
-
-**December 4 recovery check:** [Candidate recovery status](candidate-recovery-status.md).
-Local GLBs are now present but match replacement contracts, not the original
-identities audited below. Exact-original recovery and candidate testing remain
-blocked; do not treat current-file presence as resolution of the earlier gate.
+The [December 4 custody decision](candidate-recovery-status.md#final-owner-directed-custody-disposition) closes the search for the original era models. The original binaries were unavailable for browser QA. First Choice remains the baseline, and likeness approval remains open.
 
 **Overall gate: FAIL / candidate browser verification BLOCKED.**
 This is a completed verification report, not a release approval.

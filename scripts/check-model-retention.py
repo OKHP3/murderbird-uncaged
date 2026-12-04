@@ -146,6 +146,8 @@ def download(archive):
             payload = response.read(archive["bytes"] + 1)
     except (urllib.error.URLError, OSError, http.client.HTTPException) as error:
         # Do not include response bodies, credentials or server text in receipts.
+        if isinstance(error, urllib.error.HTTPError):
+            error.close()
         raise GateError(f"archive download failed ({type(error).__name__})") from None
     require(len(payload) == archive["bytes"], "downloaded archive byte count mismatch")
     require(digest(payload) == archive["sha256"], "downloaded archive SHA-256 mismatch")

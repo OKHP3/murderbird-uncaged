@@ -152,7 +152,7 @@ python3 tests/test_model_retention.py --record-fixture records/<new-fixture-rece
 ## Historical boundary and limits
 
 Sources read: [loss closeout](handoffs--replit-v2-look-first-2026-12-06.md),
-[original transfer metadata](../v2/model/materials/asset-transfer.json),
+[transfer metadata for the rebuild](../v2/model/materials/asset-transfer.json),
 and [retention lesson](../.agents/memory/binary-handoff-retention.md).
 The current transfer metadata and the closeout table contain different archive
 pins. Neither is corrected or used as a fixture input. Historical lost originals
