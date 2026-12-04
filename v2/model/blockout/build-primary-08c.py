@@ -29,7 +29,7 @@ assert measured["candidate"]["sha256"] == fit_receipt["files"][1]["sha256"]
 assert measured["canon"]["unclipped"], "Do not build on a clipped alignment"
 assert not any((OUT / ("primary-08c"+s)).exists() for s in (".blend", ".glb"))
 HELPER = OUT.parent / "build-primary-08.py"
-assert sha(HELPER) == "25689d97d1a81f6ab9353813787de34fce4089faf6296c7fb36cac7e9df5a0d1"
+assert sha(HELPER) == "ef08a071e58c16d1a267270bdea8426b9ff9529a642f8621d9e92a9af3c32707"
 scene = bpy.context.scene
 old_body = next(o for o in scene.objects if o.get("v2_region") == "breast")
 dark = old_body.data.materials[0]

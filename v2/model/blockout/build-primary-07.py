@@ -14,7 +14,7 @@ from mathutils import Matrix, Vector
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "outputs"
 PARENT = OUT / "primary-06.blend"
-PARENT_PIN = "15e383214315849fffde1880ee0d7df5d22ed585e8e90ce517168ec2accf0124"
+PARENT_PIN = "63f03ecf51ac0343ac0c4c8a9a3f328b0a2dd3bba2b4789f37980d03f5d8d128"
 DONOR_PIN = "019949c70a8aaff3314244b5fc222d9332dcaf23a24ff208576d52791395ae95"
 ART_PIN = "bdeb8dae5034609a502d737afaf6e648bf6e95d95f3121b031b657c6595b84ef"
 if Path(bpy.data.filepath).resolve() != PARENT or hashlib.sha256(PARENT.read_bytes()).hexdigest() != PARENT_PIN:

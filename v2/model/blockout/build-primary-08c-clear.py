@@ -62,7 +62,7 @@ for label, sign in (("left", -1), ("right", 1)):
     bm.to_mesh(ob.data);bm.free();ob.data.update()
     ob["v2_clearance"] = "Domed shield outside torso; same projected near-side rim controls"
 HELPER = OUT.parent / "build-primary-08.py"
-assert sha(HELPER) == "25689d97d1a81f6ab9353813787de34fce4089faf6296c7fb36cac7e9df5a0d1"
+assert sha(HELPER) == "ef08a071e58c16d1a267270bdea8426b9ff9529a642f8621d9e92a9af3c32707"
 clay = next(o for o in scene.objects if o.get("v2_region") == "wing.left").data.materials[0]
 defs = [n for n in ast.parse(HELPER.read_text()).body if isinstance(n, ast.FunctionDef) and n.name == "cylinder"]
 exec(compile(ast.Module(body=defs, type_ignores=[]), str(HELPER), "exec"), globals())

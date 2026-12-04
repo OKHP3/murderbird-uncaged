@@ -12,7 +12,7 @@ OUT=Path(__file__).resolve().parent/"outputs"
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 PARENT=OUT/"primary-08e.blend"
 assert Path(bpy.data.filepath).resolve()==PARENT
-assert sha(PARENT)=="09389f54b4ae1d922ad11ba868eef77d50d6003fe041a3ea3d038a87d52d7867"
+assert sha(PARENT)=="c4abd14c7e95f3f5c53630154c4826e4b71224b19c5ae6a9a2d6834ba5d6f572"
 assert not any((OUT/("primary-09"+s)).exists() for s in (".blend",".glb","-build.json"))
 assert not (OUT.parent/"primary-09.json").exists()
 prior=json.loads((OUT/"primary-08e-build.json").read_text())

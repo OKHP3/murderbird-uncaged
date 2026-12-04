@@ -76,7 +76,7 @@ export function geometry(bytes){
 
 async function main(){
   const basePath='v2/model/secondary/outputs/secondary-01.glb',base=await read(basePath)
-  assert.equal(sha(base),'62d03d2d2dbf3d81c1d79611afc60b607a59b83516416d7fa633437ff3885adb')
+  assert.equal(sha(base),'e392604eb7bee757be04ffa2617e447fdadba1d4466bd6d7c0efe9dbd947d8f9')
   const frozen=geometry(base),eras=[]
   for(const era of ['maker','mechanic','builder']){
     const path=`v2/model/materials/outputs/surfaces-01-${era}.glb`,bytes=await read(path)

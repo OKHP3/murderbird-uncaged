@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[3];OUT=Path(__file__).resolve().parent/"ou
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 parent=OUT/"primary-09-qa.blend"
 assert Path(bpy.data.filepath).resolve()==parent
-assert sha(parent)=="cfde3ac47b9fa913f7a443c133c7e934d28b98920dc219ac7323a808adb0800e"
+assert sha(parent)=="f25e2f0ed47b071abe3af1622cfc9adb863cb5eeacbda04e8c214530ea0a2304"
 assert not any((OUT/("primary-10"+s)).exists() for s in (".blend",".glb","-build.json"))
 assert not (OUT.parent/"primary-10.json").exists()
 prior=json.loads((OUT/"primary-09-qa-build.json").read_text())
