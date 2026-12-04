@@ -2,12 +2,14 @@
 
 ## Reconciliation provenance — December 4, 2026
 
-This isolated restoration takes the checker and its 21-test suite unchanged
+The restoration commit `5bd9aa0b` took the checker and its 21-test suite unchanged
 from preserved commit `658ffcf5161f5a0ab1bb2b066e45db917b242196`
 (task #182). Its integration base is
 `64ed6286f1c83ae7eb3dd8e5d9cd8c0214814d67`.
-Only this guide adds reconciliation context; no historical package manifests,
-private records, binaries, application sources or dependency files are changed.
+The follow-up review added regression coverage for malformed delivery identities,
+invalid frozen-history paths and structured CLI failures. Historical package
+manifests, private records, binaries, application sources and dependency files
+remain outside this change.
 
 The December 4 comparison found no equivalent checker on that main revision,
 in merged PR #136, or in any of the ten open PR file lists inspected at that
@@ -53,6 +55,8 @@ plus `kind`. Select all required package files; the minimum kinds are
 and every ZIP part must have current, readable bytes with exact size and SHA-256.
 Source records, if selected, are checked too. Registration and previous receipts
 are never substitutes for current local bytes.
+
+Each history entry must list distinct package-relative paths.
 
 Future manifests must also declare:
 
