@@ -10,6 +10,7 @@ This is a status ledger, not a closeout: the thread stays open as the hub. It ad
 | Item | Disposition | Where |
 |---|---|---|
 | Series thesis for technical and non-technical readers (the Lego bucket versus box art, "write the test, don't take it", describing the want as the scarce skill) | Done October 25 | Merged into the owner's private seven-post series doc as Posts 3, 5 and 7 |
+| Seven-post series drafts (Posts 1 to 7, outlines, media map, fact guardrails, open decisions) | Public record copy added December 4; drafts only, nothing posted | [linkedin-series--drafts-2026-11-13.md](linkedin-series--drafts-2026-11-13.md) |
 | Angle inventory (10 angles, core-six order) and post count at ~1,800 characters | Done October 25; superseded by the seven-post plan | Owner's private series doc |
 | Media on at least three posts | Done: three cuts from repository media, listed below | Owner's private workspace (verified copies) |
 | Assess the project and plan to completion (November 12) | Done; executed by other threads as v1.0.0 (November 13), Living Plates v1.1.0 (November 14 to 15) and the v1.1-final decision (November 27) | [Project closeout](handoffs--project-closeout-2026-11-13.md), [goal.md](../goal.md) |
@@ -37,6 +38,6 @@ Derived from tracked repository media; not added to `media/`, because promotiona
 
 | Item | Owner | Next action |
 |---|---|---|
-| Publish the LinkedIn series | Owner | Draft and post from the private series doc when the owner calls the work done. |
+| Publish the LinkedIn series | Owner | Post from the [series drafts](linkedin-series--drafts-2026-11-13.md) when the owner calls the work done; Post 2 needs its replacement lines first. |
 | Archive the absorbed threads | Owner | Archive "mascot evolution" and "redesign context" in the Claude app. No assistant tool can archive threads. |
 | Closeout ledger for this hub thread | Owner, at the end of the hub's life | Convert this status ledger into a closeout when the hub is retired. |
