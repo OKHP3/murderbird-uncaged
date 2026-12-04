@@ -356,7 +356,7 @@ Evidence notes: "billions of tokens" rests on the ~7B estimate and stays deliber
 
 ## 9. Update, December 4: schedule set and Post 2 fixed
 
-The owner set the publishing schedule on December 4. Times are America/Chicago. Order follows section 2.
+The owner set the publishing schedule on December 4 and added Post 8 the same day. Times are America/Chicago. Order follows section 2.
 
 | # | Title | Goes live | Media status |
 |---|---|---|---|
@@ -366,7 +366,8 @@ The owner set the publishing schedule on December 4. Times are America/Chicago. 
 | 4 | The Walk-On Song | Wednesday, December 9 | Music video and thumbnail: saved |
 | 5 | Write the Test, Not Take It | Thursday, December 10 | Scorecard carousel: not built yet |
 | 6 | The Wrong Bird, Built Well | Friday, December 11 | Text only by design |
-| 7 | Where to Put the Walls | Not scheduled | visitor-strike-10s.mp4: saved |
+| 7 | Where to Put the Walls | Tuesday, December 15 | visitor-strike-10s.mp4: saved |
+| 8 | The Retrospective (added December 4) | Thursday, December 17 | cage-encounter-30s.mp4: saved |
 
 This settles open decision 1 (cadence and start date). Open decision 2 is settled by the fix below: both account figures are relabeled as account totals and every "burned" is now "processed."
 
@@ -407,3 +408,25 @@ That's the part every enterprise is about to need someone to do.
 Still open before December 7: confirm the agents filed the failure reports themselves (otherwise "they reported them" becomes "the failures got reported"), and build the three slides.
 
 Still open before December 11 (Post 6): Confirm the closing-lesson line before it runs.
+
+### Post 8: The Retrospective (full draft, December 4)
+
+**1,762 characters / 324 words.** Media: cage-encounter-30s.mp4 (the finished bird pacing in the exhibit), so Post 6 drops its optional first-comment clip and stays fully text-only. The repo link goes in the first comment.
+
+```
+Over the last two weeks I walked through how my mascot went from a single prompted image to an interactive 3D exhibit, built by a crew of AI agents I directed but never micromanaged. This is the part where I grade my own work.
+
+What I'd keep is constraining the blast radius instead of the method. Time and token budgets, checkpoints and hard stops for my review let the agents try approaches I never would have, and the failures landed in the issue tracker instead of the trash. I'd also keep the receipts. Every claim in this series traces back to a commit, a video or a ledger in a public repo, which is the only reason I could write a retrospective without guessing.
+
+What I'd change starts with the goal. I asked for a bird and judged it against a picture, so the agents optimized engineering accuracy while I was grading likeness. Next time the acceptance target is the comparison I'll actually make, written down on day one and checked by a human every few days instead of at the end.
+
+I'd also run my own tests. I wrote 122 criteria before scoring and never scored them, because one side-by-side look settled the question faster than any row could. A test nobody runs is decoration, which is why evals are the next thing I'm building.
+
+And I'd cap the lead sooner. The orchestrator took roughly 88% of the usage, and by my estimate the whole effort processed about 7 billion tokens. The lesson was worth it, but the manager should never become the most expensive part of the crew by accident.
+
+The 3D bird still doesn't match the art, and the exhibit says so plainly. Knowing when to stop turned out to be the most useful thing the project taught me.
+
+The agents ran as far as I let them, and next time I'll draw the walls closer to what I actually want.
+```
+
+Evidence notes: every figure follows the section 6 guardrails ("by my estimate," "processed," usage share rather than tokens, 122 criteria written and unscored, evals as a plan). The side-by-side look is the review note quoted in Post 6. "Checked by a human every few days" is a stated intention, not past practice.
