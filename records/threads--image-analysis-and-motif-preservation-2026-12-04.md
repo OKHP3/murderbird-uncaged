@@ -6,7 +6,7 @@ Recorded December 4, 2026. The creative work dates to December 6–7, 2025 in th
 
 The study explored imagery for a website that was coming soon, under construction, being upgraded, or experiencing a problem. It combined construction, factory, steampunk, blacksmithing, mechanical and foundry references with OverKill Hill branding and the mechanical MurderBird mascot.
 
-The final instruction reduced the composition to **the floor and wall of an empty workshop, before equipment is moved in**. Both final alternatives are preserved at 1536 × 1024 pixels. The second was selected in the captured interface; the first remains an alternate. That interface selection is not evidence of owner artistic acceptance.
+On December 7, 2025, the owner asked for **only the flooring and wall, as a blank space before any equipment is moved in**. Both final 1536 × 1024 PNGs show a brick wall and plank floor with a few surface marks. The mascot, sign, anvil, hammer, and other equipment are absent in both. The captured gallery showed the second image selected and the first as an alternate. The next captured owner message concerned migration. No artistic approval of either image is recorded.
 
 ## Creative progression worth retaining
 
@@ -19,7 +19,7 @@ The final instruction reduced the composition to **the floor and wall of an empt
 | Factory malfunction | Develop an error scene, then generalize it beyond a literal 404 so it could represent other website problems. |
 | Mascot correction | Explore an exploding mascot, reject the small cartoon-bird interpretation, and use supplied references to return to the mechanical MurderBird. This experiment does not establish an approved character likeness or an animation specification. |
 | Foreground isolation | Keep only the bird, anvil and hammer in a separate study. It remains a historical composition, not the final background. |
-| Background reconstruction | Remove those foreground subjects and the sign, then fill visible erasure gaps with continuous floor, wall and plausible background detail. Some intermediate results retained a hammer-like tool. |
+| Background reconstruction | Remove those foreground subjects and the sign, then fill visible erasure gaps with continuous floor, wall and plausible background detail. The second infill image still shows a hammer on the lower-right floor. That image became the input for the final empty-room edit. |
 | Empty-room endpoint | Remove all equipment and retain only the flooring and wall. This is the latest verified creative requirement in this study. |
 
 Useful techniques are the separation of foreground and environment studies, explicit removal lists, continuity checks after object removal, and keeping materially different background treatments as separate variants. An empty room still requires coherent perspective and continuous surfaces; unfilled erasure holes do not satisfy that direction.
@@ -30,9 +30,9 @@ The owner-controlled preservation record inventories **19 creative turns, 35 ima
 
 On December 4, both existing packages were reopened. Their recorded SHA-256 values and ZIP CRC checks passed, as did the byte-size and SHA-256 checks for all 37 files listed by the original manifest and all 30 files listed by the addendum manifest. The private register holds the exact source identity, per-image hashes, filenames, correspondence and custody links. Those private records and unapproved artwork are not copied into this public document.
 
-Coverage is limited to the recovered path and exposed alternatives. It does not establish the full conversation branch graph, hidden regenerations, edit-mask bytes or provider transport records. The separately recorded original transcript/capture bundle was not available to reopen during this audit. A generation request also records a square size while the final image bytes are 1536 × 1024; the discrepancy is retained rather than normalized away.
+During integration review on December 4, the original browser transcript, saved history response, and image inventory were reopened on the source Mac. All 37 checksums in the private preservation directory and all eight checksums for the routing and closeout records matched. Coverage extends to the captured conversation path and exposed alternatives. The full branch graph, hidden regenerations, edit-mask bytes, and provider transport records remain unverified. The recorded tool request for the last turn specified one 1024 × 1024 image. The captured gallery contains two 1536 × 1024 results.
 
-Repository review found a recorded historical import of one reference image, retired to Git history in the November 19 flatten. The image is not imported again. The current tree, current thread records, flatten map, archived context records and selected import ledger were checked; this was not an exhaustive scan of every historical binary.
+One supplied brand reference matched an [archived repository image](https://github.com/OKHP3/murderbird-uncaged/blob/archive/pre-flatten-2026-11-19/assets/img/library/over-kill-hill-p3-title-right-low-bird-crucible-square-1024.png) byte for byte. The [November 19 file map](flatten-map-2026-11-19.csv) records its retirement. This identity check covers that reference.
 
 ## Relationship to the published work
 
