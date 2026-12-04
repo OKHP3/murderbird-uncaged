@@ -10,6 +10,7 @@ December 1, 2026. This index brings the existing work together for review. Jamie
 - The [First Choice record](handoffs--first-choice-thread-closeout-2026-11-27.md) identifies the published study. Whole-bird likeness remains unaccepted for the public exhibit. For v2, Jamie approved the revised plan and accepted [Checkpoint 10 as the starting shape for secondary visual armor](../v2/model/blockout/owner-build-approval.md). The head outline and chest crease were deferred, and the recorded failed measurements retain their results.
 - LinkedIn drafting, scheduling and publication were on hold when this index was written. On December 4 the owner lifted the hold and set an eight-post schedule running December 4 to 17; see [goal.md](../goal.md) and the [rollout status](handoffs--linkedin-series-hub-thread-2026-11-29.md).
 - Use the [archive and file map](handoffs--repository-flatten-closeout-2026-11-19.md) and [repository boundaries](repository-boundaries.md) to locate earlier studies and their sources.
+- The [CRT-perch recovery verification](threads--murderbird-crt-perch-composition-asset-recovery.md#december-4-recovery-verification) records recovered image identities, the failed literal pixel-preservation and residual-alpha checks, and the remaining history coverage and synchronization limits. The generated candidate remains unaccepted; the image files stay private.
 
 ## Consolidation scope
 

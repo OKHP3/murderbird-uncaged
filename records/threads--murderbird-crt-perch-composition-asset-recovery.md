@@ -19,6 +19,31 @@ artifact_type: thread-context-extract
 
 # MurderBird CRT Perch Composition and Asset Recovery
 
+## December 4 recovery verification
+
+The historical capture below remains unchanged. Its missing-image statements describe what was available in July; the later preservation work recovered both image files privately. On December 4, both files were reopened and matched their recorded bytes:
+
+| File role | Bytes | Image | SHA-256 |
+| --- | ---: | --- | --- |
+| Original source PNG | 3,779,653 | 1024 × 1536, RGB | `c420975bfd423ba09f316c621a7f9d7564c4bc79831d7ec36dc1b045aba91d87` |
+| Generated candidate PNG | 3,296,718 | 1024 × 1536, RGBA | `3fa02c017551aa6700847107ecbaa55c96b05eb4fc425b8e75b1214ec464a11a` |
+
+**Literal pixel preservation: FAIL.** The preserved independent comparison examined three interior 16 × 16 source patches. The counts below are source pixel samples whose RGB values occur nowhere in the generated PNG, including its hidden RGB values.
+
+| Source patch | Top-left coordinate | Absent samples, out of 256 |
+| --- | --- | ---: |
+| Wing | (527, 638) | 198 |
+| Eye | (700, 270) | 245 |
+| Breast | (637, 750) | 211 |
+
+In the generated image's otherwise empty upper-left 300 × 200 region, 329 pixels retain alpha values of 1–3 out of 255. The requested removal of every residual background pixel therefore also fails in that inspected region. The generated file remains an **unaccepted experiment**. Recovering its bytes does not approve its likeness, transparency, motion, or publication.
+
+The continuation package containing both images is available privately. The separate source text archive could not be reopened, and the full message/parent/branch graph remains unverified. Correspondence with this older public extract is semantic; its title and repeated prompt do not establish exact conversation identity. Private source links, identifiers, conversations, and image files are excluded from this addendum.
+
+Keep this earlier CRT-perched brand composition separate from the workshop-floor story bird beside the CRT. The [consolidated scene context](handoffs--thread-consolidation-2026-12-01.md#december-4-three-era-rebuild-delivery) records that distinction. Preservation does not change story canon or the current likeness gate.
+
+The December 4 Replit terminal read-back showed checkout `main`, `origin/main`, and remote `main` at `4bf33162409c60d3bd71adfd013d88aaa25e010b`, with no tracked changes. That receipt verifies the inspected repository baseline. This documentation update had not yet been synchronized at that checkpoint; it does not establish delivery of every thread artifact.
+
 ## Introduction
 
 This evacuation package captures the durable design intent behind a ChatGPT image-edit request for the OverKill Hill P³ MurderBird: isolate the bird from presentation chrome, preserve its established morphology and patinated mechanical treatment, and place it aggressively on a retro CRT with a glowing monitor, visible wiring, and a classic keyboard. The supplied visual demonstrates the intended composed scene, while the linked Project remains inaccessible and the source PNG is not available as a readable repository file. The package therefore preserves the visual specification, canon lineage, acceptance tests, and recovery steps without making the ephemeral ChatGPT thread a runtime dependency.
