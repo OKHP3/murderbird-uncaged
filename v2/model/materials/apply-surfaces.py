@@ -19,11 +19,11 @@ ROOT = HERE.parents[2]
 OUT = HERE / "outputs"
 INPUTS = {
     "v2/model/secondary/outputs/secondary-01.blend":
-        "da16d9a1c0084783f1f739120a7b6a6c28b150576a2820aefc96457987544045",
+        "a901a711d3468b38618e08c9aad13b3d058ea0939590d8d85715f19ee1d46286",
     "v2/model/secondary/outputs/secondary-01.glb":
-        "62d03d2d2dbf3d81c1d79611afc60b607a59b83516416d7fa633437ff3885adb",
+        "e392604eb7bee757be04ffa2617e447fdadba1d4466bd6d7c0efe9dbd947d8f9",
     "v2/model/secondary/outputs/secondary-01-build.json":
-        "ddb7987d02a7d56547077420bd4787479e2f3faf912e74d075ee1f4619d44928",
+        "439fbdbd7b52daa41112405abc676160f897d27327d9e89241c7541e6bedd5c9",
     "v2/reference/look-bible.md":
         "2dc7110802c334b9d7104f20b2c211ceee560bb1c2829899407ddb47558b1832",
     "v2/compare/contract.json":

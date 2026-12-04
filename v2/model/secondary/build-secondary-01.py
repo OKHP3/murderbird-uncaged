@@ -12,7 +12,7 @@ OUT.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 parent=ROOT/"v2/model/blockout/outputs/primary-10.blend"
 assert Path(bpy.data.filepath).resolve()==parent
-assert sha(parent)=="c6fc6474154d1617888cac9525329d705f9a1b627abefe510844974637eaffeb"
+assert sha(parent)=="a0ad012ff46a92b670a31729f19548d27df52fd41055da6ba7201cd6e3dddbf8"
 assert not any((OUT/("secondary-01"+s)).exists() for s in (".blend",".glb","-build.json"))
 assert not (HERE/"secondary-01.json").exists()
 prior=json.loads((parent.parent/"primary-10-build.json").read_text())

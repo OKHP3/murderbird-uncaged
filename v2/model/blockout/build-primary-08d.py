@@ -13,7 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "outputs"
 PARENT = OUT / "primary-08c-clear.blend"
-PIN = "e16fe648277d698579106ba2fa19080d707b20e15ee2834d1d8c4c5b58370513"
+PIN = "3159d8159210fa714ad9568328c889a4e8b74a6027f07768c8a5fe60c2c080c8"
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 assert Path(bpy.data.filepath).resolve() == PARENT and sha(PARENT) == PIN
 assert not any((OUT / ("primary-08d"+s)).exists() for s in (".blend",".glb"))
@@ -32,7 +32,7 @@ clay = next(o for o in scene.objects if o.get("v2_region") == "wing.left").data.
 HELPER = OUT.parent / "torso-08d.py"
 exec(compile(HELPER.read_text(),str(HELPER),"exec"),globals())
 SHELL_HELPER = OUT.parent / "build-primary-08.py"
-assert sha(SHELL_HELPER) == "25689d97d1a81f6ab9353813787de34fce4089faf6296c7fb36cac7e9df5a0d1"
+assert sha(SHELL_HELPER) == "ef08a071e58c16d1a267270bdea8426b9ff9529a642f8621d9e92a9af3c32707"
 defs = [n for n in ast.parse(SHELL_HELPER.read_text()).body
         if isinstance(n,ast.FunctionDef) and n.name == "shell"]
 exec(compile(ast.Module(body=defs,type_ignores=[]),str(SHELL_HELPER),"exec"),globals())

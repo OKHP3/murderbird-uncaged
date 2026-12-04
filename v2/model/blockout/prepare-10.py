@@ -11,7 +11,7 @@ import numpy as np
 OUT=Path(__file__).resolve().parent/"outputs"
 parent=OUT/"primary-09-qa.blend"
 assert Path(bpy.data.filepath).resolve()==parent
-assert hashlib.sha256(parent.read_bytes()).hexdigest()=="cfde3ac47b9fa913f7a443c133c7e934d28b98920dc219ac7323a808adb0800e"
+assert hashlib.sha256(parent.read_bytes()).hexdigest()=="f25e2f0ed47b071abe3af1622cfc9adb863cb5eeacbda04e8c214530ea0a2304"
 body=next(o for o in bpy.context.scene.objects if o.get("v2_region")=="breast")
 mesh=body.data;mesh.calc_loop_triangles()
 original=np.array([tuple(v.co) for v in mesh.vertices],dtype=np.float32)
