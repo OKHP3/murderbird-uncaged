@@ -23,6 +23,12 @@ The Replit checkout has a private recovery bundle and archive tags for its earli
 
 The [research and verification notes](handoffs--film-lead-research-2026-12-04.md) preserve the proposed head-outline and motion reviews, the keyboard image-load finding and the public story comparison. The owner-controlled production register holds the private review materials.
 
+## December 4 three-era rebuild delivery
+
+The separate Replit build and the independent local build have [distinct archive identities](../v2/model/materials/rebuild-20261204.md). The [local delivery receipt](../v2/model/materials/rebuild-local-delivery-20261204.json) identifies the three verified private packages and records the viewer checks. Each era reopened in Blender and rendered in the separate viewer. All 27 silhouette comparisons matched. Textured software-renderer reloads differed by five pixels for Maker and nine for Mechanic. Owner review of whole-bird likeness remains open.
+
+The [story](https://overkillhill.com/writings/murderbird/) places the physical bird on the workshop floor beside the CRT. The perched bird is an earlier brand image. The [technical brief](https://overkillhill.com/projects/murderbird-uncaged/) maps the Builder to the Advanced era, identifies V37 as the interactive bird in the final v1.1 release, and links the same eight-second First Choice study as the story.
+
 ## December 4 vise feedback and SVG/3D assessment
 
 The [thread preservation record](threads--vise-svg-design-preservation-2026-12-04.md) retains the revised-vise preference, workshop-first SVG/3D proposals, suggested twelve-second sequence and public-story alignment limits. Its [asset and coverage ledger](threads--vise-svg-design-assets-2026-12-04.json) identifies the original GIF and its verified private custody. This is a separate discussion from the film-lead follow-up above; the proposals remain unimplemented and do not alter release or likeness acceptance.
