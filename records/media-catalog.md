@@ -47,3 +47,51 @@ The separate `assets/models/uncaged-mass-study/` Blender source and GLB respond 
 ## Flightless shielding-wing study — September 27
 
 `assets/models/uncaged-shield-study/` contains a separate editable Blender source and GLB with articulated shoulder and elbow/forewing assemblies. It implements the owner's balance, shielding and tucked shove clarification; artistic acceptance and real physical balance/force remain unverified. See [direction](flightless-wing-direction.md), [current review](shield-study-review.md), and [provenance](uncaged-shield-study-2026-09-27.json). Earlier studies remain preserved.
+
+## CRT-perch generation 0654f476: preserved candidate — December 4, 2026
+
+This entry identifies a recovered generation artifact independently of the
+similarly titled CRT conversation records. Its native conversation identity
+has not been established; it must not be assigned to another thread by title.
+
+| Field | Verified value or limit |
+|---|---|
+| Generation identifier recorded in the preservation package | `0654f476-1b9c-4d92-8b79-f7b8101cea70` |
+| PNG SHA-256 | `33f4f17fd07d790a2fc2f01d9279383f1050776d434399db751be001d4348a96` |
+| Original PNG byte size | 2,514,621 |
+| Raster | 1024 × 1536, RGB; opaque background, no alpha channel |
+| Creative role | Historical two-dimensional CRT-perch experiment; no owner artistic acceptance established |
+| Preserved evidence | Original generated-file copy, the private-preservation and WORK-import packages, custody receipt, and later closeout/verification records; bytes and package checksums verified in private custody |
+| Source-coverage limit | The preserved source capture has two visible source blocks; native message identity, complete branch history and parent-image fidelity remain unverified |
+| Missing material | Full-resolution parent raster and authoritative native lineage |
+| Distribution | The source packages and image are not included in this entry; it publishes bounded provenance and disposition only |
+
+The historical request required preserving the existing bird's pixels
+while removing text and background and adding an aggressive perch on a retro
+CRT computer with an illuminated display, wiring and a classic keyboard. The
+recovered candidate is not a transparent cutout, and the absent parent prevents
+an exact pixel comparison. These
+are unresolved requirements, not evidence of acceptance or permission to
+reconstruct the missing original.
+
+Related extracts are
+[CRT sigil prompt and render](threads--murderbird-crt-sigil-prompt-final-render-handoff.md)
+and [CRT-perch composition recovery](threads--murderbird-crt-perch-composition-asset-recovery.md).
+They remain related context; no byte or native-conversation identity with
+this recovered candidate has been established.
+
+The [published story](https://overkillhill.com/writings/murderbird/) describes
+the original CRT-perch sigil as symbolic rather than a physical scale diagram.
+Its later floor-standing narrative does not retroactively turn this earlier
+composition into a physical staging requirement. The
+[published project account](https://overkillhill.com/projects/murderbird-uncaged/),
+updated November 27, 2026, records v1.1 as final and final model likeness as
+parked. The [current shared goal](../goal.md) separately records the later v2
+candidate as merged without likeness acceptance and leaves the live v1.1
+exhibit unchanged. This does not establish the recovered candidate as the
+public sigil or alter its historical pixel-preservation requirement. This
+custody entry changes no pinned reference, model, runtime input or release.
+
+Creative content remains all rights reserved under [NOTICE](../NOTICE.md).
+Hash equality establishes matching bytes, not authorship, license clearance,
+artistic acceptance, publication or complete conversation recovery.
