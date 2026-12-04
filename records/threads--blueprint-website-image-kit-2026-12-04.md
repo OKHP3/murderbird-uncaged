@@ -35,6 +35,9 @@ and the new JPEG and grid are proposed for the US English homepage.
 | [Transparent foreground](https://github.com/OKHP3/overkill-hill/blob/2c29801a6cfb539fa1c0efed8c805bf120109e85/assets/img/overkill-hill-blueprint-foreground.png) | 1536 × 1024 RGBA | 1,386,160 | `d17a511e207f30bad41d9b790c8addd14361dc5c26e4bb8d783e172817f2350c` |
 | [Homepage stylesheet](https://github.com/OKHP3/overkill-hill/blob/2c29801a6cfb539fa1c0efed8c805bf120109e85/assets/css/overkill-hill-blueprint-home.css) | Fingerprinted 24px CSS grid | 596 | `01147704bff26d1ecee8f324976344cd689c8539183809be1ffaa48026936d67` |
 
+The stylesheet in the table identifies the original kit. The website PR now
+implements the US homepage grid in its [shared theme stylesheet](https://github.com/OKHP3/overkill-hill/blob/827cfa4b34b7c7832080ecd89eefd364336a4440/assets/css/theme.css).
+
 The website [image usage notes](https://github.com/OKHP3/overkill-hill/blob/2c29801a6cfb539fa1c0efed8c805bf120109e85/assets/img/README.md)
 describe the existing 192px and 512px app icons, browser fallbacks, legacy
 vector and descriptive or decorative image use. The retained foreground
