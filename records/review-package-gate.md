@@ -60,6 +60,7 @@ Future manifests must also declare:
 {"delivery":{"id":"new-delivery","kind":"rebuild","originalDeliveryId":"old-delivery"}}
 ```
 
+Use nonblank string identifiers for new deliveries. Existing nonzero numeric IDs retain their JSON type when compared against history.
 Use `kind: "original"` without `originalDeliveryId` for a first delivery.
 Provide a separately frozen history ledger:
 

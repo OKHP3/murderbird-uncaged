@@ -94,14 +94,16 @@ export async function checkReviewPackage({ root, manifest, history }) {
 
   // History is a separate, previously frozen delivery ledger, not Library
   // registration metadata or a self-reported "verified" flag.
+  const validId = id => (typeof id === 'string' && id.trim().length > 0)
+    || (Number.isFinite(id) && id !== 0);
   const delivery = manifest?.delivery;
   const prior = history?.deliveries;
   if (history?.schemaVersion !== 1 || !Array.isArray(prior)
-    || prior.some(entry => !entry?.id || !Array.isArray(entry.files)
+    || prior.some(entry => !validId(entry?.id) || !Array.isArray(entry.files)
       || !entry.files.length || entry.files.some(file => !validPin(file) || !file.path))
     || new Set(prior.map(entry => entry.id)).size !== prior.length) {
     fail('INVALID_HISTORY');
-  } else if (!delivery?.id || !['original', 'rebuild'].includes(delivery.kind)) {
+  } else if (!validId(delivery?.id) || !['original', 'rebuild'].includes(delivery.kind)) {
     fail('DELIVERY_IDENTITY_REQUIRED');
   } else {
     const currentPins = [...selected, ...(Array.isArray(archives) ? archives : [])];
