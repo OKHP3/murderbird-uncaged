@@ -182,6 +182,28 @@ test('frozen history must contain valid identities and unambiguous file paths', 
   }
 });
 
+test('NUL history paths cannot bypass unchanged rebuild pin checks', async t => {
+  const f = await fixture(t);
+  const originalPins = structuredClone([...f.files, ...f.manifest.transferInventory.originals]);
+  f.history.deliveries = [{ id: 'fixture-original', files: originalPins }];
+  f.manifest.delivery = {
+    id: 'fixture-rebuilt', kind: 'rebuild', originalDeliveryId: 'fixture-original',
+  };
+  blocked(await f.check(), 'REBUILD_REUSES_ORIGINAL_PIN');
+
+  for (const original of originalPins) original.path += '\0';
+  blocked(await f.check(), 'INVALID_HISTORY');
+
+  const manifestPath = path.join(f.root, 'manifest.json');
+  const historyPath = path.join(f.root, 'history.json');
+  await writeFile(manifestPath, json(f.manifest));
+  await writeFile(historyPath, json(f.history));
+  const cli = spawnSync(process.execPath, [script.pathname, f.root, manifestPath, historyPath],
+    { encoding: 'utf8' });
+  assert.equal(cli.status, 1, cli.stderr);
+  blocked(JSON.parse(cli.stdout), 'INVALID_HISTORY');
+});
+
 test('empty or incomplete selection and missing identity evidence fail closed', async t => {
   const f = await fixture(t);
   f.files.length = 0;

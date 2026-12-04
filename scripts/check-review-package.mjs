@@ -7,7 +7,8 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const requiredKinds = ['runtime-glb', 'portable-native', 'comparison-sheet'];
 
 function isPackagePath(name) {
-  return typeof name === 'string' && !path.isAbsolute(name) && !name.includes('\\')
+  return typeof name === 'string' && !name.includes('\0')
+    && !path.isAbsolute(name) && !name.includes('\\')
     && name.split('/').every(part => part && part !== '.' && part !== '..');
 }
 
