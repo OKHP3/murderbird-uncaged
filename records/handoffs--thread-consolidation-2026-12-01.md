@@ -32,3 +32,8 @@ The [story](https://overkillhill.com/writings/murderbird/) places the physical b
 ## December 4 vise feedback and SVG/3D assessment
 
 The [thread preservation record](threads--vise-svg-design-preservation-2026-12-04.md) retains the revised-vise preference, workshop-first SVG/3D proposals, suggested twelve-second sequence and public-story alignment limits. Its [asset and coverage ledger](threads--vise-svg-design-assets-2026-12-04.json) identifies the original GIF and its verified private custody. The film-lead follow-up above records a different recommendation. Both proposals remain unimplemented. The current goal governs release and likeness acceptance.
+
+
+## December 4 Brightened Blueprint preservation
+
+The [Brightened Blueprint preservation record](threads--brightened-blueprint-preservation-2026-12-04.md) separates the historical brand-perch direction and edit variants from the story's workshop-floor placement and dated events. It traces the recovered square to its retired Git history, distinguishes the other public image variants, and records verified private custody without exposing the source package. Current character and model acceptance remain governed by [goal.md](../goal.md).
