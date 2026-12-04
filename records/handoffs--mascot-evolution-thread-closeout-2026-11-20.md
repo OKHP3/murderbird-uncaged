@@ -35,3 +35,13 @@ This ledger checks every request the thread made against what now exists. It add
 | ~~overkill-hill project page date fix~~ | Resolved 2026-11-23 | Merged as overkill-hill [#265](https://github.com/OKHP3/overkill-hill/pull/265); see the [Copilot-extraction closeout](handoffs--copilot-extraction-thread-closeout-2026-11-23.md). |
 | ~~Copilot-extraction (redesign context) closeout in overkill-hill~~ | Resolved 2026-11-23 | Merged as overkill-hill [#264](https://github.com/OKHP3/overkill-hill/pull/264). |
 | Archive this thread and the project's other threads | Owner | Archive in each app. No assistant tool can archive threads. |
+
+## Storage and alignment check, December 4
+
+The owner asked for every artifact from this thread to be stored in GitHub or Notion, synced with Replit, and for the story and project page to agree. Checked against `main` at `8f1f208`.
+
+- **Chat-only artifacts now stored.** The October 25 page review, the model-usage analysis and the music video's edit and specifications were only in the chat. They are now kept in [mascot-evolution-thread-artifacts-2026-10-25.md](mascot-evolution-thread-artifacts-2026-10-25.md).
+- **Already stored.** The series drafts, angle registry and deployment-playbook post are in [linkedin-series--drafts-2026-11-13.md](linkedin-series--drafts-2026-11-13.md). The Replit v2 handoff written in this thread is [v2-replit-brief-2026-11-29.md](v2-replit-brief-2026-11-29.md), byte-identical to the delivered prompt apart from a final newline. The music video and thumbnail are on the owner's private Notion page for this thread. All three files were downloaded again on December 4 and matched their recorded SHA-256 values, and the two video parts rejoin to 147.77 s. That page also answers the November 16 register item H12.
+- **Sitemap date.** overkill-hill [#272](https://github.com/OKHP3/overkill-hill/pull/272), opened from this thread and merged November 29, set the project page's sitemap `lastmod` to 2026-11-27 to match its `dateModified`. It is live.
+- **Replit.** Replit syncs through GitHub. Its agent last pushed to `main` on December 4 at 13:22 UTC. Branch `replit/v2-materials-rebuild-20261204` holds seven commits not on `main`; that is v2 work inside the November 29 window, which closes December 6, and is left to that window. The team workspace is not visible to the Replit connector, so the workspace itself was not inspected.
+- **Story and project page.** They agree. overkill-hill [#274](https://github.com/OKHP3/overkill-hill/pull/274), merged and published December 4, dates the page November 27 throughout and names Advanced as the Builder's era in the story. Draft overkill-hill #273 edits the same sentence and now conflicts with #274. It needs a rebase onto #274 or closing.
