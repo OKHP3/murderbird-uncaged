@@ -56,7 +56,7 @@ Where this thread's output lives now:
 | Website truth-sync (overkill-hill #258) | overkill-hill `main`, later superseded by #259, #265 and #272 |
 | LinkedIn series (all drafts, guardrails, media map, December 4 schedule) | GitHub public copy [linkedin-series--drafts-2026-11-13.md](linkedin-series--drafts-2026-11-13.md); full private copy in the owner's Notion. The original Claude Doc is superseded by both. |
 | Series media cuts | Owner's private workspace, with sizes and hashes in [the hub ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts). Promotional clips stay out of tracked files. |
-| Replit | The `murderbird-uncaged` Repl's `main` tracks `origin/main` at #113 with no uncommitted changes. |
+| Replit | The `murderbird-uncaged` Repl's `main` tracks `origin/main` at PR #113 with no uncommitted changes. |
 
 Story and brief alignment: both pages state v1.1 is final and model likeness is parked. The one naming gap, the exhibit's "Advanced" era against the story's "The Builder", is addressed by overkill-hill draft #273, which links the brief's Advanced era to the story's `#the-builder` section. That anchor exists on the live story page.
 
