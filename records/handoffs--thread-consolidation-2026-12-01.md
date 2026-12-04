@@ -40,3 +40,7 @@ The [thread preservation record](threads--vise-svg-design-preservation-2026-12-0
 ## December 4 Brightened Blueprint preservation
 
 The [Brightened Blueprint preservation record](threads--brightened-blueprint-preservation-2026-12-04.md) separates the historical brand-perch direction and edit variants from the story's workshop-floor placement and dated events. It traces the recovered square to its retired Git history, distinguishes the other public image variants, and records verified private custody without exposing the source package. Current character and model acceptance remain governed by [goal.md](../goal.md).
+
+## December 4 website-status image study
+
+The [image analysis and motif record](threads--image-analysis-and-motif-preservation-2026-12-04.md) preserves the December 2025 construction and factory-malfunction experiments, the mechanical mascot correction, and the final wall-and-floor-only empty-room direction. Original assets and detailed custody evidence remain in the private project register. This study establishes no new likeness, motion or release acceptance.
