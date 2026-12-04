@@ -28,7 +28,7 @@
         "opaque": 322549
       },
       "artistic_acceptance": "not established",
-      "pixel_preservation": "unverified",
+      "pixel_preservation": "failed in the published comparison of the same input and render hashes",
       "residual_background_cleanup": "unverified"
     },
     {
@@ -40,7 +40,7 @@
       "recorded_height": 1536,
       "bytes_reopened": false,
       "public_path": null,
-      "next_action": "Reopen existing owner-held original and compare bytes to recorded fingerprint"
+      "next_action": "Verify durable custody of the existing original using the recorded fingerprint"
     }
   ],
   "closeout_package": {
@@ -85,7 +85,8 @@
     "checkout_sync_verified": false,
     "publication_status": "unavailable; do not infer never-published",
     "next_owner": "existing Replit workspace owner",
-    "first_action": "After active work completes, record remote, branch, HEAD, working changes and fetched origin/main; compare the PR records without discarding local work"
+    "first_action": "After active work completes, record remote, branch, HEAD, working changes and fetched origin/main; compare the PR records without discarding local work",
+    "scope": "Point-in-time observations from the original audit; later workspace observations are recorded separately"
   },
   "alignment": {
     "website_source_revision": "72ca524390e6eee43fbc49104f83e1ea4486d8b8",
@@ -112,5 +113,19 @@
     "threads--murderbird-crt-preservation-2026-12-04.md",
     "threads--murderbird-crt-assets-2026-12-04.json",
     "handoffs--thread-consolidation-2026-12-01.md"
-  ]
+  ],
+  "pixel_comparison_evidence": {
+    "source": "threads--murderbird-crt-sigil-prompt-final-render-handoff.md#december-4-2026-render-verification",
+    "source_commit": "6ac26d40e83ccdc6e843e522126654f2a0dcf8e5",
+    "scope": "Comparison of the two hashed December files. The July preview identity and complete native edit lineage remain unverified.",
+    "interior_patch_size": [
+      16,
+      16
+    ],
+    "source_rgb_samples_absent_anywhere_in_render": {
+      "eye": 255,
+      "wing": 247,
+      "breast": 234
+    }
+  }
 }

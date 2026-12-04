@@ -2,13 +2,15 @@
 
 **Current shared goal:** read the root-level [goal.md](goal.md) before assigning, reviewing or starting work. Its YAML front matter records `last_updated`; use GitHub `main` for the latest shared revision. Cross-system review and commentary: [issue #14](https://github.com/OKHP3/murderbird-uncaged/issues/14).
 
-**Current status (November 29, 2026).** The November 13 v1.0 closeout parked whole-bird likeness. Jamie kept v1.1 as the final public exhibit on November 27. The [November 29 owner direction](goal.md#november-29-living-plates-keyboard-review) authorizes one Living Plates keyboard fix in Replit Free mode through branch or patch review. Other work requires fresh owner authorization naming scope, budget and stop rule.
+**Current authority (December 4, 2026).** Read [the latest schedule and system-role decision](goal.md#december-4-owner-revision-publication-schedule-and-tool-roles). The LinkedIn campaign now runs December 7–17; only Post 1 has a confirmed time, December 7 at 8:00 a.m. America/Chicago. Notion remains private. Jamie kept v1.1 as the final public exhibit; campaign scheduling does not accept likeness or promote a candidate. The separately bounded v2 work and Living Plates keyboard review retain their own scope, budget and stop rules in `goal.md`.
 
 These instructions govern work in this repository only. They do not replace or modify OverKill Hill P³ universal governance. Read [the repository boundaries](records/repository-boundaries.md), [the asset guide](records/README.md), and [NOTICE.md](NOTICE.md) before migrating or publishing MurderBird material.
 
 ## Repository roles
 
+- Notion is Jamie's private content repository and database for writing and preparing publication with authorized tools. It is not for external sharing. Do not publish its pages or copy private contents into this public repository merely to synchronize systems.
 - This repository is the canonical home for MurderBird creative production and the interactive exhibit application, including source imagery, video, music, lyrics, story-source snapshots, production material, models, and app code.
+- GitHub is both the versioned artifact repository and the publishing service for approved outputs. Replit is the web application's polishing and production workspace; it consumes and returns scoped work to this repository. Production work and a preview do not establish a live release.
 - The OverKill Hill website retains the published MurderBird story, its page shells, and stable deployment assets. Preserve a source snapshot here when required for production provenance; identify its published URL and source revision. Do not imply a local snapshot is the live page.
 - FoundRy routes and incubates separate work. Route accepted MurderBird production material to this repository; do not treat a FoundRy copy as the canonical production archive.
 - Imported website scripts, tests, and configuration are kept as `records/website-support--*` files. They are historical reference material, not active exhibit tooling.
@@ -27,7 +29,7 @@ These instructions govern work in this repository only. They do not replace or m
 - Private local archives belong under `.local/archives/`, including `music-session-2026-09-17/`. Before copying files there, confirm the path is Git-ignored. Never stage, commit, upload, or publish a private session archive.
 - Never put provenance ledgers, source archives, production sessions, private material, or imported historical support files under `public/`. Vite copies `public/` into the website build. Browser use of any other file must be explicit in application code.
 - Before a release, build with `npm run build` and inspect `dist/` to verify that only intended, approved runtime files are included. A local build does not prove a successful GitHub Pages deployment; verify the exact deployment run and SHA for publication claims.
-- Replit is a development preview only. Do not publish this application through Replit. Connector authorization and mirror state must be checked before claiming live remote synchronization.
+- Replit is the polishing and production workspace; its preview is not the production host. Do not publish this application through Replit. Connector authorization and the exact checkout must be checked before claiming remote synchronization.
 - Replit communication and execution must use **Free mode only**. Always decline Power or Max prompts. Never select, authorize, or recommend a paid-mode fallback or change billing. If Free mode cannot continue, preserve the checkpoint and report the actual limit. This explicit owner rule supersedes any skill's Free-first or escalation guidance.
 
 ## Changes and verification
