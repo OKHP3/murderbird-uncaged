@@ -70,6 +70,9 @@ test('the era switch changes the still plate and its label', () => {
 test('a plate named in the address opens directly', () => {
   const {get} = run('#mechanic');
   assert.equal(get('still-back').src, 'img/mechanic-back.webp');
+  const reference = run('#canon').get;
+  assert.equal(reference('still-front').src, 'img/canon-front.webp');
+  assert.match(reference('s-plate').textContent, /Candidate 03.*538c51bc.*September 22 composite/);
 });
 
 test('motion controls are disabled and the theme still plays', () => {
