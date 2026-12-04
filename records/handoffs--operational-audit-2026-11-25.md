@@ -13,7 +13,7 @@ This record summarizes the November 15 to 25 operational audit. As of November 2
 
 - Two offline restores of ordinary Git history reproduced 32,017 reachable objects in the audit snapshot. The local repository cache and private recovery material together matched all 12,585 referenced LFS objects, totaling 45,383,461,266 bytes. A complete restore from an independent device remains unverified.
 - Three retained native Blender scenes opened on the ASUS machine. The strict retained-candidate normal comparison failed at 0.008557 against a 0.00002 tolerance. The result is distinct from the native-file and release checks. [Windows verification](https://github.com/OKHP3/murderbird-uncaged/pull/102)
-- The November 19 Replit operator recorded that the workspace history was preserved and the checkout moved to flattened `main`, resolving the earlier pull conflict. The Replit workspace remains a development preview. [Replit and flatten receipt](handoffs--repository-flatten-closeout-2026-11-19.md)
+- The November 19–20 Replit operator’s report records that the workspace history was preserved and the checkout moved to flattened `main`, resolving the earlier pull conflict. The Replit workspace remains a development preview. [Replit and flatten receipt](handoffs--repository-flatten-closeout-2026-11-19.md)
 - The July CRT reference in the visual provenance ledger is a retained anatomy and proportion reference. Its corrected checksum identifies the existing file. Approval to retain it as a reference carries no final likeness approval. [CRT provenance ledger](threads--murderbird-reimagining-canon-image-generation-context.md)
 
 The project’s private register retains the original administrative audit, recovery inventory, source migration and closeout evidence.
