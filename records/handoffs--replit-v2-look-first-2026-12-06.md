@@ -3,10 +3,69 @@
 **Prepared:** December 1, 2026, Replit task workspace; the filename names the
 authorized December 6 closeout deadline, not a claim that today is December 6.
 
-**Status: BLOCKED / incomplete candidate delivery. Likeness NOT ACCEPTED.**
+**Status: CLOSED by owner direction with lost outputs / incomplete candidate delivery. Likeness NOT ACCEPTED.**
 The package preserves evidence and decisions; it does not waive QA failures,
 promote the First Choice baseline, or claim missing binaries were transferred.
 Nothing was merged, published or deployed by this closeout.
+
+## Final owner disposition — supersedes the recovery wait below
+
+The owner instructed: **“Record both ZIPs as lost in PR #112 now”** and
+**“Finish the closeout for December 6.”** The owner said not to wait for
+a separate later rebuild and **“don't touch Main.”** This changes the
+coordinator's completion criterion to an honest loss-record closeout; it does
+not deliver absent sheets/models or waive candidate QA.
+
+**OWNER-REPORTED loss and cause:** `three-era-models.zip` and
+`three-era-maps-and-review.zip` were ignored outputs under
+`v2/model/materials/outputs/` and disappeared when the materials task merged.
+The owner reports both Library downloads return **“file not found”** and Main
+has no materials, secondary or blockout outputs left. Treat the originals as
+lost, not waiting for transfer. This account of the merge event and Library
+downloads is attributed to the owner, not independently observed by this
+executor. Local absence was independently confirmed; the executor's earlier
+unauthenticated 403 probes are a different observation.
+
+| Lost original, repository-relative path | Recorded bytes | Recorded SHA-256 |
+|---|---:|---|
+| `v2/model/materials/outputs/three-era-models.zip` | 71,576,195 | `77d8bc56ccdbc8bbf4af153f34d1ee8b4a3c66d11f96051384dde374a4f1610e` |
+| `v2/model/materials/outputs/three-era-maps-and-review.zip` | 46,468,783 | `03402f5f1cfe9d3ae898b4562300f1e049a0b0f16ea561009218aebce46ae2c2` |
+
+The associated eventual source snapshot is
+`e70439d7414e163eb18c4347c44af7639bc93e4b`; the original binary-build
+commit remains unknown. Retain the original transfer inventory and all
+420 inventory records unchanged as evidence of original identities. Their
+hashes do not prove current retention or recover missing bytes.
+
+**Final disposition:** coordinator packaging closes with 397 selected outputs
+missing, both transfer ZIPs lost per owner report, no actual all-era candidate
+preview, preservation **FAIL**, and likeness **NOT ACCEPTED**. The available
+viewer is still only the labeled First Choice baseline. No further download
+request, recovery wait, model regeneration or artistic decision is required
+to close this assignment.
+
+**Later work:** a separate rebuild will produce **new files with new hashes**.
+It must use a new delivery identity and preserve these original records; do not
+overwrite original pins or describe rebuilt bytes as recovered originals.
+No rebuild is started or authorized by this administrative closeout.
+Main, production, archives, original contracts and publication remain untouched.
+
+The remainder records the earlier audit and recovery attempts chronologically.
+Its recovery instructions and statements that W8 remains open are superseded
+by this final owner disposition, not erased.
+
+**Final record checks:** JSON parses; both ZIP pins exactly match the unchanged
+original transfer inventory; material/transfer inventory bytes are unchanged;
+23 inventoried sources still match and 397 outputs remain absent; ledger,
+manifest and this handoff agree on loss and new-hash rebuild boundaries.
+`git diff --check` passes. Prior root/viewer checks remain valid for unchanged
+runtime code; the actual-candidate material validator/build remain blocked by
+lost inputs, not converted into passing checks. No root/runtime rebuild was
+needed for this documentation-only disposition.
+
+Final remote read observed main at
+`0df07c6ce8335f749ba2701f795aa80d3edb255e`, independently advanced since the
+initial audit. This executor did not push to Main or merge anything.
 
 ## Authority and revision boundary
 
@@ -207,19 +266,19 @@ changes; those are visible in the candidate PR, not attributed to this closeout.
 | Gate | Owner | Next action |
 |---|---|---|
 | Exact exhibit preservation | Existing preservation follow-up / owner | Resolve or explicitly revise the toolchain, keyboard-output and metadata gate; do not merge on current failure |
-| Missing era models and evidence / receiving-side QA | Existing recovered-era verification follow-up / coordinator | Locate exact transfers, verify pins, recover required sheets/raw evidence and test actual era builds and viewer selection |
-| Durability | Owner / coordinator | Verify a retained independent copy before retiring any producer workspace; no purchase implied |
+| Missing era models and evidence / receiving-side QA | Owner's separate later rebuild; existing era-verification follow-up | Original transfer closed as lost; verify any later newly identified files separately, never as recovered originals |
+| Durability | Owner / future producer | Establish verified retention before a later task workspace ends; original ZIPs have no recoverable copy per owner |
 | Actual spending / mode share | Owner | Supply usage readings if available; otherwise retain UNKNOWN and do not certify cap compliance |
-| Artistic approval | Owner only | Inspect recovered evidence; rebuilt silhouette, material read and whole-bird likeness remain unaccepted |
-| Review candidate | Coordinator | Draft PR only; do not merge, publish or change v1.1 |
+| Artistic approval | Owner only | Deferred until new evidence exists; original missing sheets cannot support approval |
+| Review candidate | Coordinator | Final loss-record draft PR only; do not merge, publish or change v1.1 |
 
-**One owner decision:** after exact assets are recovered and existing QA
-blockers are resolved, accept this candidate for further review or keep it
-unaccepted. This is not a request to waive preservation or approve publication.
+**One owner decision, now recorded:** close this package with both ZIPs lost,
+retain original pins, and leave a separate rebuild for later. No approval of
+likeness, preservation failure or publication is inferred.
 
-**Immediate unblock:** restore the two exact registered Library archives to
-the workspace, or explicitly close this delivery as incomplete. No artistic
-decision can be supported by the absent all-era evidence.
+**No current unblock required:** the owner has directed this administrative
+closeout without restoration. No artistic decision can be supported by the
+absent all-era evidence.
 
 ### Owner-selected restoration attempt — December 1
 

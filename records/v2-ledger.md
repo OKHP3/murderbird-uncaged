@@ -55,7 +55,7 @@ Allocations total $25. They do not establish current headroom or authorize spend
 
 See [asset/preservation ledger](v2--asset-ledger.json), [validation results](v2--validation.json), [authorization receipt](v2--authorization-baseline-2026-11-29.md), and [frozen worker briefs](v2--worker-briefs.md). W7 must still perform clean canonical versus candidate emitted-byte comparison, including revision metadata. These W0 checks are not evidence of a candidate or artistic acceptance.
 
-## December 1 W8 closeout checkpoint — incomplete delivery
+## December 1 W8 closeout checkpoint — original audit before final owner disposition
 
 Prepared December 1, 2026 UTC (December 1 after 01:15 Chicago), before the
 December 6 deadline. This is bounded coordinator packaging, not a modeling
@@ -111,3 +111,38 @@ The dated exception remains historical and expires **December 6, 2026 23:59
 America/Chicago**; standing Free-only resumes **December 7 00:00 Chicago**
 even if incomplete. No timer, background agent or automatic paid continuation
 was scheduled. Likeness remains **NOT ACCEPTED**.
+
+## Final owner-directed December 6 closeout — originals lost
+
+Owner instruction: **“Record both ZIPs as lost in PR #112 now”**, **“don't
+touch Main”**, and **“Finish the closeout for December 6.”** Do not wait for
+the separately planned later rebuild. This closes coordinator packaging with
+explicitly incomplete binary delivery, not a successful candidate review.
+
+- **OWNER-REPORTED cause:** ignored material outputs disappeared when the
+  materials task merged; both Library entries return “file not found” on
+  download; Main has no materials, secondary or blockout outputs left.
+  Local absence is independently confirmed; the merge event and Library
+  results are attributed to the owner.
+- **LOST:** `v2/model/materials/outputs/three-era-models.zip`,
+  71,576,195 recorded bytes, SHA-256
+  `77d8bc56ccdbc8bbf4af153f34d1ee8b4a3c66d11f96051384dde374a4f1610e`.
+- **LOST:** `v2/model/materials/outputs/three-era-maps-and-review.zip`,
+  46,468,783 recorded bytes, SHA-256
+  `03402f5f1cfe9d3ae898b4562300f1e049a0b0f16ea561009218aebce46ae2c2`.
+- Keep both original pins, all source snapshots, the original material/transfer
+  inventories, failed QA and missing-file states. Hashes are historical evidence,
+  not measured current files, backups or proof that retention succeeded.
+- A later rebuild is separate work and must deliver new files with **new hashes**;
+  never repin these original records to make a rebuild appear recovered.
+- **FINAL:** coordinator closeout complete by this revised owner direction;
+  397 selected outputs missing, both ZIPs lost, actual candidate preview/sheets
+  unavailable, literal preservation **FAIL**, likeness **NOT ACCEPTED**.
+  No Main changes, merge, publication, purchases, LFS transfers or rebuild.
+- Actual spend, remaining reserve, observed mode and Max share remain **UNKNOWN**.
+  No new mode switch or worker dispatch. The dated December 6 23:59 Chicago
+  expiry and December 7 00:00 standing Free-only resumption remain unchanged.
+
+Earlier requests to restore/upload the ZIPs and wait for recovery are superseded
+by this disposition. The handoff and `v2/manifest.json` carry the same final
+state; draft PR #112 records the loss rather than claiming delivery.

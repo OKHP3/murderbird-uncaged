@@ -2,12 +2,19 @@
   "schemaVersion": 1,
   "id": "v2-owner-review-closeout",
   "auditedAt": "2026-12-01",
-  "status": "BLOCKED_INCOMPLETE_CANDIDATE_DELIVERY",
+  "status": "CLOSED_BY_OWNER_DIRECTION_WITH_LOST_OUTPUTS",
+  "candidateDeliveryStatus": "INCOMPLETE; original binary models and all-era sheets unavailable",
+  "closeoutDecision": {
+    "authority": "Owner directed recording both ZIPs as lost, retaining their original hashes, and finishing the December 6 closeout without waiting for a later rebuild.",
+    "scope": "Administrative closeout only; no candidate acceptance, preservation waiver, Main change or publication",
+    "rebuild": "Separate future work; new files must receive new hashes and must not be represented as recovered originals"
+  },
   "likeness": "NOT_ACCEPTED",
   "productionChangedByCloseout": false,
   "integrationInputCommit": "0df07c6ce8335f749ba2701f795aa80d3edb255e",
   "auditedCanonicalCommit": "ff6262f692d6ef6ab32e75af3b11f562e948b7bd",
   "observedRemoteMainCommit": "3da1f23b3a3d5aa8761ca10f313f675559df1dd6",
+  "finalObservedRemoteMainCommit": "0df07c6ce8335f749ba2701f795aa80d3edb255e",
   "producer": {
     "sourceCommit": "e70439d7414e163eb18c4347c44af7639bc93e4b",
     "meaning": "Eventual tracked source snapshot containing all 23 source/contract files whose hashes match the producer inventory. Not a claim that this commit existed when the binaries were generated.",
@@ -49,6 +56,27 @@
     "recordsPointer": "/parts",
     "sourceCommitForAllRecords": "e70439d7414e163eb18c4347c44af7639bc93e4b",
     "verification": "Both ZIP parts are MISSING; their declared pins are not proof of delivery or independent backup.",
+    "lossStatus": "LOST_PER_OWNER_REPORT",
+    "lossCause": "Owner reports ignored material outputs disappeared when the materials task merged, both Library downloads return file not found, and Main retains no materials, secondary or blockout outputs.",
+    "causeEvidence": "Owner report, not an independently observed merge-deletion event. Local absence independently confirmed; earlier unauthenticated storage probes returned 403, not a verified Library download result.",
+    "originals": [
+      {
+        "path": "v2/model/materials/outputs/three-era-models.zip",
+        "bytes": 71576195,
+        "sha256": "77d8bc56ccdbc8bbf4af153f34d1ee8b4a3c66d11f96051384dde374a4f1610e",
+        "sourceCommit": "e70439d7414e163eb18c4347c44af7639bc93e4b",
+        "status": "MISSING_LOST_PER_OWNER_REPORT",
+        "pins": "Recorded original identity, not a current-byte verification"
+      },
+      {
+        "path": "v2/model/materials/outputs/three-era-maps-and-review.zip",
+        "bytes": 46468783,
+        "sha256": "03402f5f1cfe9d3ae898b4562300f1e049a0b0f16ea561009218aebce46ae2c2",
+        "sourceCommit": "e70439d7414e163eb18c4347c44af7639bc93e4b",
+        "status": "MISSING_LOST_PER_OWNER_REPORT",
+        "pins": "Recorded original identity, not a current-byte verification"
+      }
+    ],
     "rawCaptureIncluded": false
   },
   "eras": [
@@ -134,8 +162,8 @@
   "retention": {
     "heavyAssetsTracked": false,
     "independentBackupVerified": false,
-    "warning": "Git transfers source and manifests, not ignored binaries. The missing outputs may still exist in the producer workspace or previously registered Library assets, but neither location was verified here. Hashes cannot restore bytes.",
-    "requiredAction": "Owner/coordinator locates and transfers the two exact ZIP parts plus required raw evidence to authorized retained storage, rechecks every pin, and reruns candidate QA. No storage purchase, LFS transfer, archive deletion or regeneration authorized by closeout."
+    "warning": "Git transfers source and manifests, not ignored binaries. Owner reports both original ZIPs irrecoverably lost after task merge and both Library downloads file not found. Preserve original pins as historical evidence only; hashes cannot restore bytes.",
+    "requiredAction": "No further recovery wait or rebuild in this closeout. Preserve tracked sources, original pins and failure receipts. Any separately authorized later rebuild must record new file identities and new hashes; no original-byte recovery claim. Do not change Main, purchase storage, transfer LFS, delete archives or publish."
   },
   "handoff": "records/handoffs--replit-v2-look-first-2026-12-06.md"
 }
