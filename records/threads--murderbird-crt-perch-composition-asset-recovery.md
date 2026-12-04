@@ -21,7 +21,9 @@ artifact_type: thread-context-extract
 
 ## December 4 recovery verification
 
-The historical capture below remains unchanged. Its missing-image statements describe what was available in July; the later preservation work recovered both image files privately. On December 4, both files were reopened and matched their recorded bytes:
+The table identifies the input and generated candidate preserved from a December 2025 image-edit conversation. Its prompt also called for an unedited bird perched on a CRT. The July 2026 extract below describes an image (E002) without a checksum or verified attachment identity. The correspondence between E002 and either December file remains unverified.
+
+On December 4, both PNGs from the December conversation matched the saved source-viewer downloads byte for byte in both private ZIPs.
 
 | File role | Bytes | Image | SHA-256 |
 | --- | ---: | --- | --- |
@@ -36,13 +38,13 @@ The historical capture below remains unchanged. Its missing-image statements des
 | Eye | (700, 270) | 245 |
 | Breast | (637, 750) | 211 |
 
-In the generated image's otherwise empty upper-left 300 × 200 region, 329 pixels retain alpha values of 1–3 out of 255. The requested removal of every residual background pixel therefore also fails in that inspected region. The generated file remains an **unaccepted experiment**. Recovering its bytes does not approve its likeness, transparency, motion, or publication.
+**Background removal: FAIL.** In the otherwise empty upper-left 300 × 200 region, 329 pixels have alpha values of 1–3 out of 255. A second empty region (x = 920–999, y = 200–399) contains 93 pixels with alpha values of 1–4. All four corner pixels are transparent. The faint residue inside both regions fails the instruction to remove every residual background pixel. The generated file remains an **unaccepted experiment**.
 
-The continuation package containing both images is available privately. The separate source text archive could not be reopened, and the full message/parent/branch graph remains unverified. Correspondence with this older public extract is semantic; its title and repeated prompt do not establish exact conversation identity. Private source links, identifiers, conversations, and image files are excluded from this addendum.
+The December 4 review reopened the seven-member continuation ZIP and the nine-member private preservation ZIP. All member CRCs and all listed SHA-256 checks passed. The preservation ZIP contains the captured prompt, available conversation records, and both images. The complete conversation tree, alternate generations, and direct generation lineage remain unverified.
 
 Keep this earlier CRT-perched brand composition separate from the workshop-floor story bird beside the CRT. The [consolidated scene context](handoffs--thread-consolidation-2026-12-01.md#december-4-three-era-rebuild-delivery) records that distinction. Preservation does not change story canon or the current likeness gate.
 
-The December 4 Replit terminal read-back showed checkout `main`, `origin/main`, and remote `main` at `4bf33162409c60d3bd71adfd013d88aaa25e010b`, with no tracked changes. That receipt verifies the inspected repository baseline. This documentation update had not yet been synchronized at that checkpoint; it does not establish delivery of every thread artifact.
+An earlier December 4 Replit check found `main`, `origin/main`, and GitHub at `4bf33162409c60d3bd71adfd013d88aaa25e010b` before this addendum. The private integration handoff tracks subsequent checkout verification.
 
 ## Introduction
 
