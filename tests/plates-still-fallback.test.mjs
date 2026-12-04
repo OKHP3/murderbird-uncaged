@@ -47,13 +47,14 @@ function run(hash = '') {
   return {get, buttons, location};
 }
 
-test('without WebGL the canon still plate shows with its label', () => {
+test('without WebGL the Candidate 03 still shows its common-body label', () => {
   const {get} = run();
   assert.equal(get('fallback').style.display, 'grid');
   assert.equal(get('gl').style.display, 'none');
   assert.equal(get('still-back').src, 'img/canon-back.webp');
   assert.equal(get('still-front').src, 'img/canon-front.webp');
-  assert.equal(get('title').textContent, 'The bird, as locked');
+  assert.equal(get('title').textContent, 'The common-body study');
+  assert.match(get('s-plate').textContent, /Candidate 03.*September 22 composite/);
   assert.equal(get('status').textContent, '');
 });
 
