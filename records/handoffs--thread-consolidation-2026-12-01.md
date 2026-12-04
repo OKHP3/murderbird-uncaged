@@ -22,6 +22,10 @@ During consolidation, the v2 source and development records reached `main` in [t
 
 The Replit checkout has a private recovery bundle and archive tags for its earlier tips. The recovery records describe the state of that checkout. Separate task-owned native outputs require their own byte and custody checks. The public release tags are preserved.
 
+## December 4 storage and cross-surface reconciliation
+
+The [storage and alignment receipt](handoffs--storage-alignment-audit-2026-12-04.md) maps the current storage destinations and distinguishes source preservation, original v2 losses, later replacement deliveries, Replit review copies and active-main parity. It records the available-source boundary and the scoped website corrections without claiming a complete historical export or a new release.
+
 ## December 4 film lead follow-up
 
 The [research and verification notes](handoffs--film-lead-research-2026-12-04.md) preserve the proposed head-outline and motion reviews, the keyboard image-load finding and the public story comparison. The owner-controlled production register holds the private review materials.
@@ -45,6 +49,6 @@ The [Brightened Blueprint preservation record](threads--brightened-blueprint-pre
 
 The [image analysis and motif record](threads--image-analysis-and-motif-preservation-2026-12-04.md) preserves the December 2025 construction and factory-malfunction experiments, the mechanical mascot correction, and the final wall-and-floor-only empty-room direction. Original assets and detailed custody evidence remain in the private project register. This study establishes no new likeness, motion or release acceptance.
 
-## December 4 storage and cross-surface reconciliation
+## December 4 Steampunk MurderBird Illustration preservation
 
-The [storage and alignment receipt](handoffs--storage-alignment-audit-2026-12-04.md) maps the current storage destinations and distinguishes source preservation, original v2 losses, later replacement deliveries, Replit review copies and active-main parity. It records the available-source boundary and the scoped website corrections without claiming a complete historical export or a new release.
+The [Steampunk MurderBird Illustration record](threads--steampunk-murderbird-illustration-preservation-2026-12-04.md) preserves the original CRT brief, the revised brief and its assistant-inferred standalone direction, and three distinct retained studies. The [asset and coverage ledger](threads--steampunk-murderbird-illustration-assets-2026-12-04.json) records original SHA-256 identities, actual alpha measurements, private custody and unresolved source-history gates. This is a separate capture from the existing Brightened Blueprint CRT canon record. No new art, final design acceptance, physical-model assignment or source archive is implied.

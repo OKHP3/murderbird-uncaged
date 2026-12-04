@@ -18,6 +18,8 @@ The selected sources establish substantial preservation, but they do not establi
 
 This receipt covers the current session's accessible material and the named MurderBird GitHub, owner-controlled Notion production register, Replit project, published story and technical brief. The supplied project sources are General Bucket governance and accumulated ideation material. The ideation ledger contains earlier MurderBird branding references, but these are not a native export of the current conversation or a verified original image package. No native historical thread identity was established for this session. Nearby image threads and their preserved packages must retain their individual identities.
 
+The ledger and workflow labels in the front matter come from the intake record. The project copy lives at the path of this Markdown file. No repository file named `dataLedger_hydration_v3.md` was found in the reviewed revision.
+
 The new deliverable is this reconciliation receipt. It preserves the usable findings, source boundaries, storage decisions and continuation steps. It does not reproduce raw conversations, private production files, unrelated project governance or personal records.
 
 ## Storage decisions

@@ -68,7 +68,7 @@ For story, artwork, audio and historical source packages, use the [media catalog
 
 While the LFS budget is exhausted, the manual [overlay publication](records/living-plates.md#publishing-while-the-lfs-budget-is-exhausted) can add `public/plates/` to the live site without rebuilding it. It republishes every other file unchanged after verifying it against the live manifest.
 
-A local preview is a checkout, not a second authority. Replit is development preview only. Other machines and Replit must verify their own commit against `origin/main`; this repository does not imply that an inaccessible checkout is synchronized.
+A local preview is a checkout, not a second authority. Replit is the web application's polishing and production workspace; its preview is separate from the GitHub Pages production site. Other machines and Replit must verify their own commit against `origin/main`; this repository does not imply that an inaccessible checkout is synchronized.
 
 ## Run locally
 
@@ -98,7 +98,7 @@ The application uses **Vite, Three.js, and Web Audio**, with no application back
 
 ## Repository layout
 
-This is the canonical repository for MurderBird creative production and the interactive exhibit. The published original story remains on OverKill Hill. FoundRy is an incubation/routing space, and Replit is a preview environment.
+This is the canonical versioned artifact repository for MurderBird creative production and the interactive exhibit; GitHub also provides the established publishing service for approved outputs. Notion is Jamie's private content repository and database for writing and preparing publication with authorized tools, not for external sharing. The published original story remains on OverKill Hill. FoundRy is an incubation/routing space, and Replit is the web application's polishing and production workspace. See [the December 4 owner clarification and revised December 7–17 campaign](goal.md#december-4-owner-revision-publication-schedule-and-tool-roles).
 
 The tree was flattened on November 19, 2026: no folder is more than two levels deep outside `src/`, `public/` and `.agents/`.
 

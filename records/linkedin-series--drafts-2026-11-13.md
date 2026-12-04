@@ -4,6 +4,8 @@
 
 > Public record copy, made 2026-12-04 from the owner's private series document (revision 12). Drafts only: nothing here has been posted, scheduled or sent. Working-thread references, private workspace paths and personal planning notes were removed; the post drafts themselves are unchanged. Repository paths in the tables are as of November 13; the November 19 flatten moved or retired them (see [flatten-map-2026-11-19.csv](flatten-map-2026-11-19.csv) and tag `archive/pre-flatten-2026-11-19`).
 
+**Current schedule, revised December 4:** eight posts, December 7–17, 2026. Post 1 is planned for December 7 at 8:00 a.m. America/Chicago; the other post times are unspecified. [Section 9](#9-update-december-4-revised-publication-schedule-and-post-2-fix) supersedes the earlier cadence and launch date. The older seven-post development notes below remain historical. The [structured schedule](linkedin-series--publication-schedule.json) records the same dates for tools. Notion remains the private writing/content hub; this public record contains the already-authorized drafts and the revised campaign decisions, not a general export of private Notion content.
+
 One seven-post series that merges the Forrest Gump "run" plan and the Lego "bucket of bricks" plan, so both source threads could be archived without losing a draft.
 
 ## 1. Series premise
@@ -354,22 +356,32 @@ The agents built exactly what I asked for, and that was the whole problem.
 
 Evidence notes: "billions of tokens" rests on the ~7B estimate and stays deliberately unquantified. Seven alignment rounds = model folders v3 to v9; eleven eye-socket studies = `study-orbital-saddle-v2` to `v11` plus `study-orbital-brow-saddle-v1` in the repo's `scripts/`. "The current models appear laughable" is the owner's own wording in murderbird-uncaged PR #26, replacing the unverified "anteater" line. The v1.0 and v1.1 claims match the GitHub releases and `docs/living-plates.md`.
 
-## 9. Update, December 4: schedule set and Post 2 fixed
+## 9. Update, December 4: revised publication schedule and Post 2 fix
 
-The owner set the publishing schedule on December 4 and added Post 8 the same day. Times are America/Chicago. Order follows section 2.
+The owner added Post 8 and initially planned a December 4 launch, then revised the plan later that day because preparation took longer than anticipated. **Post 1 was not published December 4.** The current plan below supersedes the earlier December 4, 7, 8, 9, 10, 11, 15 and 17 dates. All dates are in 2026 and the timezone is **America/Chicago**. Only Post 1 has a confirmed clock time. Jamie intends to schedule that post himself; this record does not verify a LinkedIn queue entry or publication. Post 6's dictated “Tuesday the 7th” is recorded as **Tuesday, December 15**, the interpretation already given in the revised plan and consistent with the surrounding posts.
 
 | # | Title | Goes live | Media status |
 |---|---|---|---|
-| 1 | The Run | Friday, December 4, 8:00 a.m. | Token-activity heatmap: crop not made yet |
-| 2 | The Leash | Monday, December 7 | 3-slide document: not built yet |
-| 3 | The Bucket Is Back | Tuesday, December 8 | three-eras-triptych.png: saved |
-| 4 | The Walk-On Song | Wednesday, December 9 | Music video and thumbnail: saved |
-| 5 | Write the Test, Not Take It | Thursday, December 10 | Scorecard carousel: not built yet |
-| 6 | The Wrong Bird, Built Well | Friday, December 11 | Text only by design |
-| 7 | Where to Put the Walls | Tuesday, December 15 | visitor-strike-10s.mp4: saved |
-| 8 | The Retrospective (added December 4) | Thursday, December 17 | cage-encounter-30s.mp4: saved |
+| 1 | The Run | Monday, December 7, 8:00 a.m. CST | Token-activity heatmap: crop not made yet |
+| 2 | The Leash | Tuesday, December 8; time not specified | 3-slide document: not built yet |
+| 3 | The Bucket Is Back | Wednesday, December 9; time not specified | three-eras-triptych.png: saved |
+| 4 | The Walk-On Song | Thursday, December 10; time not specified | Music video and thumbnail: saved |
+| 5 | Write the Test, Not Take It | Friday, December 11; time not specified | Scorecard carousel: not built yet |
+| 6 | The Wrong Bird, Built Well | Tuesday, December 15; time not specified | Text only by design |
+| 7 | Where to Put the Walls | Wednesday, December 16; time not specified | visitor-strike-10s.mp4: saved |
+| 8 | The Retrospective (added December 4) | Thursday, December 17; time not specified | cage-encounter-30s.mp4: saved |
 
 This settles open decision 1 (cadence and start date). Open decision 2 is settled by the fix below: both account figures are relabeled as account totals and every "burned" is now "processed."
+
+### Preparation deadlines after the revision
+
+- **Before December 7 at 8:00 a.m. CST:** finish Post 1's token-activity heatmap crop and final publication preparation. Record the actual LinkedIn scheduling receipt separately once Jamie creates it.
+- **Before December 8 (Post 2):** resolve the failure-report attribution check below and build the three-slide document.
+- **Before December 11 (Post 5):** complete the scorecard carousel and the final post review.
+- **Before December 15 (Post 6):** confirm the closing-lesson line.
+- **December 17:** retain Post 8 as the final publication date so the eight-post series finishes before Christmas week.
+
+The media-status column carries forward the prior source record; the date revision does not independently verify asset readiness or final editorial approval. No new deadlines or posting times are inferred for the remaining media beyond their respective publication dates.
 
 ### Post 2: The Leash (fixed, December 4)
 
@@ -405,9 +417,9 @@ But the lesson was worth the tokens. The models are past the point where microma
 That's the part every enterprise is about to need someone to do.
 ```
 
-Still open before December 7: confirm the agents filed the failure reports themselves (otherwise "they reported them" becomes "the failures got reported"), and build the three slides.
+Still open before December 8 (Post 2): confirm the agents filed the failure reports themselves (otherwise "they reported them" becomes "the failures got reported"), and build the three slides.
 
-Still open before December 11 (Post 6): Confirm the closing-lesson line before it runs.
+Still open before December 15 (Post 6): Confirm the closing-lesson line before it runs.
 
 ### Post 8: The Retrospective (full draft, December 4)
 
