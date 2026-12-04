@@ -1,8 +1,8 @@
 ---
 title: "MurderBird project goal and owner decisions"
-last_updated: "2026-11-29T18:02:13-06:00"
+last_updated: "2026-12-04T08:20:00-06:00"
 timezone: "America/Chicago"
-status: "v1.1-final; likeness-unmet; v2-look-first-window-authorized-2026-11-29; keyboard-review-separate"
+status: "v1.1-final; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
 canonical_path: "goal.md"
 review_url: "https://github.com/OKHP3/murderbird-uncaged/issues/14"
 ---
@@ -31,6 +31,7 @@ On November 29, Jamie explicitly selected **“Revised plan as written”** when
 - **Dispatch:** at most five background tasks, with disjoint paths, no nested delegation and only after individual owner activation. This authorization task ends at W0; it does not activate W1–W8.
 - **Publication:** none. Use only `replit/v2-look-first-20261129` or explicitly assigned task branches. No history rewrite, ref deletion, main merge, Pages/overlay workflow or Replit deployment. The revised handoff supersedes the old early-M0-PR requirement: open one final **draft candidate PR** after integration/QA, for owner review only.
 - **Acceptance:** likeness remains **UNMET / NOT ACCEPTED**. Only the owner may accept a visual result. Approval of this plan is not acceptance of a candidate.
+- **December 4 merge.** [PR #112](https://github.com/OKHP3/murderbird-uncaged/pull/112), the draft candidate, was marked ready for review and merged into `main` at 08:01 Chicago under the owner's GitHub account (`a0da9a8b`). The merge brings the v2 candidate sources and records onto `main`. No acceptance was recorded with it, so likeness stays **UNMET / NOT ACCEPTED** until the owner says otherwise. No Pages or overlay workflow has run since, and the live exhibit is still release `914956e`.
 
 Receipts, checks, preservation evidence and remaining unknowns: [W0 authorization record](records/v2--authorization-baseline-2026-11-29.md), [usage ledger](records/v2-ledger.md), and [worker briefs](records/v2--worker-briefs.md).
 
