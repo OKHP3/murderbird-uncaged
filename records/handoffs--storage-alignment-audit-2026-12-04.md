@@ -14,7 +14,7 @@ reviewed_murderbird_revision: c5b71f4dbc152867ebc16fb1e87d8cb55f5618da
 
 ## Finding and scope
 
-The selected sources establish substantial preservation, but they do not establish that every historical artifact is retrievable from GitHub or Notion, that the active Replit checkout matches current GitHub `main`, or that a source pull request has reached the public website. Those are separate checks.
+The selected sources establish substantial preservation, but they do not establish that every historical artifact is retrievable from GitHub or Notion or that a source pull request has reached the public website. Replit parity initially failed verification, then passed a later direct check at the revision and time recorded below. Preservation, development delivery and public deployment remain separate checks.
 
 This receipt covers the current session's accessible material and the named MurderBird GitHub, owner-controlled Notion production register, Replit project, published story and technical brief. The supplied project sources are General Bucket governance and accumulated ideation material. The ideation ledger contains earlier MurderBird branding references, but these are not a native export of the current conversation or a verified original image package. No native historical thread identity was established for this session. Nearby image threads and their preserved packages must retain their individual identities.
 
@@ -80,6 +80,14 @@ The three revision values differ. Live ancestry could not be computed in that ch
 
 Separate saved document copies for PR #129 at `6e1c9279302efe4ad82d0685bd2f305732a02201` and PR #130 at `2dca1e2b20228583c225dbd04d43244b4fc90b0e` were reported present. Their recorded file versions differ from active HEAD. An isolated review copy does not establish PR merge, active-main parity or deployment.
 
+### Later direct verification and review delivery
+
+At **20:14:38 UTC / 2:14:38 p.m. Central**, direct browser-shell inspection found active Replit `main` and fresh GitHub `main` equal at `1b7b2f0d296b6221913691156a3787b20d4b1956`. A subsequent readback also found cached `origin/main` equal, zero ahead and zero behind, and a clean nonignored working tree. The checkout had caught up before this audit's copy operation. This observation supersedes the earlier unresolved-parity result for that checkpoint; it does not promise continuous synchronization.
+
+The two audit records from [PR #135](https://github.com/OKHP3/murderbird-uncaged/pull/135), revision `e6b4ec58ded929748aec0799df91d60bd9d0f596`, and the four website files from [PR #273](https://github.com/OKHP3/overkill-hill/pull/273), revision `811c710e9693e29a07ab86f4a23d896ce7d8396b`, were copied into a unique Git-ignored review directory. All six files, totaling 322,792 bytes, matched the expected Git blob identities. A separate readback reopened them and matched each saved byte count and SHA-256. Active HEAD, branch and working-tree state were identical before and after the copy.
+
+The browser showed Free mode. The copy used the shell directly and started no Replit Agent task, mode change, LFS transfer, merge or deployment. The stored delivery receipt has SHA-256 `e9d049e51c7aafce490cd583a91ae2ceab655f6a7906f537348f49a3d2cdba41`. This receipt covers the revisions named above, before this addendum. Final revision delivery belongs in the PR's dated verification update; a review copy remains separate from integrating either PR into active `main`.
+
 ## Story and technical-brief alignment
 
 The [published story](https://overkillhill.com/writings/murderbird/) and [technical brief](https://overkillhill.com/projects/murderbird-uncaged/) remain compatible on the three-era progression, the physical floor-standing bird beside the CRT, and the earlier perched branding composition. Advanced corresponds to the story's Builder era. The published narrative matches the preserved story prose; later audio and exhibit navigation additions do not require rewriting the historical snapshot.
@@ -95,9 +103,10 @@ Two technical-page clarifications were warranted at inspection: a dated note tha
 | Current repository instructions, source records and route ownership | PASS: reviewed against the pinned MurderBird revision above. |
 | Saved film census receipt readback and arithmetic | PASS for the receipt pair; full payload recheck NOT RUN. |
 | Original historical thread and binary coverage | INCOMPLETE: native thread identity and all original files are not available in this session. |
-| Fresh active Replit parity | NOT CONFIRMED: differing revisions and unresolved live ancestry. |
+| Fresh active Replit parity | PASS at the later direct checkpoint: active `main`, cached `origin/main` and live GitHub `main` equal `1b7b2f0`; zero ahead/behind and a clean tree. The earlier failed verification remains preserved above. |
+| Replit review-document delivery | PASS for the six explicitly pinned files above; source-PR integration and continuous parity are not implied. |
 | Live story and technical-page inspection | PASS for reachability and bounded content comparison; technical clarifications prepared for PR review. |
 | New-record syntax, relative links and privacy | PASS: YAML parsed, all 18 relative targets exist, and independent review found no raw private locators, conversations or unrelated personal material. The PR records the final whitespace and remote readback checks. |
 | App build, LFS hydration, model rendering and physical-device tests | NOT RUN for this records-only change. No new runtime asset or dependency is introduced. |
 
-Continue with exact, source-specific preservation: review this receipt and the existing image PRs; retain private original files in their designated custody; resolve the remaining local-file dispositions and original v2 identities; then verify Replit again after ongoing work reaches a safe checkpoint. If this receipt is delivered as an isolated Replit review copy, record its exact commit and readback separately. No merge, release, artistic acceptance or public deployment is asserted by this audit.
+Continue with exact, source-specific preservation: review this receipt and the existing image PRs; retain private original files in their designated custody; resolve the remaining local-file dispositions and original v2 identities; and recheck Replit at any later integration checkpoint. Record each review-copy revision and readback separately. No merge, release, artistic acceptance or public deployment is asserted by this audit.
