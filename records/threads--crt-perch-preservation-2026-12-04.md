@@ -36,7 +36,7 @@ The account describes v1.1 as the final public release, with V37 as its interact
 
 ### Open reference-label issue
 
-At review, the [Living Plates display](https://okhp3.github.io/murderbird-uncaged/plates/) and its [source](../public/plates/index.html) identify Candidate 03 as a locked-canon plate. The production account also calls that choice the canon bird. The [pinned reference table](../goal.md#pinned-reference-set) distinguishes Candidate 03, the prior common-body and compact shield-wing direction, from the September 22 composite that controls full-bird canon.
+At review, the [Living Plates display](https://okhp3.github.io/murderbird-uncaged/plates/) and its [source](../public/plates/index.html) use “The bird, as locked” as the title for Candidate 03. The plate details describe it as the sharper sibling of the locked canon. The production account also calls that choice the canon bird. The [pinned reference table](../goal.md#pinned-reference-set) distinguishes Candidate 03, the prior common-body and compact shield-wing direction, from the September 22 composite that controls full-bird canon.
 
 This is a labeling discrepancy, not permission to replace an image or select new canon. The proposed follow-up is a copy-only review naming Candidate 03 accurately and preserving the September composite's authority. Runtime and website wording were not changed by this preservation record.
 

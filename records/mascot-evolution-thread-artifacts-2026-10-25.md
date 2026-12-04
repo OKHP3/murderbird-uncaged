@@ -6,7 +6,7 @@ The chat-only deliverables of the Claude thread that reviewed the site pages, dr
 |---|---|---|---|
 | 1 | 2026-10-25 | Review of the manifesto, origin story and project page against the thread's account | Site findings resolved or kept by decision (see the ledger). Content findings were carried into the series drafts. |
 | 2 | 2026-10-25 | Model-usage and token analysis behind "the manager cost more than the crew" | Used in the Leash post and the music video graphics |
-| 3 | 2026-10-25 | Iron Verdict music video: edit, graphics and specifications | Video kept in the owner's private workspace (Notion page "Mascot evolution thread closeout: Iron Verdict music video and LinkedIn source"). Promotional clips stay out of tracked files. |
+| 3 | 2026-10-25 | Iron Verdict music video: edit, graphics and specifications | Video and cover stored in this repository since December 4 as `linkedin--iron-verdict-music-video.mp4` and `linkedin--iron-verdict-thumbnail.png` (#122, #133), with the receipt in [linkedin--iron-verdict-post-media.md](linkedin--iron-verdict-post-media.md). The owner's private Notion page for this thread keeps the two-part archive. |
 
 Stored elsewhere in this repository, not repeated here: the Run, Leash and Walk-On Song drafts, the angle registry and the deployment-playbook post are in [linkedin-series--drafts-2026-11-13.md](linkedin-series--drafts-2026-11-13.md). The Replit v2 handoff is [v2-replit-brief-2026-11-29.md](v2-replit-brief-2026-11-29.md).
 
@@ -77,3 +77,5 @@ Sources: Iron Verdict v3 full song and lyrics from the exhibit; the First Choice
 | `iron-verdict-thumbnail.png` | 328,783 | `90b1bf905690ffe1445ece7df8a2b550ac12a3af68f692f563e20c0bc7663412` |
 
 The private copy is stored as two parts (`part0` `6d7e9689…`, `part1` `80347b50…`) that rejoin to 147.77 s. It was last re-verified on 2026-12-04. A November 20 re-send (`853ced11…`, 34,161,927 bytes) is a later re-encode of the same cut, not the original.
+
+The GitHub copy (#122) is the two parts rejoined by stream copy with `+faststart`: 34,156,052 bytes, SHA-256 `2a19a184f3b69fae31483e30f4c43897822c8abb5b1f4695c1276015447c4e35`. Its receipt shows every decoded video frame and every AAC packet payload matches the archived parts. The single original file (`92b3fb1d…`) was not available for direct comparison.

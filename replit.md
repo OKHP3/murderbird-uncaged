@@ -1,6 +1,14 @@
 # MurderBird: Uncaged
 
-This repository contains the standalone static Vite, Three.js, and Web Audio exhibit and the canonical creative-production sources. GitHub Pages is the production destination. Replit is a development preview; do not publish the exhibit through Replit.
+This repository contains the standalone static Vite, Three.js, and Web Audio exhibit and the canonical creative-production sources. Replit is the web application's **polishing and production workspace**. GitHub is both the versioned artifact repository and publishing service; GitHub Pages remains the production destination. A Replit preview is not a deployment; do not publish the exhibit through Replit.
+
+## December 4 owner update: publication schedule and private content
+
+Read [the current owner decision](goal.md#december-4-owner-revision-publication-schedule-and-tool-roles), [series record](records/linkedin-series--drafts-2026-11-13.md#9-update-december-4-revised-publication-schedule-and-post-2-fix), and [machine-readable schedule](records/linkedin-series--publication-schedule.json) before using an older campaign plan.
+
+Post 1 was not published December 4. Its revised target is **Monday, December 7, 2026 at 8:00 a.m. America/Chicago (CST, UTC-06:00)**. Posts 2–8 are planned for **December 8, 9, 10, 11, 15, 16 and 17**, respectively; their clock times are unspecified. Post 6's December 15 date is the recorded interpretation of the dictated “Tuesday the 7th,” consistent with the sequence. Jamie intends to set the LinkedIn schedule; these records do not prove a queued or published post. Preparation deadlines move with the posts: Post 2's attribution check and slides are due before December 8, and Post 6's closing-lesson review before December 15.
+
+Notion is Jamie's **private content repository and database**, accessible to Jamie and authorized tools for writing and preparing publication. It is not an external sharing destination. Keep private Notion pages, drafts and database contents out of public repository exports, runtime assets and previews unless Jamie separately authorizes a specific output. Synchronize only the authorized schedule, project decisions and selected artifacts. A documentation sync does not authorize paid production, a new render, candidate acceptance or deployment; the existing v2 budget and December 6 stop deadline remain in force.
 
 ## Rule one — Free mode only
 
@@ -18,6 +26,14 @@ This task records W0 only; no modeling or worker launch. Remaining tasks wait fo
 
 ## Current exhibit
 
+For **future modeling tasks**, follow the [model handoff retention gate](records/model-handoff-retention.md)
+before requesting completion/merge or retiring the producer workspace. Require a
+fresh retained-location download receipt with `status: PASS`, `fixture: false`
+and `retirementAllowed: true` for the full selected native/GLB/map/evidence
+inventory. Library registration and ignored producer bytes are not retention.
+Use only separately authorized existing storage; this rule authorizes no upload,
+purchase, LFS transfer, recovery, rebuild or production change.
+
 The final public release is v1.1. V37 supplies its interactive model, `media/v37-murderbird-whole-character.glb`. Its Maker, Mechanic and Advanced fallback filenames and hashes are pinned in [the V37 manifest](media/production-v37.json). Older filenames and internal identifiers use `builder` for Advanced.
 
 The visitor experience presents the three eras, reversible inspection and assembly, a story folio, and visitor-started Iron Verdict. It is a clean exhibit experience: do not add the discarded-study timeline or a legacy comparison gallery. Keep the existing Vite, Three.js, and Web Audio architecture. The earlier open-ended modeling loop remains stopped. Do not redesign the character or regenerate the released model as part of Replit setup or synchronization.
@@ -28,7 +44,7 @@ Read the [November 29 decision](goal.md#november-29-living-plates-keyboard-revie
 
 Limit the change to `public/plates/index.html` and one focused test under `tests/`. Give the WebGL plate a visible keyboard focus indicator and brief instructions. Its existing pan should respond to plain arrows only while the viewer has focus. Tab out in either direction and allow normal scrolling and browser shortcuts elsewhere. Keep all four plates, touch controls, reduced motion, opt-in theme playback and the still-image fallback usable. The fallback should skip the inactive camera control.
 
-Return one tested feature branch in this repository or an apply-ready patch from the verified base. Include the diff, test results, browser and viewport checks, and any limitations. Stop for review. Keep the film and its review materials private and LinkedIn on hold. The retired September likeness work, native production and public release are outside this assignment.
+Return one tested feature branch in this repository or an apply-ready patch from the verified base. Include the diff, test results, browser and viewport checks, and any limitations. Stop for review. Keep the film and its review materials private. LinkedIn publication follows the separate December 7–17 owner schedule above; the keyboard assignment does not schedule or publish posts. The retired September likeness work, native production and public release are outside this assignment.
 
 The three eras are Maker, Mechanic, and Advanced (the internal `builder` identifier remains for compatibility). Maker is the newly fabricated, anchored construct operated through external controls, with dark optics. Mechanic uses limited stepped mechanical movement without advanced sensing. Advanced adds coordinated actuation, sensing, and separate power and processing. Preserve the flightless compact balance-and-shield wings and the anatomical left shoulder's restricted travel. The July reference controls head identity only; consult `records/creative-authority.md` and the scoped reference records before any later creative work.
 
