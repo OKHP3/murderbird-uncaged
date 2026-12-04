@@ -11,7 +11,8 @@ function isPackagePath(name) {
     && name.split('/').every(part => part && part !== '.' && part !== '..');
 }
 
-const validId = id => typeof id === 'string' && id.trim().length > 0;
+const validId = id => (typeof id === 'string' && id.trim().length > 0)
+  || (Number.isFinite(id) && id !== 0);
 
 // Package evidence only: this does not grant artistic acceptance, retention,
 // archive-content validation, preservation approval, or permission to publish.

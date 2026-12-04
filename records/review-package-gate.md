@@ -56,8 +56,7 @@ and every ZIP part must have current, readable bytes with exact size and SHA-256
 Source records, if selected, are checked too. Registration and previous receipts
 are never substitutes for current local bytes.
 
-Delivery IDs must be nonblank strings. Each history entry must list distinct
-package-relative paths.
+Each history entry must list distinct package-relative paths.
 
 Future manifests must also declare:
 
@@ -65,6 +64,7 @@ Future manifests must also declare:
 {"delivery":{"id":"new-delivery","kind":"rebuild","originalDeliveryId":"old-delivery"}}
 ```
 
+Use nonblank string identifiers for new deliveries. Existing nonzero numeric IDs retain their JSON type when compared against history.
 Use `kind: "original"` without `originalDeliveryId` for a first delivery.
 Provide a separately frozen history ledger:
 
