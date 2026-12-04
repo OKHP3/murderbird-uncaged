@@ -228,3 +228,27 @@ and a ReadPixels GPU stall. It does not establish hardware rendering.
 
 Return this report to the coordinator for the already planned owner-review
 package, carrying these blockers unchanged. No artistic acceptance is inferred.
+
+## Historical root exhibit rebuild with Vite 8.3.8
+
+The [second literal comparison](preservation-literal-comparison.json) records a
+rebuild of baseline `ff6262f692d6ef6ab32e75af3b11f562e948b7bd` and candidate
+`c5121c92a022ac3ac5bda74c3d7ee16c9252dedc` with the baseline toolchain on
+both sides (Vite 8.3.8 and Rolldown 1.2.19). Both recorded worktrees were dirty.
+The [first comparison](root-output-comparison.json) records the earlier run
+with different toolchains.
+
+Exactly 167 of 169 files matched in the second run. Both builds produced the
+same paths. The Living Plates keyboard fix changed `plates/index.html` from
+35,529 to 36,243 bytes. The generated `release.json` recorded the candidate
+revision and the updated plate digest and length. The literal result is
+**FAIL**. The historical review allowed these two differences for this
+reconstruction. Current development retains Vite 8.4.0 as adopted in
+[PR #111](https://github.com/OKHP3/murderbird-uncaged/pull/111).
+
+An independent Mac rebuild reproduced all 169 candidate files and all 168
+baseline payload files byte for byte. Its clean baseline checkout accounts
+for the different baseline manifest. Run
+`node --test tests/root-preservation-evidence.test.mjs` to verify the archived
+inventories and their literal outcome. For fresh builds, run
+`node v2/verify/compare-output.mjs BASE_DIST CANDIDATE_DIST REPORT_JSON`.
