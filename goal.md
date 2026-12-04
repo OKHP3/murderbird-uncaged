@@ -36,7 +36,7 @@ Receipts, checks, preservation evidence and remaining unknowns: [W0 authorizatio
 
 ## November 29 Living Plates keyboard review
 
-v1.1 is the final public exhibit. It includes the V37 interactive bird. Whole-bird likeness remains unmet and parked. First Choice and the [three-era native and Windows study](records/three-eras--native-windows-closeout.md) are preserved separately. The November 27 publication decision covered that archival work. The later three-era film and its review materials are private. The [LinkedIn series](records/handoffs--linkedin-series-hub-thread-2026-11-29.md) is on hold, including drafting, scheduling and publication.
+v1.1 is the final public exhibit. It includes the V37 interactive bird. Whole-bird likeness remains unmet and parked. First Choice and the [three-era native and Windows study](records/three-eras--native-windows-closeout.md) are preserved separately. The November 27 publication decision covered that archival work. The later three-era film and its review materials are private. The [LinkedIn series](records/linkedin-series--drafts-2026-11-13.md) is no longer on hold: on December 4 the owner set it to run as eight posts from December 4 to December 17 (schedule in section 9 of the drafts record). Publishing is the owner's own action on LinkedIn; it changes nothing in this goal, the v1.1 release or the v2 window.
 
 Jamie authorized one Replit change. A visitor should be able to tab into a Living Plate, pan with plain arrow keys, then tab out and scroll the exhibit notes. Limit edits to `public/plates/index.html` and one focused test under `tests/`. Preserve touch interaction, the still-image fallback and visitor-started audio.
 
