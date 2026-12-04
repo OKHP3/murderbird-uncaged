@@ -24,7 +24,7 @@ and likeness authority.
 
 The exact file bytes were downloaded from the immutable website PR revision
 `2c29801a6cfb539fa1c0efed8c805bf120109e85` and matched the November 24 kit
-manifest. PR #266 was open at inspection. The homepage banner is an alternate
+manifest. The stylesheet row below identifies the original kit. Website PR #266 later moved the homepage grid into the [shared theme at its reviewed revision](https://github.com/OKHP3/overkill-hill/blob/827cfa4b34b7c7832080ecd89eefd364336a4440/assets/css/theme.css). The four delivery images retain their original identities. PR #266 was open at inspection. The homepage banner is an alternate
 and the new JPEG and grid are proposed for the US English homepage.
 
 | File | Dimensions or role | Bytes | SHA-256 |
