@@ -52,7 +52,7 @@ The owner supplied a side-by-side looping GIF comparing an original vise with a 
 
 The owner then asked whether a LinkedIn demonstration, the OpenAI SVG/3D guide and its plugin could help MurderBird. The resulting written assessment proposed editable SVG overlays and selected 3D props, with one isolated workshop vignette as the first experiment. It emphasized preserving the established bird and controlling motion explicitly. The proposal included a 12-second rest–disturbance–peak–settle sequence and evaluation of fidelity, editability, motion and desktop/phone presentation. No asset, plugin run or implemented vignette resulted from that assessment.
 
-The subsequent preservation audit found the exact GIF already attached to the private production register. A separate film-lead research record was already on GitHub, but it did not preserve this thread's preference or its broader workshop proposal. The existing archive's similarly named guide discussion belongs to a different conversation. This record fills that written-context gap without changing the original media's audience.
+The subsequent preservation audit found the exact GIF already attached to the private production register. A separate film-lead research record was already on GitHub, but it did not preserve this thread's preference or its broader workshop proposal. The recovered guide responses give different recommendations. The original conversation and branch identifiers are unavailable. This record fills that written-context gap without changing the original media's audience.
 
 ## Turn ledger
 
@@ -83,7 +83,7 @@ These are local capture labels, not exported message identifiers. Original times
 
 ## Normalization exceptions
 
-The thread title, permalink, message IDs and original message timestamps are not exposed. Both assistant responses were transcribed from visible conversation text retained by delegated context checks. This establishes their visible wording, not raw message transport bytes. The available capture cannot prove coverage of deleted turns, alternate branches, detached canvases or earlier unexposed files. The historical CRT handoff and the separate film-lead discussion are contextual references, not additional turns of this conversation.
+The thread title, permalink, message IDs and original message timestamps are not exposed. Both assistant responses were transcribed from visible conversation text retained by delegated context checks. This establishes their visible wording, not raw message transport bytes. The available capture cannot prove coverage of deleted turns, alternate branches, detached canvases or earlier unexposed files. The historical CRT handoff and the film-lead research record supply context. The available material leaves the relationship between the original conversations or branches unverified.
 
 ## Value inventory
 
@@ -93,7 +93,7 @@ The thread title, permalink, message IDs and original message timestamps are not
 | Local preference | The revised vise is preferred in this comparison | inferred from scoped positive feedback | T001/E001 |
 | Craft criteria | Historical plausibility, credible mechanisms and convincing materials | proposal | T002 |
 | Design method | Reference-led editable assets and explicit motion controls | proposal informed by guide | T004/E003 |
-| First experiment | Isolated workshop vignette using existing bird/reference | proposal | T004 |
+| First experiment | One workshop vignette using the revised vise as the visual target, the existing bird artwork and one controllable environmental effect | proposal | T004 |
 | Acceptance | No whole-bird, full-film, historical-accuracy or release approval follows from the vise feedback | unresolved outside the feedback's scope | T001, current goal |
 
 ## Decisions and rationale
@@ -128,7 +128,7 @@ The guide supports a reference-to-editable-asset workflow, code-controlled SVG m
 
 Suggested controls were ambient movement, light intensity and encounter progress. They allow specific feedback on onset, whether an effect overwhelms the bird, and whether the final state reconnects to the opening.
 
-These intervals are a proposed timing scaffold, not an exported animation. The eight-second First Choice study described on the public story and technical brief and the separate private twelve-second workshop render remain distinct assets. Equal duration does not establish identity.
+The assistant suggested these intervals for a future experiment. The story and technical brief link the existing eight-second First Choice study.
 
 ### Public story and technical brief alignment
 
@@ -136,7 +136,7 @@ The two live pages were inspected on December 4, 2026. The story moves from the 
 
 The new SVG/3D recommendations are compatible as future design experiments. Neither public page claims this proposed twelve-second vignette is shipped. No public-page correction was required by this thread's new material. This was a content alignment review, not playback, physical-phone, accessibility or 3D-render validation.
 
-Period placement remains a production-review question: the private film register describes an 1875-style vise insert in a Maker chapter, while the story places the Maker in antiquity. Positive feedback about the replacement vise does not resolve that chapter placement. Preserve the question for an owner review rather than silently changing chronology.
+The vise’s era placement remains an owner decision. The private production register retains the editorial details.
 
 ## Actionable handoff
 
