@@ -47,7 +47,7 @@ The [image analysis and motif record](threads--image-analysis-and-motif-preserva
 
 ## December 4 CRT image preservation audit
 
-The [CRT preservation record](threads--murderbird-crt-preservation-2026-12-04.md) and [asset ledger](threads--murderbird-crt-assets-2026-12-04.json) distinguish the recovered historical CRT candidate from its unreopened input, private source corpus, and current story staging. The two recorded file hashes match the later pixel comparison, which found that the render changed the bird. The original audit left complete source custody, active-chat identity and Replit checkout parity open. The public story and technical brief agree on the earlier symbolic perch versus the floor-standing story bird. This preservation audit changes no artwork, acceptance, or release decision.
+The [CRT preservation record](threads--murderbird-crt-preservation-2026-12-04.md) and [asset ledger](threads--murderbird-crt-assets-2026-12-04.json) identify the original input and historical candidate, both reopened and hash-verified in private custody. The two recorded file hashes match the later pixel comparison, which found that the render changed the bird. The original audit left complete source custody, active-chat identity and Replit checkout parity open. The public story and technical brief agree on the earlier symbolic perch versus the floor-standing story bird. This preservation audit changes no artwork, acceptance, or release decision.
 
 ## December 4 Steampunk MurderBird Illustration preservation
 
