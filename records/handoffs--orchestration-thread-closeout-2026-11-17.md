@@ -37,6 +37,29 @@ The register items E04, E07 to E09, E12 to E16 and E18, the full standard Pages 
 | Iron Verdict music video (2:28) and thumbnail | Owner | Their only known copy is the file card in the mascot-evolution thread. Its "Download all" was triggered on November 14, but this thread could not confirm the files landed. Save both somewhere durable before archiving that thread. |
 | Plate III image and `oxide-positivism.md` from the redesign-context thread | Owner (editorial call) | Delivered in chat and never committed. Keep them by adding them to the private production store, or let them go with the thread. |
 
+## December 4 storage audit
+
+On December 4 the owner asked this thread to confirm that everything it produced is stored in GitHub or Notion, synced with Replit, and that the story and technical brief on overkillhill.com agree. Checked against `main` at `0970661`.
+
+Both items this ledger left open on November 17 are resolved:
+
+| Item | Resolution | Evidence |
+|---|---|---|
+| Iron Verdict music video (2:28) and thumbnail | Saved | The owner's private Notion page "Mascot evolution thread closeout: Iron Verdict music video and LinkedIn source" holds the video as two parts with sizes and SHA-256 hashes. |
+| Plate III image and `oxide-positivism.md` | Kept | Committed to overkill-hill `context/threads/assets/murderbird-plate-iii/` by overkill-hill #264 (merged November 23). |
+
+Where this thread's output lives now:
+
+| Output | Home |
+|---|---|
+| v1.0 closeout, PR dispositions, release v1.0.0 | GitHub: `goal.md`, [handoffs--project-closeout-2026-11-13.md](handoffs--project-closeout-2026-11-13.md), this ledger, the v1.0.0 release |
+| Website truth-sync (overkill-hill #258) | overkill-hill `main`, later superseded by #259, #265 and #272 |
+| LinkedIn series (all drafts, guardrails, media map, December 4 schedule) | GitHub public copy [linkedin-series--drafts-2026-11-13.md](linkedin-series--drafts-2026-11-13.md); full private copy in the owner's Notion. The original Claude Doc is superseded by both. |
+| Series media cuts | Owner's private workspace, with sizes and hashes in [the hub ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts). Promotional clips stay out of tracked files. |
+| Replit | The `murderbird-uncaged` Repl's `main` tracks `origin/main` at #113 with no uncommitted changes. |
+
+Story and brief alignment: both pages state v1.1 is final and model likeness is parked. The one naming gap, the exhibit's "Advanced" era against the story's "The Builder", is addressed by overkill-hill draft #273, which links the brief's Advanced era to the story's `#the-builder` section. That anchor exists on the live story page.
+
 ## Archival
 
-Archiving chat threads is an owner action in each app; no tool here can do it. Every thread above is ready once the two open items in this ledger are settled.
+Archiving chat threads is an owner action in each app; no tool here can do it. With both items above settled, every thread in this ledger is ready to archive.
