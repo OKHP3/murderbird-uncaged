@@ -25,7 +25,9 @@ This evacuation package preserves the supplied ChatGPT image-edit request and it
 
 ## December 4, 2026 render verification
 
-A later preservation check decoded the recovered 1024 × 1536 RGBA CRT-perch render. The alpha channel has 935,814 fully transparent pixels, 314,501 partially transparent pixels, and 322,549 fully opaque pixels. Olive RGB values occur even in fully transparent pixels. The earlier olive-field description records the appearance of the visible preview. The decoded file establishes substantial transparency, while exact edge cleanup, source-bird pixel equivalence, and native edit lineage remain unverified.
+The preserved generated PNG from the December 2025 *Bird on CRT computer* conversation is 3,316,834 bytes, with SHA-256 `8aa35f2370dd0afaf51871bebb0d7623983b4afb98b4002c5f90886ecfaba4f9`. The July extract describes a preview and names attachment E003 without a checksum. Its byte identity with the preserved PNG remains unverified.
+
+Decoding all 1,572,864 pixels in the 1024 × 1536 RGBA PNG gave 935,814 fully transparent (alpha 0), 314,501 partially transparent (alpha 1–254), and 322,549 fully opaque (alpha 255). Some fully transparent pixels retain olive RGB values. For example, pixel (100, 100), measured from the top left, is RGBA (64, 63, 19, 0). The earlier olive-field description records the visible preview. Exact edge cleanup, pixel-for-pixel preservation of the source bird, and native edit lineage remain unverified.
 
 This render remains a historical image-edit experiment. The published story places the physical bird on the workshop floor beside the CRT. The perch is part of the earlier brand imagery. See the [public story and technical brief alignment note](handoffs--thread-consolidation-2026-12-01.md).
 
