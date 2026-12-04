@@ -12,6 +12,8 @@ December 1, 2026. This index brings the existing work together for review. Jamie
 - Use the [archive and file map](handoffs--repository-flatten-closeout-2026-11-19.md) and [repository boundaries](repository-boundaries.md) to locate earlier studies and their sources.
 - The [CRT-perch recovery verification](threads--murderbird-crt-perch-composition-asset-recovery.md#december-4-recovery-verification) records recovered image identities, the failed literal pixel-preservation and residual-alpha checks, and the remaining history coverage and synchronization limits. The generated candidate remains unaccepted; the image files stay private.
 
+- The [November operational closeout](handoffs--operational-audit-2026-11-25.md) records the release, verification and backup boundaries of the November audit.
+
 ## Consolidation scope
 
 The owner-controlled project register identifies the continuation chat and individual source receipts. It draws on the visible Work project, earlier ChatGPT searches, local and durable Codex listings, and existing project records. These searches provide partial coverage. Private links, conversations, review materials and unverified attachment histories stay outside this index.
