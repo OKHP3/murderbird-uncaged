@@ -8,3 +8,4 @@
 - [Body mechanics direction](body-mechanics-direction.md) — reference image overrides prose; no tail, concealed bustle, upright body and short gentle-S neck.
 - [Portable texture packing](portable-texture-packing.md) — Blender's lazy image loading can leave a saved native dependent on external files; prove packed bytes after reopen.
 - [Binary handoff retention](binary-handoff-retention.md) — verify retained bytes beyond a task workspace; Library registration is not a backup, and rebuilds are new identities.
+- [Root preservation authority](root-preservation-authority.md) — owner-approved exceptions do not make literal byte parity pass; retain truthful metadata and separate results.

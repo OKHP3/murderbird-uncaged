@@ -18,6 +18,14 @@ This task records W0 only; no modeling or worker launch. Remaining tasks wait fo
 
 ## Current exhibit
 
+For **future modeling tasks**, follow the [model handoff retention gate](records/model-handoff-retention.md)
+before requesting completion/merge or retiring the producer workspace. Require a
+fresh retained-location download receipt with `status: PASS`, `fixture: false`
+and `retirementAllowed: true` for the full selected native/GLB/map/evidence
+inventory. Library registration and ignored producer bytes are not retention.
+Use only separately authorized existing storage; this rule authorizes no upload,
+purchase, LFS transfer, recovery, rebuild or production change.
+
 The final public release is v1.1. V37 supplies its interactive model, `media/v37-murderbird-whole-character.glb`. Its Maker, Mechanic and Advanced fallback filenames and hashes are pinned in [the V37 manifest](media/production-v37.json). Older filenames and internal identifiers use `builder` for Advanced.
 
 The visitor experience presents the three eras, reversible inspection and assembly, a story folio, and visitor-started Iron Verdict. It is a clean exhibit experience: do not add the discarded-study timeline or a legacy comparison gallery. Keep the existing Vite, Three.js, and Web Audio architecture. The earlier open-ended modeling loop remains stopped. Do not redesign the character or regenerate the released model as part of Replit setup or synchronization.

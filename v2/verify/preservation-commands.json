@@ -1,0 +1,74 @@
+[
+  {
+    "command": "npm run build",
+    "cwd": "v2/verify/outputs/preservation/canonical-DDWHkl",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/command-1.log",
+    "logSha256": "103d29b0f05d3a731e4d15bd5deafbf2c3bf403fb0127e511fd18d9547bac81c",
+    "tail": [
+      "",
+      "✓ built in 1.77s",
+      "Release manifest: ff6262f692d6ef6ab32e75af3b11f562e948b7bd, 168 files (local modified tree).",
+      "[plugin builtin:vite-reporter] ",
+      "(!) Some chunks are larger than 500 kB after minification. Consider:",
+      "- Using dynamic import() to code-split the application",
+      "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+      "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+    ]
+  },
+  {
+    "command": "npm run build",
+    "cwd": ".",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/command-2.log",
+    "logSha256": "43181097b408caafafbae83bfd0bc8e32a3a8e84e942ae2fbe3e05087e2f7123",
+    "tail": [
+      "",
+      "✓ built in 566ms",
+      "Release manifest: c5121c92a022ac3ac5bda74c3d7ee16c9252dedc, 168 files (local modified tree).",
+      "[plugin builtin:vite-reporter] ",
+      "(!) Some chunks are larger than 500 kB after minification. Consider:",
+      "- Using dynamic import() to code-split the application",
+      "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+      "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+    ]
+  },
+  {
+    "command": "/nix/store/gbl2q5vdbp15lpacpkf2glzwd4jwk8bm-nodejs-slim-24.22.3/bin/node v2/verify/compare-output.mjs v2/verify/outputs/preservation/canonical-DDWHkl/dist dist v2/verify/preservation-literal-comparison.json",
+    "cwd": ".",
+    "exit": 1,
+    "expectedExit": 1,
+    "log": "v2/verify/outputs/preservation/command-3.log",
+    "logSha256": "5283d41bb530c4b5b2aeac328f02459c996056e514b1bb47fa36ae19c25a51b6",
+    "tail": [
+      "      \"candidate\": {",
+      "        \"bytes\": 29009,",
+      "        \"sha256\": \"ddf2ab12461e242bf6dcd6c6c30d67b3786daaf869e03c7515be2ceba87dd5a0\"",
+      "      },",
+      "      \"status\": \"DIFFERENT\"",
+      "    }",
+      "  ]",
+      "}"
+    ]
+  },
+  {
+    "command": "/nix/store/gbl2q5vdbp15lpacpkf2glzwd4jwk8bm-nodejs-slim-24.22.3/bin/node v2/verify/check-preservation.mjs v2/verify/preservation-literal-comparison.json v2/verify/preservation-inputs.json v2/verify/preservation-result.json",
+    "cwd": ".",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/command-4.log",
+    "logSha256": "99215a1f159dde38c4da1cfb6ac71f1cc747ad136d6c65c331459582090f1b0e",
+    "tail": [
+      "      \"status\": \"PASS\"",
+      "    },",
+      "    {",
+      "      \"name\": \"literal result remains honest\",",
+      "      \"status\": \"PASS\"",
+      "    }",
+      "  ]",
+      "}"
+    ]
+  }
+]
