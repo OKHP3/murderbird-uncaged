@@ -11,6 +11,8 @@ December 1, 2026. This index brings the existing work together for review. Jamie
 - LinkedIn drafting, scheduling and publication were on hold when this index was written. On December 4 the owner lifted the hold and set an eight-post schedule running December 4 to 17; see [goal.md](../goal.md) and the [rollout status](handoffs--linkedin-series-hub-thread-2026-11-29.md).
 - Use the [archive and file map](handoffs--repository-flatten-closeout-2026-11-19.md) and [repository boundaries](repository-boundaries.md) to locate earlier studies and their sources.
 
+- The [November operational closeout](handoffs--operational-audit-2026-11-25.md) records the release, verification and backup boundaries of the November audit.
+
 ## Consolidation scope
 
 The owner-controlled project register identifies the continuation chat and individual source receipts. It draws on the visible Work project, earlier ChatGPT searches, local and durable Codex listings, and existing project records. These searches provide partial coverage. Private links, conversations, review materials and unverified attachment histories stay outside this index.
