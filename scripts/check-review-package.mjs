@@ -11,9 +11,6 @@ function isPackagePath(name) {
     && name.split('/').every(part => part && part !== '.' && part !== '..');
 }
 
-const validId = id => (typeof id === 'string' && id.trim().length > 0)
-  || (Number.isFinite(id) && id !== 0);
-
 // Package evidence only: this does not grant artistic acceptance, retention,
 // archive-content validation, preservation approval, or permission to publish.
 export async function checkReviewPackage({ root, manifest, history }) {
@@ -101,6 +98,8 @@ export async function checkReviewPackage({ root, manifest, history }) {
 
   // History is a separate, previously frozen delivery ledger, not Library
   // registration metadata or a self-reported "verified" flag.
+  const validId = id => (typeof id === 'string' && id.trim().length > 0)
+    || (Number.isFinite(id) && id !== 0);
   const delivery = manifest?.delivery;
   const prior = history?.deliveries;
   function validHistoryEntry(entry) {
@@ -120,6 +119,7 @@ export async function checkReviewPackage({ root, manifest, history }) {
     }
     const currentPins = [...selected, ...(Array.isArray(archives) ? archives : [])];
     const sameId = prior.find(entry => entry.id === delivery.id);
+    if (typeof delivery.id === 'number' && !sameId) fail('DELIVERY_IDENTITY_REQUIRED');
     if (sameId) {
       const pins = rows => JSON.stringify(rows.map(row =>
         ({ path: row?.path, bytes: row?.bytes, sha256: row?.sha256 }))
