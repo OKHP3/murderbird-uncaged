@@ -32,3 +32,7 @@ The [story](https://overkillhill.com/writings/murderbird/) places the physical b
 ## December 4 vise feedback and SVG/3D assessment
 
 The [thread preservation record](threads--vise-svg-design-preservation-2026-12-04.md) retains the revised-vise preference, workshop-first SVG/3D proposals, suggested twelve-second sequence and public-story alignment limits. Its [asset and coverage ledger](threads--vise-svg-design-assets-2026-12-04.json) identifies the original GIF and its verified private custody. The film-lead follow-up above records a different recommendation. Both proposals remain unimplemented. The current goal governs release and likeness acceptance.
+
+## December 4 Brightened Blueprint source preservation
+
+The [Steampunk MurderBird Illustration record](threads--steampunk-murderbird-illustration-preservation-2026-12-04.md) preserves the original CRT brief, the revised brief and its assistant-inferred standalone direction, and three distinct retained studies. The [asset and coverage ledger](threads--steampunk-murderbird-illustration-assets-2026-12-04.json) records original SHA-256 identities, actual alpha measurements, private custody and unresolved source-history gates. This is a separate capture from the existing Brightened Blueprint CRT canon record. No new art, final design acceptance, physical-model assignment or source archive is implied.
