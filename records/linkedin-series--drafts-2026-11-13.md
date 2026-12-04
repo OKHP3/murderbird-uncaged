@@ -353,3 +353,57 @@ The agents built exactly what I asked for, and that was the whole problem.
 ```
 
 Evidence notes: "billions of tokens" rests on the ~7B estimate and stays deliberately unquantified. Seven alignment rounds = model folders v3 to v9; eleven eye-socket studies = `study-orbital-saddle-v2` to `v11` plus `study-orbital-brow-saddle-v1` in the repo's `scripts/`. "The current models appear laughable" is the owner's own wording in murderbird-uncaged PR #26, replacing the unverified "anteater" line. The v1.0 and v1.1 claims match the GitHub releases and `docs/living-plates.md`.
+
+## 9. Update, December 4: schedule set and Post 2 fixed
+
+The owner set the publishing schedule on December 4. Times are America/Chicago. Order follows section 2.
+
+| # | Title | Goes live | Media status |
+|---|---|---|---|
+| 1 | The Run | Friday, December 4, 8:00 a.m. | Token-activity heatmap: crop not made yet |
+| 2 | The Leash | Monday, December 7 | 3-slide document: not built yet |
+| 3 | The Bucket Is Back | Tuesday, December 8 | three-eras-triptych.png: saved |
+| 4 | The Walk-On Song | Wednesday, December 9 | Music video and thumbnail: saved |
+| 5 | Write the Test, Not Take It | Thursday, December 10 | Scorecard carousel: not built yet |
+| 6 | The Wrong Bird, Built Well | Friday, December 11 | Text only by design |
+| 7 | Where to Put the Walls | Not scheduled | visitor-strike-10s.mp4: saved |
+
+This settles open decision 1 (cadence and start date). Open decision 2 is settled by the fix below: both account figures are relabeled as account totals and every "burned" is now "processed."
+
+### Post 2: The Leash (fixed, December 4)
+
+The section 8 replacement lines applied to the section 3 draft, nothing else changed. **1,499 characters / 261 words.** No "burned," no em or en dashes.
+
+```
+Around September 4, I handed one thread the keys.
+
+Astra GPT-6, running High/Ultra, became the lead. Its job wasn't to make the art. Its job was to run the crew.
+
+It spun up worker threads on lower-cost models, and those threads drove the tools. Some went where I pointed. Others took divergent approaches I never would have tried.
+
+Here's what changed from a year ago: I stopped writing instructions so specific they left no room to fail.
+
+I constrained the blast radius, not the method.
+
+Time budgets. Token budgets. Checkpoints. Hard stops for my review. Inside those walls, the agents had latitude.
+
+And they used it. They made mistakes, and they reported them. A video pilot planted the wrong things; the next brief named exactly what had to stay fixed. A failed generation got filed as an issue instead of buried.
+
+Across my account this year, the longest single task ran 36 hours and 18 minutes, and the biggest single day processed 2.7 billion tokens.
+
+By my estimate, the full MurderBird body of work processed about 7 billion.
+
+The surprise: the lead model ate roughly 88% of the usage. The entire crew of cheaper workers split the other 12%.
+
+The manager cost more than the crew.
+
+Was it the most efficient use of my allowances? Probably not.
+
+But the lesson was worth the tokens. The models are past the point where micromanagement is the safe default. The skill now is deciding where the walls go, then letting them run.
+
+That's the part every enterprise is about to need someone to do.
+```
+
+Still open before December 7: confirm the agents filed the failure reports themselves (otherwise "they reported them" becomes "the failures got reported"), and build the three slides.
+
+Still open before December 11 (Post 6): Confirm the closing-lesson line before it runs.
