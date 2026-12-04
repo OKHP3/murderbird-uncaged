@@ -22,3 +22,7 @@ The Replit checkout has a private recovery bundle and archive tags for its earli
 ## December 4 film lead follow-up
 
 The [research and verification notes](handoffs--film-lead-research-2026-12-04.md) preserve the proposed head-outline and motion reviews, the keyboard image-load finding and the public story comparison. The owner-controlled production register holds the private review materials.
+
+## December 4 vise feedback and SVG/3D assessment
+
+The [thread preservation record](threads--vise-svg-design-preservation-2026-12-04.md) retains the revised-vise preference, workshop-first SVG/3D proposals, suggested twelve-second sequence and public-story alignment limits. Its [asset and coverage ledger](threads--vise-svg-design-assets-2026-12-04.json) identifies the original GIF and its verified private custody. This is a separate discussion from the film-lead follow-up above; the proposals remain unimplemented and do not alter release or likeness acceptance.
