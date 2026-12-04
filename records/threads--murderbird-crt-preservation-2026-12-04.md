@@ -18,18 +18,18 @@ The related [CRT sigil semantic handoff](threads--murderbird-crt-sigil-prompt-fi
 
 ## Artifact inventory and routing
 
-The [machine-readable ledger](threads--murderbird-crt-assets-2026-12-04.json) holds the fingerprint metadata and separates observed bytes from recorded-but-unreopened originals.
+The [machine-readable ledger](threads--murderbird-crt-assets-2026-12-04.json) holds the fingerprint metadata and distinguishes the initial audit from the follow-up review of both PNGs.
 
 | Material | Verified state | Destination and next action |
 | --- | --- | --- |
 | Generated CRT PNG | Reopened unchanged: 3,316,834 bytes, RGBA, 1024 × 1536; SHA-256 matches the preservation receipt | Private preservation package; no binary upload to this public PR |
-| Supplied original PNG | Earlier record gives 3,459,343 bytes and 1024 × 1536; original bytes not reopened in this audit | Recover the existing owner-held original and verify its recorded fingerprint to document original-file custody |
+| Supplied original PNG | Follow-up review reopened the 3,459,343-byte original and matched its recorded SHA-256 | Retain the verified input in private custody |
 | Closeout package | Reopened 13-file ZIP; CRC and all 11 manifest payload entries pass; packaged handoff equals the standalone handoff | Actual ZIP and standalone handoff attached to the existing private Notion register; downloaded from those saved blocks and verified byte for byte |
 | Prompts, historical tool metadata, identity reconciliation, custody checks, worker reports, and closeout receipt | Available recovered evidence is in the private package; no complete native history or branch graph | Preserve privately; do not substitute this public derivative for the source corpus |
 | Public continuation context | This record, the paired JSON ledger, and the consolidated handoff pointer | Flat `records/` paths, through PR review |
 | Replit development workspace | Exact app resolved; two read-only questions rejected as busy without being queued | Existing Replit owner finishes active work, then runs the bounded comparison described below |
 
-Fresh decoding found 935,814 fully transparent pixels, 314,501 partially transparent pixels, and 322,549 opaque pixels. This establishes substantial alpha transparency. Partial alpha by itself does not prove a cleanup defect or successful edge cleanup. The subsequent comparison rules out exact bird-pixel preservation for this pair. Edge cleanup still needs separate evidence. The visible historical request specified 1024 × 1024 output; the recovered PNG is 1024 × 1536. Keep that request/output discrepancy explicit.
+Fresh decoding found 935,814 fully transparent pixels, 314,501 partially transparent pixels, and 322,549 opaque pixels. This establishes substantial alpha transparency. Partial alpha by itself does not prove a cleanup defect or successful edge cleanup. The follow-up review decoded the original and render from private custody. It reproduced the published patch counts: 255 eye, 247 wing and 234 breast pixels out of 256 in each original patch have RGB values absent everywhere in the render. Exact bird-pixel preservation failed. Edge cleanup still needs separate evidence. The visible historical request specified 1024 × 1024 output; the recovered PNG is 1024 × 1536. Keep that request/output discrepancy explicit.
 
 The active audit chat's identity and the source conversation's complete native branch graph remain unresolved. The preserved handoff records four visible source messages and three activity panels; those are historical coverage counts, not proof of all branches. An original private case bundle and its initial custody receipt have not been reopened. No missing original was recreated.
 

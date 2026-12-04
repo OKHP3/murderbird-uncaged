@@ -38,9 +38,10 @@
       "recorded_sha256": "4b8f0234fe1e8d4e8e350314b7b480d5d76e22a7390a5db8bba846241da5f6f5",
       "recorded_width": 1024,
       "recorded_height": 1536,
-      "bytes_reopened": false,
       "public_path": null,
-      "next_action": "Verify durable custody of the existing original using the recorded fingerprint"
+      "next_action": "Retain the verified input in private custody",
+      "bytes_reopened_in_original_audit": false,
+      "bytes_reopened": true
     }
   ],
   "closeout_package": {
@@ -126,6 +127,7 @@
       "eye": 255,
       "wing": 247,
       "breast": 234
-    }
+    },
+    "independent_followup": "Both private PNGs reopened, their recorded byte lengths and SHA-256 values matched, and independent decoding reproduced all three patch counts and the decoded RGBA hash."
   }
 }
