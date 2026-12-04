@@ -136,10 +136,8 @@ test('current and historical deliveries require stable scalar identities', async
   f.manifest.delivery.id = 42;
   f.history.deliveries = [{ id: 42, files: [...f.files, ...f.manifest.transferInventory.originals] }];
   assert.equal((await f.check()).packageReady, true);
-  f.history.deliveries[0].files.pop();
-  blocked(await f.check(), 'DELIVERY_IDENTITY_REUSED');
   f.history.deliveries[0].id = '42';
-  assert.equal((await f.check()).packageReady, true);
+  blocked(await f.check(), 'DELIVERY_IDENTITY_REQUIRED');
   f.history.deliveries = [];
   for (const id of ['   ', {}, [], true, 0]) {
     f.manifest.delivery.id = id;
@@ -162,10 +160,10 @@ test('a new rebuild label alone cannot reuse original pins', async t => {
   blocked(await f.check(), 'ORIGINAL_IDENTITY_REQUIRED');
 });
 
-test('legacy numeric originals retain first-delivery behavior and originals omit predecessor IDs', async t => {
+test('only recorded legacy numeric IDs remain eligible and originals omit predecessor IDs', async t => {
   const f = await fixture(t);
   f.manifest.delivery.id = 42;
-  assert.equal((await f.check()).packageReady, true);
+  blocked(await f.check(), 'DELIVERY_IDENTITY_REQUIRED');
   f.manifest.delivery = { id: 'new', kind: 'original', originalDeliveryId: 'old' };
   blocked(await f.check(), 'UNEXPECTED_ORIGINAL_ID');
 });
@@ -238,6 +236,17 @@ test('malformed records and unknown schemas fail without granting readiness', as
   await writeFile(path.join(f.root, 'inventory.json'), inventory);
   f.manifest.inventory = pin('inventory.json', inventory);
   blocked(await f.check(), 'INVALID_INVENTORY_SCHEMA');
+});
+
+test('reusing a recorded numeric delivery ID with a different file hash is blocked', async t => {
+  const f = await fixture(t);
+  const previousFiles = structuredClone([...f.files, ...f.manifest.transferInventory.originals]);
+  f.manifest.delivery.id = 42;
+  f.history.deliveries = [{ id: 42, files: previousFiles }];
+  assert.equal((await f.check()).packageReady, true);
+
+  previousFiles[0].sha256 = '0'.repeat(64);
+  blocked(await f.check(), 'DELIVERY_IDENTITY_REUSED');
 });
 
 test('CLI blocks candidate-ready claims with nonzero exit and structured evidence', async t => {
