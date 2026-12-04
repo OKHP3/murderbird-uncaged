@@ -23,6 +23,12 @@ artifact_type: thread-context-extract
 
 This evacuation package preserves the supplied ChatGPT image-edit request and its visible MurderBird-on-CRT render as a portable production handoff. The requested transformation is deliberately narrow: remove the wordmark, title, description, and residual background while preserving the bird's morphology and surface as the locked subject, then place that subject aggressively on a retro CRT with a glowing monitor, wiring, and keyboard. The two read-only Notion sidecars establish why the composition matters: the MurderBird is a mechanical terror-bird visual argument for protocol, reconstruction, repurposed technology, and iterative promptcraft; the locked sigil/origin layer must remain distinguishable from the living manifesto. The supplied output demonstrates the scene grammar, but the visible olive field and unavailable source binary mean pixel-perfect preservation, true transparency, and exact edit lineage remain unverified.
 
+## December 4, 2026 render verification
+
+A later preservation check decoded the recovered 1024 × 1536 RGBA CRT-perch render. The alpha channel has 935,814 fully transparent pixels, 314,501 partially transparent pixels, and 322,549 fully opaque pixels. Olive RGB values occur even in fully transparent pixels. The earlier olive-field description records the appearance of the visible preview. The decoded file establishes substantial transparency, while exact edge cleanup, source-bird pixel equivalence, and native edit lineage remain unverified.
+
+This render remains a historical image-edit experiment. The published story places the physical bird on the workshop floor beside the CRT. The perch is part of the earlier brand imagery. See the [public story and technical brief alignment note](handoffs--thread-consolidation-2026-12-01.md).
+
 ## Extraction profile
 
 - **Requested depth:** high quality and very detailed
