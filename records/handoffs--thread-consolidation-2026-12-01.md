@@ -32,3 +32,7 @@ The [story](https://overkillhill.com/writings/murderbird/) places the physical b
 ## December 4 vise feedback and SVG/3D assessment
 
 The [thread preservation record](threads--vise-svg-design-preservation-2026-12-04.md) retains the revised-vise preference, workshop-first SVG/3D proposals, suggested twelve-second sequence and public-story alignment limits. Its [asset and coverage ledger](threads--vise-svg-design-assets-2026-12-04.json) identifies the original GIF and its verified private custody. The film-lead follow-up above records a different recommendation. Both proposals remain unimplemented. The current goal governs release and likeness acceptance.
+
+## December 4 CRT image preservation audit
+
+The [CRT preservation record](threads--murderbird-crt-preservation-2026-12-04.md) and [asset ledger](threads--murderbird-crt-assets-2026-12-04.json) distinguish the recovered historical CRT candidate from its unreopened input, private source corpus, and current story staging. Available package bytes are verified; complete source custody, exact bird-pixel fidelity, active-chat identity, and Replit checkout parity remain unverified. The public story and technical brief agree on the earlier symbolic perch versus the floor-standing story bird. This preservation audit changes no artwork, acceptance, or release decision.
