@@ -37,6 +37,10 @@ The [story](https://overkillhill.com/writings/murderbird/) places the physical b
 The [thread preservation record](threads--vise-svg-design-preservation-2026-12-04.md) retains the revised-vise preference, workshop-first SVG/3D proposals, suggested twelve-second sequence and public-story alignment limits. Its [asset and coverage ledger](threads--vise-svg-design-assets-2026-12-04.json) identifies the original GIF and its verified private custody. The film-lead follow-up above records a different recommendation. Both proposals remain unimplemented. The current goal governs release and likeness acceptance.
 
 
+## December 4 CRT-perch preservation
+
+The [CRT-perch preservation record](threads--crt-perch-preservation-2026-12-04.md) preserves the unchanged-bird requirement, verified limits of the recovered candidate, related-record identity uncertainty and the distinction between the early CRT symbol and the floor-standing story bird. Original files and detailed custody receipts remain in the owner-controlled project register. The record also identifies a separate Candidate 03 reference-label discrepancy; it does not change canon, runtime files or release acceptance.
+
 ## December 4 Brightened Blueprint preservation
 
 The [Brightened Blueprint preservation record](threads--brightened-blueprint-preservation-2026-12-04.md) separates the historical brand-perch direction and edit variants from the story's workshop-floor placement and dated events. It traces the recovered square to its retired Git history, distinguishes the other public image variants, and records verified private custody without exposing the source package. Current character and model acceptance remain governed by [goal.md](../goal.md).
