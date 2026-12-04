@@ -92,3 +92,12 @@ Checked against GitHub, the live site, the Mac mirror and the owner's Notion reg
 - **Cross-thread.** The Copilot-extraction closeout commits (`dfab7e30`, `08e2363f`) are still only on the laptop, behind overkill-hill `main` by four commits. The owner rebases and pushes them from the laptop.
 
 This thread's own requests are all complete. Every remaining item is an owner decision or is owned by another thread, and each one is recorded above or in the November 16 register.
+
+## Storage and alignment check, December 4
+
+The owner asked for every artifact from this thread to be stored in GitHub or Notion, synced with Replit, and for the story and project page to agree.
+
+- **Chat-only artifacts now stored.** The critique, reorientation memo, ChatGPT redirection prompt and November 11 assessment were only in the chat. They are now kept verbatim in [visual-critique-thread-artifacts-2026-10-01.md](visual-critique-thread-artifacts-2026-10-01.md).
+- **Already stored.** This ledger, PR #98 (E10 navigation), the Dependabot pause and every later round are on `main`. The register rows for E10, E11 and E19 are in the owner's Notion workspace, and a Notion page for this thread links back here.
+- **Replit.** Replit syncs through GitHub. Its agent last pushed to `main` on December 4 at 13:22 UTC, and only one goal-sync commit (#113) has landed since. The team workspace is not visible to the Replit connector, so the workspace itself was not inspected. Replit's own brief tells it to verify against GitHub before working.
+- **Story and project page.** They agree on the three eras, the song, Living Plates and the links between them. Two gaps were fixed in overkill-hill PR #274: the project page footer said November 15 while its status line and metadata said November 27, and the page now names Advanced as the Builder's era in the story.
