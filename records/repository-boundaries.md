@@ -6,10 +6,14 @@ This note identifies which repository owns each kind of MurderBird material and 
 
 | Repository or path | Role |
 |---|---|
+| Notion | Jamie's private content repository and database for writing and preparing publication with authorized tools. It is not for external sharing. Keep pages, private drafts and database contents private; synchronization does not authorize exporting them to a public repository or website. |
 | `murderbird-uncaged` | Canonical home for MurderBird creative production and its interactive Vite/Three.js exhibit, including images, video, music, lyrics, story-source snapshots, production files, and app code. |
+| GitHub publishing | Versioned artifact records and the publishing service for specifically approved outputs. Committing a planning artifact is distinct from scheduling LinkedIn posts or deploying the application. |
 | OverKill Hill public website | Published MurderBird story and page shells, plus stable assets required by that generated static-HTML site. A published page or asset may be represented here by a provenance-linked source snapshot, but this repository does not make that snapshot the live publication. |
 | FoundRy | Routes and incubates separate work. It is not the canonical archive for accepted MurderBird production material. |
-| Replit | Development preview only. It is not the production host or an independent authority for remote synchronization unless the exact remote state is verified. |
+| Replit | The web application's polishing and production workspace, using canonical GitHub artifacts. Its preview is not the production host; live publication uses the established GitHub workflow. Verify its actual checkout and remote state before claiming synchronization. |
+
+These system roles reflect Jamie's December 4, 2026 clarification; see [the current owner decision](../goal.md#december-4-owner-revision-publication-schedule-and-tool-roles). Do not add private Notion links or contents to public outputs merely to make them accessible to another tool. Authorized tools should read the private source through their existing access.
 
 The OverKill Hill website is generated static HTML. It does not use this repository's Vite pipeline. Keep the two build and release boundaries distinct.
 
