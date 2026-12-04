@@ -17,6 +17,7 @@ for(const path of await walk('dist')){
  const bytes=await readFile('dist/'+path);
  files.push({path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
 }
+const {status}=JSON.parse(await readFile('media/production-v37.json','utf8'));
 const dirty=execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0;
-await writeFile('dist/release.json',JSON.stringify({revision,workingTreeDirty:dirty,repository:'https://github.com/OKHP3/murderbird-uncaged',status:'Frozen at v1.0; source likeness parked, not accepted.',files},null,2)+'\n');
+await writeFile('dist/release.json',JSON.stringify({revision,workingTreeDirty:dirty,repository:'https://github.com/OKHP3/murderbird-uncaged',status,files},null,2)+'\n');
 console.log(`Release manifest: ${revision}, ${files.length} files${dirty?' (local modified tree)':''}.`);

@@ -63,6 +63,7 @@ assert.deepEqual(Object.keys(manifest).sort(),['assets','schemaVersion','status'
 assert.equal(manifest.schemaVersion,1);
 assert.equal(manifest.version,'v37');
 assert.equal(manifest.status,productionStatus);
+assert.equal(release.status,manifest.status,'Built release status must match the production manifest');
 assert(Array.isArray(manifest.assets));
 assert.equal(manifest.assets.length,4,'The V37 manifest must pin one model and three fallback previews.');
 const expectedSources=new Set([modelPath,...Object.values(previewPaths)]);
