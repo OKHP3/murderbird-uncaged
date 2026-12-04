@@ -8,7 +8,7 @@ import {readCGManifest,verifyCGAsset} from './prepare-cg-release.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const manifestPath = 'media/production-v37.json';
-const productionStatus = 'Published current construction; likeness refinement remains open';
+const productionStatus = 'Final v1.1 release; likeness unmet and parked';
 const modelPath = 'media/v37-murderbird-whole-character.glb';
 const previewPaths = {
   maker: 'media/v37-maker-preview.png',
