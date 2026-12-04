@@ -4,9 +4,9 @@ Added November 14, 2026 by owner direction, after the v1.0 closeout. Record: [re
 
 ## What it is
 
-`public/plates/` presents four pinned reference images as look-around plates: the canon bird and the Maker, Mechanic and Advanced era scenes. A visitor drags to shift the viewpoint about five degrees each way and the background slides behind the bird. A depth survey view draws the estimated depth as contour lines. Iron Verdict plays only when the visitor starts it.
+`public/plates/` presents four pinned reference images as look-around plates. The first shows the Candidate 03 body study. The others show the Maker, Mechanic and Advanced era scenes. A visitor drags to shift the viewpoint about five degrees each way and the background slides behind the bird. A depth survey view draws the estimated depth as contour lines. Iron Verdict plays only when the visitor starts it.
 
-A tap on the plate, or the Provoke button, gets an answer in the manner of the era on show. The Maker's bird clacks once, as if a lever were pulled from outside. The Mechanic's bird slips three notches of its spring. The Advanced bird and the canon plate strike toward the visitor and the optic flares. The plate has no rig, so each answer is a camera move toward the head plus a short synthesized sound made in the browser at the moment of the tap. Visitors who ask for reduced motion get the status line, the flare and the sound without the camera move.
+A tap on the plate, or the Provoke button, gets an answer in the manner of the era on show. The Maker's bird clacks once, as if a lever were pulled from outside. The Mechanic's bird slips three notches of its spring. The Advanced and Candidate 03 plates strike toward the visitor and the optic flares. The plate has no rig, so each answer is a camera move toward the head plus a short synthesized sound made in the browser at the moment of the tap. Visitors who ask for reduced motion get the status line, the flare and the sound without the camera move.
 
 At rest each plate is its reference image. Nothing was modeled. One monocular depth estimate per image lifts it into a front layer and a back layer.
 
@@ -16,7 +16,7 @@ At rest each plate is its reference image. Nothing was modeled. One monocular de
 - The provoke reaction does not move the bird. No jaw opens and no limb swings; the camera moves and the optic glow changes.
 - It does not change the closeout status. Whole-bird likeness of the V37 and CG **models** stays **UNMET** and parked. The plates sidestep that question by showing the reference art itself.
 - Background revealed behind a moving edge is mirrored from nearby texture. It is plausible, not recovered.
-- The canon plate uses candidate 03, the higher-resolution sibling of the locked September 22 composite. The locked composite still controls full-bird canon.
+- Candidate 03 supplies the common body and compact shield-wing reference. The [September 22 composite](../media/cg-references-locked-canon.jpg) controls the full-bird canon. The original link to [plate 0](https://okhp3.github.io/murderbird-uncaged/plates/#canon) still opens Candidate 03.
 
 ## Files
 
