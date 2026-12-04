@@ -137,7 +137,7 @@ test('current and historical deliveries require stable scalar identities', async
   f.history.deliveries = [{ id: 42, files: [...f.files, ...f.manifest.transferInventory.originals] }];
   assert.equal((await f.check()).packageReady, true);
   f.history.deliveries = [];
-  for (const id of ['   ', {}, []]) {
+  for (const id of ['   ', {}, [], true, 0]) {
     f.manifest.delivery.id = id;
     blocked(await f.check(), 'DELIVERY_IDENTITY_REQUIRED');
     f.manifest.delivery.id = 'fixture-original';
@@ -158,10 +158,10 @@ test('a new rebuild label alone cannot reuse original pins', async t => {
   blocked(await f.check(), 'ORIGINAL_IDENTITY_REQUIRED');
 });
 
-test('only recorded legacy numeric IDs remain eligible and originals omit predecessor IDs', async t => {
+test('legacy numeric originals retain first-delivery behavior and originals omit predecessor IDs', async t => {
   const f = await fixture(t);
   f.manifest.delivery.id = 42;
-  blocked(await f.check(), 'DELIVERY_IDENTITY_REQUIRED');
+  assert.equal((await f.check()).packageReady, true);
   f.manifest.delivery = { id: 'new', kind: 'original', originalDeliveryId: 'old' };
   blocked(await f.check(), 'UNEXPECTED_ORIGINAL_ID');
 });
