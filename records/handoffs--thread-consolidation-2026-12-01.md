@@ -10,6 +10,9 @@ December 1, 2026. This index brings the existing work together for review. Jamie
 - The [First Choice record](handoffs--first-choice-thread-closeout-2026-11-27.md) identifies the published study. Whole-bird likeness remains unaccepted for the public exhibit. For v2, Jamie approved the revised plan and accepted [Checkpoint 10 as the starting shape for secondary visual armor](../v2/model/blockout/owner-build-approval.md). The head outline and chest crease were deferred, and the recorded failed measurements retain their results.
 - LinkedIn drafting, scheduling and publication were on hold when this index was written. On December 4 the owner lifted the hold and set an eight-post schedule running December 4 to 17; see [goal.md](../goal.md) and the [rollout status](handoffs--linkedin-series-hub-thread-2026-11-29.md).
 - Use the [archive and file map](handoffs--repository-flatten-closeout-2026-11-19.md) and [repository boundaries](repository-boundaries.md) to locate earlier studies and their sources.
+- The [CRT-perch recovery verification](threads--murderbird-crt-perch-composition-asset-recovery.md#december-4-recovery-verification) identifies two privately preserved December 2025 images and documents the candidate’s failed foreground and background checks. The candidate remains unaccepted. The July extract’s image identity is still unverified.
+
+- The [November operational closeout](handoffs--operational-audit-2026-11-25.md) records the release, verification and backup boundaries of the November audit.
 
 ## Consolidation scope
 
@@ -33,7 +36,11 @@ The [story](https://overkillhill.com/writings/murderbird/) places the physical b
 
 The [thread preservation record](threads--vise-svg-design-preservation-2026-12-04.md) retains the revised-vise preference, workshop-first SVG/3D proposals, suggested twelve-second sequence and public-story alignment limits. Its [asset and coverage ledger](threads--vise-svg-design-assets-2026-12-04.json) identifies the original GIF and its verified private custody. The film-lead follow-up above records a different recommendation. Both proposals remain unimplemented. The current goal governs release and likeness acceptance.
 
+
+## December 4 Brightened Blueprint preservation
+
+The [Brightened Blueprint preservation record](threads--brightened-blueprint-preservation-2026-12-04.md) separates the historical brand-perch direction and edit variants from the story's workshop-floor placement and dated events. It traces the recovered square to its retired Git history, distinguishes the other public image variants, and records verified private custody without exposing the source package. Current character and model acceptance remain governed by [goal.md](../goal.md).
+
 ## December 4 website-status image study
 
 The [image analysis and motif record](threads--image-analysis-and-motif-preservation-2026-12-04.md) preserves the December 2025 construction and factory-malfunction experiments, the mechanical mascot correction, and the final wall-and-floor-only empty-room direction. Original assets and detailed custody evidence remain in the private project register. This study establishes no new likeness, motion or release acceptance.
-
