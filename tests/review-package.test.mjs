@@ -142,6 +142,30 @@ test('a new rebuild label alone cannot reuse original pins', async t => {
   blocked(await f.check(), 'ORIGINAL_IDENTITY_REQUIRED');
 });
 
+test('delivery identity must be a nonblank string with consistent original metadata', async t => {
+  const f = await fixture(t);
+  for (const id of [true, {}, '   ']) {
+    f.manifest.delivery.id = id;
+    blocked(await f.check(), 'DELIVERY_IDENTITY_REQUIRED');
+  }
+  f.manifest.delivery = { id: 'new', kind: 'original', originalDeliveryId: 'old' };
+  blocked(await f.check(), 'UNEXPECTED_ORIGINAL_ID');
+});
+
+test('frozen history must contain valid identities and unambiguous file paths', async t => {
+  const f = await fixture(t);
+  const file = f.files[0];
+  for (const entry of [
+    { id: true, files: [file] },
+    { id: 'prior', files: [{ ...file, path: true }] },
+    { id: 'prior', files: [{ ...file, path: '../model.glb' }] },
+    { id: 'prior', files: [file, { ...file, sha256: '0'.repeat(64) }] },
+  ]) {
+    f.history.deliveries = [entry];
+    blocked(await f.check(), 'INVALID_HISTORY');
+  }
+});
+
 test('empty or incomplete selection and missing identity evidence fail closed', async t => {
   const f = await fixture(t);
   f.files.length = 0;
@@ -214,7 +238,14 @@ test('CLI blocks candidate-ready claims with nonzero exit and structured evidenc
   assert.equal(fail.status, 1);
   blocked(JSON.parse(fail.stdout), 'BYTES_UNAVAILABLE', 'review.png');
   await writeFile(manifestPath, '{');
-  assert.equal(run().status, 1);
+  const malformed = run();
+  assert.equal(malformed.status, 1);
+  blocked(JSON.parse(malformed.stdout), 'INVALID_MANIFEST');
+  await writeFile(manifestPath, json(f.manifest));
+  await rm(historyPath);
+  const missingHistory = run();
+  assert.equal(missingHistory.status, 1);
+  blocked(JSON.parse(missingHistory.stdout), 'INVALID_HISTORY');
 });
 
 test('historical v2 closeout preserves missing-output facts, not candidate readiness', async () => {

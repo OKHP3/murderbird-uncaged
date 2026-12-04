@@ -6,6 +6,13 @@ import { pathToFileURL } from 'node:url';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const requiredKinds = ['runtime-glb', 'portable-native', 'comparison-sheet'];
 
+function isPackagePath(name) {
+  return typeof name === 'string' && !path.isAbsolute(name) && !name.includes('\\')
+    && name.split('/').every(part => part && part !== '.' && part !== '..');
+}
+
+const validId = id => typeof id === 'string' && id.trim().length > 0;
+
 // Package evidence only: this does not grant artistic acceptance, retention,
 // archive-content validation, preservation approval, or permission to publish.
 export async function checkReviewPackage({ root, manifest, history }) {
@@ -34,8 +41,7 @@ export async function checkReviewPackage({ root, manifest, history }) {
       return null;
     }
     const name = pin.path;
-    if (path.isAbsolute(name) || name.includes('\\')
-      || name.split('/').some(part => !part || part === '.' || part === '..')) {
+    if (!isPackagePath(name)) {
       fail('UNSAFE_PATH', name);
       return null;
     }
@@ -96,14 +102,21 @@ export async function checkReviewPackage({ root, manifest, history }) {
   // registration metadata or a self-reported "verified" flag.
   const delivery = manifest?.delivery;
   const prior = history?.deliveries;
+  function validHistoryEntry(entry) {
+    return validId(entry?.id) && Array.isArray(entry.files) && entry.files.length > 0
+      && entry.files.every(file => validPin(file) && isPackagePath(file.path))
+      && new Set(entry.files.map(file => file.path)).size === entry.files.length;
+  }
   if (history?.schemaVersion !== 1 || !Array.isArray(prior)
-    || prior.some(entry => !entry?.id || !Array.isArray(entry.files)
-      || !entry.files.length || entry.files.some(file => !validPin(file) || !file.path))
+    || !prior.every(validHistoryEntry)
     || new Set(prior.map(entry => entry.id)).size !== prior.length) {
     fail('INVALID_HISTORY');
-  } else if (!delivery?.id || !['original', 'rebuild'].includes(delivery.kind)) {
+  } else if (!validId(delivery?.id) || !['original', 'rebuild'].includes(delivery.kind)) {
     fail('DELIVERY_IDENTITY_REQUIRED');
   } else {
+    if (delivery.kind === 'original' && Object.hasOwn(delivery, 'originalDeliveryId')) {
+      fail('UNEXPECTED_ORIGINAL_ID');
+    }
     const currentPins = [...selected, ...(Array.isArray(archives) ? archives : [])];
     const sameId = prior.find(entry => entry.id === delivery.id);
     if (sameId) {
@@ -127,6 +140,14 @@ export async function checkReviewPackage({ root, manifest, history }) {
   return result;
 }
 
+async function readEvidence(filename) {
+  try {
+    return JSON.parse(await readFile(filename, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   const [root, manifestPath, historyPath] = process.argv.slice(2);
   if (!root || !manifestPath || !historyPath || process.argv.length !== 5) {
@@ -135,8 +156,7 @@ async function main() {
     return;
   }
   try {
-    const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
-    const history = JSON.parse(await readFile(historyPath, 'utf8'));
+    const [manifest, history] = await Promise.all([readEvidence(manifestPath), readEvidence(historyPath)]);
     const result = await checkReviewPackage({ root, manifest, history });
     console.log(JSON.stringify(result, null, 2));
     process.exitCode = result.packageReady ? 0 : 1;
