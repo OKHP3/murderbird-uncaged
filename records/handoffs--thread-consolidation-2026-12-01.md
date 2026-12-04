@@ -44,3 +44,7 @@ The [Brightened Blueprint preservation record](threads--brightened-blueprint-pre
 ## December 4 website-status image study
 
 The [image analysis and motif record](threads--image-analysis-and-motif-preservation-2026-12-04.md) preserves the December 2025 construction and factory-malfunction experiments, the mechanical mascot correction, and the final wall-and-floor-only empty-room direction. Original assets and detailed custody evidence remain in the private project register. This study establishes no new likeness, motion or release acceptance.
+
+## December 4 storage and cross-surface reconciliation
+
+The [storage and alignment receipt](handoffs--storage-alignment-audit-2026-12-04.md) maps the current storage destinations and distinguishes source preservation, original v2 losses, later replacement deliveries, Replit review copies and active-main parity. It records the available-source boundary and the scoped website corrections without claiming a complete historical export or a new release.
