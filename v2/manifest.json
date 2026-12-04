@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "v2-owner-review-closeout",
+  "auditedAt": "2026-12-01",
+  "status": "CLOSED_BY_OWNER_DIRECTION_WITH_LOST_OUTPUTS",
+  "candidateDeliveryStatus": "INCOMPLETE; original binary models and all-era sheets unavailable",
+  "closeoutDecision": {
+    "authority": "Owner directed recording both ZIPs as lost, retaining their original hashes, and finishing the December 6 closeout without waiting for a later rebuild.",
+    "scope": "Administrative closeout only; no candidate acceptance, preservation waiver, Main change or publication",
+    "rebuild": "Separate future work; new files must receive new hashes and must not be represented as recovered originals"
+  },
+  "likeness": "NOT_ACCEPTED",
+  "productionChangedByCloseout": false,
+  "integrationInputCommit": "0df07c6ce8335f749ba2701f795aa80d3edb255e",
+  "auditedCanonicalCommit": "ff6262f692d6ef6ab32e75af3b11f562e948b7bd",
+  "observedRemoteMainCommit": "3da1f23b3a3d5aa8761ca10f313f675559df1dd6",
+  "finalObservedRemoteMainCommit": "0df07c6ce8335f749ba2701f795aa80d3edb255e",
+  "producer": {
+    "sourceCommit": "e70439d7414e163eb18c4347c44af7639bc93e4b",
+    "meaning": "Eventual tracked source snapshot containing all 23 source/contract files whose hashes match the producer inventory. Not a claim that this commit existed when the binaries were generated.",
+    "binaryBuildCommit": null,
+    "binaryBuildCommitStatus": "UNKNOWN; producer recorded source hashes rather than a build commit",
+    "sourceVerification": "23 of 23 inventoried source/contract byte counts and SHA-256 hashes match both this checkout and the source commit"
+  },
+  "inventory": {
+    "path": "v2/model/materials/materials-01.json",
+    "bytes": 103986,
+    "sha256": "5a6c7f20987a76f3e1f78472f8d99241a59e62a01cd80a5cb5d606e9eba38ac0",
+    "recordsPointer": "/files",
+    "recordCount": 420,
+    "sourceCommitForAllRecords": "e70439d7414e163eb18c4347c44af7639bc93e4b",
+    "composition": {
+      "editable-source-or-contract": 23,
+      "runtime-glb": 3,
+      "portable-native": 3,
+      "texture-map": 168,
+      "fixed-camera-evidence": 194,
+      "comparison-sheet": 20,
+      "receipt-or-report": 9
+    },
+    "verification": {
+      "verifiedPresent": 23,
+      "missing": 397,
+      "mismatchedPresent": 0,
+      "missingStatus": "All 397 non-source records are MISSING in this receiving workspace. Their bytes and hashes are producer-declared, NOT locally verified.",
+      "measuredBinaryBytes": null,
+      "measuredBinarySha256": null
+    },
+    "coverage": "The referenced inventory supplies every relative path, declared byte count, SHA-256 and kind. The sourceCommitForAllRecords field supplies the associated source snapshot for each record without duplicating the 420 entries.",
+    "scopeLimit": "Selected frozen material delivery only, not all historical attempts, archives or original unbundled natives."
+  },
+  "transferInventory": {
+    "path": "v2/model/materials/asset-transfer.json",
+    "bytes": 1036,
+    "sha256": "840ad8a0f7904f39d1c4094f96a3f394a7d92357fd305064fa1f80488cc44efc",
+    "recordsPointer": "/parts",
+    "sourceCommitForAllRecords": "e70439d7414e163eb18c4347c44af7639bc93e4b",
+    "verification": "Both ZIP parts are MISSING; their declared pins are not proof of delivery or independent backup.",
+    "lossStatus": "LOST_PER_OWNER_REPORT",
+    "lossCause": "Owner reports ignored material outputs disappeared when the materials task merged, both Library downloads return file not found, and Main retains no materials, secondary or blockout outputs.",
+    "causeEvidence": "Owner report, not an independently observed merge-deletion event. Local absence independently confirmed; earlier unauthenticated storage probes returned 403, not a verified Library download result.",
+    "originals": [
+      {
+        "path": "v2/model/materials/outputs/three-era-models.zip",
+        "bytes": 71576195,
+        "sha256": "77d8bc56ccdbc8bbf4af153f34d1ee8b4a3c66d11f96051384dde374a4f1610e",
+        "sourceCommit": "e70439d7414e163eb18c4347c44af7639bc93e4b",
+        "status": "MISSING_LOST_PER_OWNER_REPORT",
+        "pins": "Recorded original identity, not a current-byte verification"
+      },
+      {
+        "path": "v2/model/materials/outputs/three-era-maps-and-review.zip",
+        "bytes": 46468783,
+        "sha256": "03402f5f1cfe9d3ae898b4562300f1e049a0b0f16ea561009218aebce46ae2c2",
+        "sourceCommit": "e70439d7414e163eb18c4347c44af7639bc93e4b",
+        "status": "MISSING_LOST_PER_OWNER_REPORT",
+        "pins": "Recorded original identity, not a current-byte verification"
+      }
+    ],
+    "rawCaptureIncluded": false
+  },
+  "eras": [
+    {
+      "id": "maker",
+      "label": "Maker",
+      "contract": "v2/model/materials/surfaces-01-maker-candidate.json",
+      "model": "v2/model/materials/outputs/surfaces-01-maker.glb",
+      "portableNative": "v2/model/materials/outputs/surfaces-01-maker-packed.blend",
+      "status": "MISSING"
+    },
+    {
+      "id": "mechanic",
+      "label": "Mechanic",
+      "contract": "v2/model/materials/surfaces-01-mechanic-candidate.json",
+      "model": "v2/model/materials/outputs/surfaces-01-mechanic.glb",
+      "portableNative": "v2/model/materials/outputs/surfaces-01-mechanic-packed.blend",
+      "status": "MISSING"
+    },
+    {
+      "id": "builder",
+      "label": "Advanced",
+      "contract": "v2/model/materials/surfaces-01-builder-candidate.json",
+      "model": "v2/model/materials/outputs/surfaces-01-builder.glb",
+      "portableNative": "v2/model/materials/outputs/surfaces-01-builder-packed.blend",
+      "status": "MISSING"
+    }
+  ],
+  "reviewEvidence": {
+    "sheetDirectory": "v2/model/materials/outputs/review-01",
+    "allEraNeutral": "v2/model/materials/outputs/review-01/all-eras-neutral.png",
+    "allEraExhibit": "v2/model/materials/outputs/review-01/all-eras-exhibit.png",
+    "perEraSheetSuffixes": [
+      "hero.png",
+      "head.png",
+      "regions-neutral.png",
+      "regions-exhibit.png",
+      "turntable-neutral.png",
+      "turntable-exhibit.png"
+    ],
+    "perEraNaming": "{id}-{suffix}; builder is Advanced",
+    "status": "All 20 sheets MISSING; not available in branch preview",
+    "reviewPage": "v2/model/materials/outputs/surface-review.html",
+    "reviewPageStatus": "MISSING",
+    "cameraContract": "v2/compare/contract.json",
+    "cameraContractSha256": "6e236ba98728c4fc1c433c67c8455000863f7d222db7eac5dc3c2f3134e54aae"
+  },
+  "preview": {
+    "path": "/v2/",
+    "port": 3002,
+    "servedIdentity": "first-choice-baseline",
+    "status": "BASELINE_ONLY_NOT_CANDIDATE",
+    "sha256": "88ff5f671a7359c04177b77c3dc01630491189f58d24e6bc0d85d7ed98ccd12e",
+    "bytes": 54411132,
+    "verification": "Existing baseline bytes verified; screenshot rendered with explicit NOT a v2 candidate label. Software WebGL warnings; no hardware performance claim.",
+    "candidateBuild": "BLOCKED; default separate build explicitly fails for missing Advanced GLB"
+  },
+  "referenceVerification": {
+    "manifest": "v2/reference/manifest.json",
+    "bytes": 6693,
+    "sha256": "50a50857244a2152a1b2db065feba37644b2a36cfe0587a5935241f49527d0a3",
+    "result": "All seven original local payload sizes and hashes reverified against their pins. No download or substitution."
+  },
+  "preservation": {
+    "report": "v2/verify/README.md",
+    "comparison": "v2/verify/root-output-comparison.json",
+    "status": "FAIL",
+    "summary": "W7 reports 156 identical paths, 8 canonical-only, 8 integrated-only, 5 changed shared paths; not metadata-only.",
+    "waiver": null
+  },
+  "modeAndBudget": {
+    "historicalRequestedMode": "Power",
+    "closeoutPolicy": "Free-only; no mode switch or paid fallback requested",
+    "observedMode": null,
+    "actualWindowSpend": null,
+    "actualMaxShare": null,
+    "maxDispatchesByCloseout": 0,
+    "reservedCloseoutDollars": 2.5,
+    "reserveRemaining": null,
+    "datedExceptionEnds": "2026-12-06T23:59:00-06:00",
+    "standingFreeOnlyResumes": "2026-12-07T00:00:00-06:00"
+  },
+  "retention": {
+    "heavyAssetsTracked": false,
+    "independentBackupVerified": false,
+    "warning": "Git transfers source and manifests, not ignored binaries. Owner reports both original ZIPs irrecoverably lost after task merge and both Library downloads file not found. Preserve original pins as historical evidence only; hashes cannot restore bytes.",
+    "requiredAction": "No further recovery wait or rebuild in this closeout. Preserve tracked sources, original pins and failure receipts. Any separately authorized later rebuild must record new file identities and new hashes; no original-byte recovery claim. Do not change Main, purchase storage, transfer LFS, delete archives or publish."
+  },
+  "handoff": "records/handoffs--replit-v2-look-first-2026-12-06.md"
+}

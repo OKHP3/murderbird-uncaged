@@ -7,3 +7,4 @@
 - [Visible neck separation](visible-neck-direction.md) — a thick neck must still visibly separate head and breast; the owner rejected the head-on-breast appearance.
 - [Body mechanics direction](body-mechanics-direction.md) — reference image overrides prose; no tail, concealed bustle, upright body and short gentle-S neck.
 - [Portable texture packing](portable-texture-packing.md) — Blender's lazy image loading can leave a saved native dependent on external files; prove packed bytes after reopen.
+- [Binary handoff retention](binary-handoff-retention.md) — verify retained bytes beyond a task workspace; Library registration is not a backup, and rebuilds are new identities.
