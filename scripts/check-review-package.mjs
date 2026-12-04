@@ -119,6 +119,7 @@ export async function checkReviewPackage({ root, manifest, history }) {
     }
     const currentPins = [...selected, ...(Array.isArray(archives) ? archives : [])];
     const sameId = prior.find(entry => entry.id === delivery.id);
+    if (typeof delivery.id === 'number' && !sameId) fail('DELIVERY_IDENTITY_REQUIRED');
     if (sameId) {
       const pins = rows => JSON.stringify(rows.map(row =>
         ({ path: row?.path, bytes: row?.bytes, sha256: row?.sha256 }))
