@@ -1,12 +1,8 @@
 # MurderBird: Uncaged — local production handoff
 
-## December 4, 2026 navigation note
+> **Historical checkpoint record: September 28, 2026.** Version selections, next actions and local review URLs below describe that checkpoint. For the final v1.1 public exhibit and selected V37/CG deliverables, see [selected deliverables](../README.md#selected-deliverables) and [V37 production](production-v37.md). Current authority and separately authorized v2 work are in [goal.md](../goal.md). Historical statements below do not reopen work or establish likeness acceptance.
 
-This file preserves the September local production checkpoints below, including their then-current V9 production and V16–V18 development selections. For the retained packages, use [Selected model and exhibit deliverables](../README.md#selected-deliverables), the [V37 package record](production-v37.md) and the [shared goal](../goal.md).
-
-The `http://127.0.0.1:5183` links below record the original author's local review server. Opening those links uses the reader's own machine; they do not identify publicly hosted review evidence.
-
-## Historical local production checkpoints
+For the original relative links, open the [September handoff in its archived directory](https://github.com/OKHP3/murderbird-uncaged/blob/e0d39762b99880bf100748bb3d0ba844522e23b1/docs/production-handoff.md). Local review URLs below require the original review server on the reader's machine.
 
 **Latest held correction — September 28:** [V18 attempt01](whole-character-v18-checkpoint.md) combines fitted orbital hardware, a reconstructed lower-neck junction, retained rib-ring fit and formed lower-leg channels. Native `696515decad3…`, GLB `b59bf9dee1ff…`. [Local review](http://127.0.0.1:5183/assets/audit/whole-character-v18/index.html) includes the owner-rejected V10 re-rendered with matched cameras, V17 comparisons, three neutral era configurations and the actual export. **Still below the target:** broad breast, simplified head/wing construction and sparse limbs remain. Neck contact and breast-opening interference persist; fixed leg fits remain unadjudicated. V18 is available only through its explicit review route; DEV default is V16, production remains V9. No new publication. Failed neck/leg/head trials are preserved, not silently adopted. Regional modeling assignments are complete for this checkpoint; the overall correction goal remains active. Next: redesign the breast hinge and continuous lower-neck underlap together, then reassess whole-character form before finish. Earlier ongoing/default statements below retain historical scope.
 

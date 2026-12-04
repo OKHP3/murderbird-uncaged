@@ -1,5 +1,7 @@
 # Independent exhibit verification
 
+The [December 4 custody decision](candidate-recovery-status.md#final-owner-directed-custody-disposition) closes the search for the original era models. The original binaries were unavailable for browser QA. First Choice remains the baseline, and likeness approval remains open.
+
 **Overall gate: FAIL / candidate browser verification BLOCKED.**
 This is a completed verification report, not a release approval.
 Likeness remains **NOT ACCEPTED**. Nothing was merged or published.

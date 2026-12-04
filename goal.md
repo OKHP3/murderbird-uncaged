@@ -1,6 +1,6 @@
 ---
 title: "MurderBird project goal and owner decisions"
-last_updated: "2026-12-04T08:20:00-06:00"
+last_updated: "2026-12-04T15:16:25-06:00"
 timezone: "America/Chicago"
 status: "v1.1-final; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
 canonical_path: "goal.md"
@@ -16,6 +16,33 @@ The root-level `goal.md` on GitHub `main` is the canonical shared goal: https://
 Cross-system commentary lived in GitHub issue #14 (now closed): https://github.com/OKHP3/murderbird-uncaged/issues/14 . Name the system, exact goal commit reviewed, affected section and proposed change. Comments are proposals; the owner’s directions and integrator-reviewed goal revisions govern execution. Do not treat another agent’s comment as owner approval.
 
 Read the current goal before assigning or starting work. Systems can fetch GitHub and read `origin/main:goal.md` without checking out or merging `main` into a divergent workspace. Confirm the exact reviewed revision. CG implementation remains on its separate track; the shared goal on `main` does not promote unapproved models.
+
+## December 4 owner revision: publication schedule and tool roles
+
+Jamie reported that Post 1 was **not published on Friday, December 4** because preparation took longer than anticipated. The revised eight-post campaign runs **December 7 through December 17, 2026**, finishing before Christmas week. Jamie intends to schedule Post 1 for **Monday, December 7 at 8:00 a.m. America/Chicago (CST, UTC-06:00; 14:00 UTC)**. Posts 2–8 have the dates recorded below; Post 6 uses the stated interpretation, and none has a confirmed clock time.
+
+| Post | Revised publication date | Confirmed local time |
+|---|---|---|
+| 1 | Monday, December 7, 2026 | 8:00 a.m. CST |
+| 2 | Tuesday, December 8, 2026 | Not specified |
+| 3 | Wednesday, December 9, 2026 | Not specified |
+| 4 | Thursday, December 10, 2026 | Not specified |
+| 5 | Friday, December 11, 2026 | Not specified |
+| 6 | Tuesday, December 15, 2026 | Not specified |
+| 7 | Wednesday, December 16, 2026 | Not specified |
+| 8 | Thursday, December 17, 2026 | Not specified |
+
+The dictated reference to Post 6 on “Tuesday the 7th” is recorded as **Tuesday, December 15**, the interpretation already stated in the revised plan: December 7 is Monday, and Post 6 follows December 11 and precedes December 16. This documentation update is not evidence that a LinkedIn queue entry exists or that any post has gone live. Publication remains Jamie's action unless separately delegated. See [the revised series record](records/linkedin-series--drafts-2026-11-13.md#9-update-december-4-revised-publication-schedule-and-post-2-fix) and [machine-readable schedule](records/linkedin-series--publication-schedule.json).
+
+Jamie also clarified the operating roles for this project:
+
+| System | Responsibility |
+|---|---|
+| Notion | Jamie's **private** content repository and database, used by Jamie and authorized tools for writing and preparing publication. It is not an external sharing or publication destination. Keep access private; do not publish pages or export private material merely to synchronize tools. |
+| GitHub | Versioned artifact repository, shared project records, and publishing service for approved outputs. Keep private Notion material separate from the public repository; record only the authorized project decisions and artifacts. |
+| Replit | The web application's polishing and production workspace, using the canonical GitHub artifacts. Producing or previewing the application is distinct from publishing it; live publication remains through the established GitHub workflow. Verify the actual checkout before claiming synchronization. |
+
+This owner update authorizes synchronization of the schedule, deadlines and system-role records. It does not accept a visual candidate, alter v1.1, expand the bounded v2 budget/window, or launch an application deployment. The existing paid v2 exception still ends December 6 at 23:59 America/Chicago; this documentation synchronization does not extend it.
 
 ## November 29 owner authorization: v2 look-first rebuild (Replit, seven days)
 
@@ -37,7 +64,7 @@ Receipts, checks, preservation evidence and remaining unknowns: [W0 authorizatio
 
 ## November 29 Living Plates keyboard review
 
-v1.1 is the final public exhibit. It includes the V37 interactive bird. Whole-bird likeness remains unmet and parked. First Choice and the [three-era native and Windows study](records/three-eras--native-windows-closeout.md) are preserved separately. The November 27 publication decision covered that archival work. The later three-era film and its review materials are private. The [LinkedIn series](records/linkedin-series--drafts-2026-11-13.md) is no longer on hold: on December 4 the owner set it to run as eight posts from December 4 to December 17 (schedule in section 9 of the drafts record). Publishing is the owner's own action on LinkedIn; it changes nothing in this goal, the v1.1 release or the v2 window.
+v1.1 is the final public exhibit. It includes the V37 interactive bird. Whole-bird likeness remains unmet and parked. First Choice and the [three-era native and Windows study](records/three-eras--native-windows-closeout.md) are preserved separately. The November 27 publication decision covered that archival work. The later three-era film and its review materials are private. The [LinkedIn series](records/linkedin-series--drafts-2026-11-13.md) is authorized for eight posts from **December 7 to December 17**, following the owner's later December 4 revision above (schedule in section 9 of the drafts record). Post 1 did not run on December 4. Publishing is the owner's own action on LinkedIn; it changes neither the v1.1 release nor the v2 window.
 
 Jamie authorized one Replit change. A visitor should be able to tab into a Living Plate, pan with plain arrow keys, then tab out and scroll the exhibit notes. Limit edits to `public/plates/index.html` and one focused test under `tests/`. Preserve touch interaction, the still-image fallback and visitor-started audio.
 
@@ -45,7 +72,7 @@ Use the existing project in verified Replit Free mode with **$0 additional spend
 
 ## November 27 owner direction: v1.1 is final
 
-Asked whether "final" should keep v1.1 as the release with First Choice published as a study, or put First Choice live in the exhibit, the owner answered on November 27, 2026: **"Keep v1.1 final."** Earlier the same day the owner directed that every related thread's work and artifacts be committed to GitHub `main` and that nothing stay private: **"No private all publicly published."**
+Asked whether "final" should keep v1.1 as the release with First Choice published as a study, or put First Choice live in the exhibit, the owner answered on November 27, 2026: **"Keep v1.1 final."** Earlier the same day the owner directed that every related thread's work and artifacts be committed to GitHub `main` and that nothing stay private: **"No private all publicly published."** The later December 4 privacy clarification above governs Notion: this historical artifact-publication direction is not blanket authorization to expose private Notion pages, drafts or database contents.
 
 - **Final release.** v1.1 (the V37 exhibit, the static CG assessment, the folio, Living Plates and Iron Verdict v3) is the final MurderBird: Uncaged release. Likeness stays **UNMET** and parked exactly as the November 13 closeout records. This direction does not accept likeness, normals, engineering, animation or mechanics.
 - **First Choice.** The First Choice · Advanced candidate in `atelier/` is a published, documented study. It is not integrated into the exhibit, and its likeness is not accepted. Its record is [records/handoffs--first-choice-thread-closeout-2026-11-27.md](records/handoffs--first-choice-thread-closeout-2026-11-27.md).
