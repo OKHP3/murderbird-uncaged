@@ -26,9 +26,13 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Preservation source identities (bounded; no release assets)
+        run: node v2/verify/preflight-preservation.mjs
       - run: npm ci
+      - name: Preservation installed dependency identities
+        run: node v2/verify/preflight-preservation.mjs --installed
       - name: Unit tests (no Git LFS media needed)
-        run: node --test tests/*.test.mjs
+        run: node --test tests/*.test.mjs v2/verify/preservation.test.mjs
   build:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref == 'refs/heads/main'
     needs: test
@@ -47,7 +51,9 @@ jobs:
       - run: npm ci
       - name: Build and verify
         run: |
-          npm run build
+          # No LFS fetch in this runner: it requires already-verified local inputs.
+          git -c filter.lfs.smudge= -c filter.lfs.required=false fetch --no-tags --depth=1 origin ff6262f692d6ef6ab32e75af3b11f562e948b7bd
+          node v2/verify/run-preservation.mjs
           node scripts/verify-theme-release.mjs
           node scripts/verify-publication.mjs
           node scripts/verify-presentation.mjs

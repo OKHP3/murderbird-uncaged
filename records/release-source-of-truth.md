@@ -6,8 +6,8 @@ GitHub `OKHP3/murderbird-uncaged` owns the source on `main`. GitHub Pages serves
 
 | Event | Result |
 | --- | --- |
-| Pull request or push to `main` | [Validate](../.github/workflows/validate.yml) installs locked dependencies on Node 24 with LFS smudging disabled and runs `node --test tests/*.test.mjs`. Build and deploy are skipped. |
-| Approved manual full publication | Dispatch **Validate** on `main` with `publish_pages=true`. After tests, the build fetches `media/*` and `public/audio/**` through Git LFS, runs `npm ci` and `npm run build` on Node 24, then runs the theme, publication and presentation verifiers. The deploy job publishes that verified `dist/` artifact. |
+| Pull request or push to `main` | [Validate](../.github/workflows/validate.yml) checks bounded preservation source identities, installs locked dependencies on Node 24 with LFS smudging disabled, checks installed versions, and runs `node --test tests/*.test.mjs v2/verify/preservation.test.mjs`. Build and deploy are skipped. |
+| Approved manual full publication | Dispatch **Validate** on `main` with `publish_pages=true`. After tests, the build fetches `media/*` and `public/audio/**` through Git LFS and runs `npm ci` on Node 24. The offline preservation runner first verifies required local inputs, then builds canonical/current outputs and evaluates the literal comparison and approved contract separately. Theme, publication and presentation verifiers follow. The deploy job publishes only after these checks succeed. |
 | Approved manual Living Plates overlay | [Publish Living Plates overlay](../.github/workflows/publish-plates-overlay.yml) requires `main`, its exact approved SHA as `expected_revision`, and the live base SHA as `expected_base_revision`. It checks the published base, applies the allowed navigation and copy edits, adds the tracked plates and deploys that tree without Git LFS. |
 
 The two publication workflows require a separate owner decision. The full workflow takes one Boolean input. The overlay takes the expected source and base revisions. The [historical LFS cache plan](lfs-downloads.md) records an earlier workflow.

@@ -1,0 +1,36 @@
+{
+  "id": "canonical-toolchain-keyboard-and-truthful-metadata",
+  "approval": {
+    "status": "OWNER_APPROVED",
+    "source": "Owner response to “Which preservation contract do you approve?” in the assigned preservation-resolution conversation",
+    "toolchain": "Restore 8.3.8 (recommended)",
+    "keyboard": "Retain fix (recommended)",
+    "metadata": "Allow truthful metadata (recommended)"
+  },
+  "canonicalRevision": "ff6262f692d6ef6ab32e75af3b11f562e948b7bd",
+  "toolchain": {
+    "vite": "8.3.8",
+    "manifests": "package.json and package-lock.json must be byte-identical to canonical"
+  },
+  "exceptions": {
+    "plates/index.html": {
+      "reason": "Retain the separately authorized keyboard/accessibility fix, not arbitrary future plate changes",
+      "bytes": 36243,
+      "sha256": "35c99dc41514dc6a58fcd196bda0a6bf2ce0bdf0575d890f3e898e6048567a93"
+    },
+    "release.json": {
+      "reason": "Truthful source revision and observed dirty state, with a complete accurate file inventory",
+      "allowedChangedFields": ["revision", "workingTreeDirty", "files"],
+      "unchangedFields": ["repository", "status"]
+    }
+  },
+  "defaultRule": "Every other emitted path, byte count and SHA-256 must equal canonical; no added or missing paths",
+  "literalRule": "Always retain the complete unmodified literal comparison and both full release manifests; approved differences remain literal FAIL",
+  "ownership": {
+    "package.json and package-lock.json": "Root dependency/integration owner; coordinator applies only the owner-approved canonical restoration in this lane",
+    "public/plates/index.html": "Living Plates accessibility owner; coordinator retains the approved bytes without editing; regression and screen-reader work stays in its existing lanes",
+    "scripts/write-release-manifest.mjs": "Root release owner; retain the truthful generator unchanged",
+    "v2/verify/": "Preservation coordinator owns this contract, reconstruction, comparison and receipts"
+  },
+  "notAuthorized": ["release approval", "publication", "likeness acceptance", "candidate model acceptance", "other root edits"]
+}
