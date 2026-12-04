@@ -98,6 +98,12 @@ The [alignment record](murderbird-alignment-2026-09-27.md) and [creative authori
 
 Two technical-page clarifications were warranted at inspection: a dated note that the separate v2 candidate reached source `main` through [PR #112](https://github.com/OKHP3/murderbird-uncaged/pull/112) without likeness acceptance or a changed public release, and an explicit distinction between earlier generative motion pilots and the accepted controlled two-dimensional clip described in the [motion production record](docs--murderbird-controlled-motion-2026-09-08.md). Website PR [#273](https://github.com/OKHP3/overkill-hill/pull/273) is the existing review surface for the scoped page correction. Source review and live-page deployment remain distinct states.
 
+## Subsequent decisions on December 4
+
+[PR #136](https://github.com/OKHP3/murderbird-uncaged/pull/136) records the [owner’s original-model custody decision](../v2/verify/candidate-recovery-status.md). The custody check is closed. Recovery of the three original models remains blocked, and original-candidate browser QA did not run. Reopening verification requires the original models to match their pinned sizes and hashes and the owner to explicitly reopen the work.
+
+The website’s [PR #277](https://github.com/OKHP3/overkill-hill/pull/277) distinguishes the September eight-second clip from November’s 10.5-second screening. On December 4 it targeted the branch for PR #273.
+
 ## Validation and continuation
 
 | Check | Result and boundary |
@@ -111,4 +117,4 @@ Two technical-page clarifications were warranted at inspection: a dated note tha
 | New-record syntax, relative links and privacy | PASS: YAML parsed, all 18 relative targets exist, and independent review found no raw private locators, conversations or unrelated personal material. The PR records the final whitespace and remote readback checks. |
 | App build, LFS hydration, model rendering and physical-device tests | NOT RUN for this records-only change. No new runtime asset or dependency is introduced. |
 
-Continue with exact, source-specific preservation: review this receipt and the existing image PRs; retain private original files in their designated custody; resolve the remaining local-file dispositions and original v2 identities; and recheck Replit at any later integration checkpoint. Record each review-copy revision and readback separately. No merge, release, artistic acceptance or public deployment is asserted by this audit.
+Continue with exact, source-specific preservation: review this receipt and the existing image PRs; retain private original files in their designated custody; resolve the remaining local-file dispositions under their existing custody rules; and recheck Replit at any later integration checkpoint. Record each review-copy revision and readback separately. No merge, release, artistic acceptance or public deployment is asserted by this audit.
