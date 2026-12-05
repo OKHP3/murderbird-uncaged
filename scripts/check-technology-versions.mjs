@@ -1,88 +1,227 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = new URL('../', import.meta.url);
-const read = (path) => readFile(new URL(path, root), 'utf8');
-const stable = (v) => /^v?\d+\.\d+\.\d+$/.test(v);
-const parts = (v) => v.replace(/^v/, '').split('.').map(Number);
-const compare = (a, b) => { const x = parts(a), y = parts(b); for (let i = 0; i < 3; i++) { if (x[i] !== y[i]) return x[i] - y[i]; } return 0; };
-const rows = [];
-async function fetchData(url, json = true) {
-  const headers = { 'User-Agent': 'murderbird-technology-audit' };
-  if (url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const response = await fetch(url, { headers, signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return json ? response.json() : response.text();
+const project = fileURLToPath(new URL('../', import.meta.url));
+const read = path => readFile(join(project, path), 'utf8');
+const json = async path => JSON.parse(await read(path));
+const stable = /^v?\d+\.\d+\.\d+$/;
+const fullVersion = /^v?\d+\.\d+\.\d+(?:\.\d+)?(?:-\d+)?$/;
+const numbers = version => version.replace(/^v/, '').split(/[.-]/).map(Number);
+const compare = (a, b) => {
+  const x = numbers(a);
+  const y = numbers(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const difference = (x[i] ?? 0) - (y[i] ?? 0);
+    if (difference) return difference;
+  }
+  return 0;
+};
+
+export function versionStatus(current, latest) {
+  if (/^v?\d+\.\d+\.\d+-[a-z]/i.test(current)) return 'prerelease in lock; review parent before changing';
+  if (fullVersion.test(current)) {
+    const difference = compare(latest, current);
+    if (difference > 0) return 'update available';
+    if (difference < 0) return 'ahead of upstream latest';
+    return 'current';
+  }
+  if (/^v?\d+(\.\d+)?$/.test(current)) {
+    const inPlace = numbers(current);
+    const upstream = numbers(latest);
+    for (const [i, value] of inPlace.entries()) {
+      if (value < upstream[i]) return 'review declared line';
+      if (value > upstream[i]) return 'ahead of upstream latest';
+    }
+    return 'same line; exact patch unpinned';
+  }
+  return 'exact version not measured';
 }
-async function record(name, current, source, lookup, scope) {
+
+function newest(tags) {
+  return tags.filter(tag => stable.test(tag)).sort((a, b) => compare(b, a))[0];
+}
+
+function installed(command, args, expression) {
   try {
-    const latest = await lookup();
-    if (!stable(latest)) throw new Error('No stable semantic version returned');
-    const normalized = current.replace(/^v/, '');
-    const status = stable(current) ? (compare(latest, current) > 0 ? 'update available' : compare(latest, current) < 0 ? 'ahead of upstream latest' : 'current') : latest.replace(/^v/, '').startsWith(`${normalized}.`) ? 'same line; exact patch unknown' : 'review declared line';
-    rows.push({ name, current, latest, status, scope, source });
-  } catch (error) { rows.push({ name, current, latest: 'unknown', status: `lookup failed: ${error.message}`, scope, source }); }
+    return execFileSync(command, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+      .match(expression)?.[1] ?? 'unknown';
+  } catch {
+    return 'unavailable';
+  }
 }
-const lock = JSON.parse(await read('package-lock.json'));
-const pkg = JSON.parse(await read('package.json'));
-const direct = { ...pkg.dependencies, ...pkg.devDependencies };
-const entries = Object.entries(lock.packages).filter(([path]) => path);
-// Include optional binaries for every platform and nested versions, not just this host.
-for (let i = 0; i < entries.length; i += 6) {
-  await Promise.all(entries.slice(i, i + 6).map(async ([path, info]) => {
-    const name = path.split('node_modules/').at(-1);
-    const source = `https://registry.npmjs.org/${encodeURIComponent(name)}/latest`;
-    await record(name, info.version, source, async () => (await fetchData(source)).version,
-      direct[name] ? `direct (${direct[name]})` : `transitive${info.optional ? ', optional' : ''}; ${path}`);
-  }));
+
+export function npmEntries(directory, manifest, lock) {
+  const direct = { ...manifest.dependencies, ...manifest.devDependencies };
+  const lockPath = directory ? directory + '/package-lock.json' : 'package-lock.json';
+  const entries = [];
+  for (const [path, pkg] of Object.entries(lock.packages)) {
+    if (!path) continue;
+    const name = pkg.name ?? path.split('node_modules/').at(-1);
+    const isDirect = Object.hasOwn(direct, name) && path === 'node_modules/' + name;
+    const role = isDirect ? 'direct ' + direct[name] : 'transitive' + (pkg.optional ? ', optional' : '');
+    entries.push({
+      name, current: pkg.version, kind: 'npm',
+      source: 'https://registry.npmjs.org/' + encodeURIComponent(name) + '/latest',
+      scope: lockPath + ' · ' + role + ' · ' + path,
+      policy: directory ? 'preserved study / QA' : isDirect ? 'dependency PR' : 'through parent lock',
+    });
+  }
+  return entries;
 }
-const replit = await read('.replit');
+
 const nodeSource = 'https://nodejs.org/dist/index.json';
-let nodeReleases;
-const getNodes = async () => nodeReleases ??= await fetchData(nodeSource);
-await record('Node.js (Replit declaration)', replit.match(/nodejs-(\d+)/)?.[1] ?? 'unknown', nodeSource,
-  async () => (await getNodes()).filter(r => r.lts && stable(r.version)).sort((a,b) => compare(b.version,a.version))[0].version, 'latest LTS target; hosted patch unverified');
-await record('Node.js (local audit host)', process.versions.node, nodeSource,
-  async () => (await getNodes()).filter(r => stable(r.version)).sort((a,b) => compare(b.version,a.version))[0].version, 'latest stable Current; prefer LTS for production');
-const npmSource = 'https://registry.npmjs.org/npm/latest';
-await record('npm (audit host)', process.env.npm_config_user_agent?.match(/npm\/([^ ]+)/)?.[1] ?? 'unknown', npmSource, async () => (await fetchData(npmSource)).version, 'not pinned by project');
-for (const file of await readdir(new URL('.github/workflows/', root))) {
-  const content = await read(`.github/workflows/${file}`);
-  for (const match of content.matchAll(/uses:\s*([\w.-]+\/[\w.-]+)@(v[\d.]+)/g)) {
-    const source = `https://api.github.com/repos/${match[1]}/releases/latest`;
-    await record(match[1], match[2], source, async () => (await fetchData(source)).tag_name, file);
-  }
-  const versions = [...content.matchAll(/node-version:\s*['"]?(\d+(?:\.\d+){0,2})/g)].map(m => m[1]);
-  if (content.includes('matrix.node')) versions.push(...(content.match(/node:\s*\[([^\]]+)\]/)?.[1] ?? '').split(',').map(v => v.trim()).filter(Boolean));
-  for (const version of versions) {
-    await record(`Node.js (CI: ${file})`, version, nodeSource, async () => (await getNodes()).filter(r => r.lts && stable(r.version)).sort((a,b) => compare(b.version,a.version))[0].version, 'latest LTS target');
-  }
-}
 const pythonSource = 'https://www.python.org/downloads/';
-await record('Python (Replit tooling only)', replit.match(/python-base-([\d.]+)/)?.[1] ?? 'not declared', pythonSource, async () => {
-  const html = await fetchData(pythonSource, false);
-  const versions = [...html.matchAll(/(?:Download Python|Latest Python 3 Release - Python)\s+(\d+\.\d+\.\d+)(?![\w.])/g)].map(m => m[1]);
-  if (!versions.length) throw new Error('Stable download marker missing');
-  return versions.sort((a,b) => compare(b,a))[0];
-}, 'no Python source or dependency manifest');
-for (const [name, repo, command, args, regex] of [
-  ['Git for Windows', 'git-for-windows/git', 'git', ['--version'], /([\d]+\.[\d]+\.[\d]+(?:\.windows\.\d+)?)/],
-  ['Git LFS', 'git-lfs/git-lfs', 'git', ['lfs', 'version'], /git-lfs\/([\d.]+)/],
-]) {
-  if (name === 'Git for Windows' && process.platform !== 'win32') continue;
-  const source = `https://api.github.com/repos/${repo}/releases/latest`;
-  let current = 'unavailable';
-  try { current = execFileSync(command, args, { encoding: 'utf8' }).match(regex)?.[1] ?? current; } catch {}
-  const packaging = current;
-  current = current.replace(/\.windows\.\d+$/, '');
-  await record(name, current, source, async () => (await fetchData(source)).tag_name.replace(/\.windows\.\d+$/, ''), `audit host tooling (${packaging}); Windows packaging revisions require manual review`);
+const nodeRow = (name, current, scope, policy, kind = 'node-lts') =>
+  ({ name, current, scope, policy, kind, source: nodeSource });
+
+async function inventory() {
+  const items = [];
+  for (const dir of ['', 'atelier/three-eras', 'atelier/three-eras/qa']) {
+    const prefix = dir ? dir + '/' : '';
+    items.push(...npmEntries(dir, await json(prefix + 'package.json'), await json(prefix + 'package-lock.json')));
+  }
+  const replit = await read('.replit');
+  items.push(nodeRow('Node.js (development)', (await read('.nvmrc')).trim(),
+    '.nvmrc · latest LTS', 'runtime review'));
+  items.push(nodeRow('Node.js (Replit)', replit.match(/nodejs-(\d+)/)?.[1] ?? 'unknown',
+    '.replit · declared line vs latest LTS', 'runtime review'));
+  items.push(nodeRow('Node.js (audit host)', process.versions.node,
+    'report process · latest stable Current', 'host observation', 'node-current'));
+  items.push({
+    name: 'npm (audit host)', current: installed('npm', ['--version'], /^(\d+\.\d+\.\d+)/),
+    kind: 'npm', source: 'https://registry.npmjs.org/npm/latest',
+    scope: 'report process toolchain; project has no npm version pin', policy: 'host observation',
+  });
+  items.push({
+    name: 'Python (Replit)', current: replit.match(/python-base-([\d.]+)/)?.[1] ?? 'unknown',
+    kind: 'python', source: pythonSource, scope: '.replit · tooling, production scripts and validation',
+    policy: 'runtime review',
+  }, {
+    name: 'Python (audit host)', current: installed('python3', ['--version'], /Python ([\d.]+)/),
+    kind: 'python', source: pythonSource, scope: 'python3 available to this run; CI uses the runner interpreter',
+    policy: 'host observation',
+  });
+  for (const file of (await readdir(join(project, '.github/workflows'))).filter(f => /\.ya?ml$/.test(f))) {
+    const workflow = await read('.github/workflows/' + file);
+    const actions = new Set([...workflow.matchAll(/^\s*(?:-\s*)?uses:\s*['"]?([\w.-]+\/[\w.-]+)@([\w.-]+)/gm)]
+      .map(match => match[1] + '@' + match[2]));
+    for (const action of actions) {
+      const [name, current] = action.split('@');
+      items.push({ name, current, kind: 'github', source: 'https://api.github.com/repos/' + name + '/releases/latest',
+        scope: '.github/workflows/' + file, policy: 'dependency PR' });
+    }
+    for (const version of new Set([...workflow.matchAll(/node-version:\s*['"]?(\d+(?:\.\d+){0,2})/g)].map(m => m[1]))) {
+      items.push(nodeRow('Node.js (CI)', version, '.github/workflows/' + file + ' · latest LTS', 'runtime review'));
+    }
+  }
+  items.push({
+    name: 'Git (audit host)', current: installed('git', ['--version'], /git version (\d+\.\d+\.\d+)/),
+    kind: 'git-tags', source: 'https://api.github.com/repos/git/git/tags?per_page=100',
+    scope: 'host Git base version; platform packaging may differ', policy: 'host observation',
+  }, {
+    name: 'Git LFS (audit host)', current: installed('git', ['lfs', 'version'], /git-lfs\/([\d.]+)/),
+    kind: 'github', source: 'https://api.github.com/repos/git-lfs/git-lfs/releases/latest',
+    scope: 'audit host; media hydration tool', policy: 'host observation',
+  });
+  const extra = await json('records/technology-tools.json');
+  return [...items, ...extra.map(row => ({ ...row, policy: 'external / reference' }))];
 }
-rows.sort((a,b) => a.name.localeCompare(b.name) || a.current.localeCompare(b.current));
-const result = { checkedAt: new Date().toISOString(), rows };
-const escape = (s) => String(s).replaceAll('|', '\\|').replaceAll('\n', ' ');
-const markdown = `# Technology version snapshot\n\nChecked: ${result.checkedAt}. Generated from the committed manifests and official registries.\n\nLatest means the publisher's stable/latest channel; transitive updates must be resolved through their parent packages. Host versions are measurements of the machine running this report.\n\n| Technology | In place | Latest stable / target | Status | Scope | Source |\n|---|---|---|---|---|---|\n${rows.map(r => `| ${[r.name,r.current,r.latest,r.status,r.scope].map(escape).join(' | ')} | [upstream](${r.source}) |`).join('\n')}\n`;
-await writeFile(new URL('records/technology-versions.json', root), JSON.stringify(result, null, 2) + '\n');
-await writeFile(new URL('records/technology-versions.md', root), markdown);
-console.log(`${rows.length} records; ${rows.filter(r => r.status === 'update available' || r.status === 'review declared line').length} update candidates; ${rows.filter(r => r.latest === 'unknown').length} lookup failures.`);
-if (rows.some(r => r.latest === 'unknown')) process.exitCode = 1;
-else if (process.argv.includes('--check') && rows.some(r => ['update available', 'review declared line'].includes(r.status))) process.exitCode = 2;
+
+function latestVersion(kind, body, field) {
+  if (kind === 'python') {
+    const releases = [...body.matchAll(/(?:Download Python|Latest Python 3 Release - Python)\s+(\d+\.\d+\.\d+)(?![\w.-])/g)];
+    return newest(releases.map(m => m[1]));
+  }
+  if (kind === 'ffmpeg') {
+    // The first release download is upstream’s current stable series.
+    return body.match(/https:\/\/ffmpeg\.org\/releases\/ffmpeg-(\d+\.\d+(?:\.\d+)?)\.tar\.xz/)?.[1];
+  }
+  const data = JSON.parse(body);
+  if (kind === 'edge') {
+    const releases = data.find(product => product.Product === 'Stable')?.Releases ?? [];
+    return releases.filter(release => release.Platform === 'Windows' && release.Architecture === 'x64')
+      .map(release => release.ProductVersion).filter(version => fullVersion.test(version))
+      .sort((a, b) => compare(b, a))[0];
+  }
+  if (kind === 'npm') return data.version;
+  if (kind === 'pypi') return data.info.version;
+  if (kind === 'github') return data.tag_name;
+  if (kind === 'json-path') {
+    if (!field) throw new Error('Missing JSON field');
+    return field.split('.').reduce((value, key) => value?.[key], data);
+  }
+  if (kind === 'git-tags') return newest(data.map(tag => tag.name));
+  if (kind === 'node-current' || kind === 'node-lts') {
+    return newest(data.filter(release => kind === 'node-current' || release.lts).map(release => release.version));
+  }
+  throw new Error('Unknown release source kind: ' + kind);
+}
+
+async function fetchBody(url) {
+  const headers = { 'User-Agent': 'murderbird-technology-audit' };
+  if (new URL(url).origin === 'https://api.github.com' && process.env.GITHUB_TOKEN) {
+    headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+  }
+  const response = await fetch(url, { headers, signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.text();
+}
+
+export async function checkReleases(entries, fetchSource = fetchBody) {
+  const cache = new Map();
+  const rows = [];
+  async function check(entry) {
+    const { kind, ...row } = entry;
+    if (kind === 'manual') {
+      if (!row.asOf || !row.latest) throw new Error('Manual reference needs latest and asOf: ' + row.name);
+      return { ...row, status: 'manual reference (as of ' + row.asOf + ')' };
+    }
+    try {
+      if (!cache.has(row.source)) cache.set(row.source, fetchSource(row.source));
+      const latest = latestVersion(kind, await cache.get(row.source), row.field);
+      const accepted = ['github', 'pypi', 'json-path'].includes(kind) ? fullVersion : stable;
+      const twoPartRelease = ['github', 'ffmpeg'].includes(kind) && /^v?\d+\.\d+$/.test(latest);
+      if (!twoPartRelease && !(kind === 'edge' ? fullVersion : accepted).test(latest)) throw new Error('No stable release resolved');
+      return { ...row, latest, status: versionStatus(row.current, latest) };
+    } catch (error) {
+      return { ...row, latest: 'unknown', status: 'lookup failed: ' + error.message };
+    }
+  }
+  for (let i = 0; i < entries.length; i += 8) rows.push(...await Promise.all(entries.slice(i, i + 8).map(check)));
+  return rows.sort((a, b) => a.name.localeCompare(b.name) || a.scope.localeCompare(b.scope));
+}
+
+export function disposition(rows) {
+  const failures = rows.filter(row => row.status.startsWith('lookup failed:')).length;
+  const actionable = rows.filter(row => ['dependency PR', 'runtime review'].includes(row.policy)
+    && ['update available', 'review declared line'].includes(row.status)).length;
+  return { failures, actionable };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const outputIndex = args.indexOf('--output-dir');
+  if (outputIndex >= 0 && !args[outputIndex + 1]) throw new Error('Missing --output-dir value');
+  const output = outputIndex < 0 ? join(project, 'records') : resolve(args[outputIndex + 1]);
+  const rows = await checkReleases(await inventory());
+  const checkedAt = new Date().toISOString();
+  const { failures, actionable } = disposition(rows);
+  const summary = rows.length + ' records; ' + actionable + ' actionable update candidates; ' + failures + ' lookup failures.';
+  const escape = text => String(text).replaceAll('|', '\\|').replaceAll('\n', ' ');
+  const table = rows.map(row => '| ' + [row.name, row.current, row.latest, row.status, row.scope, row.policy].map(escape).join(' | ')
+    + ' | [upstream](' + row.source + ') |');
+  const markdown = ['# Technology version snapshot', '', 'Checked: ' + checkedAt + '. ' + summary, '',
+    'Latest uses each cited release channel. Host rows describe the machine running this report. Preserved study locks, transitive packages and external references are observed separately from active dependency and runtime update candidates.', '',
+    '| Technology | In place | Latest stable / target | Status | Scope | Maintenance | Source |',
+    '|---|---|---|---|---|---|---|', ...table, ''].join('\n');
+  await mkdir(output, { recursive: true });
+  await writeFile(join(output, 'technology-versions.json'), JSON.stringify({ checkedAt, rows }, null, 2) + '\n');
+  await writeFile(join(output, 'technology-versions.md'), markdown);
+  console.log(summary);
+  if (failures) process.exitCode = 1;
+  else if (args.includes('--check') && actionable) process.exitCode = 2;
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await main();
