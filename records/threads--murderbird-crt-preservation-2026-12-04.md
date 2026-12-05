@@ -70,6 +70,6 @@ After the existing work finishes, the current Replit owner should record the rem
 - The recovered ZIP CRC, manifest byte lengths and SHA-256 values, standalone/package handoff equality, and generated PNG decoding pass.
 - JSON parsing, whitespace checks, link-target review, public-data screening, and review of the three-record diff apply to this PR.
 - A dedicated records-only project validator is not declared. A full application build is not run because there are no app, runtime media, or runtime asset-reference changes. Exact-revision PR CI is reported separately in the delivery receipt.
-- The original audit left the native history and checkout parity unverified. Both image identities have since been checked in private storage. The failed pixel-fidelity result and the project’s parked likeness decision still apply. The website release above is separate from the MurderBird exhibit release.
+- Both image identities have been checked in private storage. Complete native branch coverage and generation lineage remain unverified. The private continuation register holds the owner-confirmed conversation identity. The failed pixel-fidelity result and the project’s parked likeness decision still apply. The website release above is separate from the MurderBird exhibit release.
 
 MurderBird creative content remains all rights reserved under [NOTICE.md](../NOTICE.md). The code license does not grant reuse rights to the character, artwork, or narrative.
