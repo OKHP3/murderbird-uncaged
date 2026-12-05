@@ -32,6 +32,10 @@ The separate Replit build and the independent local build have [distinct archive
 
 The [story](https://overkillhill.com/writings/murderbird/) places the physical bird on the workshop floor beside the CRT. The perched bird is an earlier brand image. The [technical brief](https://overkillhill.com/projects/murderbird-uncaged/) maps the Builder to the Advanced era, identifies V37 as the interactive bird in the final v1.1 release, and links the same eight-second First Choice study as the story.
 
+## December 4 CRT image-edit preservation
+
+The [CRT image-edit record](threads--crt-image-edit-preservation-2026-12-04.md) preserves the narrow historical request, verified private custody and acceptance failures for the recovered opaque-output edit. Its source identity and detailed checks remain in the owner-controlled preservation receipt. This source is distinct from other CRT render recoveries. The earlier CRT brand composition remains separate from the workshop-floor story and final v1.1 exhibit.
+
 ## December 4 vise feedback and SVG/3D assessment
 
 The [thread preservation record](threads--vise-svg-design-preservation-2026-12-04.md) retains the revised-vise preference, workshop-first SVG/3D proposals, suggested twelve-second sequence and public-story alignment limits. Its [asset and coverage ledger](threads--vise-svg-design-assets-2026-12-04.json) identifies the original GIF and its verified private custody. The film-lead follow-up above records a different recommendation. Both proposals remain unimplemented. The current goal governs release and likeness acceptance.
