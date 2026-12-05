@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { readHistoricalManifests, verifyCheckout, verifyOutputs } from '../v2/verify/verify-historical-rebuild.mjs';
+import { readHistoricalManifests, verifyCheckout, verifyInstalledToolchain, verifyOutputs } from '../v2/verify/verify-historical-rebuild.mjs';
 
 test('the archived rebuilds use distinct, immutable revisions and inventories', async () => {
   const { base, candidate } = await readHistoricalManifests();
@@ -49,4 +49,28 @@ test('a different checkout cannot stand in for the historical candidate', async 
   git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
     'commit', '--quiet', '--allow-empty', '-m', 'unrelated checkout');
   await assert.rejects(verifyCheckout(dir, 'candidate', historical), /isolated historical candidate/);
+  const subdir = join(dir, 'nested');
+  await mkdir(subdir);
+  await assert.rejects(verifyCheckout(subdir, 'candidate', historical), /Supply the Git worktree root/);
+});
+
+test('both historical tool versions must match the installed package metadata', async t => {
+  const { dir } = await fixture(t);
+  for (const [name, version] of [['vite', '8.3.8'], ['rolldown', '1.2.19']]) {
+    const pkg = join(dir, 'node_modules', name);
+    await mkdir(pkg, { recursive: true });
+    await writeFile(join(pkg, 'package.json'), JSON.stringify({ version }));
+  }
+  await verifyInstalledToolchain(dir);
+  await writeFile(join(dir, 'node_modules', 'rolldown', 'package.json'), '{"version":"1.2.20"}');
+  await assert.rejects(verifyInstalledToolchain(dir), /Unexpected installed version of rolldown/);
+});
+
+test('the supplied dist directory must be a real directory', async t => {
+  const { dir, historical } = await fixture(t);
+  const output = join(dir, 'output');
+  const dist = join(dir, 'dist');
+  await mkdir(output);
+  await symlink(output, dist, 'junction');
+  await assert.rejects(verifyOutputs(dist, historical, false), /Expected a real dist directory/);
 });

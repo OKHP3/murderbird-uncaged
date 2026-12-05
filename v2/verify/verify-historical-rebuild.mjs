@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { readFile, readdir } from 'node:fs/promises';
+import { lstat, readFile, readdir, realpath } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -55,22 +55,31 @@ export async function verifyOutputs(dist, historical, observedDirty) {
   const expected = [...historical.files, {
     path: 'release.json', bytes: manifestBytes.length, sha256: digest(manifestBytes),
   }];
+  assert((await lstat(dist)).isDirectory(), 'Expected a real dist directory');
   const actual = await inventory(dist);
   const byPath = (a, b) => a.path.localeCompare(b.path, 'en');
   assert.deepEqual(actual.sort(byPath), expected.sort(byPath), 'Historical build output differs');
   return actual.length;
 }
 
+export async function verifyInstalledToolchain(root) {
+  for (const [name, expected] of [['vite', '8.3.8'], ['rolldown', '1.2.19']]) {
+    const installed = JSON.parse(await readFile(join(root, 'node_modules', name, 'package.json'), 'utf8'));
+    assert.equal(installed.version, expected, 'Unexpected installed version of ' + name);
+  }
+}
+
 export async function verifyCheckout(root, side, historical) {
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  assert.equal(await realpath(root), await realpath(git('rev-parse', '--show-toplevel')),
+    'Supply the Git worktree root');
   const revision = git('rev-parse', 'HEAD');
   assert.equal(revision, revisions[side], 'Expected the isolated historical ' + side + ' checkout');
   assert.equal(historical.revision, revision, 'Wrong archived manifest');
   for (const [file, pin] of Object.entries(dependencyPins)) {
     assert.equal(digest(await readFile(join(root, file))), pin, 'Historical toolchain differs: ' + file);
   }
-  const installed = JSON.parse(await readFile(join(root, 'node_modules/vite/package.json'), 'utf8'));
-  assert.equal(installed.version, '8.3.8', 'Expected historical Vite in isolated checkout');
+  await verifyInstalledToolchain(root);
   const dirty = Boolean(git('status', '--porcelain'));
   return verifyOutputs(join(root, 'dist'), historical, dirty);
 }
@@ -83,5 +92,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const count = await verifyCheckout(resolve(roots[index]), side, manifests[side]);
     console.log(side + ' ' + revisions[side] + ': ' + count + ' historical output files verified');
   }
-  console.log('Historical literal comparison: FAIL (167/169 identical). Independent reproducibility check: PASS.');
+  console.log('Historical literal comparison: FAIL (167/169 identical). Supplied historical output inventories: PASS.');
 }

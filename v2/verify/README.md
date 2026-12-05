@@ -267,8 +267,9 @@ node v2/verify/verify-historical-rebuild.mjs /path/to/baseline /path/to/candidat
 ```
 
 The command checks both historical commit IDs, the two baseline dependency
-file hashes, the installed Vite version, and the actual bytes of every output
-against the archived inventories. It accounts for each checkout’s observed
-dirty state in its release manifest. It reads the supplied checkouts without
-fetching or changing them. This is an opt-in historical reconstruction check.
+file hashes, the installed Vite 8.3.8 and Rolldown 1.2.19 package versions,
+and each output file against the archived inventories. It accounts for each checkout’s observed
+dirty state in its release manifest. It reads the supplied checkouts and output
+directories. The result describes the files present at verification time. It
+does not establish when the builds ran or which process produced them.
 Current development uses Vite 8.4.0 and the existing production build.
