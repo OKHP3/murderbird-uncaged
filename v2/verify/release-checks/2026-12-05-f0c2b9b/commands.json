@@ -1,0 +1,37 @@
+[
+  {
+    "command": "git worktree add --detach /workspace/murderbird-preservation-163/repo/v2/verify/outputs/preservation/run-Z1rjQv/baseline 754bfe7a28c3898c80e8e108103af47854fa906e",
+    "cwd": ".",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/run-Z1rjQv/command-1.log"
+  },
+  {
+    "command": "bash scripts/project-npm.sh run build",
+    "cwd": "v2/verify/outputs/preservation/run-Z1rjQv/baseline",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/run-Z1rjQv/command-2.log"
+  },
+  {
+    "command": "bash scripts/project-npm.sh run build",
+    "cwd": ".",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/run-Z1rjQv/command-3.log"
+  },
+  {
+    "command": "/workspace/murderbird-preservation-163/bin/node /workspace/murderbird-preservation-163/repo/v2/verify/compare-output.mjs /workspace/murderbird-preservation-163/repo/v2/verify/outputs/preservation/run-Z1rjQv/baseline/dist /workspace/murderbird-preservation-163/repo/dist /workspace/murderbird-preservation-163/repo/v2/verify/outputs/preservation/run-Z1rjQv/literal.json",
+    "cwd": ".",
+    "exit": 1,
+    "expectedExit": 1,
+    "log": "v2/verify/outputs/preservation/run-Z1rjQv/command-4.log"
+  },
+  {
+    "command": "git worktree remove --force /workspace/murderbird-preservation-163/repo/v2/verify/outputs/preservation/run-Z1rjQv/baseline",
+    "cwd": ".",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/run-Z1rjQv/command-5.log"
+  }
+]
