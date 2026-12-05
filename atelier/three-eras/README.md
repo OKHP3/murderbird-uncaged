@@ -4,6 +4,12 @@ Build this study to operate the Maker bird, wind the Mechanic bird, or watch the
 
 [Download the verified offline viewer](three-eras-offline.html?raw=1) and open it in your browser. [Watch the motion studies or hear the recorded foley](screenings/README.md). [Read the desktop test results and remaining product requirements](../../records/three-eras--desktop-verification-2026-11-24.md).
 
+## Test the current toolchain
+
+For dependency upgrades, use `current/`. From that directory run `npm ci` and `npm run build` to build the same study sources with its maintained Three.js and Vite lock. The command prints a fresh temporary directory containing the hosted build, standalone HTML and generated manifest.
+
+Run `npm exec -- playwright install chromium firefox webkit` (add `--with-deps` on a fresh Linux runner) and `npm test` to rebuild and exercise the era controls in all three bundled engines over HTTP and offline. Chromium also loads and verifies the full 3D model on both paths. To run a single engine, use `npm test -- chromium`, `firefox` or `webkit` as the argument. The existing `MB_QA_CHROMIUM_PATH`, `MB_QA_FIREFOX_PATH` and `MB_QA_WEBKIT_PATH` overrides also work here. The pull request check uses the versions bundled with the current Playwright lock. The commands below and the separate QA suite continue to reproduce the recorded study and its original observations.
+
 ## Build and open the viewer
 
 From this directory, use Node 24 or 26, npm and Python 3.8 or later. The recorded rebuild used Node 26.13.1 on Apple Silicon. The checked-in model streams, images, bindings, audio and pilot are sufficient to build the standalone. The package lock pins Three.js, Vite and their build dependencies.
