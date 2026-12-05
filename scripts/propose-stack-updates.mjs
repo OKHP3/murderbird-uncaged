@@ -12,7 +12,8 @@ const lanes = {
 };
 
 function run(command, args, options = {}) {
-  return execFileSync(command, args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, ...options }).trim();
+  const output = execFileSync(command, args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, ...options });
+  return output?.trim() ?? '';
 }
 
 function updatedEntries(before, after) {
