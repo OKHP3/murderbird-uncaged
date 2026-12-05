@@ -2,7 +2,7 @@
 
 `versions.json` pins the Linux x86_64 Blender and ImageMagick portable distributions and the FFmpeg source tarball. FFmpeg and ffprobe are built from the same release with libx264 support. Use these binaries for new production work. Historical Blender files, production receipts and reconstruction environments keep their recorded versions.
 
-Use a fresh user-owned prefix on Ubuntu 24.04 or compatible Linux with Python 3.12+, a C compiler, make, pkg-config, nasm, zlib and libx264 development headers. The CI workflow lists its system packages. On a machine with those prerequisites, run from the repository root:
+Use a fresh user-owned prefix on a glibc-based Linux x86_64 host with Python 3.12+, a C compiler, make, pkg-config, nasm, zlib and libx264 development headers. The CI workflow lists its system packages. On a machine with those prerequisites, run from the repository root:
 
 ```sh
 prefix="$HOME/.local/murderbird-authoring-$(date +%s)"
