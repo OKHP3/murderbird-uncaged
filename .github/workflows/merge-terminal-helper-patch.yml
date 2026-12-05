@@ -1,0 +1,40 @@
+name: Merge verified terminal-helper patch
+on:
+  workflow_run:
+    workflows: [Validate, Technology freshness]
+    types: [completed]
+
+# Both required PR workflows must have finished on this update. GitHub can require
+# a maintainer to start CI on pull requests opened using the repository token.
+# Only repository-controlled code below receives write access.
+permissions: {}
+concurrency:
+  group: merge-terminal-helper-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/') ||
+       startsWith(github.event.workflow_run.head_branch, 'automation/terminal-helper-patch-'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+      issues: read
+    steps:
+      - name: Evaluate the trusted default-branch policy and squash eligible patches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POLICY_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/scripts/merge-terminal-helper-patch.mjs?ref=$POLICY_SHA" \
+            > "$RUNNER_TEMP/merge-terminal-helper-patch.mjs"
+          node "$RUNNER_TEMP/merge-terminal-helper-patch.mjs"
