@@ -1,5 +1,17 @@
 # Assets
 
+## Current layout and historical import guidance
+
+The November 19, 2026 flattening is the current layout. Follow [AGENTS.md](../AGENTS.md) and the [shared goal](../goal.md) for new work.
+
+| Material | Current destination |
+| --- | --- |
+| Selected, shipped media | Flat `media/`, with an entry in `media/cg-publication.json`, `media/production-v37.json` or a records ledger |
+| Public production records, source snapshots and provenance | Flat `records/` files using a `group--name` prefix |
+| Retired source trees, iterations and historical receipts | Existing [pre-flatten archive](https://github.com/OKHP3/murderbird-uncaged/tree/archive/pre-flatten-2026-11-19), resolved through the [flatten map](flatten-map-2026-11-19.csv) |
+
+The source-relative directories and no-flatten instructions below describe the earlier import layout. They preserve the history of those imports; do not recreate those directories on `main` or use them as destinations for new records. Existing separately scoped `atelier/` and `v2/` work keeps its established paths and authority. The privacy, licensing and remote-byte verification requirements below still apply.
+
 This directory holds MurderBird production material and selected files used by the exhibit. The story, artwork, models, video, music, and lyrics remain all rights reserved under [../NOTICE.md](../NOTICE.md); the repository's MIT license covers code only.
 
 ## Preserve imported source trees
