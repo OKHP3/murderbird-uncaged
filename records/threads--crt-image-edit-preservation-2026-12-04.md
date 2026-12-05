@@ -24,6 +24,18 @@ The existing [CRT-perch recovery extract](threads--murderbird-crt-perch-composit
 
 Their missing-binary and unverified-fidelity statements describe their own capture boundaries. This note does not rewrite those historical observations or transfer the measurements of another recovered render to this edit.
 
+## Comparing repackaged copies
+
+On December 5, 2026, two independently retrieved private archives had different whole-ZIP SHA-256 values from the six-member incoming pack. One retained the original relative paths among 15 members. The other placed them under a single wrapper directory among 13 members. All entries in all three archives passed CRC checks. Each of the six incoming files, including the incoming manifest, had one match by byte count and SHA-256 at its expected path in each destination.
+
+| Attempt | Result | How to repeat the check |
+| --- | --- | --- |
+| Compare whole ZIPs | The containers differed. This comparison left member retention unresolved. | Record each container’s byte count and SHA-256 independently. |
+| Compare the declared members | All six incoming files were present byte for byte in both retrieved copies. | Enumerate directory entries and reject duplicate member paths. Use the original relative path plus any explicitly identified wrapper prefix. Read each file to EOF and compare its byte count and SHA-256. |
+| Challenge the procedure with synthetic archives | A wrapper with an extra record passed. A same-length byte edit, a missing file, a matching basename in a different directory, and a duplicate member entry each failed. | Keep the extra records in the destination inventory and report any missing, ambiguous or changed expected member separately. |
+
+This establishes custody of the six incoming files. The native generation history and artistic acceptance require separate evidence.
+
 ## Acceptance boundary
 
 The source and output preserved for this edit are both 1024 × 1536 PNGs. The source is RGBA; the output is RGB and has no alpha channel. The opaque output does not satisfy a transparent-cutout requirement. The retained inspection also records changes to the bird. December 4 verification rechecked custody and indexed bytes; it did not perform a new numerical pixel-equivalence test.
