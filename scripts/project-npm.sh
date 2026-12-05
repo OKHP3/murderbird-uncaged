@@ -6,5 +6,6 @@ specifier=$(node -p "require('./package.json').packageManager")
 if [[ $(npm --version) == "${specifier#npm@}" ]]; then
   exec npm "$@"
 fi
-# Use the npm cache when the host's bundled CLI differs from the project pin.
+# Replit's Nix installation can be read-only. npm exec installs the CLI in
+# the user's npm cache and leaves the provider's global toolchain intact.
 exec npm exec --yes --package="$specifier" -- npm "$@"
