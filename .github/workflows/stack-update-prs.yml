@@ -1,0 +1,43 @@
+name: Propose compatible lockfile and native tool updates
+on:
+  schedule:
+    - cron: '47 14 * * 1'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: propose-stack-updates
+  cancel-in-progress: false
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [root-lock, study-lock, native-tools]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          lfs: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Use the repository npm pin where present
+        if: matrix.lane != 'native-tools'
+        run: |
+          pin=$(node -p "require('./package.json').packageManager || ''")
+          if [[ -n "$pin" ]]; then
+            [[ "$pin" =~ ^npm@[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            npm install --global --ignore-scripts --no-audit --no-fund "$pin"
+          fi
+      - name: Resolve compatible stable releases without running package scripts
+        run: node scripts/propose-stack-updates.mjs resolve "${{ matrix.lane }}"
+      - name: Open the scoped update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/propose-stack-updates.mjs propose "${{ matrix.lane }}"

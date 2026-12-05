@@ -80,3 +80,20 @@ test('native tools select the published stable series and a matching Edge platfo
   const rows = await checkReleases(entries, async url => bodies[url]);
   assert.deepEqual(rows.map(row => row.latest), ['158.0.1.15', '9.1', 'v1.3']);
 });
+
+test('the maintained study reports updateable direct and transitive packages', () => {
+  const lock = { packages: { 'node_modules/tool': { version: '1.0.0' } } };
+  assert.equal(npmEntries('atelier/three-eras/current', { dependencies: { tool: '1.0.0' } }, lock)[0].policy, 'dependency PR');
+  assert.equal(npmEntries('atelier/three-eras/current', {}, lock)[0].policy, 'through parent lock');
+});
+
+test('compares a two-part PyPI release as an exact version and resolves pinned action commits', async () => {
+  const sha = 'a'.repeat(40);
+  const url = 'https://api.github.com/repos/actions/setup-node/releases/latest';
+  const entries = [reference({ name: 'packaging', kind: 'pypi', current: '26.4', source: 'pypi' }),
+    reference({ name: 'action', kind: 'github', current: sha, source: url })];
+  const bodies = { pypi: '{"info":{"version":"26.4"}}', [url]: '{"tag_name":"v7.2.0"}',
+    [url.replace('releases/latest', 'commits/v7.2.0')]: JSON.stringify({sha}) };
+  const rows = await checkReleases(entries, async key => bodies[key]);
+  assert.ok(rows.every(row => row.status === 'current'));
+});
