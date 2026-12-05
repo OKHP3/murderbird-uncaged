@@ -9,7 +9,7 @@ When driving a phone-emulated page with Chromium DevTools Protocol, touch events
 
 **How to apply:** For automated phone-sized checks of native video/audio controls or page buttons, force an instant scroll before sampling `getBoundingClientRect()` and sending CDP touch input.
 
-Native keyboard-scroll checks need an independent scrollable control, paired key-down/key-up events and complete native/Windows key codes. Do not treat an uncancelled event or a programmatic scroll as proof that a native arrow scrolled.
+Native keyboard-scroll checks need an independent scrollable control, paired key-down/key-up events and complete native/Windows key codes. Do not treat an uncancelled event, a `ScrollableArea::UserScroll` trace event, or a programmatic scroll as proof that a native arrow scrolled; require measured positive `scrollTop` and corroborating scroll-offset evidence.
 
 **Why:** Earlier browser automation dispatched unhandled arrows without moving either the exhibit notes or a minimal native control. One fresh run verified actual scrolling, but later same-browser comparisons produced both zero and positive scroll with identical source and viewport. The cause is unresolved; one successful rerun is not proof of a portable fix.
 
