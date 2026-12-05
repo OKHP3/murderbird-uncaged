@@ -12,12 +12,23 @@ permissions:
   contents: read
 
 jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      pythons: ${{ steps.resolve.outputs.pythons }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: tooling/production-python
+      - id: resolve
+        run: echo "pythons=$(python3 tooling/production-python/probe.py --matrix)" >> "$GITHUB_OUTPUT"
   plates:
-    runs-on: ubuntu-24.04
+    needs: versions
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       matrix:
-        python: ['3.12', '3.13', '3.14']
+        python: ${{ fromJSON(needs.versions.outputs.pythons) }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
