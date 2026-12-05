@@ -182,6 +182,34 @@ class RetentionTests(unittest.TestCase):
                 self.replace_zip({**self.files, path: b"no"})
                 self.fail("unsafe" if path != "undeclared.txt" else "ZIP files differ")
 
+    def test_nul_raw_zip_names_cannot_allow_retirement(self):
+        self.authorization.update(purpose="model-retention", baseUrl="https://fixture.invalid/retained/")
+        self.manifest["archives"][0]["url"] = "https://fixture.invalid/retained/fixture.zip"
+        for name in ("models/fixture.blend", "undeclared/"):
+            with self.subTest(name=name):
+                marker, raw_name = name + "!ignored", name + "\x00ignored"
+                files = {marker if path == name else path: data for path, data in self.files.items()}
+                if name not in self.files:
+                    files[marker] = b"Undeclared raw entry hidden by directory-name truncation."
+                payload = zip_bytes(files)
+                # ZipInfo strips NUL when writing too; patch both name fields after creation.
+                assert payload.count(marker.encode()) == 2, "Expected local and central filename fields"
+                payload = payload.replace(marker.encode(), raw_name.encode())
+                with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+                    info = next(entry for entry in archive.infolist() if entry.orig_filename == raw_name)
+                    assert info.filename == name, repr(info.filename)
+                    assert info.is_dir() == name.endswith("/"), repr(info.orig_filename)
+                self.manifest["archives"][0].update(pinned(payload))
+                response = io.BytesIO(payload)
+                response.status = 200
+                response.headers = {}
+                # Synthetic transport only; no real HTTPS storage or authorization is claimed.
+                with patch.object(gate.urllib.request.OpenerDirector, "open", return_value=response):
+                    receipt = self.check(fixture=False)
+                assert receipt["status"] == "FAIL", receipt
+                assert not receipt["retirementAllowed"], receipt
+                assert "unsafe archive member path" in receipt["error"], receipt
+
     def test_duplicate_and_symlink(self):
         for kind in ("duplicate", "symlink"):
             with self.subTest(kind=kind):
