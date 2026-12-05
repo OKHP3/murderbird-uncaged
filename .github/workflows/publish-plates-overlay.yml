@@ -30,12 +30,12 @@ jobs:
           EXPECTED_REVISION: ${{ inputs.expected_revision }}
         run: |
           test "$GITHUB_REF" = refs/heads/main && test "$EXPECTED_REVISION" = "$GITHUB_SHA" || { echo "::error::Publication requires the exact approved main revision."; exit 1; }
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           lfs: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - name: Assemble the verified base site with the plates overlay
         env:
           EXPECTED_BASE_REVISION: ${{ inputs.expected_base_revision }}
