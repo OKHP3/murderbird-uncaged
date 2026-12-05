@@ -22,6 +22,10 @@ During consolidation, the v2 source and development records reached `main` in [t
 
 The Replit checkout has a private recovery bundle and archive tags for its earlier tips. The recovery records describe the state of that checkout. Separate task-owned native outputs require their own byte and custody checks. The public release tags are preserved.
 
+## December 4 storage and cross-surface reconciliation
+
+The [storage and alignment receipt](handoffs--storage-alignment-audit-2026-12-04.md) maps the current storage destinations and distinguishes source preservation, original v2 losses, later replacement deliveries, Replit review copies and active-main parity. It records the available-source boundary and the scoped website corrections without claiming a complete historical export or a new release.
+
 ## December 4 film lead follow-up
 
 The [research and verification notes](handoffs--film-lead-research-2026-12-04.md) preserve the proposed head-outline and motion reviews, the keyboard image-load finding and the public story comparison. The owner-controlled production register holds the private review materials.
