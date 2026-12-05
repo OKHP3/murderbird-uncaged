@@ -36,11 +36,27 @@ The [published story](https://overkillhill.com/writings/murderbird/) explains th
 
 The account describes v1.1 as the final public release, with V37 as its interactive foundation and final model likeness parked. [The current goal](../goal.md) separately records the later v2 candidate and its acceptance limits. A merged source branch, preserved file or published study does not establish artistic acceptance.
 
-### Open reference-label issue
+### Reference-label follow-up, December 5, 2026
 
-At review, the [Living Plates display](https://okhp3.github.io/murderbird-uncaged/plates/) and its [source](../public/plates/index.html) use “The bird, as locked” as the title for Candidate 03. The plate details describe it as the sharper sibling of the locked canon. The production account also calls that choice the canon bird. The [pinned reference table](../goal.md#pinned-reference-set) distinguishes Candidate 03, the prior common-body and compact shield-wing direction, from the September 22 composite that controls full-bird canon.
+[Exhibit PR #139](https://github.com/OKHP3/murderbird-uncaged/pull/139) corrected the viewer title to “Candidate 03” and identified the September 22 composite as the full-bird reference. [Website PR #279](https://github.com/OKHP3/overkill-hill/pull/279) incorporated that distinction into the production account. Both changes reached their respective main branches. The [pinned reference table](../goal.md#pinned-reference-set) remains the authority for their roles.
 
-This is a labeling discrepancy, not permission to replace an image or select new canon. The proposed follow-up is a copy-only review naming Candidate 03 accurately and preserving the September composite's authority. Runtime and website wording were not changed by this preservation record.
+Two HTTP 200 responses on December 5 gave different results. These hashes cover the HTML response bodies.
+
+| Public entry point | Bytes | SHA-256 | What a visitor received |
+| --- | ---: | --- | --- |
+| [Website production account](https://overkillhill.com/projects/murderbird-uncaged/) | 41,107 | `fb9bdaf71b585640ede4c2887b4dd61a21b3f088155fd62937fd8c6b724a690d` | Candidate 03 is identified as the body-and-wing reference and the September 22 composite as the full-bird reference. |
+| [Living Plates](https://okhp3.github.io/murderbird-uncaged/plates/) | 35,529 | `fe45ce4683e9ed3bffcf050d486432a97f1b57d899a588efb627c49ce18ec484` | The initial plate and its scene definition still used “The bird, as locked”. The served file matches the [November 27 overlay](https://github.com/OKHP3/murderbird-uncaged/actions/runs/46079964192) byte for byte. |
+
+A second fetch with a fresh query string returned the same viewer bytes. The corrected viewer on main is 36,267 bytes, SHA-256 `dd1c0faf0b2f8778521d1d3f2b2c5a6d67dddbf0ad86ead72a636c5a54fc703f`. The remaining public wording change belongs to the exhibit release owner. At the next authorized overlay publication, fetch the linked viewer again and check both its initial title and the title restored when selecting the first plate. No artwork or canon change is needed.
+
+### Recovery results other threads can reuse
+
+| Initial finding | Alternative check | Result |
+| --- | --- | --- |
+| A later edit changed the Living Plates guide's whole-file hash. | Compared each passage introduced by #139 with the guide on [December 5 main](https://github.com/OKHP3/murderbird-uncaged/tree/055302b47d2dbcfbd89a995c0261d5864f126aa5), then checked the viewer and test blobs separately. | The correction survived. Replaying the PR would duplicate work. |
+| The original 20-test log was missing. | Retrieved five test files and their three inputs at [the reviewed #139 head](https://github.com/OKHP3/murderbird-uncaged/commit/b151cc80be62d6849614a262584682af0550897e), verified the Git blobs and reran them on Node 24.22.3. | All 20 tests passed with zero skips in the new run. The original log and its fixture manifest remain missing. |
+| Related recovery records reused a PR number and a similarly named probe. | Compared the producing run and its recorded time as well as the subject commit. | The later probe corroborated a finding. Its different origin disqualified it as a replacement for the missing original. |
+| The archive's listed files passed their individual checksums. | Compared the complete ZIP member names with the manifest and checksum lists, including nested checksum files. | The first audit recovery packet contained a file omitted from its root inventory. The corrected packet accounts for all 51 members. |
 
 ## Disposition and first actions
 
@@ -50,7 +66,7 @@ This is a labeling discrepancy, not permission to replace an image or select new
 | Source conversation and later closeout | Verified on the visible path | The original conversation reader returned the creative prompt, the later November closeout request and its reply. The saved transcript of the earlier visible exchange also passed its checksum. The private register identifies the separate WORK conversation that received the handoff. |
 | Complete source history | Unresolved | A source verifier needs the native conversation graph, including alternate branches, before claiming complete coverage or archive readiness. |
 | Pixel-perfect composite | Not accepted; no new production commissioned by this audit | Jamie: decide whether to commission a separate edit using the preserved original. |
-| Public reference labels | Open, separate from this CRT edit | Project owner: review the Candidate 03 wording against the pinned reference table before any separately authorized publication. |
-| Repository continuation | This public record and the consolidation index | Reviewer: review the documentation PR; merge and deployment remain separate decisions. |
+| Public reference labels | Corrected on both main branches and in the live website account. The live exhibit viewer still serves the older title. | Exhibit release owner: recheck the served viewer after the next authorized overlay publication. |
+| Repository continuation | This public record and the consolidation index are on main. | Future reviewers can use the dated comparisons above and keep original custody evidence in the private register. |
 
 This review does not archive a conversation or close the exhibit. The original creative files remain all rights reserved under [NOTICE.md](../NOTICE.md).
