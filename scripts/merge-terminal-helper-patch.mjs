@@ -7,7 +7,11 @@ const lockPath = 'package-lock.json';
 const entry = 'node_modules/picocolors';
 const digest = /^sha512-[A-Za-z0-9+/]{86}==$/;
 const sha = /^[\da-f]{40}$/;
-const expectedJobs = [['validate.yml', 'test'], ['technology-freshness.yml', 'inventory']];
+const expectedJobs = new Map([
+  ['.github/workflows/validate.yml', 'test'],
+  ['.github/workflows/technology-freshness.yml', 'inventory'],
+  ['.github/workflows/plates-renderer.yml', 'candidate'],
+]);
 const allowedLabels = new Set(['dependencies', 'javascript']);
 
 function trustedAuthor(user, branch) {
@@ -73,17 +77,13 @@ export function checkedTree(baseTree, headTree) {
     item.path === lockPath && item.mode === '100644' && item.type === 'blob' && sha.test(item.sha)));
 }
 
-export function verifiedRun(run, pr, file, jobName, jobs) {
-  const matches = run?.pull_requests?.some(link => link.number === pr.number &&
+function passedOnCurrentPull(run, pr) {
+  return run.pull_requests?.some(link => link.number === pr.number &&
     link.head.sha === pr.head.sha && link.base.sha === pr.base.sha &&
-    link.base.ref === 'main' && link.head.repo.id === pr.head.repo.id && link.base.repo.id === pr.base.repo.id);
-  if (!matches || run.event !== 'pull_request' || run.path !== '.github/workflows/' + file ||
-      run.head_sha !== pr.head.sha || run.head_branch !== pr.head.ref ||
-      run.head_repository?.id !== pr.head.repo.id || run.repository?.id !== pr.base.repo.id ||
-      run.status !== 'completed' || run.conclusion !== 'success') return false;
-  return jobs.some(job => job.name === jobName && job.head_sha === pr.head.sha &&
-    job.run_id === run.id && job.run_attempt === run.run_attempt &&
-    job.status === 'completed' && job.conclusion === 'success');
+    link.base.ref === 'main' && link.head.repo.id === pr.head.repo.id && link.base.repo.id === pr.base.repo.id) &&
+    run.event === 'pull_request' && run.head_sha === pr.head.sha && run.head_branch === pr.head.ref &&
+    run.head_repository?.id === pr.head.repo.id && run.repository?.id === pr.base.repo.id &&
+    run.status === 'completed' && run.conclusion === 'success';
 }
 
 async function getJson(url, options = {}) {
@@ -93,18 +93,29 @@ async function getJson(url, options = {}) {
 }
 
 async function hasChecks(api, pr) {
-  for (const [file, job] of expectedJobs) {
-    const query = new URLSearchParams({ event: 'pull_request', head_sha: pr.head.sha, per_page: '100' });
-    const listed = await api('actions/workflows/' + file + '/runs?' + query);
-    if (listed.total_count > 100) return false;
-    // GitHub returns newest first. Never fall back to an earlier green run.
-    const run = listed.workflow_runs.find(item => item.head_branch === pr.head.ref &&
-      item.pull_requests.some(link => link.number === pr.number));
-    if (!run || run.status !== 'completed' || run.conclusion !== 'success') return false;
-    const jobs = await api('actions/runs/' + run.id + '/attempts/' + run.run_attempt + '/jobs?per_page=100');
-    if (jobs.total_count > 100 || !verifiedRun(run, pr, file, job, jobs.jobs)) return false;
+  const query = new URLSearchParams({ event: 'pull_request', head_sha: pr.head.sha, per_page: '100' });
+  const listed = await api('actions/runs?' + query);
+  if (listed.total_count > 100 || listed.workflow_runs.length !== listed.total_count) return false;
+  const latest = new Map();
+  // Runs are returned newest first. Keep a pending rerun or an unassociated
+  // run on this branch visible; it must never fall back to an earlier success.
+  for (const run of listed.workflow_runs) {
+    if (run.head_branch !== pr.head.ref || (run.head_repository && run.head_repository.id !== pr.head.repo.id)) continue;
+    if (run.pull_requests?.length && !run.pull_requests.some(link => link.number === pr.number)) continue;
+    if (!latest.has(run.workflow_id)) latest.set(run.workflow_id, run);
   }
-  return true;
+  const passed = new Set();
+  for (const run of latest.values()) {
+    if (!passedOnCurrentPull(run, pr)) return false;
+    const required = expectedJobs.get(run.path);
+    if (!required) continue;
+    const jobs = await api('actions/runs/' + run.id + '/attempts/' + run.run_attempt + '/jobs?per_page=100');
+    if (jobs.total_count > 100 || !jobs.jobs.some(job => job.name === required &&
+        job.head_sha === pr.head.sha && job.run_id === run.id && job.run_attempt === run.run_attempt &&
+        job.status === 'completed' && job.conclusion === 'success')) return false;
+    passed.add(run.path);
+  }
+  return passed.size === expectedJobs.size;
 }
 
 async function untouchedByReview(api, number) {
@@ -121,7 +132,7 @@ export async function evaluate({ api, npm, repository, trigger, policySha }) {
   const associations = trigger.pull_requests ?? [];
   if (trigger.event !== 'pull_request' || trigger.conclusion !== 'success' ||
       trigger.head_repository?.full_name !== repository || associations.length !== 1 ||
-      !expectedJobs.some(([file]) => trigger.path === '.github/workflows/' + file)) return 'Outside patch policy';
+      !/^\.github\/workflows\/[^/]+\.ya?ml$/.test(trigger.path)) return 'Outside patch policy';
   const number = associations[0].number;
   if (!Number.isSafeInteger(number) || number < 1 || !sha.test(head)) return 'Invalid PR association';
   const [pr, ref] = await Promise.all([api('pulls/' + number), api('git/ref/heads/main')]);
@@ -140,8 +151,8 @@ export async function evaluate({ api, npm, repository, trigger, policySha }) {
   }));
   if (!allowedPatch(before, after)) return 'Change exceeds the dev-only terminal color patch allowlist';
   if (!registryMatches(await npm(), after.packages[entry])) return 'Published stable npm metadata differs';
-  if (!await hasChecks(api, pr)) return 'Waiting for both trusted jobs on this head and base';
   if (!await untouchedByReview(api, number)) return 'The PR is being reviewed';
+  if (!await hasChecks(api, pr)) return 'Waiting for all applicable PR workflows and required jobs on this head and base';
   const [current, latestRef] = await Promise.all([api('pulls/' + number), api('git/ref/heads/main')]);
   if (latestRef.object.sha !== base || !eligiblePull(current, repository, head, base)) return 'PR or main changed';
   // GitHub enforces branch rules and atomically rejects a different head SHA.

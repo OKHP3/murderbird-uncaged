@@ -79,21 +79,26 @@ function fixture(author = bot) {
     ['git/blobs/' + 'a'.repeat(40)]: blob(old), ['git/blobs/' + 'b'.repeat(40)]: blob(next),
     'pulls/12/reviews?per_page=100': [], 'pulls/12/comments?per_page=100': [], 'issues/12/comments?per_page=100': [],
   };
+  const query = 'actions/runs?event=pull_request&head_sha=' + head + '&per_page=100';
+  const all = { total_count: 0, workflow_runs: [] };
+  mock[query] = all;
   let trigger;
-  for (const [id, file, job] of [[7, 'validate.yml', 'test'], [8, 'technology-freshness.yml', 'inventory']]) {
-    const run = { id, repository: repo, head_repository: repo, head_sha: head, head_branch: branch,
+  for (const [id, file, job] of [
+    [7, 'validate.yml', 'test'], [8, 'technology-freshness.yml', 'inventory'], [9, 'plates-renderer.yml', 'candidate'],
+  ]) {
+    const run = { id, workflow_id: id, repository: repo, head_repository: repo, head_sha: head, head_branch: branch,
       pull_requests: [{ number: 12, head: structuredClone(pr.head), base: structuredClone(pr.base) }],
       path: '.github/workflows/' + file, event: 'pull_request', status: 'completed', conclusion: 'success', run_attempt: 2 };
-    const query = 'actions/workflows/' + file + '/runs?event=pull_request&head_sha=' + head + '&per_page=100';
-    mock[query] = { total_count: 1, workflow_runs: [run] };
+    all.workflow_runs.unshift(run);
+    all.total_count += 1;
     mock['actions/runs/' + id + '/attempts/2/jobs?per_page=100'] = { total_count: 1, jobs: [
       { name: job, run_id: id, run_attempt: 2, head_sha: head, status: 'completed', conclusion: 'success' },
     ] };
-    trigger = run;
+    trigger = structuredClone(run);
   }
   const writes = [];
   let reads = 0;
-  const f = { mock, trigger, writes, refresh() {}, async run() {
+  const f = { mock, trigger, all, writes, refresh() {}, async run() {
     const api = async (path, options) => {
       if (options?.method) {
         writes.push([path, options.method, JSON.parse(options.body)]);
@@ -136,18 +141,53 @@ test('missing gates, stale heads, forked sources, mixed diffs and human review p
     f => { f.mock[jobs].jobs[0].conclusion = 'skipped'; },
     f => { f.mock[jobs].jobs[0].run_attempt = 1; },
     f => { f.mock[jobs].jobs[0].head_sha = base; },
-    f => { f.trigger.pull_requests[0].base.sha = '4'.repeat(40); },
+    f => { f.all.workflow_runs[0].pull_requests[0].base.sha = '4'.repeat(40); },
     f => { f.mock['pulls/12/reviews?per_page=100'].push({ user: { type: 'User' }, state: 'CHANGES_REQUESTED' }); },
     f => { f.refresh = () => { f.mock['pulls/12'].head.sha = '5'.repeat(40); }; },
     f => { f.refresh = () => { f.mock['git/ref/heads/main'].object.sha = '6'.repeat(40); }; },
     f => {
       const list = Object.values(f.mock).find(value => value.workflow_runs);
       list.workflow_runs.unshift({ ...list.workflow_runs[0], conclusion: 'failure' });
+      list.total_count += 1;
     },
   ]) {
     const f = fixture();
     mutate(f);
     const reason = await f.run();
     assert.equal(f.writes.length, 0, reason);
+  }
+});
+
+test('holds for absent, pending, failed, skipped, or stale Living Plates renderer evidence', async () => {
+  for (const change of [
+    f => { f.all.workflow_runs.shift(); f.all.total_count--; },
+    f => { f.all.workflow_runs[0].status = 'in_progress'; },
+    f => { f.all.workflow_runs[0].conclusion = 'failure'; },
+    f => { f.mock['actions/runs/9/attempts/2/jobs?per_page=100'].jobs[0].conclusion = 'skipped'; },
+    f => { f.mock['actions/runs/9/attempts/2/jobs?per_page=100'].jobs[0].head_sha = base; },
+    f => { f.all.workflow_runs[0].pull_requests[0].base.sha = '7'.repeat(40); },
+  ]) {
+    const f = fixture();
+    change(f);
+    await f.run();
+    assert.equal(f.writes.length, 0);
+  }
+});
+
+test('every additional applicable PR workflow must pass, and its completion can release the PR', async () => {
+  for (const [status, conclusion, associated, expected] of [
+    ['queued', null, true, 0], ['completed', 'failure', true, 0],
+    ['completed', 'cancelled', true, 0], ['completed', 'success', false, 0], ['completed', 'success', true, 1],
+  ]) {
+    const f = fixture();
+    const extra = structuredClone(f.trigger);
+    Object.assign(extra, { workflow_id: 80, id: 81, path: '.github/workflows/future-ci.yml', status, conclusion });
+    if (!associated) extra.pull_requests = [];
+    f.all.workflow_runs.unshift(extra);
+    f.all.total_count += 1;
+    // The last finishing workflow is a wake-up signal, even if added in the future.
+    if (expected) f.trigger.path = extra.path;
+    await f.run();
+    assert.equal(f.writes.length, expected);
   }
 });

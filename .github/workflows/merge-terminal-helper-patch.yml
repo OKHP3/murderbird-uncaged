@@ -1,10 +1,13 @@
 name: Merge verified terminal-helper patch
 on:
   workflow_run:
-    workflows: [Validate, Technology freshness]
+    # Reevaluate when the last applicable PR workflow finishes, including future checks.
+    workflows: ['**', '!Merge verified terminal-helper patch']
+    branches: ['dependabot/npm_and_yarn/**', 'automation/terminal-helper-patch-*']
     types: [completed]
 
-# Both required PR workflows must have finished on this update. GitHub can require
+# Validate, Technology freshness, and Living Plates renderer candidate must pass.
+# Merge the renderer workflow (#156) first. Its absence holds the PR. GitHub can require
 # a maintainer to start CI on pull requests opened using the repository token.
 # Only repository-controlled code below receives write access.
 permissions: {}
