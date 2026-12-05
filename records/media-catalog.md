@@ -51,8 +51,10 @@ The separate `assets/models/uncaged-mass-study/` Blender source and GLB respond 
 ## CRT-perch generation 0654f476: preserved candidate — December 4, 2026
 
 This entry identifies a recovered generation artifact independently of the
-similarly titled CRT conversation records. Its native conversation identity
-has not been established; it must not be assigned to another thread by title.
+similarly titled CRT conversation records. Native conversation identity was
+unresolved at the December 4 checkpoint. The December 5 update below records
+the later owner-confirmed identity and reference comparison; title matching
+alone remains insufficient.
 
 | Field | Verified value or limit |
 |---|---|
@@ -73,6 +75,36 @@ recovered candidate is not a transparent cutout, and the absent parent prevents
 an exact pixel comparison. These
 are unresolved requirements, not evidence of acceptance or permission to
 reconstruct the missing original.
+
+### December 5: owner-identified reference and preservation result
+
+The owner identified the [published square CRT reference](https://overkillhill.com/assets/img/library/over-kill-hill-p3-title-low-right-bird-perch-comp-square-1024.webp)
+for the historical request. The actual served file is 308,146 bytes, 1024 ×
+1024 RGB WebP with a lossy VP8 payload; its SHA-256 is
+`78190c8ad259515ff218cf72e8c0b09ed20caf1565fc9172746193f350a7a851`.
+Its computed Git blob matches the [existing website asset at the inspected revision](https://github.com/OKHP3/overkill-hill/blob/b02587009b68abcc816a3ca2b11d6bab37e612eb/assets/img/library/over-kill-hill-p3-title-low-right-bird-perch-comp-square-1024.webp).
+The published delivery copy is now available for comparison; it does not
+establish the missing native parent-generation file or its full lineage.
+
+**Exact-preservation result against that reference: FAIL.** The reference bird
+faces left; the retained candidate faces right and changes the head, beak,
+crest, wing/shoulder construction and leg pose. Those structural differences
+show a redrawn bird rather than preservation of the supplied bird's pixels.
+The candidate removes the visible branding but retains an opaque white
+background. This is an observed comparison, not a new artistic acceptance
+decision or an attempted reconstruction of the native parent.
+
+The owner also supplied the active thread's exact URL, corroborating the
+explicit origin metadata of the retained preservation artifacts. The private
+record now binds that identity; native message/branch coverage and the
+parent-generation mapping remain unverified. Private identifiers, source
+packages and custody receipts remain outside this public record.
+
+The [shared recovery contribution](https://github.com/OKHP3/murderbird-uncaged/pull/165#issuecomment-7439509904)
+records the corrected checksum-scope procedure, independently retrieved
+private delivery and original review-receipt recovery. These results do not
+promote this historical experiment, change the pinned references or establish
+release, deployment or likeness acceptance.
 
 Related extracts are
 [CRT sigil prompt and render](threads--murderbird-crt-sigil-prompt-final-render-handoff.md)
