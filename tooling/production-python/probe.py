@@ -102,7 +102,7 @@ def propose(project, target):
         (stage / MANIFEST.name).write_text(updated)
         (stage / LOCK.name).write_bytes(locked)
         env = {**os.environ, "UV_PROJECT_ENVIRONMENT": str(stage / ".venv")}
-        subprocess.run(["uv", "lock", "--project", str(stage), "--python", target], env=env, check=True)
+        subprocess.run(["uv", "lock", "--upgrade", "--project", str(stage), "--python", target], env=env, check=True)
         for candidate in candidates:
             subprocess.run(["uv", "run", "--locked", "--project", str(stage), "--python", candidate,
                             "python", str(HERE / "smoke.py")], env=env, check=True)
