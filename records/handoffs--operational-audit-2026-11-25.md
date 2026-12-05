@@ -17,3 +17,16 @@ This record summarizes the November 15 to 25 operational audit. As of November 2
 - The July CRT reference in the visual provenance ledger is a retained anatomy and proportion reference. Its corrected checksum identifies the existing file. Approval to retain it as a reference carries no final likeness approval. [CRT provenance ledger](threads--murderbird-reimagining-canon-image-generation-context.md)
 
 The project’s private register retains the original administrative audit, recovery inventory, source migration and closeout evidence.
+
+## December 5 recovery checks
+
+On December 5, the November LFS list proved incomplete for the expanded set of refs. A clean working tree, a reachable Git object and an LFS pointer each answer a different recovery question. The checks below update the November figures without changing the published exhibit.
+
+| Check | Result other operators can use |
+| --- | --- |
+| Freeze the refs before counting | Two GitHub advertisements bracketing an ordinary Git fetch agreed on 206 refs, including pull-request refs. The Mac supplied 282 local refs. The 13:53 UTC capture retained both sets under separate names. Enumerating reachable pointer blobs with Git and independently listing them with Git LFS produced 12,711 unique OIDs and 45,507,029,837 bytes. |
+| Compare with the earlier inventory | All 12,585 historical OIDs were still present in the pointer set. The difference was 126 OIDs and 123,568,571 bytes. Checking sizes and SHA-256 on the existing source cache and recovery copies verified the full historical set. Those locations lacked the 126 additions. When checking a second copy, compare its actual bytes with the missing OIDs before fetching anything. |
+| Diagnose a failed restore preflight | A timestamp check on a selected parent directory failed after two later folders were added. Compare the complete pinned selection before changing a precondition. An independently saved selection retained every original path and changed only that directory timestamp. Two complete reads agreed on every selected regular file. This verifies source bytes. A full restore still requires verifying those bytes on an independent destination. |
+| Recover history through an original assignment | Opening an archived link returned an archive banner. Searching the original assignment instead exposed a task card that displayed dated source messages without changing the archive state. Match the source identity, preserve the displayed messages in private storage and record the limits of pagination. A search excerpt or an empty response to a truncated tool call cannot establish complete history. |
+
+The [shared recovery PR](https://github.com/OKHP3/murderbird-uncaged/pull/165) records related results from other operators. The [Blueprint recovery](https://github.com/OKHP3/murderbird-uncaged/pull/164) used a provider item identity after filename search missed an original. The [CRT-perch check](https://github.com/OKHP3/murderbird-uncaged/pull/166) distinguishes fresh test results from original execution logs. Per-file manifests, source messages and receiver receipts stay in the private project record.
