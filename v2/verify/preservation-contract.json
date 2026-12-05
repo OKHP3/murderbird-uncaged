@@ -1,0 +1,42 @@
+{
+  "id": "current-main-preservation-vite-8.4.1",
+  "approval": {
+    "status": "OWNER_APPROVED",
+    "source": "Owner selected “Approve a current-main revision” in the Task 184 follow-up",
+    "baselineRevision": "754bfe7a28c3898c80e8e108103af47854fa906e",
+    "toolchain": "Use the exact current-main package manifests and installed lock"
+  },
+  "baselineRevision": "754bfe7a28c3898c80e8e108103af47854fa906e",
+  "toolchain": {
+    "vite": "8.4.1",
+    "three": "0.187.0",
+    "manifests": "package.json and package-lock.json must match current-main pins byte-for-byte"
+  },
+  "exceptions": {
+    "plates/index.html": {
+      "reason": "Preserve this exact current-main plate source; no later plate edits are covered",
+      "bytes": 36267,
+      "sha256": "dd1c0faf0b2f8778521d1d3f2b2c5a6d67dddbf0ad86ead72a636c5a54fc703f"
+    },
+    "release.json": {
+      "reason": "Truthful candidate revision and observed dirty state, with a complete accurate file inventory",
+      "allowedChangedFields": ["revision", "workingTreeDirty", "files"],
+      "unchangedFields": ["repository", "status"]
+    }
+  },
+  "defaultRule": "Every other emitted path, byte count and SHA-256 must equal the pinned current-main reconstruction; no added or missing paths",
+  "literalRule": "Retain the complete unmodified literal comparison and both full release manifests; any literal differences remain visible",
+  "ownership": {
+    "package.json and package-lock.json": "Root dependency owner; pinned to the owner-authorized current-main baseline",
+    "public/plates/index.html": "Living Plates owner; exact current-main bytes only, no future changes implied",
+    "scripts/write-release-manifest.mjs": "Root release owner; pinned to current-main bytes and not rewritten",
+    "v2/verify/": "Preservation coordinator owns the baseline, contract, reconstruction, comparison and receipts"
+  },
+  "notAuthorized": [
+    "release approval",
+    "publication",
+    "likeness acceptance",
+    "candidate model acceptance",
+    "changes to current-main runtime source or dependency manifests"
+  ]
+}
