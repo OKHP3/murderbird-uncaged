@@ -1,29 +1,17 @@
 version: 2
 updates:
-  # Frozen at v1.0/v1.1 (see records/handoffs--project-closeout-2026-11-13.md).
-  # Version-update PRs are paused; security alerts are unaffected. Restore 10 to resume.
+  # The live development root is maintained. The separate study and QA locks
+  # are reproducibility inputs and are inventoried by Technology freshness.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 0
-    groups:
-      compatible-npm-updates:
-        update-types:
-          - minor
-          - patch
-      direct-major-updates:
-        dependency-type: direct
-        update-types:
-          - major
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 0
-    groups:
-      github-actions:
-        patterns:
-          - "*"
+    open-pull-requests-limit: 5
