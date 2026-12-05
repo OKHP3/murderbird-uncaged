@@ -47,13 +47,16 @@ function run(hash = '') {
   return {get, buttons, location};
 }
 
-test('without WebGL the canon still plate shows with its label', () => {
+test('without WebGL the Candidate 03 still shows its common-body label', () => {
   const {get} = run();
   assert.equal(get('fallback').style.display, 'grid');
   assert.equal(get('gl').style.display, 'none');
   assert.equal(get('still-back').src, 'img/canon-back.webp');
   assert.equal(get('still-front').src, 'img/canon-front.webp');
-  assert.equal(get('title').textContent, 'The bird, as locked');
+  assert.equal(get('title').textContent, 'Candidate 03');
+  assert.equal(get('kicker').textContent, 'Body and wing reference');
+  assert.match(get('still-front').alt, /Candidate 03/);
+  assert.match(get('s-plate').textContent, /Candidate 03.*September 22 composite/);
   assert.equal(get('status').textContent, '');
 });
 
@@ -69,6 +72,9 @@ test('the era switch changes the still plate and its label', () => {
 test('a plate named in the address opens directly', () => {
   const {get} = run('#mechanic');
   assert.equal(get('still-back').src, 'img/mechanic-back.webp');
+  const reference = run('#canon').get;
+  assert.equal(reference('still-front').src, 'img/canon-front.webp');
+  assert.match(reference('s-plate').textContent, /Candidate 03.*538c51bc.*September 22 composite/);
 });
 
 test('motion controls are disabled and the theme still plays', () => {

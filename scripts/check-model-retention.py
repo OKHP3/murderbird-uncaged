@@ -158,6 +158,8 @@ def verify_members(payload, archive, selected):
     with zipfile.ZipFile(io.BytesIO(payload)) as zipped:
         entries = {}
         for info in zipped.infolist():
+            # ZipInfo.filename truncates NUL and may conceal an undeclared member.
+            require(info.orig_filename == info.filename, "unsafe archive member path")
             path = safe_path(info.filename.rstrip("/") if info.is_dir() else info.filename)
             require(path not in entries, "duplicate ZIP member")
             mode = info.external_attr >> 16

@@ -8,7 +8,7 @@ import {readCGManifest,verifyCGAsset} from './prepare-cg-release.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const manifestPath = 'media/production-v37.json';
-const productionStatus = 'Published current construction; likeness refinement remains open';
+const productionStatus = 'Final v1.1 release; likeness unmet and parked';
 const modelPath = 'media/v37-murderbird-whole-character.glb';
 const previewPaths = {
   maker: 'media/v37-maker-preview.png',
@@ -63,6 +63,7 @@ assert.deepEqual(Object.keys(manifest).sort(),['assets','schemaVersion','status'
 assert.equal(manifest.schemaVersion,1);
 assert.equal(manifest.version,'v37');
 assert.equal(manifest.status,productionStatus);
+assert.equal(release.status,manifest.status,'Built release status must match the production manifest');
 assert(Array.isArray(manifest.assets));
 assert.equal(manifest.assets.length,4,'The V37 manifest must pin one model and three fallback previews.');
 const expectedSources=new Set([modelPath,...Object.values(previewPaths)]);

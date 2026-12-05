@@ -2,6 +2,18 @@
 
 This note identifies which repository owns each kind of MurderBird material and how migrated files remain traceable without becoming accidental website inputs.
 
+## Current layout
+
+The November 19, 2026 flattening governs current file placement; follow [AGENTS.md](../AGENTS.md) and the [shared goal](../goal.md).
+
+| Material | Current destination |
+| --- | --- |
+| Selected, shipped media | Flat `media/`, pinned by `media/cg-publication.json`, `media/production-v37.json` or a records ledger |
+| Public production records, source snapshots and provenance | Flat `records/` files using a `group--name` prefix |
+| Retired iterations and original source-relative paths | Existing [pre-flatten archive](https://github.com/OKHP3/murderbird-uncaged/tree/archive/pre-flatten-2026-11-19) and [flatten map](flatten-map-2026-11-19.csv) |
+
+The destination table and story-snapshot paths below preserve the earlier migration layout. They identify historical locations, not instructions to recreate `assets/`, `content/story/` or `provenance/` on `main`. Current story snapshots are indexed by [the story record](story--README.md). Existing separately scoped `atelier/` and `v2/` work keeps its established paths and authority. Repository ownership, privacy, licensing and publication boundaries remain as stated below.
+
 ## Canonical roles
 
 | Repository or path | Role |
@@ -54,7 +66,7 @@ The public story remains on the OverKill Hill site at <https://overkillhill.com/
 
 ## Publication boundary
 
-The Vite build copies `public/` into `dist/`; source or archive files elsewhere are not automatically public merely because they are tracked. However, imported files may still enter the output if application code references them. Before publishing a change, run the repository build and inspect the complete `dist/` file list and referenced URLs. Keep provenance, private archives, historical support code, and production sessions out of both `public/` and the emitted output.
+All files committed to this public GitHub repository remain publicly accessible, regardless of build inclusion. The Vite build copies `public/` into `dist/`; files elsewhere are not automatically included in that website output, but application references can still bring them into it. Build exclusion is not a privacy boundary. Keep private originals, conversation exports and custody receipts in approved private storage outside tracked public paths. Before publishing a change, run the repository build and inspect the complete `dist/` file list and referenced URLs. Keep provenance, private archives, historical support code, and production sessions out of both `public/` and the emitted output.
 
 Git LFS patterns are configured for supported binary types in `.gitattributes`. Verify LFS object availability from a clean remote checkout before treating a pointer as a deployable asset. A local copy, Git pointer, successful build, or configured workflow alone does not prove that visitors can retrieve the media.
 
