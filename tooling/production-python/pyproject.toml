@@ -1,0 +1,19 @@
+[project]
+name = "murderbird-production-python"
+version = "0.0.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "huggingface-hub",
+    "numpy",
+    "onnxruntime",
+    "opencv-python-headless",
+    "pillow",
+    "scipy",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+no-build = true
+prerelease = "disallow"

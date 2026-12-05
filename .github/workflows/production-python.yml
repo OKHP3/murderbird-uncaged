@@ -1,0 +1,45 @@
+name: Production Python toolchain
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/production-python.yml'
+      - 'tooling/production-python/**'
+      - 'scripts/build-living-plates.py'
+      - 'records/living-plates-2026-11-14.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      pythons: ${{ steps.resolve.outputs.pythons }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: tooling/production-python
+      - id: resolve
+        run: echo "pythons=$(python3 tooling/production-python/probe.py --matrix)" >> "$GITHUB_OUTPUT"
+  plates:
+    needs: versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ${{ fromJSON(needs.versions.outputs.pythons) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: |
+            tooling/production-python
+            scripts
+            records/living-plates-2026-11-14.json
+          sparse-checkout-cone-mode: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: latest
+          enable-cache: false
+      - name: Exercise the locked plate producer with synthetic inputs
+        run: uv run --locked --project tooling/production-python --python "${{ matrix.python }}" python tooling/production-python/smoke.py
