@@ -254,3 +254,22 @@ for the different baseline manifest. Run
 `node --test tests/root-preservation-evidence.test.mjs` to verify the archived
 inventories and their literal outcome. For fresh builds, run
 `node v2/verify/compare-output.mjs BASE_DIST CANDIDATE_DIST REPORT_JSON`.
+
+For a fresh reconstruction, use two isolated checkouts at the exact revisions
+above. In both checkouts use the baseline revision’s `package.json` and
+`package-lock.json`, Node 24, the matching installed Vite 8.3.8 and already
+available release media. Run `npm ci --offline` with a populated cache and
+`npm run build` in each checkout. Leave the observed working directories
+and their generated manifests intact. From the current verification source run:
+
+```sh
+node v2/verify/verify-historical-rebuild.mjs /path/to/baseline /path/to/candidate
+```
+
+The command checks both historical commit IDs, the two baseline dependency
+file hashes, the installed Vite 8.3.8 and Rolldown 1.2.19 package versions,
+and each output file against the archived inventories. It accounts for each checkout’s observed
+dirty state in its release manifest. It reads the supplied checkouts and output
+directories. The result describes the files present at verification time. It
+does not establish when the builds ran or which process produced them.
+Current development uses Vite 8.4.0 and the existing production build.
