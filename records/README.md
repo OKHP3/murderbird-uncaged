@@ -14,6 +14,8 @@ The source-relative directories and no-flatten instructions below describe the e
 
 This directory holds MurderBird production material and selected files used by the exhibit. The story, artwork, models, video, music, and lyrics remain all rights reserved under [../NOTICE.md](../NOTICE.md); the repository's MIT license covers code only.
 
+For closeout evidence across GitHub, private storage and Replit, see the [handoff recovery checks](handoffs--closeout-recovery-methods.md).
+
 ## Preserve imported source trees
 
 Imported source and production material is retained under `murderbird/` at its original relative paths, including the `v2/`, stills, and production branches. Keep names, nesting, companion files, and embedded metadata intact. Do not flatten or rename source files to fit the app. Record each migration and any derived files in the repository's `provenance/` ledgers.
