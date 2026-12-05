@@ -206,3 +206,31 @@ The semantic handoff passes; the full migration does not graduate on that basis.
 - **Title chain:** source synopsis → introductory mission paragraph → “Steampunk MurderBird illustration preservation and asset reconciliation” → this dated preservation record.
 - **Retention:** public-safe derivative. Raw conversations, private URLs, source account identifiers, personal profile material and original binaries remain outside the public repository.
 - **Validation:** JSON parsing, actual image measurements, content/identity reconciliation, relative-link targets and privacy scope checked. No application build was needed for this three-file records-only change; no merge, release, deployment or source archive is authorized by this record.
+
+## December 5 recovery addendum
+
+Contribution key: **STEAMPUNK-SOURCE-20261205-01**. This dated addendum incorporates the source-specific lessons saved in the [PR165 contribution](https://github.com/OKHP3/murderbird-uncaged/pull/165#issuecomment-7439293265). It extends this existing record rather than importing another source or replacing the December 4 evidence.
+
+### Correct identity before assigning evidence
+
+A provisional title-based association selected a neighboring Brightened Blueprint capture. The owner's exact active conversation URL corrected that association to Steampunk MurderBird Illustration. The recovery pass then compared the original-file bindings and actual bytes with this source's [asset ledger](threads--steampunk-murderbird-illustration-assets-2026-12-04.json) and recovered generation crosswalk. Successful earlier integrity checks remained valid; their source ownership and routing were corrected. Neighboring prompts, capture counts, era directions and exceptions were not imported.
+
+[PR131](https://github.com/OKHP3/murderbird-uncaged/pull/131) already introduced this record and its companion ledger. A scoped check against main `3586938b47c1266c8dccdb111a3c3d279325a092` confirmed both original Git blobs and the combined boundary guidance containing the [PR143 correction](https://github.com/OKHP3/murderbird-uncaged/pull/143). These changes require no replay. This is a pinned content observation, not a continuing synchronization guarantee.
+
+### Recovery result and coverage
+
+The supported method demonstrated in [PR164](https://github.com/OKHP3/murderbird-uncaged/pull/164) succeeded here after search had missed the source packages: enumerate the authorized private folder, retrieve its returned native items, then validate the bytes. All four existing packages were recovered: preservation, continuation, the later checkpoint and the December 4 PR131 reconciliation. **All four ZIP CRC checks passed**, as did their 53, 15, 10 and 39 recorded checksum entries, respectively. The two core packages also passed every declared manifest-payload check. The three original PNGs were independently retrieved and their byte sizes and SHA-256 values matched A01–A03 in the existing ledger. Original bindings, generation records and the corrective prompt agree with the recovered source crosswalk. Private locators, native identifiers and source bytes remain outside this repository.
+
+The retained history still comprises **26 supplied-context observations: six user, thirteen assistant and seven tool observations**. Crosswalk recovery narrows the identity gap; it does not turn this projection into a native export or establish all parent/tool relationships, alternate branches, original message timestamps or exact original text bytes.
+
+The measured alpha results also remain distinct from acceptance. A01 and A02 have no fully transparent pixels, despite alpha ranges of 248–255 and 247–255. A03 has 614,351 fully transparent pixels and a 0–254 range. Partial transparency alone does not establish a cutout; transparent negative space does not establish an editable layer, final composition selection or artistic approval. The revised owner brief omitted the CRT sentence; explicit standalone intent remains an assistant interpretation.
+
+### Failed routes and next evidence
+
+| Attempt | Observed limit | Consequence |
+| --- | --- | --- |
+| Read-only Replit question with a Free-only instruction | Busy-task admission rejected it before submission or queuing | No task result, checkout, file hash or retained-ref evidence came from this request. |
+| Authorized cloud-browser fallback | Connection timed out before a Shell read | No fresh workspace observation; do not infer empty stashes or synchronize by assumption. |
+| Originating browser-extension context | Unavailable in this host | No native source-history recovery is claimed from that route. |
+
+Continue from the verified custody results. The next recovery actions are an authorized source export or explicit acceptance of its narrower fidelity limits; a readback from the exact WORK destination with verified audience; and the historical migration child's actual output and terminal-state receipt. Replit verification requires a supported read of the assigned checkout and thread-related retained work. These gates remain separate from the preserved originals and public record. No new artwork, release, deployment, artistic acceptance or archive completion follows from this addendum.
