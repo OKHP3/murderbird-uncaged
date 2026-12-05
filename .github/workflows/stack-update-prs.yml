@@ -40,6 +40,8 @@ jobs:
             npm install --global --ignore-scripts --no-audit --no-fund "$pin"
           fi
       - name: Resolve and test candidates on a read-only runner
+        env:
+          GITHUB_TOKEN: ${{ matrix.lane == 'native-tools' && github.token || '' }}
         run: node scripts/propose-stack-updates.mjs resolve "${{ matrix.lane }}" "$RUNNER_TEMP/candidate.json"
       - uses: actions/upload-artifact@v7.0.2
         with:
