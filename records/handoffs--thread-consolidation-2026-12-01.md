@@ -49,6 +49,10 @@ The [Brightened Blueprint preservation record](threads--brightened-blueprint-pre
 
 The [image analysis and motif record](threads--image-analysis-and-motif-preservation-2026-12-04.md) preserves the December 2025 construction and factory-malfunction experiments, the mechanical mascot correction, and the final wall-and-floor-only empty-room direction. Original assets and detailed custody evidence remain in the private project register. This study establishes no new likeness, motion or release acceptance.
 
+## December 4 CRT image preservation audit
+
+The [CRT preservation record](threads--murderbird-crt-preservation-2026-12-04.md) and [asset ledger](threads--murderbird-crt-assets-2026-12-04.json) identify the original input and historical candidate, both reopened and hash-verified in private custody. The two recorded file hashes match the later pixel comparison, which found that the render changed the bird. The original audit left complete source custody, active-chat identity and Replit checkout parity open. The public story and technical brief agree on the earlier symbolic perch versus the floor-standing story bird. This preservation audit changes no artwork, acceptance, or release decision.
+
 ## December 4 Steampunk MurderBird Illustration preservation
 
 The [Steampunk MurderBird Illustration record](threads--steampunk-murderbird-illustration-preservation-2026-12-04.md) preserves the original CRT brief, the revised brief and its assistant-inferred standalone direction, and three distinct retained studies. The [asset and coverage ledger](threads--steampunk-murderbird-illustration-assets-2026-12-04.json) records original SHA-256 identities, actual alpha measurements, private custody and unresolved source-history gates. This is a separate capture from the existing Brightened Blueprint CRT canon record. No new art, final design acceptance, physical-model assignment or source archive is implied.

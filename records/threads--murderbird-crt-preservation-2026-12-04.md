@@ -1,0 +1,57 @@
+# CRT image preservation and cross-system audit
+
+December 4, 2026 · scoped storage and documentation audit.
+
+## Result and scope
+
+The recovered CRT composition and the later closeout package are byte-verified in owner-controlled storage. The ZIP and standalone handoff are also attached to the existing private Notion register; both were downloaded from the saved Notion file blocks and matched their exact source bytes. That storage audit could establish neither complete source preservation nor the state of the active Replit checkout. This record adds the usable creative requirements and current evidence to the public production archive without publishing private conversations or source assets. It does not close the source thread or accept the image, likeness, motion, or a release.
+
+The owner requested a storage and alignment check and a pull request for missing appropriate records. The work stops at this documentation PR and private preservation receipts. It makes no new artwork or changes to the exhibit, published story, technical brief, release, billing, or existing development work.
+
+## What the creative exchange established
+
+The historical brief required removal of the wordmark, title, descriptive text, and residual background while keeping the supplied bird unchanged at pixel level. The intended composition placed that bird aggressively on a retro CRT computer with a glowing monitor, detailed wiring, and a classic keyboard.
+
+The recovered output is a historical generated candidate. No owner acceptance was recorded. A [later comparison](threads--murderbird-crt-sigil-prompt-final-render-handoff.md#december-4-2026-render-verification) matched both file hashes and found source eye, wing and breast colors absent throughout the render, including its transparent pixels. The render failed the requirement to preserve the bird pixel for pixel.
+
+The related [CRT sigil semantic handoff](threads--murderbird-crt-sigil-prompt-final-render-handoff.md) remains a partial historical extract. Its July preview lacks a file hash. The later December file comparison does not establish that preview’s identity or the native conversation graph.
+
+## Artifact inventory and routing
+
+The [machine-readable ledger](threads--murderbird-crt-assets-2026-12-04.json) holds the fingerprint metadata and distinguishes the initial audit from the follow-up review of both PNGs.
+
+| Material | Verified state | Destination and next action |
+| --- | --- | --- |
+| Generated CRT PNG | Reopened unchanged: 3,316,834 bytes, RGBA, 1024 × 1536; SHA-256 matches the preservation receipt | Private preservation package; no binary upload to this public PR |
+| Supplied original PNG | Follow-up review reopened the 3,459,343-byte original and matched its recorded SHA-256 | Retain the verified input in private custody |
+| Closeout package | Reopened 13-file ZIP; CRC and all 11 manifest payload entries pass; packaged handoff equals the standalone handoff | Actual ZIP and standalone handoff attached to the existing private Notion register; downloaded from those saved blocks and verified byte for byte |
+| Prompts, historical tool metadata, identity reconciliation, custody checks, worker reports, and closeout receipt | Available recovered evidence is in the private package; no complete native history or branch graph | Preserve privately; do not substitute this public derivative for the source corpus |
+| Public continuation context | This record, the paired JSON ledger, and the consolidated handoff pointer | Flat `records/` paths, through PR review |
+| Replit development workspace | Exact app resolved; two read-only questions rejected as busy without being queued | Existing Replit owner finishes active work, then runs the bounded comparison described below |
+
+Fresh decoding found 935,814 fully transparent pixels, 314,501 partially transparent pixels, and 322,549 opaque pixels. This establishes substantial alpha transparency. Partial alpha by itself does not prove a cleanup defect or successful edge cleanup. The follow-up review decoded the original and render from private custody. It reproduced the published patch counts: 255 eye, 247 wing and 234 breast pixels out of 256 in each original patch have RGB values absent everywhere in the render. Exact bird-pixel preservation failed. Edge cleanup still needs separate evidence. The visible historical request specified 1024 × 1024 output; the recovered PNG is 1024 × 1536. Keep that request/output discrepancy explicit.
+
+The active audit chat's identity and the source conversation's complete native branch graph remain unresolved. The preserved handoff records four visible source messages and three activity panels; those are historical coverage counts, not proof of all branches. An original private case bundle and its initial custody receipt have not been reopened. No missing original was recreated.
+
+## Relationship to the published story and brief
+
+At website source revision [`72ca524`](https://github.com/OKHP3/overkill-hill/commit/72ca524390e6eee43fbc49104f83e1ea4486d8b8), all 77 narrative paragraphs match the repository's [preserved story snapshot](story--published-index.html) after markup removal and Unicode/whitespace normalization. This is narrative-text agreement, not whole-page byte equality.
+
+The [published story](https://overkillhill.com/writings/murderbird/) places the physical bird on the workshop floor beside the CRT and identifies the perched sigil as an earlier symbolic composition. The [technical brief](https://overkillhill.com/projects/murderbird-uncaged/) presents that art as earlier visual identity, maps Advanced to the Builder's era, identifies V37 within final public v1.1, and keeps final model likeness parked. Both pages point to the same eight-second First Choice study. Live text was also read on December 4; no conflicting claim relevant to this thread was found.
+
+The CRT candidate is therefore historical scene/brand imagery. It does not establish the physical staging, scale, or acceptance of the current story bird. No website edit is required by this audit. Read the current [shared goal](../goal.md) for the separately authorized v2 track; preservation of this older image does not change that authority.
+
+## Replit at the original storage audit
+
+The connector resolved the named existing app but reported an earlier active request. Both read-only inspection questions were explicitly **not submitted**, and no work was queued. The original audit did not obtain the Git remote, branch, HEAD or working-tree state. The [subsequent surface handoff](handoffs--overkill-hill-surface-alignment-thread-2026-12-04.md) records later checkout observations. The publication-status response was unavailable and is not evidence that the app has never been published.
+
+After the existing work finishes, the current Replit owner should record the remote URL, branch, HEAD, working changes, and fetched `origin/main` SHA, then compare this PR's records with the actual checkout. Preserve local changes and divergent branches. A fetched ref, an open PR, or a successful CI run does not prove that the active checkout contains the records. Synchronization must be verified before it is reported. Replit remains a development preview; no publication is requested here.
+
+## Verification and limits
+
+- The recovered ZIP CRC, manifest byte lengths and SHA-256 values, standalone/package handoff equality, and generated PNG decoding pass.
+- JSON parsing, whitespace checks, link-target review, public-data screening, and review of the three-record diff apply to this PR.
+- A dedicated records-only project validator is not declared. A full application build is not run because there are no app, runtime media, or runtime asset-reference changes. Exact-revision PR CI is reported separately in the delivery receipt.
+- Complete source custody, native history and active-chat identity remain unresolved. The original audit did not verify checkout parity. The later comparison establishes a pixel-fidelity failure. No artistic acceptance is recorded. No archive or deployment was performed.
+
+MurderBird creative content remains all rights reserved under [NOTICE.md](../NOTICE.md). The code license does not grant reuse rights to the character, artwork, or narrative.
