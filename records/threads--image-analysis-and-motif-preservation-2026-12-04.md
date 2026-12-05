@@ -40,6 +40,54 @@ The [story, What the Water Kept](https://overkillhill.com/writings/murderbird/),
 
 The empty-room blackline study is a historical website composition experiment. It does not change story canon, the pinned likeness references, era materials, motion acceptance, or the final public v1.1 exhibit. This source supplies no owner-approved master still or eight-second motion acceptance. Its preservation does not reopen production.
 
+## Recovery checks and coordination — December 5, 2026
+
+This continuation checks whether the preserved study and related correction actually reached their destinations. The inspected exhibit main was [`7abaf76a24e016eb36fca75912a88660b5ecac59`](https://github.com/OKHP3/murderbird-uncaged/commit/7abaf76a24e016eb36fca75912a88660b5ecac59). The [shared recovery ledger in PR #165](https://github.com/OKHP3/murderbird-uncaged/pull/165) owns cross-thread coordination; this record supplies the image-study evidence.
+
+| Incomplete or misleading check | Method used instead | Evidence and result |
+| --- | --- | --- |
+| A recorded hash or merged PR label does not establish the bytes now held by the receiver. | Retrieve the actual public study at the reviewed head, merge revision and inspected main; recompute its byte count, SHA-256 and Git blob ID. | All three copies are identical: 6,868 bytes; SHA-256 `521663e257e7c29b27d36f9e5349c8cbab517801c846addef53f37a4a0fa4398`; Git blob `e6cec8b4f5f76fdfbc0c099e903fc615fcee6527`. This confirms delivery of [PR #126](https://github.com/OKHP3/murderbird-uncaged/pull/126)'s semantic record. It does not establish complete private source history. |
+| The consolidated handoff's whole-file hash changed after #126. | Compare the study's heading and paragraph separately, with the boundary ending at that paragraph's final newline. | The 466-byte study entry is unchanged between [the reviewed handoff](https://github.com/OKHP3/murderbird-uncaged/blob/4ef322ddf931907a7e28b794999556b34ff70015/records/handoffs--thread-consolidation-2026-12-01.md#december-4-website-status-image-study) and [the inspected main handoff](https://github.com/OKHP3/murderbird-uncaged/blob/7abaf76a24e016eb36fca75912a88660b5ecac59/records/handoffs--thread-consolidation-2026-12-01.md#december-4-website-status-image-study). Other threads added material to the shared file. Replaying the study entry would duplicate it. |
+| A component PR's check list can be mistaken for the integration result. | Follow the component into its actual integration head and keep each run attached to its recorded revision. | [Website PR #280](https://github.com/OKHP3/overkill-hill/pull/280) is merged through [#279](https://github.com/OKHP3/overkill-hill/pull/279). The [final technical review](https://github.com/OKHP3/overkill-hill/pull/280#pullrequestreview-6198141376) records successful checks at integration head `8d2e5c5deaf1d2019011fcc7b810669fe9ed3ab5`, with no standalone final-head #280 test pass claimed. The correction restored existing website theme bytes; it did not accept a new shared foundation or the artwork. No second integration is needed. |
+
+### Fresh recovery loops
+
+| Earlier failure or assumption | Changed method and observed result | Reusable decision |
+| --- | --- | --- |
+| An exact-name private-storage search returned no result. | Enumerating the already authorized project folder exposed the existing source-specific addendum and receipt. No new raw transcript or capture bundle was recovered from that folder. | A negative search is not proof of absence. Use known parent and native file identities, then retrieve and compare bytes before claiming recovery. Keep the actual private locators and receipts outside this public repository. |
+| File metadata did not expose the current conversation identity. A new private checkpoint's authenticated actor then returned a conversation identifier. | The owner supplied the exact visible-thread permalink, which disagreed with that actor identifier. The intended source is now identified by the owner's permalink; the actor field describes a different execution context. | Do not promote authenticated actor metadata into proof of the user-visible thread. Match the exact owner-provided conversation ID and treat project-URL variants with that same ID as views until evidence establishes otherwise. |
+| Earlier Replit inspections timed out or reported busy. | A smaller read-only question asked for a completed result or just branch, HEAD and working-tree state. It returned busy and explicitly was not queued. The direct browser alternative failed during tab attachment, before any repository command ran. | Preserve uncertain earlier request outcomes. An occupied agent and a browser transport failure are different causes; neither supplies checkout, retained-ref or stash evidence. Retry only after a relevant availability change or through a working supported read surface. |
+
+These attempts improve the recovery record without changing the artwork or claiming that every remaining source or workspace check passed. The private record preserves the exact attempts, identity correction, source links and outstanding prerequisites.
+
+### Repeat the study check
+
+In a clone containing the three pinned revisions, run:
+
+```sh
+reviewed=4ef322ddf931907a7e28b794999556b34ff70015
+merged=1b7b2f0d296b6221913691156a3787b20d4b1956
+observed=7abaf76a24e016eb36fca75912a88660b5ecac59
+record=records/threads--image-analysis-and-motif-preservation-2026-12-04.md
+for revision in "$reviewed" "$merged" "$observed"; do
+  git show "$revision:$record" | sha256sum
+  git cat-file -s "$revision:$record"
+  git rev-parse "$revision:$record"
+done
+```
+
+Each revision should return the SHA-256, size and Git blob above. This checks the historical record before this recovery section was added. A later legitimate edit will have a new whole-file identity; preserve the dated receipt and inspect the scoped difference.
+
+### Methods available from sibling work
+
+The [Blueprint recovery record in #164](https://github.com/OKHP3/murderbird-uncaged/blob/3688d3cccc3ad522e8f1ebcf0023220b720c11cf/records/handoffs--closeout-recovery-methods.md) recovered a retained copy by enumerating its authorized folder after an exact-name search failed. The [CRT member check from #167](https://github.com/OKHP3/murderbird-uncaged/blob/0c29b56afacde764f68d7e6126c562c53cf463bd/records/threads--crt-image-edit-preservation-2026-12-04.md#comparing-repackaged-copies) verified expected relative paths and actual member bytes when repackaged archives had different whole-container hashes. These are applicable alternatives if the corresponding image-study retrieval fails; neither is a new custody result for this study.
+
+The [CRT-perch recovery record](https://github.com/OKHP3/murderbird-uncaged/blob/7abaf76a24e016eb36fca75912a88660b5ecac59/records/threads--crt-perch-preservation-2026-12-04.md#recovery-results-other-threads-can-reuse) also distinguishes newly reproduced tests from missing historical logs and merged source from actually served content. Retain those distinctions when closing a gap.
+
+The [shared ledger's fresh attempts](https://github.com/OKHP3/murderbird-uncaged/blob/cf10cc8cc6f179d0f9618205f7eb40c8036ec393/records/handoffs--recovery-learning-ledger-2026-12-05.md#fresh-supported-method-attempts) distinguish a busy Replit query explicitly not queued from a timed-out query with unknown completion. Its source-context identity and receiver readback gates remain separate. Inspect the existing request or destination before retrying an uncertain write. Use an authorized connected source context to resolve source identity; a nearby record or title cannot supply that evidence.
+
+For this study, complete source history and archive readiness still require the authorized source evidence listed above. Fresh Replit parity requires dated checkout and working-tree output. Keep restricted receipts with the private record owner and share only the outcome and the remaining prerequisite through #165. Technical COMMENT reviews, passing checks, delivery, deployment and artistic acceptance remain distinct.
+
 ## Continuation and storage
 
 - Keep the original images, prompts, branch/identity evidence and private receipts in the existing owner-controlled preservation collection indexed by the private project register.
