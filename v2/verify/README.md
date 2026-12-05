@@ -273,3 +273,57 @@ dirty state in its release manifest. It reads the supplied checkouts and output
 directories. The result describes the files present at verification time. It
 does not establish when the builds ran or which process produced them.
 Current development uses Vite 8.4.0 and the existing production build.
+
+## Current-main root preservation follow-up
+
+The historical 8.3.8 reconstruction above remains historical evidence. It is
+not the baseline for the current root release. Current GitHub main is pinned
+separately at `754bfe7a28c3898c80e8e108103af47854fa906e`, with Vite 8.4.1 and
+Three.js 0.187.0. The user approved adapting this follow-up to that exact
+current-main revision. No root package, lockfile, manifest-generator, plate,
+or publication source is changed by this verifier.
+
+`preservation-contract.json` pins the exact baseline revision, package files,
+installed toolchain, manifest generator, and current plate source. It retains
+both existing exception categories:
+
+- `plates/index.html` is pinned to its exact current-main bytes and SHA-256.
+  This covers no later plate edit.
+- `release.json` may differ literally only in `revision`,
+  `workingTreeDirty`, and its complete `files` inventory. Repository and
+  status fields must stay unchanged.
+
+Every other emitted path, byte count, and digest must match the reconstruction
+from the pinned baseline. `compare-output.mjs` writes the full unmodified
+literal comparison and both release manifests. Literal differences remain
+FAIL even when the separate contract checks pass.
+
+The regular PR test job discovers `tests/preservation-current-main.test.mjs`
+through its existing `tests/*.test.mjs` command. That test covers source pins,
+installed lock versions, both exception rules, metadata accuracy, unexpected
+paths, and fail-closed behavior when verified release inputs are missing. It
+does not rebuild or approve a release.
+
+After this verifier is merged, check out the **actual merged commit**, not a
+PR head or synthetic merge ref. Verify that commit's real revision and dirty
+state, then run:
+
+```sh
+bash scripts/project-npm.sh ci
+node v2/verify/preflight-preservation.mjs --installed
+node v2/verify/run-preservation.mjs
+```
+
+The runner verifies all local media inputs before creating a build or temporary
+worktree. It never downloads LFS or substitutes missing assets. Missing or
+corrupt inputs return BLOCKED / NOT RUN (exit 2). The two builds share the
+exact pinned lock and use the existing build wrapper. The output comparison is
+expected to remain a literal FAIL because truthful release metadata identifies
+different revisions; only the separate explicit-contract checks can pass.
+
+Archive the new literal, result, input, and command receipts under a unique
+nonignored `v2/verify/release-checks/` directory. Do not replace the historical
+8.3.8 receipts. This check authorizes neither deployment nor release or
+likeness acceptance. If a later release is separately authorized, bind its
+served `release.json` and plate hash to this merged build using read-only
+checks.
