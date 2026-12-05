@@ -31,3 +31,22 @@ On December 5, the November LFS list proved incomplete for the expanded set of r
 | Recover history through an original assignment | Opening an archived link returned an archive banner. Searching the original assignment instead exposed a task card that displayed dated source messages without changing the archive state. Match the exact archived title to the original assignment, expand clipped messages and traverse the transcript in both directions. Overlapping stable message IDs establish which visible messages were preserved. Record any unavailable attachments or tool events separately. A search excerpt or an empty response to a truncated tool call cannot establish complete history. |
 
 The [shared recovery PR](https://github.com/OKHP3/murderbird-uncaged/pull/165) records related results from other operators. The [Blueprint recovery](https://github.com/OKHP3/murderbird-uncaged/pull/164) used a provider item identity after filename search missed an original. The [CRT-perch check](https://github.com/OKHP3/murderbird-uncaged/pull/166) distinguishes fresh test results from original execution logs. Per-file manifests, source messages and receiver receipts stay in the private project record.
+
+## Preserving filenames and symbolic links in a PAX archive
+
+A macOS fixture exposed a failure that file hashes alone would miss. With the default PAX writer, bsdtar 3.5.3 (libarchive 3.7.4) converted a composed UTF-8 filename and literal symbolic-link text to decomposed bytes. Setting `hdrcharset=BINARY` when creating the archive preserved both in the tested round trip.
+
+Use an absolute path for a new archive in a private directory outside the source. On the receiver, verify the archive's SHA-256 against the independently retained digest, then extract into a new, empty directory on a filesystem that supports POSIX modes and symbolic links.
+
+```sh
+umask 077
+COPYFILE_DISABLE=1 /usr/bin/tar -c --format pax --options hdrcharset=BINARY \
+  --no-mac-metadata --no-xattrs --no-acls --no-fflags \
+  -f "$archive" -C "$source" .
+
+COPYFILE_DISABLE=1 /usr/bin/tar -x -p --no-same-owner \
+  --no-mac-metadata --no-xattrs --no-acls --no-fflags \
+  -f "$archive" -C "$restore"
+```
+
+Apply `hdrcharset=BINARY` only to the writer. On the receiver, compare the restored names, file hashes, ordinary modes and literal link targets against the frozen inventory. Read symlinks without following them, including absolute links that could resolve back to the source. This command omits macOS extended metadata. A separate sparse-file fixture also round-tripped a logical size above 4 GiB. For the production restore, record the independent device and repeat verification using its retained copy alone.
