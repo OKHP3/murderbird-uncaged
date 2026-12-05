@@ -68,24 +68,18 @@ Additional metadata formats include SVG, Canvas 2D, web app manifests, sitemap X
 
 ### Maintained runtime pins
 
-The table above records the December 5 UTC audit before the runtime migration. The
-current selectors live in [.nvmrc](../.nvmrc), [.python-version](../.python-version),
-[package.json](../package.json) and [.replit](../.replit). CI reads these pins. The
-Replit run button and post-merge build use the same npm CLI through
-[scripts/project-npm.sh](../scripts/project-npm.sh), which caches npm in user storage.
+The table above records the December 5 UTC audit before the development runtime
+migration. CI reads Node from [.nvmrc](../.nvmrc), Python from
+[.python-version](../.python-version) and the npm version from
+[package.json](../package.json) through [scripts/project-npm.sh](../scripts/project-npm.sh).
 
 Every Monday at 14:37 UTC the [runtime workflow](../.github/workflows/runtime-updates.yml)
-checks stable Node.js releases, npm’s latest tag, and Python’s published stable
-version. It proposes the newest Node and Python module lines listed by Replit
-and checks for a published Replit Nix channel archive. It tests the candidate toolchain
-before opening or refreshing one PR. Maintainers can preview with
-`python3 scripts/update-runtime-versions.py`. GitHub Actions needs permission to
-create pull requests for the scheduled writer.
+checks stable Node.js releases, npm’s latest tag and Python’s published stable
+version. It tests the candidate development toolchain before opening or refreshing
+one PR. Preview with `python3 scripts/update-runtime-versions.py`. GitHub Actions
+needs permission to create pull requests for the scheduled writer.
 
-Replit's module catalog supplies Node 26 and Python 3.13. Its mounted channels
-include Nixpkgs 25.11. Module patches and the bundled global npm follow the host;
-CI can run newer patch versions. Verify the selected channel and installed
-versions in a separate Replit checkout before accepting a platform change.
-Replit's primary workspace is separate from this repository's review branch.
+Replit’s runtime is selected separately in [.replit](../.replit). Verify new
+modules and Nix channels in an isolated Replit workspace before adopting them.
 
 To refresh the committed snapshots, run `npm run technology:report`. For a separate output directory, run `npm run technology:report -- --output-dir /path/to/report`. With `npm run technology:check`, exit 0 means no actionable drift, 1 means a lookup or report failed, and 2 signals a maintained dependency or runtime candidate. PR runs use report mode so an unrelated available upstream release does not block a maintenance change. The initial September audit is still in Git history. [Earlier audit](https://github.com/OKHP3/murderbird-uncaged/blob/a3a1320014062070467cf1132f104e399a93fae0/records/technology-stack.md)

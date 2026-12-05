@@ -1,28 +1,20 @@
-"""Propose stable development runtimes and the latest published Replit equivalents."""
+"""Propose stable Node, npm and Python development runtimes."""
 
 import argparse
 import json
 import re
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE_RELEASES = "https://nodejs.org/dist/index.json"
 NPM_RELEASE = "https://registry.npmjs.org/npm/latest"
 PYTHON_RELEASES = "https://www.python.org/downloads/"
-MODULES = "https://raw.githubusercontent.com/replit/nixmodules/main/pkgs/modules/default.nix"
-CHANNELS = "https://raw.githubusercontent.com/replit/nixpkgs-replit/main/nix/sources.json"
 
 
 def retrieve(url):
     with urlopen(url, timeout=40) as response:
         return response.read().decode()
-
-
-def published_archive(channel):
-    url = f"https://storage.googleapis.com/replit-nixpkgs/nixpkgs-{channel}.tar.gz"
-    with urlopen(Request(url, method="HEAD"), timeout=40) as response:
-        return response.status == 200
 
 
 def numbers(value):
@@ -35,32 +27,14 @@ def exact(value):
     return value
 
 
-def stable_targets(get=retrieve, archive_exists=published_archive):
+def stable_targets(get=retrieve):
     node = max((tag["version"][1:] for tag in json.loads(get(NODE_RELEASES))
                 if re.fullmatch(r"v\d+\.\d+\.\d+", tag["version"])), key=numbers)
     npm = exact(json.loads(get(NPM_RELEASE))["version"])
     releases = re.findall(r"(?:Download Python|Latest Python 3 Release - Python)\s+"
                           r"(\d+\.\d+\.\d+)(?![\w.-])", get(PYTHON_RELEASES))
     python = max(releases, key=numbers)
-    # Consider only entries in Replit's active module set. Compatibility aliases
-    # and references inside modules for other languages do not establish a runtime.
-    catalog = re.search(r"\bmodulesList\s*=\s*\[(.*?)^\s*\];", get(MODULES), re.M | re.S)
-    if not catalog:
-        raise ValueError("Cannot identify the Replit active module list")
-    node_modules = re.findall(r"\(import\s+\./nodejs\s+\{\s*nodejs\s*=\s*"
-                              r"(?:[\w.-]+\.)?nodejs[-_](\d+)\s*;", catalog[1])
-    python_modules = re.findall(r"\(import\s+\./python-base\s+\{\s*python\s*=\s*"
-                                r"pkgs\.python(3)(\d+)\s*;", catalog[1])
-    node_line = max(int(line) for line in node_modules if int(line) <= numbers(node)[0])
-    py_line = max((f"{a}.{b}" for a, b in python_modules
-                   if (int(a), int(b)) <= numbers(python)[:2]), key=numbers)
-    channels = [name.removeprefix("nixpkgs-") for name in json.loads(get(CHANNELS))
-                if re.fullmatch(r"nixpkgs-\d{2}\.(?:05|11)", name)]
-    channel = max(channels, key=numbers)
-    if not archive_exists(channel):
-        raise ValueError(f"No published Replit archive for {channel}")
-    return dict(node=node, npm=npm, python=python, node_module=str(node_line),
-                python_module=py_line, channel=channel)
+    return dict(node=node, npm=npm, python=python)
 
 
 def forward(old, new):
@@ -96,17 +70,6 @@ def proposals(root, target):
         result["package-lock.json"] = pretty(lock)
     result["package.json"] = pretty(package)
 
-    replit = load(".replit")
-    for pattern, value in [(r'(?m)(^modules\s*=\s*\[[^\]\n]*"nodejs-)(\d+)(")', target["node_module"]),
-                           (r'(?m)(^modules\s*=\s*\[[^\]\n]*"python-base-)(\d+\.\d+)(")', target["python_module"]),
-                           (r'(?m)(^channel\s*=\s*"stable-)(\d{2}_\d{2})(")', target["channel"].replace(".", "_"))]:
-        matches = list(re.finditer(pattern, replit))
-        if len(matches) != 1:
-            raise ValueError(f"Unknown .replit declaration for {value}")
-        match = matches[0]
-        forward(match[2].replace("_", "."), value.replace("_", "."))
-        replit = replit[:match.start(2)] + value + replit[match.end(2):]
-    result[".replit"] = replit
     return {name: value for name, value in result.items() if load(name) != value}
 
 
