@@ -6,6 +6,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const project = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFile(join(project, path), 'utf8');
 const json = async path => JSON.parse(await read(path));
+async function optionalRead(path) {
+  try { return await read(path); }
+  catch (error) {
+    if (error.code === 'ENOENT') return undefined;
+    throw error;
+  }
+}
+
+const currentStudy = 'atelier/three-eras/current';
 const stable = /^v?\d+\.\d+\.\d+$/;
 const fullVersion = /^v?\d+\.\d+\.\d+(?:\.\d+)?(?:-\d+)?$/;
 const numbers = version => version.replace(/^v/, '').split(/[.-]/).map(Number);
@@ -65,7 +74,7 @@ export function npmEntries(directory, manifest, lock) {
       name, current: pkg.version, kind: 'npm',
       source: 'https://registry.npmjs.org/' + encodeURIComponent(name) + '/latest',
       scope: lockPath + ' · ' + role + ' · ' + path,
-      policy: directory ? 'preserved study / QA' : isDirect ? 'dependency PR' : 'through parent lock',
+      policy: directory && directory !== currentStudy ? 'preserved study / QA' : isDirect ? 'dependency PR' : 'through parent lock',
     });
   }
   return entries;
@@ -82,17 +91,49 @@ async function inventory() {
     const prefix = dir ? dir + '/' : '';
     items.push(...npmEntries(dir, await json(prefix + 'package.json'), await json(prefix + 'package-lock.json')));
   }
+  if (await optionalRead(currentStudy + '/package.json')) {
+    items.push(...npmEntries(currentStudy, await json(currentStudy + '/package.json'), await json(currentStudy + '/package-lock.json')));
+  }
+  const pythonLock = 'tooling/production-python/uv.lock';
+  if (await optionalRead('tooling/production-python/pyproject.toml')) {
+    items.push({ name: 'uv (audit host)', current: installed('uv', ['--version'], /uv ([\d.]+)/),
+      kind: 'github', source: 'https://api.github.com/repos/astral-sh/uv/releases/latest',
+      scope: 'audit host; production CI resolves latest stable via setup-uv', policy: 'host observation' });
+    // The CI interpreter includes tomllib. Read a structured lock so platform-specific entries remain visible.
+    const script = 'import json,sys,tomllib; print(json.dumps([(p["name"],p["version"]) for p in tomllib.load(open(sys.argv[1],"rb"))["package"] if "registry" in p["source"]]))';
+    const packages = JSON.parse(execFileSync('python3', ['-c', script, join(project, pythonLock)], { encoding: 'utf8' }));
+    for (const [name, current] of packages)
+      items.push({ name, current, kind: 'pypi', source: 'https://pypi.org/pypi/' + encodeURIComponent(name) + '/json',
+        scope: pythonLock, policy: 'dependency PR' });
+  }
+  const nativeLock = 'tooling/production-native/versions.json';
+  const native = await optionalRead(nativeLock);
+  if (native) {
+    const releases = JSON.parse(native);
+    for (const [name, kind, source] of [
+      ['blender', 'git-tags', 'https://api.github.com/repos/blender/blender/tags?per_page=100'],
+      ['ffmpeg', 'ffmpeg', 'https://ffmpeg.org/download.html'],
+      ['imagemagick', 'github', 'https://api.github.com/repos/ImageMagick/ImageMagick/releases/latest'],
+    ]) items.push({ name, current: releases[name].version, kind, source, scope: nativeLock, policy: 'dependency PR' });
+  }
+  const manager = (await json('package.json')).packageManager;
+  if (manager?.startsWith('npm@'))
+    items.push({ name: 'npm (project)', current: manager.slice(4), kind: 'npm',
+      source: 'https://registry.npmjs.org/npm/latest', scope: 'package.json', policy: 'runtime review' });
+  const pythonPin = await optionalRead('.python-version');
+  if (pythonPin) items.push({ name: 'Python (development)', current: pythonPin.trim(), kind: 'python',
+    source: pythonSource, scope: '.python-version', policy: 'runtime review' });
   const replit = await read('.replit');
   items.push(nodeRow('Node.js (development)', (await read('.nvmrc')).trim(),
-    '.nvmrc · latest LTS', 'runtime review'));
+    '.nvmrc · latest stable', 'runtime review', 'node-current'));
   items.push(nodeRow('Node.js (Replit)', replit.match(/nodejs-(\d+)/)?.[1] ?? 'unknown',
-    '.replit · declared line vs latest LTS', 'runtime review'));
+    '.replit · provider-supported line vs latest stable', 'runtime review', 'node-current'));
   items.push(nodeRow('Node.js (audit host)', process.versions.node,
     'report process · latest stable Current', 'host observation', 'node-current'));
   items.push({
     name: 'npm (audit host)', current: installed('npm', ['--version'], /^(\d+\.\d+\.\d+)/),
     kind: 'npm', source: 'https://registry.npmjs.org/npm/latest',
-    scope: 'report process toolchain; project has no npm version pin', policy: 'host observation',
+    scope: 'report process toolchain', policy: 'host observation',
   });
   items.push({
     name: 'Python (Replit)', current: replit.match(/python-base-([\d.]+)/)?.[1] ?? 'unknown',
@@ -100,7 +141,7 @@ async function inventory() {
     policy: 'runtime review',
   }, {
     name: 'Python (audit host)', current: installed('python3', ['--version'], /Python ([\d.]+)/),
-    kind: 'python', source: pythonSource, scope: 'python3 available to this run; CI uses the runner interpreter',
+    kind: 'python', source: pythonSource, scope: 'python3 available to this run',
     policy: 'host observation',
   });
   for (const file of (await readdir(join(project, '.github/workflows'))).filter(f => /\.ya?ml$/.test(f))) {
@@ -172,6 +213,10 @@ async function fetchBody(url) {
 export async function checkReleases(entries, fetchSource = fetchBody) {
   const cache = new Map();
   const rows = [];
+  function fetchOnce(url) {
+    if (!cache.has(url)) cache.set(url, fetchSource(url));
+    return cache.get(url);
+  }
   async function check(entry) {
     const { kind, ...row } = entry;
     if (kind === 'manual') {
@@ -179,12 +224,18 @@ export async function checkReleases(entries, fetchSource = fetchBody) {
       return { ...row, status: 'manual reference (as of ' + row.asOf + ')' };
     }
     try {
-      if (!cache.has(row.source)) cache.set(row.source, fetchSource(row.source));
-      const latest = latestVersion(kind, await cache.get(row.source), row.field);
+      const latest = latestVersion(kind, await fetchOnce(row.source), row.field);
       const accepted = ['github', 'pypi', 'json-path'].includes(kind) ? fullVersion : stable;
-      const twoPartRelease = ['github', 'ffmpeg'].includes(kind) && /^v?\d+\.\d+$/.test(latest);
+      const twoPartRelease = ['github', 'ffmpeg', 'pypi'].includes(kind) && /^v?\d+\.\d+$/.test(latest);
       if (!twoPartRelease && !(kind === 'edge' ? fullVersion : accepted).test(latest)) throw new Error('No stable release resolved');
-      return { ...row, latest, status: versionStatus(row.current, latest) };
+      if (kind === 'github' && /^[0-9a-f]{40}$/.test(row.current) && row.source.endsWith('/releases/latest')) {
+        const releaseCommit = JSON.parse(await fetchOnce(row.source.replace(/releases\/latest$/, 'commits/' + encodeURIComponent(latest)))).sha;
+        if (!/^[0-9a-f]{40}$/.test(releaseCommit)) throw new Error('Missing stable release commit');
+        return { ...row, latest, status: releaseCommit === row.current ? 'current' : 'release commit differs; review' };
+      }
+      const exact = ['pypi', 'ffmpeg'].includes(kind) && /^\d+\.\d+$/.test(row.current);
+      const status = exact ? versionStatus(row.current + '.0', latest) : versionStatus(row.current, latest);
+      return { ...row, latest, status };
     } catch (error) {
       return { ...row, latest: 'unknown', status: 'lookup failed: ' + error.message };
     }
@@ -196,7 +247,7 @@ export async function checkReleases(entries, fetchSource = fetchBody) {
 export function disposition(rows) {
   const failures = rows.filter(row => row.status.startsWith('lookup failed:')).length;
   const actionable = rows.filter(row => ['dependency PR', 'runtime review'].includes(row.policy)
-    && ['update available', 'review declared line'].includes(row.status)).length;
+    && ['update available', 'review declared line', 'release commit differs; review'].includes(row.status)).length;
   return { failures, actionable };
 }
 
