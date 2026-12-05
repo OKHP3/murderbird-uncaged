@@ -1,0 +1,35 @@
+name: Three-era current toolchain
+on:
+  pull_request:
+    paths:
+      - 'atelier/three-eras/current/**'
+      - 'atelier/three-eras/assets/**'
+      - 'atelier/three-eras/src/**'
+      - 'atelier/three-eras/build.py'
+      - 'atelier/three-eras/index.html'
+      - 'atelier/three-eras/vite.config.mjs'
+      - 'atelier/three-eras/LICENSE'
+      - 'atelier/three-eras/NOTICE.md'
+      - 'atelier/three-eras/third-party.txt'
+      - '.github/workflows/three-eras-current.yml'
+      - '.nvmrc'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: atelier/three-eras/current
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: atelier/three-eras/current/package-lock.json
+      - run: npm ci
+      - run: npm exec -- playwright install --with-deps chromium firefox webkit
+      - run: npm test
