@@ -29,6 +29,8 @@ jobs:
       - run: npm ci
       - name: Unit tests (no Git LFS media needed)
         run: node --test tests/*.test.mjs
+      - name: Model retention fixture tests (no external storage)
+        run: python3 -W error::ResourceWarning tests/test_model_retention.py
   build:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.ref == 'refs/heads/main'
     needs: test
