@@ -84,17 +84,24 @@ async function run() {
     browser=spawn(executable,['--headless','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle',
       '--use-angle=swiftshader','--enable-unsafe-swiftshader','--remote-debugging-port=0',
       `--user-data-dir=${profile}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
-    browser.on('error',()=>{});
-    const endpoint=await new Promise((resolve,reject)=>{
-      let log='';
-      const timer=setTimeout(()=>reject(Error('Chromium did not expose a debugging endpoint.')),15000);
-      browser.stderr.on('data',chunk=>{
-        log+=chunk;
-        const match=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-        if(match){clearTimeout(timer);resolve(new URL(match[1]));}
-      });
-      browser.once('exit',code=>{clearTimeout(timer);reject(Error(`Chromium exited before readiness (${code}).`));});
+    let diagnostics = '', endpoint, launchError;
+    browser.on('error', error => { launchError = error; });
+    browser.stderr.on('data', chunk => {
+      diagnostics = (diagnostics + chunk).slice(-4000);
+      const match = diagnostics.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+      if (match) endpoint = new URL(match[1]);
     });
+    // Full Chrome also advertises its port in the isolated profile when the launcher suppresses stderr.
+    const deadline = Date.now() + 45000;
+    while (!endpoint && Date.now() < deadline) {
+      if (launchError) throw launchError;
+      if (browser.exitCode !== null || browser.signalCode) break;
+      const address = await readFile(resolve(profile, 'DevToolsActivePort'), 'utf8').catch(() => '');
+      const port = Number(address.split('\n')[0]);
+      if (port > 0 && port <= 65535) endpoint = new URL(`http://127.0.0.1:${port}`);
+      else await delay(100);
+    }
+    if (!endpoint) throw Error(`Chromium did not expose a debugging endpoint (${executable}). ${diagnostics.slice(-1500)}`);
     const target=await(await fetch(`http://${endpoint.host}/json/new?about:blank`,{method:'PUT'})).json();
     ws=new WebSocket(target.webSocketDebuggerUrl);
     await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
@@ -102,12 +109,23 @@ async function run() {
       const m=JSON.parse(data);
       if(m.id){const p=pending.get(m.id);if(!p)return;clearTimeout(p.timer);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}
       if(m.method==='Runtime.exceptionThrown')report.errors.push(m.params.exceptionDetails.text);
+      if(m.method==='Runtime.consoleAPICalled' && m.params.type==='error' && process.argv.includes('--renderer-check')){
+        const message=m.params.args.map(arg=>arg.value ?? arg.description).join(' ');
+        if (/shader error|VALIDATE_STATUS|error.*(?:vertex|fragment) shader/i.test(message)) report.errors.push(message);
+      }
     };
     await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
     await send('Emulation.setFocusEmulationEnabled',{enabled:true});
     await send('Network.setCacheDisabled',{cacheDisabled:true});
     await send('Network.setBlockedURLs',{urls:['*://fonts.googleapis.com/*','*://fonts.gstatic.com/*']});
     report.browser=await send('Browser.getVersion');
+    if (process.argv.includes('--renderer-check')) {
+      const {checkRenderer} = await import('./check-plates-renderer.mjs');
+      await checkRenderer({base, send, ev, wait, key, report});
+      report.status='PASS';
+      console.log('PASS: four rendered plates, depth survey, keyboard focus, and two still-image recovery cases.');
+      return;
+    }
     // Calibrate native scrolling without using script scrolling as substitute evidence.
     await send('Page.navigate',{url:'data:text/html,<div id="stage" tabindex="0" style="height:100px;overflow:auto"><div style="height:1000px">Native control</div></div>'});
     await send('Page.bringToFront');await wait('!!document.getElementById("stage")');

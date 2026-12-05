@@ -38,6 +38,20 @@ The plates ship with a full Pages build because they are tracked under `public/`
 
 The [overlay assembler](../scripts/assemble-plates-overlay.mjs) verifies the base against `release.json`, applies the allowed changes and writes `plates/overlay.json`. On November 29 the live manifest listed six patched base files: `index.html`, `folio.html`, `sitemap.xml`, `cg.html` and the built exhibit and CG JavaScript files. The first three carry navigation changes. The overlay also carries the v1.1 copy corrections. Use the manifest's per-file hashes to verify what visitors receive.
 
+## Testing a newer renderer
+
+Root npm update PRs also exercise a temporary Living Plates candidate using the version of Three.js in their lockfile. The candidate uses local ES modules and requires WebGL 2 for motion. If WebGL 2 or the module is unavailable, visitors can still switch between the reference images. The existing v1.1 plate page and its r128 file remain the inputs to the manual publication workflow.
+
+Run the candidate from a clean checkout with the root dependencies and a Chromium executable available.
+
+```sh
+npm ci --ignore-scripts
+candidate=$(node scripts/stage-plates-renderer.mjs)
+node scripts/check-plates-keyboard-browser.mjs --renderer-check --public-dir="$candidate"
+```
+
+The staging script copies the existing plate images and writes the upstream distribution modules and MIT license into a new temporary directory. Its `renderer.json` records the npm source, locked tarball integrity and SHA-256 of each vendor file. The [candidate workflow](../.github/workflows/plates-renderer.yml) tests drawing all four images and the depth survey, pointer and keyboard input, and still mode after module or WebGL failure. The candidate directory omits exhibit audio. A decision to replace the final exhibit renderer needs its own publication approval.
+
 ## Rebuilding the layers
 
 ```sh
