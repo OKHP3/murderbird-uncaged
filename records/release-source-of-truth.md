@@ -6,7 +6,7 @@ GitHub `OKHP3/murderbird-uncaged` owns the source on `main`. GitHub Pages serves
 
 | Event | Result |
 | --- | --- |
-| Pull request or push to `main` | [Validate](../.github/workflows/validate.yml) installs locked dependencies on Node 24 with LFS smudging disabled and runs `node --test tests/*.test.mjs`. Build and deploy are skipped. |
+| Pull request or push to `main` | [Validate](../.github/workflows/validate.yml) checks bounded preservation source identities, installs locked dependencies on Node 24 with LFS smudging disabled, checks installed versions, and runs `node --test tests/*.test.mjs`, including the current-main preservation tests. Build and deploy are skipped. |
 | Approved manual full publication | Dispatch **Validate** on `main` with `publish_pages=true`. After tests, the build fetches `media/*` and `public/audio/**` through Git LFS, runs `npm ci` and `npm run build` on Node 24, then runs the theme, publication and presentation verifiers. The deploy job publishes that verified `dist/` artifact. |
 | Approved manual Living Plates overlay | [Publish Living Plates overlay](../.github/workflows/publish-plates-overlay.yml) requires `main`, its exact approved SHA as `expected_revision`, and the live base SHA as `expected_base_revision`. It checks the published base, applies the allowed navigation and copy edits, adds the tracked plates and deploys that tree without Git LFS. |
 

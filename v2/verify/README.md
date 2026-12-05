@@ -327,3 +327,95 @@ nonignored `v2/verify/release-checks/` directory. Do not replace the historical
 likeness acceptance. If a later release is separately authorized, bind its
 served `release.json` and plate hash to this merged build using read-only
 checks.
+## Historical preservation merge gate (superseded baseline)
+
+The section below records the older Vite 8.3.8 implementation retained in
+task-branch history. It does not restore that toolchain or replace the newer
+current-main contract and gate documented above. The active workflow runs
+`tests/preservation-current-main.test.mjs` through `tests/*.test.mjs`, with the
+current-main preflight before and after install. Its manually dispatched build
+remains the current-main workflow; no historical reconstruction is introduced
+by the branch-policy task.
+
+The owner-approved [contract](preservation-contract.json), evaluator and mutation
+tests were recovered unchanged from retained preservation commit
+`b5c0b11f` (the canonical dependency restoration is included as a prerequisite).
+The earlier reconstruction reports above remain historical evidence, not fresh
+claims about this checkout. Vite 8.3.8 and the full canonical lock are restored
+under that explicit contract; the Vite 8.4.0 adoption described above is history.
+No plate or manifest-generator source was edited.
+
+Pull requests and pushes run these offline checks in the existing `test` job:
+
+```sh
+node v2/verify/preflight-preservation.mjs
+npm ci
+node v2/verify/preflight-preservation.mjs --installed
+node --test tests/*.test.mjs v2/verify/preservation.test.mjs
+```
+
+The bounded preflight reads five small source files, with a 1 MB per-file cap.
+It pins both dependency files and the truthful metadata generator to canonical
+`ff6262f692d6ef6ab32e75af3b11f562e948b7bd`, and pins the approved plate and
+contract identities. It requires no Git history, LFS payload, browser or build.
+Installed-version checking follows `npm ci`; unavailable optional packages are
+allowed, but missing required packages and wrong installed versions fail.
+Metadata mutation tests cover the evaluator and run the real manifest generator
+in a small temporary Git repository, not a full exhibit build.
+
+**Preflight PASS is only source identity PASS. Reconstruction is NOT RUN.**
+There is no merge-time claim of output parity. The existing manual full
+publication job is still explicit, `main`-only and downstream of `test`. After
+its existing authorized media fetch, it obtains the exact canonical Git commit
+without LFS smudging and runs:
+
+```sh
+node v2/verify/run-preservation.mjs
+```
+
+The same command works locally when canonical Git objects, dependencies and
+the full required release-input inventory are already available. Before any
+worktree or build, it checks byte counts and streaming SHA-256 for canonical
+and current CG, V37, story and public LFS inputs. Missing/corrupt/pointer inputs
+produce **BLOCKED / NOT RUN, exit 2**, never preservation PASS. Nothing in the
+runner downloads assets or silently skips the gate.
+
+Once inputs are verified, both builds use the lock-checked installed tree.
+The canonical payload inventory must also match the original audited baseline.
+The literal comparator retains full manifests and returns **FAIL / exit 1**
+for the two approved differences. Only the separate approved-contract evaluator
+can return **PASS / exit 0**. Literal FAIL is expected, not normalized or hidden.
+New logs, raw comparison, input receipt and contract result go in a unique ignored
+`outputs/preservation/run-*` directory; archived tracked receipts are not replaced.
+The temporary canonical worktree is removed on success or failure.
+
+Changing pins, the contract or the workflow itself still requires owner review;
+these checks are not a substitute for branch protection or review of guard code.
+No keyboard browser, screen-reader, model-retention or delivery-archive checks
+are added in this lane.
+
+### Local integration verification — December 4, 2026
+
+- **PASS:** exact canonical dependency bytes, approved plate/contract and
+  unchanged metadata-generator identities; `npm ci` and installed lock checks.
+- **PASS:** all 106 root/preservation tests, zero skipped, including source
+  mutation rejection, metadata generation and missing-input exit behavior.
+- **PASS:** fresh offline reconstruction after verifying 114 distinct required
+  local input identities. Both builds emitted 169 paths; all 168 canonical
+  non-manifest outputs matched the original audit.
+- **Literal FAIL:** 167 identical paths; only `plates/index.html` and
+  `release.json` differed. **Approved-contract PASS:** all ten checks.
+- **PASS:** theme, publication-boundary and presentation verifiers, plus the
+  focused raw-comparator regression test. The development server restarted
+  successfully with Vite 8.3.8. A screenshot confirmed the exhibit loaded;
+  no new keyboard/browser interaction review was performed.
+- **PASS (after reconnection):** remote merge validation in
+  [pull request 151](https://github.com/OKHP3/murderbird-uncaged/pull/151),
+  [Validate run](https://github.com/OKHP3/murderbird-uncaged/actions/runs/47462702045).
+  The test job passed; build and deploy were correctly skipped for the PR.
+- **NOT RUN:** actual merged-revision reconstruction and deployment.
+  A passing PR check does not establish a merged or published release.
+
+These results concern the local working tree (including its truthful dirty
+state), not a clean merged release. The latter remains a separately queued
+check. No binary-delivery acceptance or artistic approval is inferred.
