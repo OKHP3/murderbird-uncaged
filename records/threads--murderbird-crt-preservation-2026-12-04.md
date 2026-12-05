@@ -33,6 +33,24 @@ Fresh decoding found 935,814 fully transparent pixels, 314,501 partially transpa
 
 The active audit chat's identity and the source conversation's complete native branch graph remain unresolved. The preserved handoff records four visible source messages and three activity panels; those are historical coverage counts, not proof of all branches. An original private case bundle and its initial custody receipt have not been reopened. No missing original was recreated.
 
+## December 5 retrieval and handoff checks
+
+The earlier original-input check remains a dated observation. A fresh download of the retained November ZIP contained 13 regular files. The generated candidate matched its trusted byte count and SHA-256. No member had the original input's byte count. A separate December verification ZIP passed all 14 member CRCs and all 13 listed hashes and contained receipts only. A Git LFS download request for the original object returned a per-object 404. A separate size search across 24,772 Git object IDs reachable from the 35 examined branch and tag refs found no original-sized blob. The original remains unverified outside those sources. The existing acceptance finding still applies to the candidate.
+
+The [local byte locator](../scripts/locate-original.py) lets an owner check a selected directory or the direct members of one ZIP against a trusted manifest when filenames have changed. It reads in place and omits names from its default output. Select each nested archive separately. Keep commands with real hashes, file locations and named results in private storage.
+
+```sh
+python3 scripts/locate-original.py --zip "$archive" --bytes "$size" --sha256 "$digest"
+```
+
+Exit 0 means a match in a completed scan. Exit 1 means the selected source was scanned without a match. Exit 2 means the scan was incomplete or the input was invalid. The [synthetic tests](../tests/locate-original.test.mjs) cover a renamed match, an equal-length decoy, links outside the selected directory, a partially readable archive and directory changes during traversal. An independent review reproduced an incorrect negative when a file arrived during the scan. The corrected reader marks an observed directory change incomplete. Use a stable source for a final receipt. An owner with a retained transfer can use this check before making a custody claim.
+
+| Earlier uncertainty | Independent check | Result and next owner |
+| --- | --- | --- |
+| Did the Replit runtime change land? | Compared all seven changed files between the reviewed [runtime PR](https://github.com/OKHP3/murderbird-uncaged/pull/162) and its [merge](https://github.com/OKHP3/murderbird-uncaged/commit/055302b47d2dbcfbd89a995c0261d5864f126aa5). | All seven matched. Three local runtime fixtures and both shell syntax checks passed. The Replit owner still needs a Free-mode isolated run of the merged configuration, including a frozen install and normal preview startup. |
+| Do visitors receive the story and technical brief on website main? | Compared both HTTP response bodies with their Git blobs at [the website merge](https://github.com/OKHP3/overkill-hill/pull/281). | Both returned 200. The story matched all 60,725 bytes and the brief matched all 41,107 bytes. |
+| Did that website revision deploy? | Inspected the [Pages job](https://github.com/OKHP3/overkill-hill/actions/runs/47524467988/job/145690919975) and read the [live release marker](https://overkillhill.com/assets/audit/release-manifest.json). | The artifact uploaded, the Pages deployment failed, and the marker still named `cab03cfa`. The website release owner can retry the existing artifact during an authorized release window. |
+
 ## Relationship to the published story and brief
 
 At website source revision [`72ca524`](https://github.com/OKHP3/overkill-hill/commit/72ca524390e6eee43fbc49104f83e1ea4486d8b8), all 77 narrative paragraphs match the repository's [preserved story snapshot](story--published-index.html) after markup removal and Unicode/whitespace normalization. This is narrative-text agreement, not whole-page byte equality.
