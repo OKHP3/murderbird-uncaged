@@ -26,7 +26,10 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Render and exercise the locked Three.js candidate in Chrome
+        env:
+          BROWSER_EXECUTABLE: google-chrome
         run: |
+          google-chrome --version
           public_dir="$(node scripts/stage-plates-renderer.mjs)"
           cat "$public_dir/renderer.json" >> "$GITHUB_STEP_SUMMARY"
           node scripts/check-plates-keyboard-browser.mjs --renderer-check --public-dir="$public_dir" --out="$RUNNER_TEMP/plates-qa"

@@ -84,17 +84,24 @@ async function run() {
     browser=spawn(executable,['--headless','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle',
       '--use-angle=swiftshader','--enable-unsafe-swiftshader','--remote-debugging-port=0',
       `--user-data-dir=${profile}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
-    browser.on('error',()=>{});
-    const endpoint=await new Promise((resolve,reject)=>{
-      let log='';
-      const timer=setTimeout(()=>reject(Error('Chromium did not expose a debugging endpoint.')),15000);
-      browser.stderr.on('data',chunk=>{
-        log+=chunk;
-        const match=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-        if(match){clearTimeout(timer);resolve(new URL(match[1]));}
-      });
-      browser.once('exit',code=>{clearTimeout(timer);reject(Error(`Chromium exited before readiness (${code}).`));});
+    let diagnostics = '', endpoint, launchError;
+    browser.on('error', error => { launchError = error; });
+    browser.stderr.on('data', chunk => {
+      diagnostics = (diagnostics + chunk).slice(-4000);
+      const match = diagnostics.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+      if (match) endpoint = new URL(match[1]);
     });
+    // Full Chrome also advertises its port in the isolated profile when the launcher suppresses stderr.
+    const deadline = Date.now() + 45000;
+    while (!endpoint && Date.now() < deadline) {
+      if (launchError) throw launchError;
+      if (browser.exitCode !== null || browser.signalCode) break;
+      const address = await readFile(resolve(profile, 'DevToolsActivePort'), 'utf8').catch(() => '');
+      const port = Number(address.split('\n')[0]);
+      if (port > 0 && port <= 65535) endpoint = new URL(`http://127.0.0.1:${port}`);
+      else await delay(100);
+    }
+    if (!endpoint) throw Error(`Chromium did not expose a debugging endpoint (${executable}). ${diagnostics.slice(-1500)}`);
     const target=await(await fetch(`http://${endpoint.host}/json/new?about:blank`,{method:'PUT'})).json();
     ws=new WebSocket(target.webSocketDebuggerUrl);
     await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
