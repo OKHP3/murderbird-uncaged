@@ -55,8 +55,11 @@ A second fetch with a fresh query string returned the same viewer bytes. The cor
 | --- | --- | --- |
 | A later edit changed the Living Plates guide's whole-file hash. | Compared each passage introduced by #139 with the guide on [December 5 main](https://github.com/OKHP3/murderbird-uncaged/tree/055302b47d2dbcfbd89a995c0261d5864f126aa5), then checked the viewer and test blobs separately. | The correction survived. Replaying the PR would duplicate work. |
 | The original 20-test log was missing. | Retrieved five test files and their three inputs at [the reviewed #139 head](https://github.com/OKHP3/murderbird-uncaged/commit/b151cc80be62d6849614a262584682af0550897e), verified the Git blobs and reran them on Node 24.22.3. | All 20 tests passed with zero skips in the new run. The original log and its fixture manifest remain missing. |
+| The original ten-PR integration logs were missing. | Reapplied the ten pinned changes in their recorded order, rebuilt the complete Git tree, and compared its ID with the [contemporaneous review](https://github.com/OKHP3/murderbird-uncaged/pull/127#pullrequestreview-6197968583). | The tree matched `6a9412e889e5adcd487dcfa961f37af862dbea99`, with 15 changed paths, 608 insertions and 20 deletions. This reproduces the integration result. The historical logs remain missing. |
 | Related recovery records reused a PR number and a similarly named probe. | Compared the producing run and its recorded time as well as the subject commit. | The later probe corroborated a finding. Its different origin disqualified it as a replacement for the missing original. |
 | The archive's listed files passed their individual checksums. | Compared the complete ZIP member names with the manifest and checksum lists, including nested checksum files. | The first audit recovery packet contained a file omitted from its root inventory. The corrected packet accounts for all 51 members. |
+
+For related cases, the [Blueprint recovery checks](https://github.com/OKHP3/murderbird-uncaged/pull/164) show how to retrieve a file after a name search fails. The [shared recovery ledger](https://github.com/OKHP3/murderbird-uncaged/pull/165) records how other threads can verify a result at its destination.
 
 ## Disposition and first actions
 
