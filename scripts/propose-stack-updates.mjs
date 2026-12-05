@@ -101,6 +101,12 @@ function propose(lane, { path, title }) {
     const parents = run('git', ['show', '-s', '--format=%P', 'FETCH_HEAD']).split(' ');
     if (parents.length !== 1 || paths !== path || run('git', ['rev-parse', 'FETCH_HEAD:' + path]) !== blob)
       throw new Error('The candidate branch exists with different content: ' + branch);
+    const main = run('git', ['rev-parse', 'HEAD']);
+    if (parents[0] !== main) {
+      const comparison = 'repos/' + repo + '/compare/' + parents[0] + '...' + main;
+      if (run('gh', ['api', comparison, '--jq', '.merge_base_commit.sha']) !== parents[0])
+        throw new Error('Cannot verify the previous candidate was based on main: ' + branch);
+    }
   } else {
     run('git', ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
       'commit', '-m', title]);
