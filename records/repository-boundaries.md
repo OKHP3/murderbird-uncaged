@@ -54,7 +54,7 @@ The public story remains on the OverKill Hill site at <https://overkillhill.com/
 
 ## Publication boundary
 
-The Vite build copies `public/` into `dist/`; source or archive files elsewhere are not automatically public merely because they are tracked. However, imported files may still enter the output if application code references them. Before publishing a change, run the repository build and inspect the complete `dist/` file list and referenced URLs. Keep provenance, private archives, historical support code, and production sessions out of both `public/` and the emitted output.
+All files committed to this public GitHub repository remain publicly accessible, regardless of build inclusion. The Vite build copies `public/` into `dist/`; files elsewhere are not automatically included in that website output, but application references can still bring them into it. Build exclusion is not a privacy boundary. Keep private originals, conversation exports and custody receipts in approved private storage outside tracked public paths. Before publishing a change, run the repository build and inspect the complete `dist/` file list and referenced URLs. Keep provenance, private archives, historical support code, and production sessions out of both `public/` and the emitted output.
 
 Git LFS patterns are configured for supported binary types in `.gitattributes`. Verify LFS object availability from a clean remote checkout before treating a pointer as a deployable asset. A local copy, Git pointer, successful build, or configured workflow alone does not prove that visitors can retrieve the media.
 
