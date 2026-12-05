@@ -1,0 +1,39 @@
+name: Native production toolchain
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/production-native.yml'
+      - 'tooling/production-native/**'
+      - 'scripts/check-technology-versions.mjs'
+      - 'records/technology-tools.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: |
+            tooling/production-native
+            scripts
+            records/technology-tools.json
+          sparse-checkout-cone-mode: false
+      - name: Exercise release selection and refusal of changed release bytes
+        run: node --test tooling/production-native/update.test.mjs
+      - name: Install build and runtime prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config nasm libx264-dev zlib1g-dev libgl1 libxi6 libxrender1 libxkbcommon0 fonts-dejavu-core
+      - name: Build and exercise the locked native tools
+        run: |
+          python3 tooling/production-native/install.py "$RUNNER_TEMP/authoring"
+          python3 tooling/production-native/smoke.py "$RUNNER_TEMP/authoring"
+      - name: Exercise the upstream updater on the disposable checkout
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tooling/production-native/update.mjs
