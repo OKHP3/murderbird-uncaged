@@ -1,0 +1,34 @@
+name: Production Python toolchain
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/production-python.yml'
+      - 'tooling/production-python/**'
+      - 'scripts/build-living-plates.py'
+      - 'records/living-plates-2026-11-14.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: |
+            tooling/production-python
+            scripts
+            records/living-plates-2026-11-14.json
+          sparse-checkout-cone-mode: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: latest
+          enable-cache: false
+      - name: Exercise the locked plate producer with synthetic inputs
+        run: uv run --locked --project tooling/production-python --python "${{ matrix.python }}" python tooling/production-python/smoke.py

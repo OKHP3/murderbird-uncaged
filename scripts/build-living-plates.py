@@ -13,26 +13,43 @@ This is an offline authoring tool. It is not part of `npm run build`, CI or the 
 Requires: python3, numpy, pillow, opencv-python-headless, scipy, onnxruntime, huggingface_hub.
 Run from the repository root with the reference images hydrated from Git LFS:
 
-    python3 scripts/build-living-plates.py
+    uv run --locked --project tooling/production-python python scripts/build-living-plates.py
+
+Use --output-dir to stage new layers and --model to supply an existing ONNX file.
 
 The committed outputs were produced on 2026-11-14; see records/living-plates-2026-11-14.json.
 """
-import json, numpy as np, cv2
+import argparse
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
 from PIL import Image
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output-dir", type=Path, default=Path("public/plates/img"))
+parser.add_argument("--model", type=Path, help="local ONNX model; otherwise use Hugging Face")
+args = parser.parse_args()
+
 L="assets/img/library/"
-OUT="public/plates/img/"
 SC={"canon":L+"murderbird-unified-master-candidate-03-2026-09-06.png",
     "maker":L+"murderbird-unified-maker-clean-candidate-2026-09-06.png",
     "mechanic":L+"murderbird-unified-mechanic-candidate-2026-09-06.png",
     "builder":L+"murderbird-unified-heart-candidate-2026-09-06.png"}
+# The migrated repository records the current paths of the same four source images.
+record = Path("records/living-plates-2026-11-14.json")
+if record.exists():
+    sources = json.loads(record.read_text())["sources"]
+    SC = {entry["plate"]: entry["path"] for entry in sources}
+
 GW=512; MAXW=1600; RFRAC=0.09; TE=0.06; SLACK=0.05   # grid width, colour width cap, hidden-band radius, edge jump, flood slack
 DEPTH_LONG=1036                                      # long side fed to the depth model (multiple of 14)
 
 def depth_session():
     import onnxruntime as ort
     from huggingface_hub import hf_hub_download
-    p=hf_hub_download("onnx-community/depth-anything-v2-small","onnx/model.onnx")
+    p=args.model or hf_hub_download("onnx-community/depth-anything-v2-small","onnx/model.onnx")
     so=ort.SessionOptions(); so.enable_cpu_mem_arena=False
     return ort.InferenceSession(p,so,providers=["CPUExecutionProvider"])
 
@@ -44,6 +61,7 @@ def disparity(path, s):
     return np.squeeze(s.run(None,{s.get_inputs()[0].name:x})[0]).astype(np.float32)
 
 session=depth_session()
+args.output_dir.mkdir(parents=True, exist_ok=True)
 def ell(r): return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
 meta={}
 for name,src in SC.items():
@@ -101,11 +119,11 @@ for name,src in SC.items():
     def pack(a):
         v=(a.clip(0,1)*65535).round().astype(np.uint16); o=np.zeros(a.shape+(3,),np.uint8); o[...,0]=v>>8; o[...,1]=v&255; return o
     dp=np.concatenate([pack(Df),pack(Dbg_g)],1)
-    out=OUT
-    Image.fromarray(dp).save(out+f"{name}-depth.png",optimize=True)
+    out=args.output_dir
+    Image.fromarray(dp).save(out / f"{name}-depth.png",optimize=True)
     rgba=np.dstack([img,alpha*255]).clip(0,255).astype(np.uint8)
-    Image.fromarray(rgba,"RGBA").save(out+f"{name}-front.webp",quality=88,method=6,exact=True)
-    Image.fromarray(back.clip(0,255).astype(np.uint8)).save(out+f"{name}-back.webp",quality=82,method=6)
+    Image.fromarray(rgba).save(out / f"{name}-front.webp",quality=88,method=6,exact=True)
+    Image.fromarray(back.clip(0,255).astype(np.uint8)).save(out / f"{name}-back.webp",quality=82,method=6)
     meta[name]={"w":Wc,"h":Hc,"gw":GW,"gh":GH}
     print(name,(Wc,Hc),"grid",(GW,GH),"cell %.2f R %d band %.1f%% unfilled %d zone %.1f%% edge %.1f%%"%(cell,R,100*M.mean(),left,100*Z.mean(),100*E.mean()))
 print(json.dumps(meta))
