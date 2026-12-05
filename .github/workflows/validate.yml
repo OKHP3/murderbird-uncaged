@@ -21,14 +21,19 @@ jobs:
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: bash scripts/project-npm.sh ci
       - name: Unit tests (no Git LFS media needed)
         run: node --test tests/*.test.mjs
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Test stable runtime selection
+        run: python3 tests/test_runtime_versions.py
       - name: Model retention fixture tests (no external storage)
         run: python3 -W error::ResourceWarning tests/test_model_retention.py
   build:
@@ -37,19 +42,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           lfs: false
       - name: Fetch runtime media and theme audio only
         run: git lfs pull --include="media/*,public/audio/**"
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: bash scripts/project-npm.sh ci
       - name: Build and verify
         run: |
-          npm run build
+          bash scripts/project-npm.sh run build
           node scripts/verify-theme-release.mjs
           node scripts/verify-publication.mjs
           node scripts/verify-presentation.mjs
