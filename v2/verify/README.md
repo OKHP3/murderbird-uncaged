@@ -329,9 +329,12 @@ are added in this lane.
   focused raw-comparator regression test. The development server restarted
   successfully with Vite 8.3.8. A screenshot confirmed the exhibit loaded;
   no new keyboard/browser interaction review was performed.
-- **NOT RUN:** remote merge validation, actual merged-revision reconstruction
-  and deployment. GitHub access was disconnected before a PR could be created;
-  local source and test results do not establish a remote check or release.
+- **PASS (after reconnection):** remote merge validation in
+  [pull request 151](https://github.com/OKHP3/murderbird-uncaged/pull/151),
+  [Validate run](https://github.com/OKHP3/murderbird-uncaged/actions/runs/47462702045).
+  The test job passed; build and deploy were correctly skipped for the PR.
+- **NOT RUN:** actual merged-revision reconstruction and deployment.
+  A passing PR check does not establish a merged or published release.
 
 These results concern the local working tree (including its truthful dirty
 state), not a clean merged release. The latter remains a separately queued
