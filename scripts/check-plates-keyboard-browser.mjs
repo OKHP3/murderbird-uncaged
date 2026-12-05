@@ -102,12 +102,23 @@ async function run() {
       const m=JSON.parse(data);
       if(m.id){const p=pending.get(m.id);if(!p)return;clearTimeout(p.timer);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}
       if(m.method==='Runtime.exceptionThrown')report.errors.push(m.params.exceptionDetails.text);
+      if(m.method==='Runtime.consoleAPICalled' && m.params.type==='error' && process.argv.includes('--renderer-check')){
+        const message=m.params.args.map(arg=>arg.value ?? arg.description).join(' ');
+        if (/shader error|VALIDATE_STATUS|error.*(?:vertex|fragment) shader/i.test(message)) report.errors.push(message);
+      }
     };
     await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
     await send('Emulation.setFocusEmulationEnabled',{enabled:true});
     await send('Network.setCacheDisabled',{cacheDisabled:true});
     await send('Network.setBlockedURLs',{urls:['*://fonts.googleapis.com/*','*://fonts.gstatic.com/*']});
     report.browser=await send('Browser.getVersion');
+    if (process.argv.includes('--renderer-check')) {
+      const {checkRenderer} = await import('./check-plates-renderer.mjs');
+      await checkRenderer({base, send, ev, wait, key, report});
+      report.status='PASS';
+      console.log('PASS: four rendered plates, depth survey, keyboard focus, and two still-image recovery cases.');
+      return;
+    }
     // Calibrate native scrolling without using script scrolling as substitute evidence.
     await send('Page.navigate',{url:'data:text/html,<div id="stage" tabindex="0" style="height:100px;overflow:auto"><div style="height:1000px">Native control</div></div>'});
     await send('Page.bringToFront');await wait('!!document.getElementById("stage")');

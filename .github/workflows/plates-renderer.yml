@@ -1,0 +1,38 @@
+name: Living Plates renderer candidate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'public/plates/**'
+      - 'scripts/stage-plates-renderer.mjs'
+      - 'scripts/check-plates-renderer.mjs'
+      - 'scripts/check-plates-keyboard-browser.mjs'
+      - '.github/workflows/plates-renderer.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Render and exercise the locked Three.js candidate in Chrome
+        run: |
+          public_dir="$(node scripts/stage-plates-renderer.mjs)"
+          cat "$public_dir/renderer.json" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/check-plates-keyboard-browser.mjs --renderer-check --public-dir="$public_dir" --out="$RUNNER_TEMP/plates-qa"
+      - name: Record browser evidence
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/plates-qa/report.json"; then
+            cat "$RUNNER_TEMP/plates-qa/report.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
