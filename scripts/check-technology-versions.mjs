@@ -96,6 +96,9 @@ async function inventory() {
   }
   const pythonLock = 'tooling/production-python/uv.lock';
   if (await optionalRead('tooling/production-python/pyproject.toml')) {
+    items.push({ name: 'uv (audit host)', current: installed('uv', ['--version'], /uv ([\d.]+)/),
+      kind: 'github', source: 'https://api.github.com/repos/astral-sh/uv/releases/latest',
+      scope: 'audit host; production CI resolves latest stable via setup-uv', policy: 'host observation' });
     // The CI interpreter includes tomllib. Read a structured lock so platform-specific entries remain visible.
     const script = 'import json,sys,tomllib; print(json.dumps([(p["name"],p["version"]) for p in tomllib.load(open(sys.argv[1],"rb"))["package"] if "registry" in p["source"]]))';
     const packages = JSON.parse(execFileSync('python3', ['-c', script, join(project, pythonLock)], { encoding: 'utf8' }));

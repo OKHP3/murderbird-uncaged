@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { classifyLock } from '../scripts/propose-stack-updates.mjs';
+import { classifyLock, transfer } from '../scripts/propose-stack-updates.mjs';
 
 const lock = (direct, helper, extra = {}) => ({
   lockfileVersion: 3, packages: {
@@ -38,4 +38,22 @@ test('an offline npm resolver can stream output and finish successfully', t => {
   execFileSync(process.execPath, [script, 'resolve', 'root-lock'], {
     cwd: folder, env: { ...process.env, npm_config_offline: 'true' }, timeout: 20000,
   });
+});
+
+test('transfers only the two producer data files across the credential boundary', t => {
+  const previous = process.cwd();
+  const folder = mkdtempSync(join(tmpdir(), 'murderbird-transfer-'));
+  t.after(() => { process.chdir(previous); rmSync(folder, { recursive: true, force: true }); });
+  process.chdir(folder);
+  mkdirSync('tooling/production-python', { recursive: true });
+  const paths = ['tooling/production-python/pyproject.toml', 'tooling/production-python/uv.lock'];
+  const contents = ['[project]\n', 'version = 1\n'];
+  paths.forEach((path, i) => writeFileSync(path, contents[i]));
+  transfer('producer-python', 'bundle.json', 'pack');
+  paths.forEach(path => writeFileSync(path, 'old'));
+  transfer('producer-python', 'bundle.json', 'restore');
+  assert.deepEqual(paths.map(path => readFileSync(path, 'utf8')), contents);
+  writeFileSync('bundle.json', JSON.stringify({ '../scripts/test': 'unexpected' }));
+  assert.throws(() => transfer('producer-python', 'bundle.json', 'restore'), /Invalid candidate/);
+  assert.deepEqual(paths.map(path => readFileSync(path, 'utf8')), contents);
 });

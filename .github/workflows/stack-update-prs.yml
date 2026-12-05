@@ -8,17 +8,16 @@ concurrency:
   group: propose-stack-updates
   cancel-in-progress: false
 jobs:
-  propose:
+  resolve:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     strategy:
       fail-fast: false
       matrix:
-        lane: [root-lock, study-lock, native-tools]
+        lane: [root-lock, study-lock, native-tools, producer-python]
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -27,17 +26,49 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
+      - uses: astral-sh/setup-uv@v10.4.2
+        if: matrix.lane == 'producer-python'
+        with:
+          version: latest
+          enable-cache: false
       - name: Use the repository npm pin where present
-        if: matrix.lane != 'native-tools'
+        if: matrix.lane == 'root-lock' || matrix.lane == 'study-lock'
         run: |
           pin=$(node -p "require('./package.json').packageManager || ''")
           if [[ -n "$pin" ]]; then
             [[ "$pin" =~ ^npm@[0-9]+\.[0-9]+\.[0-9]+$ ]]
             npm install --global --ignore-scripts --no-audit --no-fund "$pin"
           fi
-      - name: Resolve compatible stable releases without running package scripts
-        run: node scripts/propose-stack-updates.mjs resolve "${{ matrix.lane }}"
-      - name: Open the scoped update pull request
+      - name: Resolve and test candidates on a read-only runner
+        run: node scripts/propose-stack-updates.mjs resolve "${{ matrix.lane }}" "$RUNNER_TEMP/candidate.json"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: stack-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate.json
+          if-no-files-found: error
+          retention-days: 2
+  propose:
+    needs: resolve
+    if: "!cancelled() && github.ref == 'refs/heads/main'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [root-lock, study-lock, native-tools, producer-python]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          lfs: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: stack-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/stack-candidate
+      - name: Open the scoped update pull request from the trusted checkout
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/propose-stack-updates.mjs propose "${{ matrix.lane }}"
+        run: node scripts/propose-stack-updates.mjs propose "${{ matrix.lane }}" "$RUNNER_TEMP/stack-candidate/candidate.json"
