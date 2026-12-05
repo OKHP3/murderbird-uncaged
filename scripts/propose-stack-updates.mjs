@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -151,11 +151,20 @@ function propose(lane, config) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [mode, lane, bundle] = process.argv.slice(2);
   if (!Object.hasOwn(lanes, lane) || !['resolve', 'propose'].includes(mode)) throw new Error('Invalid mode or update lane');
-  if (mode === 'resolve') {
-    resolveLane(lane, lanes[lane].path);
+  const config = lanes[lane];
+  const directory = dirname(config.path);
+  if (!existsSync(directory)) {
+    // Before a companion PR lands, the entire optional project may be absent.
+    // A partially present project is an error in resolveLane, never a silent skip.
+    const message = 'Waiting for the maintained project at ' + directory + ' before enabling ' + lane + '.';
+    console.log(message);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, message + '\n');
+    if (mode === 'resolve' && bundle) writeFileSync(bundle, '[]');
+  } else if (mode === 'resolve') {
+    resolveLane(lane, config.path);
     if (bundle) transfer(lane, bundle, 'pack');
   } else {
     if (bundle) transfer(lane, bundle, 'restore');
-    propose(lane, lanes[lane]);
+    propose(lane, config);
   }
 }

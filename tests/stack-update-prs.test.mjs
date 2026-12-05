@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -56,4 +56,16 @@ test('transfers only the two producer data files across the credential boundary'
   writeFileSync('bundle.json', JSON.stringify({ '../scripts/test': 'unexpected' }));
   assert.throws(() => transfer('producer-python', 'bundle.json', 'restore'), /Invalid candidate/);
   assert.deepEqual(paths.map(path => readFileSync(path, 'utf8')), contents);
+});
+
+test('reports a pending optional project and fails on a partial one', t => {
+  const folder = mkdtempSync(join(tmpdir(), 'murderbird-pending-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const bundle = join(folder, 'candidate.json');
+  const script = fileURLToPath(new URL('../scripts/propose-stack-updates.mjs', import.meta.url));
+  const args = [script, 'resolve', 'native-tools', bundle];
+  assert.match(execFileSync(process.execPath, args, { cwd: folder, encoding: 'utf8' }), /Waiting for the maintained project/);
+  assert.equal(readFileSync(bundle, 'utf8'), '[]');
+  mkdirSync(join(folder, 'tooling/production-native'), { recursive: true });
+  assert.notEqual(spawnSync(process.execPath, args, { cwd: folder }).status, 0);
 });
