@@ -149,6 +149,87 @@ python3 -m unittest discover -s tests -p 'test_model_retention.py' -v
 python3 tests/test_model_retention.py --record-fixture records/<new-fixture-receipt>.json
 ```
 
+## On-demand ongoing availability rechecks
+
+For **future separately authorized retained deliveries only**, the owner or
+authorized receiver may recheck the same pinned retained URLs on demand. This
+does not reauthorize uploads, choose storage, recover historical originals,
+rebuild models, check merged-release preservation, or repair incomplete review
+packages. **No scheduler is installed or enabled.** A recurring schedule and
+any external notifications require separate owner approval.
+
+1. Obtain actual separate approval for repeated **download-only** checks. Add
+   `"recheckAuthorizationRecord": "<tracked record of the owner's recheck approval>"`
+   to the delivery's storage authorization JSON. The reference is a declaration,
+   not independently verified consent: the operator must read that record.
+   This optional field is required only by `--recheck`; it does not retroactively
+   change an earlier receipt or grant authority by being filled in.
+2. Use the delivery's existing trusted manifest/pins, not new hashes learned
+   from a changed object. Both manifest and authorization must be tracked files
+   in this repository (`git add`/commit the approved inputs before operational
+   use). The non-fixture recheck refuses untracked/outside-repository inputs
+   before any downloads. Git tracking is checked, not clean/committed status;
+   each receipt hashes the exact input bytes used, including any local edits.
+3. Run from the repository root, using the existing `records` evidence
+   directory:
+
+   ```sh
+   python3 scripts/check-model-retention.py \
+     --manifest records/<delivery>-selection.json \
+     --authorization records/<delivery>-storage-authorization.json \
+     --recheck --receipt-dir records
+   ```
+
+4. Read the printed receipt path and every per-archive result. Each invocation
+   creates a new `model-retention-recheck--<UTC timestamp>-<unique id>.json`.
+   Receipts use exclusive creation, preserve previous runs, record exact
+   manifest/authorization hashes and delivery identity, and never update input
+   pins. The real-mode output directory must exist inside the repository and
+   must not be ignored. Commit **failed as well as successful** receipts; new
+   receipts are not automatically staged or committed.
+5. Exit 0 means all selected archives and members passed this invocation;
+   exit 1 means failure. Invalid CLI/output-directory configuration exits 2
+   without downloading. On valid input, a failed archive does not prevent
+   checking the rest. Invalid manifests or missing authority fail before
+   retrieval. Rechecks **always set `retirementAllowed: false`**, even on PASS:
+   they are monitoring evidence, not a substitute for the fresh handoff gate.
+   A missing receipt or interrupted run is **unknown**, never healthy.
+
+Per-archive findings:
+
+| Finding | Meaning and operator action |
+| --- | --- |
+| `PASS` | Downloaded archive and all selected members match the original pins at this time only. |
+| `MISSING_OR_UNAVAILABLE` | HTTP 404/410: the object may have been deleted or hidden. Ask the authorized custodian; this is not proof of deletion. |
+| `ACCESS_DENIED` | HTTP 401/403: access may have been revoked. Ask the authorized custodian; do not bypass controls or add credentials to inputs. |
+| `HASH_CHANGED` | Same-size object has a different SHA-256. Preserve pins and receipts; investigate rather than accepting the new bytes. |
+| `SIZE_CHANGED` | Object size no longer matches. Larger downloads stop at expected size + 1; `observationTruncated: true` means `observedBytes` is only a lower bound and no complete-object hash is claimed. |
+| `RETRIEVAL_FAILED` | Other HTTP errors or network/timeout failure; cause remains unknown. A new authorized attempt must create another receipt. |
+| `VERIFICATION_FAILED` | Redirect/encoding refusal or unsafe/invalid/mismatched ZIP content; inspect the safe error without changing the pins. |
+
+Receipts omit response bodies and server error text. They retain approved
+credential-free URLs and human-supplied record references, so inputs must not
+contain private credentials or confidential annotations.
+
+### Recheck fixture evidence
+
+The harmless fixture authorization above also covers local recheck tests. In
+`--fixture` mode only, tracking/output-directory restrictions are relaxed for
+temporary test files; real authorization still cannot be used. Healthy runs
+remain `FIXTURE_PASS`, never real retention evidence.
+
+```sh
+python3 -m unittest discover -s tests -p 'test_model_retention.py' -v
+# Optional: append three dated fixture receipts, never replace older ones.
+python3 tests/test_model_retention.py --record-recheck records
+```
+
+This exercise uses four tiny placeholder ZIP parts: two unchanged successful
+checks, followed by one run with the **same manifest and URLs** showing a
+missing object, access denial, same-size changed hash, and an unaffected passing
+part. It asserts that earlier receipts remain byte-identical. Temporary server
+URLs cease to exist after the fixture; they are not retained real assets.
+
 ## Historical boundary and limits
 
 Sources read: [loss closeout](handoffs--replit-v2-look-first-2026-12-06.md),
@@ -162,6 +243,7 @@ must have new identities and receipts.
 **Confirmed by this gate:** point-in-time downloaded archive identities,
 safe selected ZIP membership and content hashes.
 **Declared, not independently proven:** authorization and storage independence.
-**Unknown without separate work:** future storage availability, inventory
+**Unknown without another point-in-time recheck:** future storage availability.
+**Unknown without separate work:** inventory
 completeness beyond the selected files, native texture portability, model
 validity, candidate QA, likeness and production suitability.

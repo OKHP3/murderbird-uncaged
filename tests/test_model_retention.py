@@ -49,6 +49,10 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
         elif self.path.endswith("/denied.zip"):
             self.send_error(403)
+        elif self.path.endswith("/unauthorized.zip"):
+            self.send_error(401)
+        elif self.path.endswith("/gone.zip"):
+            self.send_error(410)
         else:
             super().do_GET()
 
@@ -310,6 +314,145 @@ class RetentionTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "FAIL")
         self.assertFalse(receipt["retirementAllowed"])
 
+    def recheck(self):
+        return gate.run(*self.inputs(), fixture=True, recheck=True)
+
+    def approve_recheck(self):
+        self.authorization["recheckAuthorizationRecord"] = (
+            "records/model-handoff-retention.md#fixture-authorization")
+
+    def test_recheck_requires_separate_approval(self):
+        with patch.object(gate, "download") as download:
+            receipt = self.recheck()
+        self.assertEqual(receipt["status"], "FAIL")
+        self.assertIn("recheckAuthorizationRecord", receipt["error"])
+        download.assert_not_called()
+
+    def test_recheck_http_findings(self):
+        self.approve_recheck()
+        for name, finding, code in (
+                ("missing.zip", "MISSING_OR_UNAVAILABLE", 404),
+                ("gone.zip", "MISSING_OR_UNAVAILABLE", 410),
+                ("denied.zip", "ACCESS_DENIED", 403),
+                ("unauthorized.zip", "ACCESS_DENIED", 401)):
+            with self.subTest(name=name):
+                self.manifest["archives"][0]["url"] = self.authorization["baseUrl"] + name
+                receipt = self.recheck()
+                result = receipt["archives"][0]
+                self.assertEqual(receipt["status"], "FAIL")
+                self.assertEqual(result["finding"], finding)
+                self.assertEqual(result["httpStatus"], code)
+                self.assertNotIn("<html", json.dumps(receipt))
+                self.assertFalse(receipt["retirementAllowed"])
+
+    def test_recheck_changed_bytes_without_repinning(self):
+        self.approve_recheck()
+        original = copy.deepcopy(self.manifest)
+        for payload, finding in (
+                (b"x" * len(self.payload), "HASH_CHANGED"),
+                (self.payload + b"x", "SIZE_CHANGED"),
+                (self.payload[:-1], "SIZE_CHANGED")):
+            with self.subTest(finding=finding, size=len(payload)):
+                (self.retained / "fixture.zip").write_bytes(payload)
+                result = self.recheck()["archives"][0]
+                self.assertEqual(result["finding"], finding)
+                self.assertEqual(result["expectedSha256"], pinned(self.payload)["sha256"])
+                if len(payload) > len(self.payload):
+                    self.assertTrue(result["observationTruncated"])
+                    self.assertNotIn("observedSha256", result)
+                else:
+                    self.assertEqual(result["observedSha256"], pinned(payload)["sha256"])
+        self.assertEqual(self.manifest, original)
+
+    def test_recheck_transport_and_member_errors(self):
+        self.approve_recheck()
+        with patch.object(gate.urllib.request.OpenerDirector, "open", side_effect=TimeoutError):
+            self.assertEqual(self.recheck()["archives"][0]["finding"], "RETRIEVAL_FAILED")
+        self.manifest["selectedFiles"][0]["sha256"] = "0" * 64
+        self.assertEqual(self.recheck()["archives"][0]["finding"], "VERIFICATION_FAILED")
+
+    def test_real_recheck_requires_tracked_inputs_before_download(self):
+        self.approve_recheck()
+        self.authorization.update(purpose="model-retention", baseUrl="https://fixture.invalid/retained/")
+        self.manifest["archives"][0]["url"] = "https://fixture.invalid/retained/fixture.zip"
+        with patch.object(gate, "download") as download:
+            receipt = gate.run(*self.inputs(), recheck=True)
+        self.assertEqual(receipt["status"], "FAIL")
+        self.assertIn("tracked files", receipt["error"])
+        download.assert_not_called()
+        gate.tracked_inputs([ROOT / "records/model-handoff-retention.md"])
+        with self.assertRaises(gate.GateError):
+            gate.tracked_inputs([ROOT / "records/nonexistent-input.json"])
+
+    def test_real_recheck_pass_never_grants_retirement(self):
+        self.approve_recheck()
+        self.authorization.update(purpose="model-retention", baseUrl="https://fixture.invalid/retained/")
+        self.manifest["archives"][0]["url"] = "https://fixture.invalid/retained/fixture.zip"
+        with patch.object(gate, "tracked_inputs"), patch.object(gate, "download", return_value=self.payload):
+            receipt = gate.run(*self.inputs(), recheck=True)
+        self.assertEqual(receipt["status"], "PASS")
+        self.assertFalse(receipt["retirementAllowed"])
+
+    def test_receipt_directory_must_be_durable(self):
+        gate.evidence_directory(ROOT / "records")
+        for path in (self.base, ROOT / ".git", ROOT / ".local"):
+            with self.subTest(path=path), self.assertRaises(gate.GateError):
+                gate.evidence_directory(path)
+
+    def exercise_recheck_history(self, directory):
+        """Run unchanged pins twice, then lose access/bytes, preserving every receipt."""
+        self.approve_recheck()
+        self.manifest["archives"] = []
+        for index, (path, data) in enumerate(self.files.items()):
+            payload = zip_bytes({path: data})
+            name = f"part-{index}.zip"
+            (self.retained / name).write_bytes(payload)
+            self.manifest["archives"].append({
+                "id": f"part-{index}", "url": self.authorization["baseUrl"] + name,
+                **pinned(payload), "members": [path]})
+        # Fix the denied endpoint in the initial pins; it initially serves real bytes.
+        self.manifest["archives"][1]["url"] = self.authorization["baseUrl"] + "access.zip"
+        (self.retained / "part-1.zip").rename(self.retained / "access.zip")
+        manifest, auth = self.inputs()
+        command = [sys.executable, str(SCRIPT), "--manifest", str(manifest),
+                   "--authorization", str(auth), "--recheck", "--fixture",
+                   "--receipt-dir", str(directory)]
+        before = set(directory.glob("model-retention-recheck--*.json"))
+        for _ in range(2):
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        healthy = set(directory.glob("model-retention-recheck--*.json")) - before
+        self.assertEqual(len(healthy), 2)
+        saved = {p: p.read_bytes() for p in healthy}
+        (self.retained / "part-0.zip").unlink()
+        # Simulate access being revoked at the SAME pinned URL.
+        original_get = QuietHandler.do_GET
+        def revoked(handler):
+            if handler.path.endswith("/access.zip"):
+                handler.send_error(403)
+            else:
+                original_get(handler)
+        changed = self.retained / "part-2.zip"
+        changed.write_bytes(b"x" * changed.stat().st_size)
+        with patch.object(QuietHandler, "do_GET", revoked):
+            result = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        created = set(directory.glob("model-retention-recheck--*.json")) - before
+        self.assertEqual(len(created), 3)
+        failed = json.loads((created - healthy).pop().read_text())
+        self.assertEqual([r.get("finding", r["status"]) for r in failed["archives"]],
+                         ["MISSING_OR_UNAVAILABLE", "ACCESS_DENIED", "HASH_CHANGED", "PASS"])
+        for path, data in saved.items():
+            self.assertEqual(path.read_bytes(), data)
+        for path in created:
+            receipt = json.loads(path.read_text())
+            self.assertFalse(receipt["retirementAllowed"])
+            self.assertEqual(receipt["manifestSha256"], pinned(manifest.read_bytes())["sha256"])
+            self.assertEqual(receipt["authorizationSha256"], pinned(auth.read_bytes())["sha256"])
+
+    def test_recheck_cli_preserves_history_and_checks_every_archive(self):
+        self.exercise_recheck_history(self.base)
+
 
 def record_fixture(path):
     """Use the same fixture through the actual CLI, retaining only a tiny receipt."""
@@ -327,5 +470,12 @@ def record_fixture(path):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--record-fixture":
         record_fixture(Path(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] == "--record-recheck":
+        case = RetentionTests("test_recheck_cli_preserves_history_and_checks_every_archive")
+        try:
+            case.setUp()
+            case.exercise_recheck_history(Path(sys.argv[2]))
+        finally:
+            case.doCleanups()
     else:
         unittest.main()
