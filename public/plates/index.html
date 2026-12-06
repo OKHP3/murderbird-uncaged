@@ -124,6 +124,20 @@ dl.spec dd.optic-off::before { content: ""; display: inline-block; width: 8px; h
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
 .links a { color: var(--verdigris); text-decoration: none; border-bottom: 1px solid transparent; padding: 2px 0; }
 .links a:hover, .links a:focus-visible { border-bottom-color: var(--verdigris); outline: none; }
+@media (forced-colors: active) {
+  #stage:focus-visible, #placard:focus-visible {
+    outline: 3px solid Highlight;
+  }
+  .eras button:focus-visible, .tools button:focus-visible, .links a:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+  .eras button[aria-pressed="true"], .tools button[aria-pressed="true"] {
+    border: 3px double ButtonText;
+    color: ButtonText;
+    box-shadow: none;
+  }
+}
 #slate { display: none; }
 body.capture { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 body.capture #placard, body.capture #status { display: none; }
