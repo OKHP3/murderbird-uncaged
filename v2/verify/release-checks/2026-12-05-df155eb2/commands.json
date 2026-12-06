@@ -1,0 +1,30 @@
+[
+  {
+    "command": "git worktree add --detach /home/runner/workspace/v2/verify/outputs/preservation/run-wA0tUp/canonical ff6262f692d6ef6ab32e75af3b11f562e948b7bd",
+    "cwd": ".",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/run-wA0tUp/command-1.log"
+  },
+  {
+    "command": "npm run build",
+    "cwd": "v2/verify/outputs/preservation/run-wA0tUp/canonical",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/run-wA0tUp/command-2.log"
+  },
+  {
+    "command": "npm run build",
+    "cwd": ".",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "v2/verify/outputs/preservation/run-wA0tUp/command-3.log"
+  },
+  {
+    "command": "/nix/store/gbl2q5vdbp15lpacpkf2glzwd4jwk8bm-nodejs-slim-24.22.3/bin/node /home/runner/workspace/v2/verify/compare-output.mjs /home/runner/workspace/v2/verify/outputs/preservation/run-wA0tUp/canonical/dist /home/runner/workspace/dist /home/runner/workspace/v2/verify/outputs/preservation/run-wA0tUp/literal.json",
+    "cwd": ".",
+    "exit": 1,
+    "expectedExit": 1,
+    "log": "v2/verify/outputs/preservation/run-wA0tUp/command-4.log"
+  }
+]

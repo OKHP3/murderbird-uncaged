@@ -419,3 +419,35 @@ are added in this lane.
 These results concern the local working tree (including its truthful dirty
 state), not a clean merged release. The latter remains a separately queued
 check. No binary-delivery acceptance or artistic approval is inferred.
+
+### December 5 clean local-commit check — canonical merge still blocked
+
+The [fresh retained receipts](release-checks/2026-12-05-df155eb2/README.md)
+record local `df155eb28f602b08f90b6c88397ecc0fa6d34d7d` with observed
+`workingTreeDirty: false`: approved-contract PASS, literal FAIL, 167/169
+identical files and only the two approved exceptions. All 106 tests passed.
+This does **not** close actual merged-release verification. At that check,
+read-only observations found canonical GitHub `main` at
+`db14ed94d981ea775c6cda36fb957a82ecb7d2d4`. The linked record retains exact
+identities, full manifests, remaining differences and the next action known
+at that time. No merge, push, publication or served production identity check
+was performed.
+
+### December 5 live-main correction — restoration tooling still absent
+
+A fresh read-only check found PR #151 merged at
+`a3a1320014062070467cf1132f104e399a93fae0`, now an ancestor of current
+GitHub `main` at `754bfe7a28c3898c80e8e108103af47854fa906e`. Its actual change
+adds the historical output verifier; it does not add the root preservation
+runner or contract. Local restoration commit `df155eb2` is not on current
+`main`, which pins Vite 8.4.1. The local contract pins Vite 8.3.8, conflicting
+with the current project register's Vite 8.4.0 development / 8.3.8 historical
+reconstruction decision. No new restoration approval is inferred.
+
+Therefore the actual merged-release reconstruction remains **BLOCKED**, not
+PASS: the exact command and contract from this task do not exist at the
+verified merged target. The [live-main handoff](release-checks/2026-12-05-merged-a3a132/README.md)
+records the PR identity, target ancestry, missing files, checks not run, and
+the decision needed. The earlier clean local receipts remain scoped only to
+`df155eb2`; they do not describe current GitHub `main`. No build, publication,
+or served-release check was performed.
