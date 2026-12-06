@@ -1,6 +1,6 @@
 # OverKill Hill website alignment and MurderBird handoff
 
-Reviewed December 4, 2026. This handoff covers the MurderBird work visible in the OverKill Hill website-alignment chat. The chat checked the reading journey from Writings into the story and onward to the exhibit, verified historical release and maintenance work, and delivered narrow-screen and dependency fixes. The creative production program and its later studies have their own records in the [consolidated handoff](handoffs--thread-consolidation-2026-12-01.md).
+Reviewed December 4, 2026. This handoff traces the reading journey from OverKill Hill's Writings page to the MurderBird story and exhibit. It records the narrow-screen and build dependency fixes, together with their release history. For creative production and later studies, see the [consolidated handoff](handoffs--thread-consolidation-2026-12-01.md).
 
 ## Preserved GitHub work
 
@@ -21,16 +21,8 @@ The [story](https://overkillhill.com/writings/murderbird/) and [technical brief]
 
 The exhibit remains final at v1.1 with the V37 base and the Living Plates overlay. The [overlay deployment](https://github.com/OKHP3/murderbird-uncaged/actions/runs/46079964192) succeeded at `ac1570aba21092e88f0f8930c21587b7a0695499`. The later signed MurderBird `main` `1b7b2f0d296b6221913691156a3787b20d4b1956` passed [Validate](https://github.com/OKHP3/murderbird-uncaged/actions/runs/47415157056) with test coverage. Its build and deploy jobs were skipped. The v2 candidate is preserved in source and has no public deployment or owner likeness acceptance. See the [release source of truth](release-source-of-truth.md) and [owner decisions](../goal.md).
 
-## Browser evidence and review workspace
+## Reading journey and verification scope
 
-Three October 12 public-page captures were saved in the project's Notion evidence page, **MurderBird website alignment evidence**. Each downloaded attachment matched its original size and SHA-256.
+The desktop check followed the story into the exhibit. On a narrow screen, the review covered the story at The Maker and the linked exhibit. Those observations cover navigation and layout at the sampled widths. WebGL, physical devices and artistic acceptance require separate verification.
 
-| Capture | Bytes | SHA-256 |
-| --- | ---: | --- |
-| Desktop story page | 97246 | `2d28eb0dc986540111c64894fb1b11414421af7e5d99a30259455fdb904b3acd` |
-| Mobile reading position at The Maker | 36889 | `2c6afa55d6cebdb9a9e889f5935386677f9b22e37ada01dccf9b44373eb12c0f` |
-| Mobile MurderBird exhibit | 22876 | `8325aa9507f44567461a43736cda49dd108fa4abb11bf4633e3c1b82b60e2988` |
-
-On December 4, Replit's native Git panel showed the MurderBird `origin/main` remote, an active keyboard-scroll task, and an unpublished binary-review validation commit. [PR #135](https://github.com/OKHP3/murderbird-uncaged/pull/135) records a separately verified six-file review copy and the unpublished commit at its observed time. This preserves evidence of review delivery while the active checkout has its own history.
-
-The available chat history and preserved references establish this scoped handoff. A complete export of every historical chat item and unrestricted internal operations evidence was outside this capture. Public route and byte verification does not establish new WebGL, physical-device, or artistic acceptance.
+The December 4 development-checkout comparison is recorded in [PR #135](https://github.com/OKHP3/murderbird-uncaged/pull/135). To identify the published exhibit, use the [release manifest](https://okhp3.github.io/murderbird-uncaged/release.json) and [Living Plates overlay manifest](https://okhp3.github.io/murderbird-uncaged/plates/overlay.json).
