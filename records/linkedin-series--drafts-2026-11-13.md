@@ -6,6 +6,8 @@
 
 **Current schedule, revised December 4:** eight posts, December 7–17, 2026. Post 1 is planned for December 7 at 8:00 a.m. America/Chicago; the other post times are unspecified. [Section 9](#9-update-december-4-revised-publication-schedule-and-post-2-fix) supersedes the earlier cadence and launch date. The older seven-post development notes below remain historical. The [structured schedule](linkedin-series--publication-schedule.json) records the same dates for tools. Notion remains the private writing/content hub; this public record contains the already-authorized drafts and the revised campaign decisions, not a general export of private Notion content.
 
+**Current publishing reference:** [December 6 reader destinations and attachments](#10-december-6-reader-destinations-and-attachments). The owner selected the 30-second cage video for Post 8, *A Village of AIs*. Section 9 preserves the December 4 schedule and its earlier retrospective draft.
+
 One seven-post series that merges the Forrest Gump "run" plan and the Lego "bucket of bricks" plan, so both source threads could be archived without losing a draft.
 
 ## 1. Series premise
@@ -442,3 +444,20 @@ The agents ran as far as I let them, and next time I'll draw the walls closer to
 ```
 
 Evidence notes: every figure follows the section 6 guardrails ("by my estimate," "processed," usage share rather than tokens, 122 criteria written and unscored, evals as a plan). The side-by-side look is the review note quoted in Post 6. "Checked by a human every few days" is a stated intention, not past practice.
+
+## 10. December 6 reader destinations and attachments
+
+The eight planned dates remain December 7–17. For readers, [The MurderBird: What the Water Kept](https://overkillhill.com/writings/murderbird/) tells the fiction. [MurderBird: Uncaged](https://overkillhill.com/projects/murderbird-uncaged/) explains the art, motion, music and making of the exhibit. The story follows the Maker, Mechanic and Builder. The exhibit calls their three eras Maker, Mechanic and Advanced. V37 supplies the 3D study in the final v1.1 exhibit. Living Plates gives four reference images depth and interaction. Whole-bird 3D likeness remains parked.
+
+| Post | Public reading or evidence | Media for the post |
+|---|---|---|
+| 1 · The Run | [Project history](https://overkillhill.com/projects/murderbird-uncaged/#the-progression) and [origin story](https://overkillhill.com/writings/murderbird/) | April–October activity heatmap crop, listed for preparation in the December 4 plan. |
+| 2 · The Leash | [Tool roles](https://overkillhill.com/projects/murderbird-uncaged/#tools) and the [deferred motion pilot](https://github.com/OKHP3/overkill-hill/issues/100) | Three-slide document, listed for preparation. The [worker-budget record](cg-next-goals.md#mb-t062--make-worker-caps-and-visible-gain-stops-operational) supplies material for slide 3. |
+| 3 · The Bucket Is Back | [Story and three-era imagery](https://overkillhill.com/writings/murderbird/#visual-record) | Three-era triptych PNG. The [cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts) identifies the finished file and its source frames. |
+| 4 · The Walk-On Song | [Iron Verdict, its lyrics and its production](https://overkillhill.com/projects/murderbird-uncaged/#music) | Attach the [music video](linkedin--iron-verdict-music-video.mp4) and select the [thumbnail](linkedin--iron-verdict-thumbnail.png) as its cover. See the [file receipt](linkedin--iron-verdict-post-media.md). |
+| 5 · Write the Test, Not Take It | [Production record](https://overkillhill.com/projects/murderbird-uncaged/#production-record) and [122-row scorecard](murderbird-evaluation-scorecard.csv) | Scorecard carousel, listed for preparation. The CSV supplies the criteria, all recorded as unscored. |
+| 6 · The Wrong Bird, Built Well | [Why the approach changed](https://overkillhill.com/projects/murderbird-uncaged/#what-carried-forward) and [Living Plates](https://okhp3.github.io/murderbird-uncaged/plates/) | Text only. The first comment links to Living Plates. |
+| 7 · Where to Put the Walls | [Project lessons](https://overkillhill.com/projects/murderbird-uncaged/#what-carried-forward) and [worker-budget evidence](cg-next-goals.md#mb-t062--make-worker-caps-and-visible-gain-stops-operational) | Ten-second visitor-strike video. The [cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts) identifies the upload copy and source. |
+| 8 · A Village of AIs | [Making the exhibit](https://overkillhill.com/projects/murderbird-uncaged/) and the [public repository](https://github.com/OKHP3/murderbird-uncaged) | The owner selected the [30-second cage-encounter video identified in the cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts). The [nine-slide carousel and downloads](linkedin--post-8-village-of-ais-carousel.md) are a spare. |
+
+Use the two website pages when checking reader-facing claims. GitHub holds public production records, source evidence and approved downloads. Notion holds the working captions, first comments and private attachment copies. Replit consumes the exhibit repository for development; check its checkout directly for any claim about its revision. LinkedIn holds the actual queued or published post and its selected native media. The [machine-readable schedule](linkedin-series--publication-schedule.json) records planned dates.
