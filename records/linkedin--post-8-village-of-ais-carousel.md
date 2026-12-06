@@ -2,6 +2,10 @@
 
 On December 6, 2026, the owner approved storing this carousel in GitHub. It is a **spare asset**. The same day, the owner chose the `cage-encounter-30s.mp4` clip as the media for Post 8 (planned for December 17), and a LinkedIn post carries one document or one video, so this carousel does not ship with Post 8. Posting remains the owner's action.
 
+## Review before reuse
+
+Keep the 30-second encounter video with Post 8, **A Village of AIs**. The PDF and slide images retain their December 6 versions. Before reusing the carousel, revise slide 7 to reflect Jamie's account of the processing required to gather and reconcile the project artifacts. The relative token usage in that closing period is Jamie's estimate. Revise slide 8 to distinguish the finished creative effort from individual archive and runtime checks that still have their own status. The public exhibit remains final at v1.1 and whole-bird likeness remains unmet.
+
 ## Files
 
 | File | Bytes | SHA-256 |
