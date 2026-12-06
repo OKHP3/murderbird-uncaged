@@ -3,10 +3,13 @@
 ## Scope and status
 
 Repository: `OKHP3/murderbird-uncaged`. Read-only inspection on 2026-12-06.
-**Policy changes are awaiting owner approval. This task is not complete.**
-No repository settings, remote files, branches, or pull requests were changed.
+**The owner approved the proposed policy on 2026-12-06. The ruleset is active;
+the CODEOWNERS change awaits independent human review and merge. This task is
+not complete.**
+The initial inspection below preceded all policy writes. Implementation and
+verification results are recorded after the original proposal.
 
-## Observed evidence
+## Initial observed evidence, before approval and changes
 
 All API paths below are relative to `https://api.github.com`.
 
@@ -19,13 +22,13 @@ All API paths below are relative to `https://api.github.com`.
 | No CODEOWNERS file exists in GitHub's supported locations on the inspected default branch. | Confirmed | `.github` directory listing; root and `docs/CODEOWNERS` both 404; complete recursive tree at `7a67850192f538095c20e55732004c5d32f279d2`, `truncated:false`, contains no CODEOWNERS | A competing ownership file could take precedence. | Re-read supported locations before adding ownership. |
 | Contract ownership descriptions are not merge enforcement. | Confirmed | Remote `v2/verify/preservation-contract.json` contains descriptive role names, while branch protections and rulesets are absent | A descriptive contract might be mistaken for an approval gate. | Verify enforced code-owner review in live policy after approval. |
 | `@OKHP3` is an eligible account owner with repository admin/write access. | Confirmed | HTTP 200 `GET /repos/OKHP3/murderbird-uncaged/collaborators/OKHP3/permission`: `admin`; repository owner type `User` | Ownership assignment could fail to request an eligible reviewer. | Check CODEOWNERS errors after its approved merge. |
-| Remote main's workflow differs from this task checkout and lacks explicit preservation preflight invocations and the explicit preservation-test file in its test command. | Confirmed | Remote workflow blob `7df82dab5a50ccfc44af3737f0cd614b8271a044` runs `node --test tests/*.test.mjs`; local workflow explicitly invokes preflight before/after install and `v2/verify/preservation.test.mjs` | Requiring `test` could be described incorrectly as proving preservation coverage. | Reconcile with current main after approval; preserve its runtime-selection and retention tests. |
+| Remote main's workflow differs from this task checkout and lacks explicit preservation preflight invocations and the explicit preservation-test file in its test command. | Confirmed | Remote workflow blob `7df82dab5a50ccfc44af3737f0cd614b8271a044` runs `node --test tests/*.test.mjs`; local workflow explicitly invokes preflight before/after install and `v2/verify/preservation.test.mjs` | The workflow alone does not identify indirect test coverage. | Subsequent inspection confirmed `tests/preservation-current-main.test.mjs` already exercises the gate through the glob; see below. |
 | Repository administrators can presently merge without a successful check or human owner review. | Inferred | No live protection or effective rules; workflow presence alone is not a merge condition | Preservation could be weakened or bypassed. | Read back an active no-bypass policy and check actual PR merge requirements. |
 | Existing informal human approval outside GitHub was not verified. | Unknown | No external approval system inspected; no enforced GitHub review mechanism found | Informal process could be overlooked, but does not establish GitHub enforcement. | Owner identifies any alternative governance mechanism before policy selection. |
 
 Check evidence: <https://github.com/OKHP3/murderbird-uncaged/actions/runs/47682813214>
 
-## Proposed change, not approved or applied
+## Proposed change, subsequently approved by the owner
 
 1. Add an **active** ruleset targeting `~DEFAULT_BRANCH`, with no bypass actors.
 2. Require the observed `test` check from GitHub Actions (`integration_id:15368`),
@@ -45,7 +48,10 @@ Check evidence: <https://github.com/OKHP3/murderbird-uncaged/actions/runs/476828
 
 5. Reconcile the preservation invocations into the current remote Validate
    workflow, without replacing its newer runtime selection or existing tests.
-   This is a bounded CI change, not a release reconstruction.
+   This is a bounded CI change, not a release reconstruction. The live-main
+   test glob already includes `tests/preservation-current-main.test.mjs`;
+   retain it rather than adding the task checkout's incompatible historical
+   `v2/verify/preservation.test.mjs`.
 
 ### Consequences requiring explicit approval
 
@@ -65,6 +71,49 @@ Check evidence: <https://github.com/OKHP3/murderbird-uncaged/actions/runs/476828
 - Required checks identify a check name and provider, not immutable workflow
   contents. Human review of changes to the workflow and gate remains necessary.
 
+## Applied settings and proposed repository changes
+
+Owner response: **“Approve proposed policy”**, no additional comments.
+Approval covered the disclosed no-bypass and self-review limitations.
+
+- **Confirmed:** created active repository ruleset `28887582`, named
+  `Preservation merge gate`. GitHub returned HTTP 201.
+  <https://github.com/OKHP3/murderbird-uncaged/rules/28887582>
+- **Confirmed:** GET of that ruleset and GET of effective rules for `main`
+  returned all four approved rules. `main` now reports `protected:true`.
+  `bypass_actors:[]` and `current_user_can_bypass:"never"`.
+- **Confirmed:** required context is `test`, integration ID `15368`, strict
+  up-to-date checks enabled. Required PR approvals: one; code-owner review:
+  enabled; stale reviews dismissed; force updates and deletion blocked.
+- GitHub also returned its defaults for allowed merge methods (`merge`,
+  `squash`, `rebase`) and extra approval for unattributed Copilot changes.
+  No other repository settings were edited.
+- Exact submitted payload: [preservation-ruleset.json](preservation-ruleset.json).
+
+Opened <https://github.com/OKHP3/murderbird-uncaged/pull/186> from
+`agent/preservation-merge-policy`, based on live-main
+`8e5ea50410d4ee3d5ae4ed4000777133fc0f024e`, head
+`7f10ac25945c030a6beb7edfd32cef3636b38af9`.
+
+The PR contains only:
+
+- `.github/CODEOWNERS`, with the four approved `@OKHP3` mappings;
+- `.github/workflows/validate.yml`, adding explicit source and installed
+  preflight steps around the existing install command;
+- `v2/verify/preservation-ruleset.json`, the approved settings payload.
+
+Existing runtime-selection steps, Python tests, Node test glob, build and deploy
+conditions, source pins and contract are unchanged in that PR.
+
+The task checkout is divergent from live-main (12 local-only and 47 remote-only
+commits at inspection). It was not reset, rebased, or merged. A separate
+disposable worktree checked the exact PR revision without LFS hydration.
+The task checkout already has explicit preservation workflow steps, but uses a
+different historical baseline. Therefore the remote-main workflow adjustment is
+retained as [branch-policy-workflow.patch](branch-policy-workflow.patch) rather
+than overwriting this checkout with runtime scripts it does not contain.
+The patch was reverse-checked against the exact PR workflow.
+
 ## Validation and remaining work
 
 - **PASS:** Read-only live metadata, classic protection, repository rulesets,
@@ -72,10 +121,43 @@ Check evidence: <https://github.com/OKHP3/murderbird-uncaged/actions/runs/476828
   identity inspected.
 - **PASS:** Local checkout and live-main workflow distinguished rather than
   treating the task checkout as the live policy.
-- **NOT RUN:** Policy write/readback, CODEOWNERS syntax/eligibility validation
-  after merge, and merge-blocking verification; approval has not been given.
+- **PASS:** Ruleset write/readback and effective `main` rule inspection.
+- **PASS:** GitHub CODEOWNERS error endpoint for the PR branch returned
+  `{"errors":[]}`. This validates the proposed file, not its activation on main.
+- **PASS:** Clean PR worktree: `node v2/verify/preflight-preservation.mjs`,
+  `bash scripts/project-npm.sh ci`,
+  `node v2/verify/preflight-preservation.mjs --installed`,
+  `node --test tests/*.test.mjs` (160 passed),
+  `python3 tests/test_runtime_versions.py` (3 passed),
+  `python3 -W error::ResourceWarning tests/test_model_retention.py`
+  (25 passed). No dependency or approved-identity changes were made.
+- **PASS:** GitHub Validate `test` succeeded for the exact PR head:
+  <https://github.com/OKHP3/murderbird-uncaged/actions/runs/47700856059>.
+  Build and deploy were skipped as intended; no publication occurred.
+- **PASS:** GraphQL PR inspection after successful checks returned
+  `mergeStateStatus:BLOCKED`, `reviewDecision:REVIEW_REQUIRED`, no reviews,
+  open and unmerged. This demonstrates review enforcement without attempting
+  a merge or modifying the default branch.
+- **PASS:** JSON payload parsing, all four local owner mappings,
+  whitespace checks, clean PR worktree, and workflow patch reverse-check.
+- **WARN:** An initial manual preflight invocation selected the PR script but
+  ran from the divergent task checkout; it rejected those different source
+  identities. Running from the correct PR worktree passed unchanged. The
+  task checkout is not evidence for current-main baseline validity.
+- **NOT RUN:** CODEOWNERS validation/activation on main after merge, and a
+  subsequent PR proving named-owner review there. CODEOWNERS is not yet merged.
+- **NOT RUN:** A deliberately failing live PR or direct-push probe. No
+  destructive/merge attempt was used; effective rules and blocked PR state are
+  the available enforcement evidence.
 - **NOT RUN:** Application/browser/release reconstruction tests; no application
   behavior changed and they cannot establish GitHub policy enforcement.
-- **BLOCKED:** Owner must approve the policy and reviewer arrangement before
-  settings or governance files are changed. After approval, recheck current
-  state, apply only approved changes, and verify actual enforcement.
+- **BLOCKED:** The collaborator listing returned only `OKHP3`. That account
+  authored the policy PR and cannot approve it. An independent eligible human
+  reviewer is needed to approve and merge the PR without bypassing the rule.
+  The owner must designate and authorize any additional repository access.
+  No invitation, synthetic approval, merge, policy relaxation, or publication
+  was performed.
+- **Next action:** obtain an independent human reviewer, merge the passing
+  policy PR through the approved rule, then re-read main's CODEOWNERS errors,
+  effective rules and a protected-file PR's owner-review requirement. Keep this
+  task open until that activation is verified.

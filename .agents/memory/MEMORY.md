@@ -1,5 +1,6 @@
 - [Exterior geometry locks](exterior-source-output-drift.md) — separate source/output drift from edits; pixel-identical silhouettes also constrain exported triangulation.
 - [WebGL preview limitation](webgl-preview.md) — the Replit screenshot browser may lack WebGL even when a normal Chromium session can render the 3D exhibit.
+- [Preservation review policy](preservation-review-policy.md) — owner approved no bypass despite solo-author blocking; never synthesize human approval or relax policy to merge.
 - [Browser zoom evidence](browser-zoom-evidence.md) — verify effective zoom on the exhibit origin and actual fallback state, not just requested browser actions.
 - [ImageMagick SVG transparency](imagemagick-svg-transparency.md) — set the SVG reader background to none before loading it, or transparent regions may render white during compositing.
 - [.replit configuration edits](dot-replit-editing.md) — direct patches are blocked; stage complete TOML and use the validator callback only when a config change is needed.
