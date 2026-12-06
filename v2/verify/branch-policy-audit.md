@@ -234,8 +234,29 @@ divergent source baseline was not overwritten.
   publication and deliberately destructive policy probes; none is needed for
   this policy-only change. No claim of CODEOWNERS activation on main is made.
 
-The revised enforcement task is implemented and verified. Normal owner merge
+The revised live enforcement is implemented and verified. Normal owner merge
 of the passing PR remains the handoff for repository files, not a missing
 second-person approval requirement. Future governance changes still need
 direct owner approval; the current approval does not authorize future changes
 to the baseline, dependencies or preservation contract.
+
+### Local task synchronization limitation
+
+The first completion attempt triggered synchronization onto the main project
+and replayed inherited commits outside this task's policy scope. Conflicts
+were resolved by preserving incoming current-main dependencies, preservation
+contract, source pins, evaluator and runner. Existing current-main preservation
+tests replaced incompatible historical duplicates; the historical README
+section was labeled as superseded rather than presented as current.
+Newer package-inspection work was retained.
+
+The synchronized branch still includes inherited retention/packaging/Plates
+work beyond the four-file GitHub policy PR. A fresh source preflight passes
+the package, lock, generator and contract identities, but fails the inherited
+`public/plates/index.html` identity (36,694 bytes versus the approved 36,267).
+No baseline approval or pin change was inferred from policy approval.
+
+**Local task completion remains blocked on isolating the policy-only handoff**
+without dropping unrelated work. The separate four-file GitHub PR remains
+passing and unmerged. This limitation does not disable the verified live
+GitHub ruleset.
