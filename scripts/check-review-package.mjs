@@ -1,30 +1,83 @@
 import { createHash } from 'node:crypto';
 import { readFile, realpath, stat } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const requiredKinds = ['runtime-glb', 'portable-native', 'comparison-sheet'];
+const maxArchiveBytes = 512 * 1024 * 1024;
+const maxSelectedBytes = 2 * 1024 * 1024 * 1024;
+const maxMembers = 10000;
 
 function isPackagePath(name) {
-  return typeof name === 'string' && !name.includes('\0')
-    && !path.isAbsolute(name) && !name.includes('\\')
+  return typeof name === 'string' && name.length > 0 && !/[\0:\\]/.test(name)
+    && !path.isAbsolute(name)
     && name.split('/').every(part => part && part !== '.' && part !== '..');
 }
 
-// Package evidence only: this does not grant artistic acceptance, retention,
-// archive-content validation, preservation approval, or permission to publish.
+// Send the exact bytes already pinned in this process, never an unchecked path.
+// Python's standard-library ZIP reader also powers the separate retention gate.
+function inspectArchive(bytes, members, selected) {
+  return new Promise(resolve => {
+    const child = spawn('python3', [
+      fileURLToPath(new URL('./check-review-zip.py', import.meta.url)),
+    ], { stdio: ['pipe', 'pipe', 'ignore'] });
+    let output = '';
+    let finished = false;
+    const finish = result => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      resolve(result);
+    };
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+      finish({ ok: false, detail: 'Archive inspection exceeded its 120-second safety limit.' });
+    }, 120000);
+    child.on('error', () => finish({ ok: false, detail: 'Python 3 archive inspector unavailable.' }));
+    child.stdin.on('error', () => {}); // An early refusal may close the input pipe.
+    child.stdout.on('data', chunk => {
+      output += chunk.toString();
+      if (output.length > 65536) {
+        child.kill('SIGKILL');
+        finish({ ok: false, detail: 'Archive inspector output exceeded safety limit.' });
+      }
+    });
+    child.on('close', code => {
+      try {
+        const result = JSON.parse(output);
+        finish(code === 0 && result.ok === true
+          ? { ok: true } : { ok: false, detail: result.detail || 'Archive inspection failed.' });
+      } catch {
+        finish({ ok: false, detail: 'Archive inspector failed without a valid result.' });
+      }
+    });
+    const header = JSON.stringify({ bytes: bytes.length, members, selected }) + '\n';
+    if (Buffer.byteLength(header) > 2 * 1024 * 1024) {
+      child.kill('SIGKILL');
+      finish({ ok: false, detail: 'Archive inspection metadata exceeded safety limit.' });
+      return;
+    }
+    child.stdin.write(header);
+    child.stdin.end(bytes);
+  });
+}
+
+// Local package evidence only: no artistic acceptance, remote availability,
+// model portability, preservation approval, or permission to publish.
 export async function checkReviewPackage({ root, manifest, history }) {
   const blockers = [];
   const verified = [];
+  const verifiedMembers = [];
   const result = {
     administrativeCloseout: manifest?.status ?? 'UNKNOWN',
     packageReady: false,
     candidateReadyClaimAllowed: false,
-    blockers,
-    verified,
+    blockers, verified, verifiedMembers,
   };
-  const fail = (code, file = null) => blockers.push({ code, path: file });
+  const fail = (code, file = null, detail) =>
+    blockers.push({ code, path: file, ...(detail ? { detail } : {}) });
   const validPin = pin => pin && Number.isSafeInteger(pin.bytes) && pin.bytes > 0
     && typeof pin.sha256 === 'string' && /^[a-f0-9]{64}$/.test(pin.sha256);
   let base;
@@ -34,7 +87,7 @@ export async function checkReviewPackage({ root, manifest, history }) {
     fail('ROOT_UNAVAILABLE');
     return result;
   }
-  async function measure(pin, label) {
+  async function measure(pin, label, limit = Infinity) {
     if (!validPin(pin) || typeof pin.path !== 'string') {
       fail('INVALID_PIN', label);
       return null;
@@ -44,14 +97,23 @@ export async function checkReviewPackage({ root, manifest, history }) {
       fail('UNSAFE_PATH', name);
       return null;
     }
+    if (pin.bytes > limit) {
+      fail('SAFETY_LIMIT', name);
+      return null;
+    }
     try {
       const target = await realpath(path.join(base, name));
       if (!target.startsWith(base + path.sep)) {
         fail('UNSAFE_PATH', name);
         return null;
       }
-      if (!(await stat(target)).isFile()) {
+      const info = await stat(target);
+      if (!info.isFile()) {
         fail('NOT_A_FILE', name);
+        return null;
+      }
+      if (info.size > limit) {
+        fail('SAFETY_LIMIT', name);
         return null;
       }
       const bytes = await readFile(target);
@@ -67,7 +129,7 @@ export async function checkReviewPackage({ root, manifest, history }) {
     }
   }
   if (manifest?.schemaVersion !== 1) fail('INVALID_MANIFEST');
-  const inventoryBytes = await measure(manifest?.inventory, 'inventory');
+  const inventoryBytes = await measure(manifest?.inventory, 'inventory', 2 * 1024 * 1024);
   let inventory;
   if (inventoryBytes) {
     try {
@@ -83,18 +145,51 @@ export async function checkReviewPackage({ root, manifest, history }) {
   for (const kind of requiredKinds) {
     if (!selected.some(file => file?.kind === kind)) fail(`MISSING_KIND:${kind}`);
   }
+  const selectionValid = selected.length > 0 && selected.length <= maxMembers
+    && selected.every(file => validPin(file) && isPackagePath(file.path))
+    && selected.reduce((sum, file) => sum + file.bytes, 0) <= maxSelectedBytes;
+  if (selected.length > maxMembers
+    || selected.reduce((sum, file) => sum + (validPin(file) ? file.bytes : 0), 0) > maxSelectedBytes) {
+    fail('SAFETY_LIMIT', 'selection');
+    return result;
+  }
   const seen = new Set();
   for (const file of selected) {
     if (seen.has(file?.path)) fail('DUPLICATE_FILE', file?.path);
     seen.add(file?.path);
-    await measure(file, 'inventory file');
+    await measure(file, 'inventory file', maxSelectedBytes);
   }
   const archives = manifest?.transferInventory?.originals;
   if (!Array.isArray(archives) || !archives.length) fail('ARCHIVES_REQUIRED');
+  const selectedPaths = new Set(selected.map(file => file?.path));
+  const assigned = new Set();
+  const memberPins = selected.filter(file => validPin(file) && isPackagePath(file.path))
+    .map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 }));
   for (const archive of Array.isArray(archives) ? archives : []) {
     if (seen.has(archive?.path)) fail('DUPLICATE_FILE', archive?.path);
     seen.add(archive?.path);
-    await measure(archive, 'archive');
+    const bytes = await measure(archive, 'archive', maxArchiveBytes);
+    const members = archive?.members;
+    let validMembers = Array.isArray(members) && members.length > 0 && members.length <= maxMembers;
+    if (!validMembers) fail('ARCHIVE_MEMBERS_REQUIRED', archive?.path);
+    for (const member of validMembers ? members : []) {
+      if (!isPackagePath(member) || !selectedPaths.has(member)) {
+        fail('INVALID_ARCHIVE_MEMBER', archive.path);
+        validMembers = false;
+      } else if (assigned.has(member)) {
+        fail('DUPLICATE_ARCHIVE_ASSIGNMENT', member);
+        validMembers = false;
+      }
+      assigned.add(member);
+    }
+    if (bytes && validMembers && selectionValid) {
+      const inspection = await inspectArchive(bytes, members, memberPins);
+      if (!inspection.ok) fail('ARCHIVE_CONTENTS_INVALID', archive.path, inspection.detail);
+      else verifiedMembers.push({ archive: archive.path, members: [...members] });
+    }
+  }
+  for (const member of selectedPaths) {
+    if (!assigned.has(member)) fail('UNASSIGNED_SELECTED_FILE', member);
   }
 
   // History is a separate, previously frozen delivery ledger, not Library

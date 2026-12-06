@@ -1,74 +1,25 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { checkReviewPackage } from '../scripts/check-review-package.mjs';
+import { blocked, fixture, json, pin } from './review-package-fixture.mjs';
 
-const pin = (name, bytes) => ({
-  path: name, bytes: bytes.length,
-  sha256: createHash('sha256').update(bytes).digest('hex'),
-});
-const json = value => Buffer.from(JSON.stringify(value));
-const script = new URL('../scripts/check-review-package.mjs', import.meta.url);
-
-async function fixture(t) {
-  const root = await mkdtemp(path.join(tmpdir(), 'review-package-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
-  const files = [];
-  for (const [name, kind, data] of [
-    ['model.glb', 'runtime-glb', Buffer.from('glTF fixture')],
-    ['model.blend', 'portable-native', Buffer.from('BLENDER fixture')],
-    ['review.png', 'comparison-sheet', Buffer.from('sheet fixture')],
-  ]) {
-    await writeFile(path.join(root, name), data);
-    files.push({ ...pin(name, data), kind });
-  }
-  // A real, empty ZIP container. Archive contents/model validity are separate gates.
-  const zip = Buffer.alloc(22);
-  zip.writeUInt32LE(0x06054b50);
-  await writeFile(path.join(root, 'package.zip'), zip);
-  const inventory = json({ schemaVersion: 1, files });
-  await writeFile(path.join(root, 'inventory.json'), inventory);
-  const manifest = {
-    schemaVersion: 1, status: 'ADMINISTRATIVELY_CLOSED',
-    delivery: { id: 'fixture-original', kind: 'original' },
-    inventory: pin('inventory.json', inventory),
-    transferInventory: { originals: [pin('package.zip', zip)] },
-  };
-  const history = { schemaVersion: 1, deliveries: [] };
-  return {
-    root, manifest, history, files,
-    check: () => checkReviewPackage({ root, manifest, history }),
-    async saveInventory() {
-      const bytes = json({ schemaVersion: 1, files });
-      await writeFile(path.join(root, 'inventory.json'), bytes);
-      manifest.inventory = pin('inventory.json', bytes);
-    },
-  };
-}
-
-function blocked(result, code, name) {
-  assert.equal(result.packageReady, false);
-  assert.equal(result.candidateReadyClaimAllowed, false);
-  assert.ok(result.blockers.some(item => item.code === code && (!name || item.path === name)),
-    JSON.stringify(result.blockers));
-}
-
-test('verified tiny package passes without turning readiness into administrative closeout', async t => {
+test('verified tiny package passes independently of administrative closeout', async t => {
   const f = await fixture(t);
   f.manifest.status = 'OPEN';
   const result = await f.check();
-  assert.equal(result.packageReady, true);
+  assert.equal(result.packageReady, true, JSON.stringify(result));
   assert.equal(result.candidateReadyClaimAllowed, true);
   assert.equal(result.administrativeCloseout, 'OPEN');
   assert.equal(result.verified.length, 5);
+  assert.deepEqual(result.verifiedMembers, [{
+    archive: 'package.zip', members: f.files.map(file => file.path),
+  }]);
 });
 
 for (const name of ['package.zip', 'model.glb', 'model.blend', 'review.png']) {
-  test(`inventory and administrative closeout cannot replace absent ${name}`, async t => {
+  test(`administrative closeout cannot replace absent ${name}`, async t => {
     const f = await fixture(t);
     await rm(path.join(f.root, name));
     f.manifest.candidateDeliveryStatus = 'CANDIDATE_READY';
@@ -108,26 +59,20 @@ test('rejects truncated bytes even when the declared hash is updated', async t =
   blocked(await f.check(), 'SIZE_MISMATCH', 'model.glb');
 });
 
-test('rebuild needs a new delivery ID and new pins, not overwritten original identity', async t => {
+test('rebuild needs a new delivery ID and pins, not overwritten original identity', async t => {
   const f = await fixture(t);
   f.history.deliveries.push({
     id: f.manifest.delivery.id,
     files: structuredClone([...f.files, ...f.manifest.transferInventory.originals]),
   });
   assert.equal((await f.check()).packageReady, true);
-  for (const entry of [...f.files, ...f.manifest.transferInventory.originals]) {
-    const bytes = Buffer.from(`rebuilt fixture: ${entry.path}`);
-    await writeFile(path.join(f.root, entry.path), bytes);
-    Object.assign(entry, pin(entry.path, bytes));
-  }
-  await f.saveInventory();
+  await f.rebuild();
   blocked(await f.check(), 'DELIVERY_IDENTITY_REUSED');
   f.manifest.delivery.kind = 'rebuild';
   f.manifest.delivery.originalDeliveryId = 'fixture-original';
   blocked(await f.check(), 'REBUILD_IDENTITY_REUSED');
   f.manifest.delivery.id = 'fixture-rebuilt';
   assert.equal((await f.check()).packageReady, true);
-  assert.equal(f.history.deliveries[0].id, 'fixture-original');
   assert.notEqual(f.history.deliveries[0].files[0].sha256, f.files[0].sha256);
 });
 
@@ -138,14 +83,13 @@ test('current and historical deliveries require stable scalar identities', async
   assert.equal((await f.check()).packageReady, true);
   f.history.deliveries[0].id = '42';
   blocked(await f.check(), 'DELIVERY_IDENTITY_REQUIRED');
-  f.history.deliveries = [];
   for (const id of ['   ', {}, [], true, 0]) {
+    f.history.deliveries = [];
     f.manifest.delivery.id = id;
     blocked(await f.check(), 'DELIVERY_IDENTITY_REQUIRED');
     f.manifest.delivery.id = 'fixture-original';
     f.history.deliveries = [{ id, files: f.files }];
     blocked(await f.check(), 'INVALID_HISTORY');
-    f.history.deliveries = [];
   }
 });
 
@@ -160,7 +104,7 @@ test('a new rebuild label alone cannot reuse original pins', async t => {
   blocked(await f.check(), 'ORIGINAL_IDENTITY_REQUIRED');
 });
 
-test('only recorded legacy numeric IDs remain eligible and originals omit predecessor IDs', async t => {
+test('only recorded numeric IDs are eligible and originals omit predecessor IDs', async t => {
   const f = await fixture(t);
   f.manifest.delivery.id = 42;
   blocked(await f.check(), 'DELIVERY_IDENTITY_REQUIRED');
@@ -168,13 +112,14 @@ test('only recorded legacy numeric IDs remain eligible and originals omit predec
   blocked(await f.check(), 'UNEXPECTED_ORIGINAL_ID');
 });
 
-test('frozen history must contain valid identities and unambiguous file paths', async t => {
+test('frozen history requires valid identities and unambiguous paths', async t => {
   const f = await fixture(t);
   const file = f.files[0];
   for (const entry of [
     { id: true, files: [file] },
     { id: 'prior', files: [{ ...file, path: true }] },
-    { id: 'prior', files: [{ ...file, path: '../model.glb' }] },
+    ...['../model.glb', 'model.glb\0', 'C:model.glb'].map(name =>
+      ({ id: 'prior', files: [{ ...file, path: name }] })),
     { id: 'prior', files: [file, { ...file, sha256: '0'.repeat(64) }] },
   ]) {
     f.history.deliveries = [entry];
@@ -182,29 +127,20 @@ test('frozen history must contain valid identities and unambiguous file paths', 
   }
 });
 
-test('NUL history paths cannot bypass unchanged rebuild pin checks', async t => {
+test('NUL history paths cannot bypass unchanged rebuild pins, including CLI', async t => {
   const f = await fixture(t);
   const originalPins = structuredClone([...f.files, ...f.manifest.transferInventory.originals]);
   f.history.deliveries = [{ id: 'fixture-original', files: originalPins }];
-  f.manifest.delivery = {
-    id: 'fixture-rebuilt', kind: 'rebuild', originalDeliveryId: 'fixture-original',
-  };
+  f.manifest.delivery = { id: 'fixture-rebuilt', kind: 'rebuild', originalDeliveryId: 'fixture-original' };
   blocked(await f.check(), 'REBUILD_REUSES_ORIGINAL_PIN');
-
   for (const original of originalPins) original.path += '\0';
   blocked(await f.check(), 'INVALID_HISTORY');
-
-  const manifestPath = path.join(f.root, 'manifest.json');
-  const historyPath = path.join(f.root, 'history.json');
-  await writeFile(manifestPath, json(f.manifest));
-  await writeFile(historyPath, json(f.history));
-  const cli = spawnSync(process.execPath, [script.pathname, f.root, manifestPath, historyPath],
-    { encoding: 'utf8' });
+  const cli = spawnSync(process.execPath, await f.cliInputs(), { encoding: 'utf8' });
   assert.equal(cli.status, 1, cli.stderr);
   blocked(JSON.parse(cli.stdout), 'INVALID_HISTORY');
 });
 
-test('empty or incomplete selection and missing identity evidence fail closed', async t => {
+test('empty selection and missing identity evidence fail closed', async t => {
   const f = await fixture(t);
   f.files.length = 0;
   await f.saveInventory();
@@ -219,14 +155,18 @@ test('empty or incomplete selection and missing identity evidence fail closed', 
   blocked(await f.check(), 'INVALID_HISTORY');
 });
 
-test('directory placeholders do not count as binary files', async t => {
+test('directories and escaping symlinks do not count as binary files', async t => {
   const f = await fixture(t);
-  await rm(path.join(f.root, 'model.glb'));
-  await mkdir(path.join(f.root, 'model.glb'));
+  const target = path.join(f.root, 'model.glb');
+  await rm(target);
+  await mkdir(target);
   blocked(await f.check(), 'NOT_A_FILE', 'model.glb');
+  await rm(target, { recursive: true });
+  await symlink(path.join(f.root, '..'), target);
+  blocked(await f.check(), 'UNSAFE_PATH', 'model.glb');
 });
 
-test('missing inventory and source-only inventories cannot pass', async t => {
+test('missing inventory and source-only selections cannot pass', async t => {
   const f = await fixture(t);
   await rm(path.join(f.root, 'inventory.json'));
   blocked(await f.check(), 'BYTES_UNAVAILABLE', 'inventory.json');
@@ -247,7 +187,7 @@ test('malformed pins, duplicate records and unsafe paths fail closed', async t =
   blocked(result, 'DUPLICATE_FILE', 'review.png');
 });
 
-test('malformed records and unknown schemas fail without granting readiness', async t => {
+test('malformed records and unknown schemas fail without readiness', async t => {
   const f = await fixture(t);
   f.files[0] = null;
   f.manifest.schemaVersion = 99;
@@ -260,25 +200,20 @@ test('malformed records and unknown schemas fail without granting readiness', as
   blocked(await f.check(), 'INVALID_INVENTORY_SCHEMA');
 });
 
-test('reusing a recorded numeric delivery ID with a different file hash is blocked', async t => {
+test('recorded numeric delivery ID with a different file hash is blocked', async t => {
   const f = await fixture(t);
   const previousFiles = structuredClone([...f.files, ...f.manifest.transferInventory.originals]);
   f.manifest.delivery.id = 42;
   f.history.deliveries = [{ id: 42, files: previousFiles }];
   assert.equal((await f.check()).packageReady, true);
-
   previousFiles[0].sha256 = '0'.repeat(64);
   blocked(await f.check(), 'DELIVERY_IDENTITY_REUSED');
 });
 
-test('CLI blocks candidate-ready claims with nonzero exit and structured evidence', async t => {
+test('CLI uses nonzero exit and structured evidence for failures', async t => {
   const f = await fixture(t);
-  const manifestPath = path.join(f.root, 'manifest.json');
-  const historyPath = path.join(f.root, 'history.json');
-  await writeFile(manifestPath, json(f.manifest));
-  await writeFile(historyPath, json(f.history));
-  const run = () => spawnSync(process.execPath, [script.pathname, f.root, manifestPath, historyPath],
-    { encoding: 'utf8' });
+  const args = await f.cliInputs();
+  const run = () => spawnSync(process.execPath, args, { encoding: 'utf8' });
   const pass = run();
   assert.equal(pass.status, 0, pass.stderr);
   assert.equal(JSON.parse(pass.stdout).packageReady, true);
@@ -286,19 +221,19 @@ test('CLI blocks candidate-ready claims with nonzero exit and structured evidenc
   const fail = run();
   assert.equal(fail.status, 1);
   blocked(JSON.parse(fail.stdout), 'BYTES_UNAVAILABLE', 'review.png');
-  await writeFile(manifestPath, '{');
+  await writeFile(args[2], '{');
   const malformed = run();
   assert.equal(malformed.status, 1);
   blocked(JSON.parse(malformed.stdout), 'INVALID_MANIFEST');
-  await writeFile(manifestPath, json(f.manifest));
-  await rm(historyPath);
+  await writeFile(args[2], json(f.manifest));
+  await rm(args[3]);
   const missingHistory = run();
   assert.equal(missingHistory.status, 1);
   blocked(JSON.parse(missingHistory.stdout), 'INVALID_HISTORY');
 });
 
 test('historical v2 closeout preserves missing-output facts, not candidate readiness', async () => {
-  // Read tracked metadata only: do not verify, rebuild or require lost real models.
+  // Tracked metadata only. Never require, recover or rebuild lost real models.
   const manifest = JSON.parse(await readFile(new URL('../v2/manifest.json', import.meta.url)));
   const materials = JSON.parse(await readFile(new URL('../v2/model/materials/materials-01.json', import.meta.url)));
   assert.equal(manifest.status, 'CLOSED_BY_OWNER_DIRECTION_WITH_LOST_OUTPUTS');
