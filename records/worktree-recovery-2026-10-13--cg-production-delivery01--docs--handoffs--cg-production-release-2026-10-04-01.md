@@ -28,7 +28,7 @@ GitHub: canonical repository `OKHP3/murderbird-uncaged`, production host GitHub 
 
 Replit: `https://replit.com/t/overkill-hill/repls/murderbird-uncaged`, Free mode only, development preview only. Connector reauthentication is unresolved; signed-in browser preparation audit is in progress. Preserve unique local work and verify the checkout, hydrated runtime assets, preview server root and served revision before claiming sync.
 
-Notion: continuation page `https://app.notion.com/p/3ef812e0ced481d4b149cab7138d5ba6` under the existing OverKill Hill hub. Creation and readback verified; final release/backlog receipts remain pending.
+Notion: private continuation page (link removed; Notion is not public) under the existing OverKill Hill hub. Creation and readback verified; final release/backlog receipts remain pending.
 
 ## Next action
 

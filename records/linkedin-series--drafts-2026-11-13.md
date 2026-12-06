@@ -230,14 +230,14 @@ All built media is kept in the owner's private workspace as verified copies; pro
 | Token-activity heatmap (Apr to Oct crop) | 1 | Image. First-comment caption idea: "The run, in dots. Dark through winter. Walking by spring. Full sprint by September." | Uncropped usage screenshot, owner's private workspace. Crop not made. |
 | Profile card (44.6B lifetime, 2.7B peak day, 36h 18m longest task, 128-day streak) | 2 (slide 1) | Document slide. Label every figure as an account total. | Owner's screenshot, private workspace. |
 | 30-day model-share chart (87.8% gpt-6-astra, Aug 27 to Sep 25) | 2 (slide 2) | Document slide. Say "usage," never "tokens." | Owner's screenshot, private workspace. |
-| MB-T062 ledger excerpt (222,110,571 tokens observed, two per-worker overruns) | 2 (slide 3) | Document slide. | Repo `OKHP3/murderbird-uncaged/docs/cg-next-goals.md`. Deck not built. |
-| three-eras-triptych.png (Maker, Mechanic, Advanced, "Likeness review pending" labels kept) | 3 | Image, 2400 px wide. | **Saved:** owner's private workspace. Cut from `assets/audit/three-era-review/three-era-demonstration.mp4` at 1s, 38s and 95s. |
+| MB-T062 ledger excerpt (222,110,571 tokens observed, two per-worker overruns) | 2 (slide 3) | Document slide. | Repo `records/cg-next-goals.md`. Deck not built. |
+| three-eras-triptych.png (Maker, Mechanic, Advanced, "Likeness review pending" labels kept) | 3 | Image, 2400 px wide. | **Saved:** owner's private workspace. Cut from `assets/audit/three-era-review/three-era-demonstration.mp4` (retired to the `archive/pre-flatten-2026-11-19` tag) at 1s, 38s and 95s. |
 | iron-verdict-music-video.mp4 (2:28, 1080x1350, H.264/AAC, about 34 MB, lyrics burned in) | 4 | Native video, desktop upload. Set the thumbnail as cover; the video fades in from black. | **Saved:** owner's private workspace (verified copy). |
 | iron-verdict-thumbnail.png (title card) | 4 | Video cover image. | **Saved:** owner's private workspace. |
-| Scorecard carousel PDF (5 to 6 criteria as slides) | 5 | Document. Must read "written before scoring." | Not built. Source: repo `docs/murderbird-evaluation-scorecard.csv` (122 rows, all NOT EVALUATED). |
+| Scorecard carousel PDF (5 to 6 criteria as slides) | 5 | Document. Must read "written before scoring." | Not built. Source: repo `records/murderbird-evaluation-scorecard.csv` (122 rows, all NOT EVALUATED). |
 | None, by design | 6 | Text only; a confession hits harder without a picture. | Optional first-comment clip: cage-encounter-30s.mp4. |
-| visitor-strike-10s.mp4 (untextured white bird lunging at the cage, no audio) | 7 | Native video, 10 seconds, autoplay-friendly. | **Saved:** owner's private workspace. Source: `assets/audit/alignment-v6/browser-ce35024adda8/visitor-strike-normal-speed.mp4`. |
-| cage-encounter-30s.mp4 (finished bird pacing in the exhibit, cropped, no audio) | Reserve, or first comment on 6 | Native video. A 15s cut is optional. | **Saved:** owner's private workspace. Source: `assets/audit/uncaged-presence-review/milestone-encounter.mp4` (first 30s). |
+| visitor-strike-10s.mp4 (untextured white bird lunging at the cage, no audio) | 7 | Native video, 10 seconds, autoplay-friendly. | **Saved:** owner's private workspace. Source: `assets/audit/alignment-v6/browser-ce35024adda8/visitor-strike-normal-speed.mp4` (retired to the `archive/pre-flatten-2026-11-19` tag). |
+| cage-encounter-30s.mp4 (finished bird pacing in the exhibit, cropped, no audio) | Reserve, or first comment on 6 | Native video. A 15s cut is optional. | **Saved:** owner's private workspace. Source: `assets/audit/uncaged-presence-review/milestone-encounter.mp4` (first 30s; retired to the `archive/pre-flatten-2026-11-19` tag). |
 | Lead, workers and review-gates diagram | 7 (alternate) | Image. | Not built. |
 | Anteater-era render beside the current bird | Not used | Wanted for the anteater beat; may not exist. | Not located. |
 
@@ -245,7 +245,7 @@ All built media is kept in the owner's private workspace as verified copies; pro
 
 | Topic | Rule | Basis |
 |---|---|---|
-| Token totals | Say "processed," never "cost," "spent" or "burned." The counters include cached tokens. | Repo `docs/cg-next-goals.md` (MB-T062) warns against claiming billed cost from cached-inclusive counters. Jamie in the mascot-evolution thread: say "tokens processed," never "cost." |
+| Token totals | Say "processed," never "cost," "spent" or "burned." The counters include cached tokens. | Repo `records/cg-next-goals.md` (MB-T062) warns against claiming billed cost from cached-inclusive counters. Jamie in the mascot-evolution thread: say "tokens processed," never "cost." |
 | ~7B MurderBird total | Always "by my estimate." | Jamie, in the mascot-evolution thread: "In total my estimate for all of the assets created is about 7 Billion tokens expended." |
 | 44.6B lifetime, 2.7B peak day, 36h 18m longest task, 128-day streak | Account totals. Never imply MurderBird-only unless Jamie confirms the dates. | The mascot-evolution thread caveats; the music video labels them as account totals. |
 | 88% lead-model share | Share of plan usage (Work + Codex, Aug 27 to Sep 25), not tokens and not MurderBird-only. | The mascot-evolution thread. |
@@ -255,7 +255,7 @@ All built media is kept in the owner's private workspace as verified copies; pro
 | Vocals | ACE-Step 1.5, with Demucs and FFmpeg for separation and finishing. None of the singing is Jamie's voice. | Project page, quoted in the mascot-evolution thread. |
 | Taste baseline | "Apple Music favorites" is on the page; the ChatGPT Apple Music connector detail is Jamie's account only. | Jamie, in the mascot-evolution thread. |
 | 122-criterion scorecard | Entirely unscored. Say "written before scoring," never "passed," "met" or "validated." | 122 of 122 rows NOT EVALUATED at commit `5306947`. |
-| 3D likeness | Not owner-accepted. Closed 2026-11-13 as a v1.0 study with likeness parked; v1.1.0 (Living Plates) shows the reference art with depth and does not change that. Never call the 3D bird finished or accurate, and never call the plates a model. | Closeout PR #93 in `murderbird-uncaged` (goal.md and `docs/handoffs/project-closeout-2026-11-13.md`). |
+| 3D likeness | Not owner-accepted. Closed 2026-11-13 as a v1.0 study with likeness parked; v1.1.0 (Living Plates) shows the reference art with depth and does not change that. Never call the 3D bird finished or accurate, and never call the plates a model. | Closeout PR #93 in `murderbird-uncaged` (goal.md and `records/handoffs--project-closeout-2026-11-13.md`). |
 | Era names | Exhibit: Maker / Mechanic / Advanced. The story's Era III is "The Builder," a character in the fiction. Use exhibit names when showing the exhibit. | The mascot-evolution thread; PR #258 review. |
 | Hot take (Post 7) | Frame "agents out-code most developers" as firsthand opinion, never a statistic. | The series thread. |
 | Employer references | Keep any enterprise or former-employer reference generic. | The mascot-evolution thread registry (A5). |
@@ -354,7 +354,7 @@ The lesson I am taking into my next role is simple. When more effort keeps produ
 The agents built exactly what I asked for, and that was the whole problem.
 ```
 
-Evidence notes: "billions of tokens" rests on the ~7B estimate and stays deliberately unquantified. Seven alignment rounds = model folders v3 to v9; eleven eye-socket studies = `study-orbital-saddle-v2` to `v11` plus `study-orbital-brow-saddle-v1` in the repo's `scripts/`. "The current models appear laughable" is the owner's own wording in murderbird-uncaged PR #26, replacing the unverified "anteater" line. The v1.0 and v1.1 claims match the GitHub releases and `docs/living-plates.md`.
+Evidence notes: "billions of tokens" rests on the ~7B estimate and stays deliberately unquantified. Seven alignment rounds = model folders v3 to v9; eleven eye-socket studies = `study-orbital-saddle-v2` to `v11` plus `study-orbital-brow-saddle-v1`, formerly in the repo's `scripts/` and now at the `archive/pre-flatten-2026-11-19` tag. "The current models appear laughable" is the owner's own wording in murderbird-uncaged PR #26, replacing the unverified "anteater" line. The v1.0 and v1.1 claims match the GitHub releases and `records/living-plates.md`.
 
 ## 9. Update, December 4: revised publication schedule and Post 2 fix
 
