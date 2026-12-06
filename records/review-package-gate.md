@@ -74,8 +74,9 @@ Illustrative manifest (replace placeholders with measured pins):
 array of selected-file paths. Every selected file must be assigned exactly once
 across all archives. Unknown, duplicate and unsafe assignments block readiness.
 Older manifests without this mapping must be supplemented with measured
-package evidence; there is no implicit selection or legacy bypass. This task
-does not rewrite historical manifests or generate new package evidence.
+package evidence; there is no implicit selection or legacy bypass. The checker
+does not rewrite historical manifests or generate new package evidence. The
+optional producer below creates evidence only for a new local selection.
 
 ZIPs must contain exactly their declared regular files. Safe, empty directory
 entries are permitted but never satisfy a selected file. Inspection rejects
@@ -117,6 +118,119 @@ historical evidence has never been altered.
 
 Local success is point-in-time evidence only. Remote archive availability and
 model portability remain separate checks.
+
+## Produce a new small/local package
+
+The reusable producer requires Node 24+ and Python 3, with no extra dependencies:
+
+```sh
+node scripts/package-review-selection.mjs SOURCE_ROOT SELECTION.json FROZEN_HISTORY.json NEW_OUTPUT_DIR
+```
+
+Supply explicit paths; there is no directory scan, implicit history discovery,
+download, Blender invocation or historical-manifest migration. For a first
+delivery, intentionally create a separate ledger containing
+`{"schemaVersion":1,"deliveries":[]}`. For subsequent deliveries, supply the
+previous successful package's `history.json`. Do not reset that ledger to
+bypass identity checks.
+
+Example `SELECTION.json` (the three source files must already exist):
+
+```json
+{
+  "schemaVersion": 1,
+  "delivery": {"id": "future-local-review-01", "kind": "original"},
+  "files": [
+    {"path": "models/model.glb", "kind": "runtime-glb"},
+    {"path": "models/model.blend", "kind": "portable-native"},
+    {"path": "sheets/review.png", "kind": "comparison-sheet"}
+  ],
+  "archives": [
+    {"path": "models.zip", "members": ["models/model.glb", "models/model.blend"]},
+    {"path": "sheets.zip", "members": ["sheets/review.png"]}
+  ]
+}
+```
+
+Additional selected kinds are allowed. Every selected file must be assigned
+exactly once. All selected paths, archive paths and fixed evidence filenames
+must be distinct and must not collide as files/directories. Source files must
+resolve inside `SOURCE_ROOT`; symlinks escaping that root are refused.
+The producer copies bytes, not source symlink objects. Only newly generated
+ZIPs are supported, not importing existing ZIPs as transfer archives.
+
+`NEW_OUTPUT_DIR` must **not exist**, and its parent must exist. It receives:
+
+- The selected loose files, unchanged and under their selected relative paths.
+- ZIPs containing exactly their assigned members, with stable timestamps and
+  regular-file permissions (stored without compression).
+- `inventory.json`: measured positive byte counts, lowercase SHA-256 and kinds.
+- `manifest.json`: inventory pin, measured ZIP pins, explicit member mappings,
+  delivery identity, and administrative status `OPEN`.
+- `history-before.json`: a byte-for-byte snapshot of the supplied ledger.
+- `delivery-record.json`: the new identity and full selected-file/ZIP pins.
+- `history.json`: a new ledger preserving all prior entries and top-level
+  metadata, with the new delivery record appended.
+
+The producer calls `checkReviewPackage` from
+`scripts/check-review-package.mjs` against the copied files, built ZIPs and
+supplied frozen history. It also gates the proposed appended ledger before
+writing the new record/history. Only if both readiness booleans pass and all
+writes succeed does it print JSON with `status: "binary-package-ready"` and
+exit 0. All other outcomes exit 1 with `status: "blocked"` and readiness false.
+The standalone checker can recheck either ledger:
+
+```sh
+node scripts/check-review-package.mjs NEW_OUTPUT_DIR NEW_OUTPUT_DIR/manifest.json NEW_OUTPUT_DIR/history.json
+```
+
+Every run requires a **new nonblank string delivery ID**, even if all bytes
+are unchanged. The original/rebuild rules above still apply. A future producer
+packaging separately authorized rebuilt bytes must explicitly select kind
+`rebuild` and name `originalDeliveryId`; this command does not rebuild anything.
+It refuses to overwrite any output directory, existing identity, source file
+or supplied ledger. New history retains prior entries as JSON values; the
+original ledger formatting is separately retained in `history-before.json`.
+Neither ledger is cryptographic proof of immutable external history.
+
+Producer limits: 1–1,000 files, at most 64 MiB per file, 128 MiB total selected
+bytes, 1–1,000 ZIPs, 2 MiB per metadata file, and 120 seconds to build ZIPs.
+The existing checker's limits and ZIP inspection timeout also apply. On failure,
+partial output may remain for diagnosis; it is **not ready**, even if it has a
+manifest or record. Correct the inputs and choose a different unused output
+directory. No readiness receipt is written that could survive as a stale PASS.
+
+Keep real delivery bytes in separately authorized durable storage, not in Git
+or a disposable task workspace. This command does not upload, authorize storage,
+prove model validity/portability, establish independent retention, grant
+likeness acceptance, approve preservation or deploy the exhibit.
+
+### Producer verification
+
+```sh
+node --test tests/package-review-selection.test.mjs tests/review-package.test.mjs tests/review-package-zip.test.mjs
+```
+
+The end-to-end producer tests use temporary harmless text, not actual-era
+models or images. They check exact pins, multiple nested ZIPs, standalone gate
+acceptance, append-only delivery history, identity/rebuild rules, missing kinds,
+unsafe/colliding paths, missing/empty/oversized/escaping/nonregular source bytes,
+invalid history, corrupt ZIP output, unavailable Python and non-overwrite behavior.
+Fixtures are removed after testing. Existing CI's `tests/*.test.mjs` glob includes
+this suite.
+
+- **PASS:** the focused command above — 99 tests, including 31 producer cases.
+- **PASS:** Node syntax checks for the producer and its test; patch whitespace.
+- **WARN:** the full repository test command,
+  `node --test tests/*.test.mjs v2/verify/preservation.test.mjs`, reported
+  198 passes and six failures in `tests/preservation-merge.test.mjs`.
+  The same six failures reproduced in an isolated clean `HEAD` source snapshot
+  (seven passes, six failures), and in the final checkout's preservation suite.
+  They concern existing canonical source-pin and metadata-generator fixtures.
+  The subsequently added FIFO refusal is included in the 99 focused passes.
+- **NOT RUN:** app build/browser, real-era model verification, recovery,
+  retained downloads, remote storage and deployment; none is part of this
+  local command-line producer.
 
 ## Task verification
 
