@@ -1,6 +1,6 @@
-# Human approval is required by the default-branch preservation ruleset.
-# GitHub authors cannot approve their own pull requests. Never have an agent
-# submit an approval using this account; designate another human owner if needed.
+# Sole-owner routing; not a mechanically enforced second-person approval gate.
+# See records/preservation--owner-review-policy.md for direct owner review.
+# Agents must not submit an approval review as if they were the human owner.
 /.github/CODEOWNERS @OKHP3
 /.github/workflows/validate.yml @OKHP3
 /v2/verify/preflight-preservation.mjs @OKHP3
