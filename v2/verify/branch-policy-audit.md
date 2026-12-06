@@ -3,9 +3,10 @@
 ## Scope and status
 
 Repository: `OKHP3/murderbird-uncaged`. Read-only inspection on 2026-12-06.
-**The owner approved the proposed policy on 2026-12-06. The ruleset is active;
-the CODEOWNERS change awaits independent human review and merge. This task is
-not complete.**
+**The owner approved the revised sole-owner policy on 2026-12-06. The ruleset
+is active; required checks and PRs remain enforced without requiring a second
+human reviewer. Repository documentation and advisory CODEOWNERS are proposed
+in the policy PR; no merge or publication was performed.**
 The initial inspection below preceded all policy writes. Implementation and
 verification results are recorded after the original proposal.
 
@@ -71,7 +72,7 @@ Check evidence: <https://github.com/OKHP3/murderbird-uncaged/actions/runs/476828
 - Required checks identify a check name and provider, not immutable workflow
   contents. Human review of changes to the workflow and gate remains necessary.
 
-## Applied settings and proposed repository changes
+## Initial implementation, before the sole-owner revision
 
 Owner response: **“Approve proposed policy”**, no additional comments.
 Approval covered the disclosed no-bypass and self-review limitations.
@@ -88,7 +89,8 @@ Approval covered the disclosed no-bypass and self-review limitations.
 - GitHub also returned its defaults for allowed merge methods (`merge`,
   `squash`, `rebase`) and extra approval for unattributed Copilot changes.
   No other repository settings were edited.
-- Exact submitted payload: [preservation-ruleset.json](preservation-ruleset.json).
+- The payload was subsequently revised with explicit owner approval; see
+  [preservation-ruleset.json](preservation-ruleset.json) for the current version.
 
 Opened <https://github.com/OKHP3/murderbird-uncaged/pull/186> from
 `agent/preservation-merge-policy`, based on live-main
@@ -114,7 +116,7 @@ retained as [branch-policy-workflow.patch](branch-policy-workflow.patch) rather
 than overwriting this checkout with runtime scripts it does not contain.
 The patch was reverse-checked against the exact PR workflow.
 
-## Validation and remaining work
+## Initial validation, before the sole-owner revision
 
 - **PASS:** Read-only live metadata, classic protection, repository rulesets,
   effective branch rules, supported ownership locations, workflow and check
@@ -151,13 +153,89 @@ The patch was reverse-checked against the exact PR workflow.
   the available enforcement evidence.
 - **NOT RUN:** Application/browser/release reconstruction tests; no application
   behavior changed and they cannot establish GitHub policy enforcement.
-- **BLOCKED:** The collaborator listing returned only `OKHP3`. That account
+- **Historical blocker, resolved by the approved policy revision:** The collaborator listing returned only `OKHP3`. That account
   authored the policy PR and cannot approve it. An independent eligible human
   reviewer is needed to approve and merge the PR without bypassing the rule.
   The owner must designate and authorize any additional repository access.
   No invitation, synthetic approval, merge, policy relaxation, or publication
   was performed.
-- **Next action:** obtain an independent human reviewer, merge the passing
-  policy PR through the approved rule, then re-read main's CODEOWNERS errors,
-  effective rules and a protected-file PR's owner-review requirement. Keep this
-  task open until that activation is verified.
+- The independent-review next action above was superseded by the owner's
+  explicit sole-owner policy approval, recorded below.
+
+## Final owner-approved sole-owner revision
+
+The owner nominated `Okhp3` as reviewer; that is the same case-insensitive
+GitHub account as `OKHP3`. No redundant access grant or synthetic approval was
+performed. The owner then stated:
+
+> I am the sole approved and complete authority for this project, it is my
+> direct responsibility and statement of review
+
+After being told that the revised policy would retain required PRs and checks
+but would not mechanically enforce human review, the owner explicitly selected
+**“Approve sole-owner policy”**.
+
+The only live settings changed in this revision were:
+
+- `required_approving_review_count`: `1` → `0`;
+- `require_code_owner_review`: `true` → `false`.
+
+GitHub accepted the update (HTTP 200). Active enforcement, default-branch
+targeting, the GitHub Actions `test` context/provider, strict up-to-date checks,
+empty bypass list, force-push block and deletion block were retained. No
+second reviewer or collaborator invitation is required under this revised
+policy. This is an explicitly owner-approved scope change, not an undisclosed
+bypass.
+
+The direct review and future approval obligations are documented in
+[`records/preservation--owner-review-policy.md`](../../records/preservation--owner-review-policy.md).
+CODEOWNERS comments and the retained payload now accurately describe
+**advisory ownership** and **sole-owner direct review**.
+
+The PR's final revision is `401351f1587ceca4acd4bbdfce3587faa4472070`.
+It changes four files against live-main: the Validate workflow, CODEOWNERS,
+ruleset payload and owner-review policy record. The task checkout also retains
+this audit, the workflow patch and durable owner-authority context; the
+divergent source baseline was not overwritten.
+
+### Explicit enforcement limits
+
+- GitHub does **not** require human or code-owner approval under the revised
+  policy. The owner's direct review is the approved governance mechanism.
+- CODEOWNERS is proposed in the PR, not yet merged into main; even after merge
+  it is review routing, not a mandatory approval gate.
+- An agent using the owner's account cannot be distinguished from the human
+  owner by this policy. Never present an agent-authored approval as a human one.
+- An administrator can still change repository rules. Required checks do not
+  make workflow or gate contents immutable.
+- This work did not merge the PR or authorize a release or deployment.
+
+### Final verification
+
+- **PASS:** Re-read ruleset `28887582` and effective rules for `main` after
+  the sole-owner revision. Every retained payload parameter matched the live
+  rule; bypass actors remained empty and the current actor could never bypass.
+- **PASS:** GitHub Validate `test` succeeded on final PR head
+  `401351f1587ceca4acd4bbdfce3587faa4472070`:
+  <https://github.com/OKHP3/murderbird-uncaged/actions/runs/47718463234>.
+  Technology freshness also passed. Build and deploy were skipped as intended.
+- **PASS:** After the final checks passed, GraphQL reported
+  `mergeStateStatus:CLEAN`, `reviewDecision:null`, open and unmerged. This
+  confirms the independent-review blocker was removed under the revised
+  policy without bypassing the required check or merging the PR.
+- **PASS:** GitHub reported no CODEOWNERS errors on the revised PR branch.
+- **PASS:** Retained payload assertions, exact local/PR file parity for
+  CODEOWNERS/payload/governance record, clean validation worktree,
+  whitespace checks and workflow patch reverse-check.
+- The 160 JavaScript and 28 Python tests passed on the preceding PR revision;
+  only documentation, ownership comments and the policy payload changed
+  afterward. The final revision also passed the full GitHub Validate job.
+- **NOT RUN:** Application rendering, release reconstruction, merge attempts,
+  publication and deliberately destructive policy probes; none is needed for
+  this policy-only change. No claim of CODEOWNERS activation on main is made.
+
+The revised enforcement task is implemented and verified. Normal owner merge
+of the passing PR remains the handoff for repository files, not a missing
+second-person approval requirement. Future governance changes still need
+direct owner approval; the current approval does not authorize future changes
+to the baseline, dependencies or preservation contract.

@@ -3,19 +3,20 @@ name: Preservation review policy
 description: Owner-approved human review and no-bypass constraints for preservation governance.
 ---
 
-Preservation merge protection must have no bypass actors. Required human
-reviews must not be submitted by an agent using the owner's GitHub identity.
-Do not relax the policy to make a solo owner's self-authored PR mergeable
-without the owner's explicit approval of a revised policy.
+Preservation merge protection must have no bypass actors, required passing
+checks and pull requests. Human review is the sole owner's direct approval,
+not a mandatory independent GitHub review. An agent must not submit approval
+reviews using the owner's GitHub identity.
 
-**Why:** On 2026-12-06 the owner explicitly approved a no-bypass policy with
-required checks and human approval after being warned that self-authored PRs
-can be blocked until an independent eligible reviewer is available.
+**Why:** On 2026-12-06 the owner explicitly approved the sole-owner policy
+after the initial independent-review policy blocked self-authored PRs.
+The owner accepted the disclosed limit that GitHub cannot mechanically
+distinguish their direct review from an agent using the same account.
 
 **How to apply:** Re-read live GitHub settings rather than assuming a workflow
-enforces merges. If human approval is unavailable, preserve the blocked PR
-and explain the platform constraint. Adding repository access or changing
-the approved policy needs separate owner authorization.
+enforces merges. Obtain direct approval for governance or baseline changes.
+Do not reintroduce mandatory independent reviewers or grant repository
+access without separate owner authorization.
 
 ## Project authority
 
