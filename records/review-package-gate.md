@@ -19,7 +19,7 @@ checks local selected-file and archive pins against a separately supplied
 delivery history. Neither replaces the other.
 
 Task #177 remains the separate Living Plates keyboard regression assignment.
-The ZIP-member completeness check from task #187 is included below. The package producer from task #188 has a separate integration history.
+The ZIP-member completeness check from task #187 is included below. Task #188 supplied the local package producer described below.
 Administrative task completion is not evidence that these restored files were
 previously integrated into GitHub main.
 
@@ -92,3 +92,16 @@ or publication. Those remain separate gates. A local check is point-in-time
 evidence, not a promise of later availability.
 
 This gate deliberately does not promote or rewrite the historical v2 closeout.
+
+## Build a review package from a local selection
+
+Run the producer with an existing source directory, selection JSON, frozen history JSON and an unused output directory. It copies the selected local files, creates each declared ZIP and checks its members before reporting a complete package.
+
+```sh
+node scripts/package-review-selection.mjs SOURCE_DIR SELECTION.json HISTORY.json NEW_OUTPUT_DIR
+node scripts/check-review-package.mjs --verify-members NEW_OUTPUT_DIR NEW_OUTPUT_DIR/manifest.json NEW_OUTPUT_DIR/history.json
+```
+
+The selection uses `schemaVersion: 1`, a `delivery` with a new ID and kind, a `files` list of relative paths and kinds, and an `archives` list of ZIP paths and their selected member names. The producer writes an inventory, a manifest, a byte-exact copy of the earlier history, a new delivery record and an updated history. It requires a passing ZIP-member check against both histories. The source and original history stay intact. If a run fails, keep any partial output for diagnosis and use a new output directory for the retry.
+
+Keep real deliveries in an owner-authorized private location. This command works locally and establishes package completeness only.
