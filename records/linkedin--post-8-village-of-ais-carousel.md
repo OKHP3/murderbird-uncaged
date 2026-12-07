@@ -4,13 +4,15 @@ On December 6, 2026, the owner approved storing this carousel in GitHub. It is a
 
 ## Review before reuse
 
-Keep the 30-second encounter video with Post 8, **A Village of AIs**. The PDF and slide images retain their December 6 versions. Before reusing the carousel, revise slide 7 to reflect Jamie's account of the processing required to gather and reconcile the project artifacts. The relative token usage in that closing period is Jamie's estimate. Revise slide 8 to distinguish the finished creative effort from individual archive and runtime checks that still have their own status. The public exhibit remains final at v1.1 and whole-bird likeness remains unmet.
+The PDF and nine PNG slide images listed below are the **historical December 6 GitHub set**, retained unchanged with their original closeout wording. A **corrected nine-page private PDF spare** is now prepared in the current private publishing copy for Jamie's review; it has not been published or substituted for these tracked files. Use the corrected private spare for any future carousel review.
+
+The selected upload for Post 8, **A Village of AIs**, remains the 30-second `cage-encounter-30s.mp4` video. The public exhibit remains final at v1.1, whole-bird likeness remains unmet, and archive and runtime checks retain their separate statuses.
 
 ## Files
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| [`linkedin--post-8-village-of-ais-carousel.pdf`](linkedin--post-8-village-of-ais-carousel.pdf) (9 pages, the LinkedIn document upload) | 1,016,414 | `53add188380d195beea85ce0a2608e298fbad489929e0e16982ce981da466fe0` |
+| [`linkedin--post-8-village-of-ais-carousel.pdf`](linkedin--post-8-village-of-ais-carousel.pdf) (9 pages, historical spare) | 1,016,414 | `53add188380d195beea85ce0a2608e298fbad489929e0e16982ce981da466fe0` |
 | [`linkedin--post-8-village-of-ais-slide-01.png`](linkedin--post-8-village-of-ais-slide-01.png) (cover) | 957,176 | `95a822dce5e01a6faba2f674df1279c8eb2c16f310a2b2cf758d1c1738fbc1e9` |
 | [`linkedin--post-8-village-of-ais-slide-02.png`](linkedin--post-8-village-of-ais-slide-02.png) | 675,290 | `ec739ceca661a6da19440a1ae273db468ed6d44311d241e222ad6a140db050be` |
 | [`linkedin--post-8-village-of-ais-slide-03.png`](linkedin--post-8-village-of-ais-slide-03.png) | 123,164 | `6ec0fbccbb7dab95abf9ca6a3d90550d4f427ceb5e9fd19e0d8d446398210368` |
