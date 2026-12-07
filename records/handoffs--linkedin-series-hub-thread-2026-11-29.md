@@ -39,6 +39,6 @@ Derived from tracked repository media; not added to `media/`, because promotiona
 
 | Item | Owner | Next action |
 |---|---|---|
-| Publish the LinkedIn series | Owner | Eight posts, December 7, 8, 9, 10, 11, 15, 16 and 17, per section 9 of the [series drafts](linkedin-series--drafts-2026-11-13.md). Post 1 is planned for December 7 at 8:00 a.m. America/Chicago; a LinkedIn scheduling receipt is not yet established here. Media preparation follows the revised post dates: Post 1 heatmap crop before December 7 at 8:00 a.m., Post 2 attribution check and slides before December 8, Post 5 carousel before December 11, and Post 6 closing-lesson review before December 15. |
+| Publish the LinkedIn series | Jamie | Use the [current schedule](linkedin-series--publication-schedule.json) for all eight uploads and first comments. Iron Verdict opens December 7 at 8:00 a.m. America/Chicago with the music video and its thumbnail. The Run uses the heatmap on December 8. Review the attribution and three-slide PDF for The Leash on December 9. [Section 11 of the series drafts](linkedin-series--drafts-2026-11-13.md#11-update-december-7-iron-verdict-leads-the-series) records Jamie’s revised order. A LinkedIn receipt confirms scheduling or publication. |
 | Archive the absorbed threads | Owner | Archive "mascot evolution" and "redesign context" in the Claude app. No assistant tool can archive threads. |
 | Closeout ledger for this hub thread | Owner, at the end of the hub's life | Convert this status ledger into a closeout when the hub is retired. |
