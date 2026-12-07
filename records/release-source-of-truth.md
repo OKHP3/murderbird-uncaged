@@ -1,6 +1,6 @@
 # Release source of truth
 
-GitHub `OKHP3/murderbird-uncaged` owns the source on `main`. The current release is v1.2.0, declared December 7, 2026. GitHub Pages serves the v1.1 exhibit build, which uses V37; tagging v1.2.0 deploys nothing. Replit is for private development and review. See the [current owner decision](../goal.md#november-29-living-plates-keyboard-review) for the keyboard fix and its stop rule.
+GitHub `OKHP3/murderbird-uncaged` owns the source on `main`. Jamie authorized the v1.2.0 repository release on December 6, 2026 (America/Chicago). See the [GitHub releases](https://github.com/OKHP3/murderbird-uncaged/releases) for the tag. GitHub Pages serves the v1.1 exhibit with V37. Replit is for private development and review. See the [current owner decision](../goal.md#november-29-living-plates-keyboard-review) for the keyboard fix and its stop rule.
 
 ## What runs on GitHub
 
@@ -19,7 +19,7 @@ The two publication workflows require a separate owner decision. The full workfl
 3. Check served file sizes and SHA-256 hashes. Use the overlay's `files` for added plates and `patchedBaseFiles` for modified base files. Use `release.json` for all other base files.
 4. Exercise the affected route in a browser. A full release review covers the WebGL exhibit, still fallback, Living Plates, folio, gallery and CG assessment, including the static model and native-render fallback. Record browser and device checks separately from owner acceptance.
 
-Verified November 29, 2026: Pages served base `914956e32b5496600652ed2406b8a80e0eb1f857` with overlay `ac1570aba21092e88f0f8930c21587b7a0695499`. The [overlay deployment](https://github.com/OKHP3/murderbird-uncaged/actions/runs/46079964192) succeeded. The [November 29 validation run](https://github.com/OKHP3/murderbird-uncaged/actions/runs/46280118388) at `85a21be8cf37b64b33d1a6bf27f04ea73b122e84` passed its unit tests and skipped build and deploy.
+Rechecked December 6, 2026. Pages served base `914956e32b5496600652ed2406b8a80e0eb1f857` with overlay `ac1570aba21092e88f0f8930c21587b7a0695499`. The [overlay deployment](https://github.com/OKHP3/murderbird-uncaged/actions/runs/46079964192) succeeded. The [November 29 validation run](https://github.com/OKHP3/murderbird-uncaged/actions/runs/46280118388) at `85a21be8cf37b64b33d1a6bf27f04ea73b122e84` passed its unit tests and skipped build and deploy.
 
 ## October 4 retained CG assessment delivery
 
