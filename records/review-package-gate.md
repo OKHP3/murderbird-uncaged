@@ -19,8 +19,7 @@ checks local selected-file and archive pins against a separately supplied
 delivery history. Neither replaces the other.
 
 Task #177 remains the separate Living Plates keyboard regression assignment.
-Draft tasks #187 and #188 extend this gate with ZIP-member completeness and
-package-evidence generation respectively; neither extension is implemented here.
+The ZIP-member completeness check from task #187 is included below. The package producer from task #188 has a separate integration history.
 Administrative task completion is not evidence that these restored files were
 previously integrated into GitHub main.
 
@@ -53,8 +52,10 @@ v2 inventory/pin shapes. The inventory has a `files` array with those same pins
 plus `kind`. Select all required package files; the minimum kinds are
 `runtime-glb`, `portable-native`, and `comparison-sheet`. Every selected record
 and every ZIP part must have current, readable bytes with exact size and SHA-256.
-Source records, if selected, are checked too. Registration and previous receipts
+Source records, if selected, are checked too. The default command reports `verificationScope: file-pins` for this historical contract. For a new package, run `node scripts/check-review-package.mjs --verify-members PACKAGE_ROOT MANIFEST.json HISTORY.json` and require both a passing result and `verificationScope: zip-members`. In that mode each archive pin needs a `members` array listing the selected paths in that ZIP. Across the ZIPs, every selected path must occur exactly once. Supply this mapping from verified evidence before rechecking an older manifest. Keep original manifests intact. Registration and previous receipts
 are never substitutes for current local bytes.
+
+Node hashes the supplied ZIP bytes, then a Python 3 standard-library helper checks the members against the selected paths, sizes and SHA-256 values without extracting files. The result lists successfully verified groups in `verifiedMembers`. A missing member, mismatching bytes or unreadable ZIP blocks package readiness.
 
 Each history entry must list distinct package-relative paths.
 
@@ -86,7 +87,7 @@ that historical records have never been altered.
 `administrativeCloseout` is reported independently. It cannot override a failed
 `packageReady` or `candidateReadyClaimAllowed`. The latter permits only a
 **binary-package-ready** claim, not likeness acceptance, preservation approval,
-portable model validity, archive-content completeness, independent retention,
+portable model validity, independent retention,
 or publication. Those remain separate gates. A local check is point-in-time
 evidence, not a promise of later availability.
 
