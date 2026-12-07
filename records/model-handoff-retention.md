@@ -11,7 +11,8 @@ purchase, new service or production change is authorized here.
 downloaded all selected archives from separately authorized existing storage,
 verified archive size/SHA-256, and verified each selected member's size/SHA-256.
 Keep the manifest, authorization and resulting receipt tracked outside ignored
-output directories. Use the exact same delivery identity in all three.
+output directories in the authorized private custody ledger. The public exhibit
+repository holds synthetic fixture examples. Use the same delivery identity in all three.
 
 A Library entry, producer-local ZIP, filename, screenshot, upload success,
 old receipt or manifest alone does **not** satisfy this gate. A failure, missing
@@ -44,7 +45,8 @@ automatic merge veto.
    access. Merely setting authorization booleans is not owner consent.
    Run the command below against the **retained download URLs**, preferably
    from the receiving workspace. All archives must pass in the same run.
-5. Commit the small input JSON files and successful receipt; check they are
+5. Set `PRIVATE_LEDGER` to the existing, owner-authorized private checkout.
+   Commit the small input JSON files and successful receipt there; check they are
    tracked (`git ls-files --error-unmatch <paths>`). Read the receipt, compare
    its manifest/authorization SHA-256 with current inputs, and confirm
    `status: PASS`, `fixture: false`, `retirementAllowed: true`.
@@ -54,9 +56,9 @@ automatic merge veto.
 
 ```sh
 python3 scripts/check-model-retention.py \
-  --manifest records/<delivery>-selection.json \
-  --authorization records/<delivery>-storage-authorization.json \
-  --receipt records/<delivery>-retrieval-<unique-check>.json
+  --manifest "$PRIVATE_LEDGER/selection.json" \
+  --authorization "$PRIVATE_LEDGER/storage-authorization.json" \
+  --receipt "$PRIVATE_LEDGER/receipts/retrieval-<unique-check>.json"
 ```
 
 Exit 0 means the requested check succeeded; exit 1 blocks. **Fixture mode
@@ -64,6 +66,32 @@ also returns 0 for its test, but can never grant retirement.** Receipts are
 created exclusively, never overwritten; use a new receipt name for each run.
 No archive is extracted, published, registered in Library, or added to Git.
 Only an in-memory download and safe member reads are performed.
+
+## Rechecking an existing delivery
+
+For a future delivery with separate owner authorization, the receiver can rerun
+the original pins on demand. Verify the audience of the existing private ledger,
+its remotes and the storage authorization. Record the specific permission for this
+recheck in the authorization JSON field `recheckAuthorizationRecord`. Commit the
+selection and authorization in that ledger and use an existing trackable receipt
+directory inside it. Keep real storage URLs, authorization records and results
+in private custody. The checker verifies the two inputs against the ledger's
+committed bytes before retrieval.
+
+```sh
+python3 scripts/check-model-retention.py --recheck \
+  --private-ledger "$PRIVATE_LEDGER" \
+  --manifest "$PRIVATE_LEDGER/selection.json" \
+  --authorization "$PRIVATE_LEDGER/storage-authorization.json" \
+  --receipt-dir "$PRIVATE_LEDGER/receipts"
+```
+
+Each run creates a dated receipt and checks each selected archive. It records
+unavailability, access denial, size or hash drift, and verification failures
+separately. Retain that receipt alongside earlier results. A successful recheck
+reports point-in-time availability with `retirementAllowed: false`. Use a
+loopback URL for a synthetic fixture recheck. This command
+runs on demand. A schedule requires its own owner decision.
 
 ## Input format
 
