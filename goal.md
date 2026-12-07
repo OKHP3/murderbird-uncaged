@@ -2,7 +2,7 @@
 title: "MurderBird project goal and owner decisions"
 last_updated: "2026-12-06T19:50:18-06:00"
 timezone: "America/Chicago"
-status: "v1.2.0-declared-2026-12-06; v1.1-exhibit-on-pages; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
+status: "v1.2.0-declared-2026-12-06; v1.2.0-build-on-pages-2026-12-06; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
 canonical_path: "goal.md"
 review_url: "https://github.com/OKHP3/murderbird-uncaged/issues/14"
 ---
@@ -21,7 +21,7 @@ Read the current goal before assigning or starting work. Systems can fetch GitHu
 
 On December 6, 2026 (America/Chicago), Jamie authorized a GitHub release for **v1.2.0**. This repository milestone brings together the preservation and recovery records, toolchain maintenance, December campaign materials and the [v2 model study](https://github.com/OKHP3/murderbird-uncaged/pull/112). The [GitHub release history](https://github.com/OKHP3/murderbird-uncaged/releases) identifies the published tag and source.
 
-GitHub Pages serves the **v1.1 exhibit with V37**. The [release record](records/release-source-of-truth.md) identifies the deployed base and overlay. Whole-bird 3D likeness remains **UNMET** and parked. The v2 candidate remains available for study. [Issue #180](https://github.com/OKHP3/murderbird-uncaged/issues/180) tracks the separate Replit runtime verification.
+Later on December 6 Jamie had GitHub Pages republished from `main`, so it serves the **Version 37 exhibit and Living Plates**, with exhibit files matching the v1.2.0 tag, replacing the v1.1 base and Living Plates overlay. The v2 candidate is source only and is not part of that build. The [release record](records/release-source-of-truth.md) identifies the deployed revision. Whole-bird 3D likeness remains **UNMET** and parked. The v2 candidate remains available for study. [Issue #180](https://github.com/OKHP3/murderbird-uncaged/issues/180) tracks the separate Replit runtime verification.
 
 ## December 6 campaign alignment
 
@@ -31,7 +31,7 @@ The eight-post LinkedIn series runs December 7–17 on the dates below. The [cam
 
 | System | Campaign responsibility |
 |---|---|
-| GitHub | Keeps the versioned schedule, approved assets and evidence behind public claims. GitHub Pages serves the v1.1 exhibit build. The repository release is v1.2.0. |
+| GitHub | Keeps the versioned schedule, approved assets and evidence behind public claims. GitHub Pages serves a build of `main` whose exhibit files match v1.2.0 (republished December 6). The repository release is v1.2.0. |
 | Notion | Holds Jamie's private writing, working media and editorial review. |
 | Replit | Provides the development and preview workspace. Identify the checkout before claiming parity with GitHub. |
 | overkillhill.com | Publishes the [illustrated story](https://overkillhill.com/writings/murderbird/) and the [project brief](https://overkillhill.com/projects/murderbird-uncaged/). Both pages belong to this one website. |
