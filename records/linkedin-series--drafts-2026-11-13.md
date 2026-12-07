@@ -470,7 +470,9 @@ Use the two website pages when checking reader-facing claims. GitHub holds publi
 
 ## 11. Update, December 7: Iron Verdict leads the series
 
-Jamie chose the Iron Verdict music video for the opening post on Monday, December 7 at 8:00 a.m. America/Chicago. The Walk-On Song (formerly Post 4) folds into it, so its video and cover become the Post 1 upload, and The Run, The Leash and The Bucket Is Back each move one day later. Posts 5 to 8 keep their titles and dates, and the series still ends December 17. This order supersedes the post numbers in sections 9 and 10; their media and first-comment destinations travel with each post. The [structured schedule](linkedin-series--publication-schedule.json) carries the same order.
+Jamie Hill created and directed MurderBird: Uncaged. He worked with OpenAI’s ChatGPT and Anthropic’s Claude on writing and production, developed the editorial drafts in Notion, polished the interactive exhibit in Replit, and used GitHub to version the work and publish the exhibit through GitHub Pages. Claude assembled the Iron Verdict video from the project's own media.
+
+Jamie chose the Iron Verdict music video for the opening post on Monday, December 7 at 8:00 a.m. America/Chicago. The Walk-On Song (formerly Post 4) folds into it, so its video and cover become the Post 1 upload, and The Run, The Leash and The Bucket Is Back each move one day later. Posts 5 to 8 keep their titles and dates, and the series still ends December 17. This order supersedes the post numbers in sections 9 and 10; their media and first-comment destinations travel with each post. The [structured schedule](linkedin-series--publication-schedule.json) carries the same order. The current captions and first comments live in Jamie’s private Notion publishing copy. This record preserves earlier drafts under their original headings.
 
 | # | Title | Goes live | Media |
 |---|---|---|---|

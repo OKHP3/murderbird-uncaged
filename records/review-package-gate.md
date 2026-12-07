@@ -19,8 +19,7 @@ checks local selected-file and archive pins against a separately supplied
 delivery history. Neither replaces the other.
 
 Task #177 remains the separate Living Plates keyboard regression assignment.
-Draft tasks #187 and #188 extend this gate with ZIP-member completeness and
-package-evidence generation respectively; neither extension is implemented here.
+The ZIP-member completeness check from task #187 is included below. Task #188 supplied the local package producer described below.
 Administrative task completion is not evidence that these restored files were
 previously integrated into GitHub main.
 
@@ -53,8 +52,10 @@ v2 inventory/pin shapes. The inventory has a `files` array with those same pins
 plus `kind`. Select all required package files; the minimum kinds are
 `runtime-glb`, `portable-native`, and `comparison-sheet`. Every selected record
 and every ZIP part must have current, readable bytes with exact size and SHA-256.
-Source records, if selected, are checked too. Registration and previous receipts
+Source records, if selected, are checked too. The default command reports `verificationScope: file-pins` for this historical contract. For a new package, run `node scripts/check-review-package.mjs --verify-members PACKAGE_ROOT MANIFEST.json HISTORY.json` and require both a passing result and `verificationScope: zip-members`. In that mode each archive pin needs a `members` array listing the selected paths in that ZIP. Across the ZIPs, every selected path must occur exactly once. Supply this mapping from verified evidence before rechecking an older manifest. Keep original manifests intact. Registration and previous receipts
 are never substitutes for current local bytes.
+
+Node hashes the supplied ZIP bytes, then a Python 3 standard-library helper checks the members against the selected paths, sizes and SHA-256 values without extracting files. The result lists successfully verified groups in `verifiedMembers`. A missing member, mismatching bytes or unreadable ZIP blocks package readiness.
 
 Each history entry must list distinct package-relative paths.
 
@@ -86,8 +87,21 @@ that historical records have never been altered.
 `administrativeCloseout` is reported independently. It cannot override a failed
 `packageReady` or `candidateReadyClaimAllowed`. The latter permits only a
 **binary-package-ready** claim, not likeness acceptance, preservation approval,
-portable model validity, archive-content completeness, independent retention,
+portable model validity, independent retention,
 or publication. Those remain separate gates. A local check is point-in-time
 evidence, not a promise of later availability.
 
 This gate deliberately does not promote or rewrite the historical v2 closeout.
+
+## Build a review package from a local selection
+
+Run the producer with an existing source directory, selection JSON, frozen history JSON and an unused output directory. It copies the selected local files, creates each declared ZIP and checks its members before reporting a complete package.
+
+```sh
+node scripts/package-review-selection.mjs SOURCE_DIR SELECTION.json HISTORY.json NEW_OUTPUT_DIR
+node scripts/check-review-package.mjs --verify-members NEW_OUTPUT_DIR NEW_OUTPUT_DIR/manifest.json NEW_OUTPUT_DIR/history.json
+```
+
+The selection uses `schemaVersion: 1`, a `delivery` with a new ID and kind, a `files` list of relative paths and kinds, and an `archives` list of ZIP paths and their selected member names. The producer writes an inventory, a manifest, a byte-exact copy of the earlier history, a new delivery record and an updated history. It requires a passing ZIP-member check against both histories. The source and original history stay intact. If a run fails, keep any partial output for diagnosis and use a new output directory for the retry.
+
+Keep real deliveries in an owner-authorized private location. This command works locally and establishes package completeness only.

@@ -4,7 +4,7 @@
 
 > **Status (November 13, 2026): complete as a study, frozen at v1.0.** The exhibit, story, song and sources are finished and preserved. Final character likeness was not achieved and is not claimed; that work is parked. See the [closeout receipt](records/handoffs--project-closeout-2026-11-13.md).
 
-> **Repository release v1.2.0.** Jamie authorized this release on December 6, 2026. It brings together the December campaign records, toolchain maintenance, preservation records and the v2 look-first candidate as source for review. GitHub Pages still serves the v1.1 exhibit build, and whole-bird likeness remains unmet. See the [goal](goal.md#december-6-owner-direction-for-v120).
+> **Repository release v1.2.0.** Jamie authorized this release on December 6, 2026. It brings together the December campaign records, build tooling updates, preservation records and the v2 look-first candidate as source for review. GitHub Pages still serves the v1.1 exhibit build, and whole-bird likeness remains unmet. See the [goal](goal.md#december-6-owner-direction-for-v120).
 
 > **Earlier (November 27, 2026): v1.1 was declared final.** The owner kept v1.1 final. The First Choice · Advanced candidate in [`atelier/`](atelier/) is published as a documented study and is not part of the exhibit. See the [goal](goal.md) and the [First Choice record](records/handoffs--first-choice-thread-closeout-2026-11-27.md).
 
@@ -119,6 +119,6 @@ Earlier model versions, audit renders, study scripts and review packets were ret
 
 ## License and credits
 
-Created and directed by **Jamie Hill / OverKill Hill P³**.
+Created and directed by **Jamie Hill / OverKill Hill P³**. Jamie worked with OpenAI’s ChatGPT and Anthropic’s Claude on writing and production. He developed the editorial drafts in Notion, polished the interactive exhibit in Replit, and used GitHub to version the work and publish the exhibit through GitHub Pages.
 
 **Code:** [MIT](LICENSE). **MurderBird creative content:** all rights reserved, including the character, likeness, story, imagery, models, music, and lyrics. The code license does not grant reuse rights to the creature. See [NOTICE.md](NOTICE.md).
