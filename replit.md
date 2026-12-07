@@ -1,5 +1,8 @@
 # MurderBird: Uncaged
 
+Jamie made MurderBird with ChatGPT and Claude, using Notion for editorial work, Replit for exhibit development and preview, and GitHub for versioned source and media.
+
+
 This repository contains the standalone static Vite, Three.js, and Web Audio exhibit and the canonical creative-production sources. Replit is the web application's **polishing and production workspace**. GitHub is both the versioned artifact repository and publishing service; GitHub Pages remains the production destination. A Replit preview is not a deployment; do not publish the exhibit through Replit.
 
 ## December 6 campaign handoff
