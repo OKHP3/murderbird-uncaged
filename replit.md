@@ -2,6 +2,10 @@
 
 This repository contains the standalone static Vite, Three.js, and Web Audio exhibit and the canonical creative-production sources. Replit is the web application's **polishing and production workspace**. GitHub is both the versioned artifact repository and publishing service; GitHub Pages remains the production destination. A Replit preview is not a deployment; do not publish the exhibit through Replit.
 
+## December 6 campaign handoff
+
+Use the [current campaign schedule](records/linkedin-series--publication-schedule.json) for each LinkedIn post's title, selected media and first-comment links. GitHub holds the versioned record, Notion holds the private writing, and Replit provides the development preview. The [story](https://overkillhill.com/writings/murderbird/) and [project brief](https://overkillhill.com/projects/murderbird-uncaged/) are the two public pages of one website. Jamie schedules and publishes the posts on LinkedIn. Read the [five-system decision](goal.md#december-6-campaign-alignment) and verify the hosted checkout revision before reporting that Replit has adopted it.
+
 ## December 4 owner update: publication schedule and private content
 
 Read [the current owner decision](goal.md#december-4-owner-revision-publication-schedule-and-tool-roles), [series record](records/linkedin-series--drafts-2026-11-13.md#9-update-december-4-revised-publication-schedule-and-post-2-fix), [December 6 reader and attachment guide](records/linkedin-series--drafts-2026-11-13.md#10-december-6-reader-destinations-and-attachments), and [machine-readable schedule](records/linkedin-series--publication-schedule.json) before using an older campaign plan.

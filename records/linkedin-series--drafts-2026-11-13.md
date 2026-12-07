@@ -4,9 +4,9 @@
 
 > Public record copy, made 2026-12-04 from the owner's private series document (revision 12). Drafts only: nothing here has been posted, scheduled or sent. Working-thread references, private workspace paths and personal planning notes were removed; the post drafts themselves are unchanged. Repository paths in the tables are as of November 13; the November 19 flatten moved or retired them (see [flatten-map-2026-11-19.csv](flatten-map-2026-11-19.csv) and tag `archive/pre-flatten-2026-11-19`).
 
-**Current schedule, revised December 4:** eight posts, December 7–17, 2026. Post 1 is planned for December 7 at 8:00 a.m. America/Chicago; the other post times are unspecified. [Section 9](#9-update-december-4-revised-publication-schedule-and-post-2-fix) supersedes the earlier cadence and launch date. The older seven-post development notes below remain historical. The [structured schedule](linkedin-series--publication-schedule.json) records the same dates for tools. Notion remains the private writing/content hub; this public record contains the already-authorized drafts and the revised campaign decisions, not a general export of private Notion content.
+**December 6 campaign update.** Use the [current schedule](linkedin-series--publication-schedule.json) for the selected upload, readiness and first-comment destinations for each of the eight posts. The [five-system campaign decision](../goal.md#december-6-campaign-alignment) identifies both OverKill Hill pages. Post 8 is now “A Village of AIs,” with the 30-second exhibit encounter video. “The Retrospective” below is the earlier draft. See the [December 6 reader destinations and attachments](#10-december-6-reader-destinations-and-attachments). The November 17 Iron Verdict cut uses the October 25 account snapshot. The [source scorecard](https://github.com/OKHP3/murderbird-uncaged/blob/7a67850192f538095c20e55732004c5d32f279d2/records/murderbird-evaluation-scorecard.csv) contains 122 criterion/era rows spanning 52 distinct criterion IDs. All 122 rows are unevaluated. Use those counts wherever an earlier draft calls the rows “criteria.” Apply the December 6 wording guidance in [Fact guardrails](#6-fact-guardrails) to current captions and media; the earlier quoted drafts retain their original wording.
 
-**Current publishing reference:** [December 6 reader destinations and attachments](#10-december-6-reader-destinations-and-attachments). The owner selected the 30-second cage video for Post 8, *A Village of AIs*. Section 9 preserves the December 4 schedule and its earlier retrospective draft.
+**Schedule revised December 4:** eight posts, December 7–17, 2026. Post 1 is planned for December 7 at 8:00 a.m. America/Chicago; the other post times are unspecified. [Section 9](#9-update-december-4-revised-publication-schedule-and-post-2-fix) supersedes the earlier cadence and launch date. The older seven-post development notes below remain historical. The [structured schedule](linkedin-series--publication-schedule.json) records the same dates for tools. Notion remains the private writing/content hub; this public record contains the already-authorized drafts and the revised campaign decisions, not a general export of private Notion content.
 
 One seven-post series that merges the Forrest Gump "run" plan and the Lego "bucket of bricks" plan, so both source threads could be archived without losing a draft.
 
@@ -26,7 +26,7 @@ Target per post: about 1,800 characters / about 300 words. The overkillhill.com 
 | 2 | The Leash | Contrarian. The manager cost more than the crew. Constrain the blast radius, not the method. | 3-slide document: profile card, 30-day model-share chart, MB-T062 ledger excerpt | Drafted (verbatim below) | Mascot thread (Post 2 final) |
 | 3 | The Bucket Is Back | Thesis. AI gives everyone the bucket again; your imagination has to become the box art. | three-eras-triptych.png (image) | Outline | Series thread (angle 1) |
 | 4 | The Walk-On Song | How-to / process. Taste baseline, lyrics from canon, editable MIDI arrangement, ACE-Step vocals. | iron-verdict-music-video.mp4 (2:28 native video) with iron-verdict-thumbnail.png as cover | Drafted (verbatim below) | Mascot thread (song post, corrected version) |
-| 5 | Write the Test, Not Take It | Proof of work. 122 criteria written before scoring; the human role flips from builder to judge. | Scorecard carousel PDF, 5 to 6 criteria as slides (not built yet) | Outline | Series thread (angle 4, plus its role-flip line) |
+| 5 | Write the Test, Not Take It | Proof of work. 122 criterion/era rows written before scoring; the human role flips from builder to judge. | Scorecard carousel PDF, 5 to 6 criteria as slides (not built yet) | Outline | Series thread (angle 4, plus its role-flip line) |
 | 6 | The Wrong Bird, Built Well | Confession. Agents optimize what you say, not what you mean; human taste is still the release gate. | Text only (deliberate). Optional: cage-encounter-30s.mp4 in the first comment | Outline | Series thread (angles 2 and 3) plus the mascot thread's likeness status |
 | 7 | Where to Put the Walls | Point of view and hot take. Agents out-code most developers; the bottleneck is describing the want. Deployment playbook for FDE readers. | visitor-strike-10s.mp4 (native video). Alternate: lead, workers and review-gates diagram | Outline | Mascot thread (angle A5 / Post 4 outline) merged with series thread (angle 8) |
 
@@ -194,7 +194,7 @@ Each outline is hook, beats and closing line. The beats are the paragraphs each 
 
 **Hook:** Before a single score was recorded, my mascot project already had 122 written ways to fail.
 
-1. The scorecard covers three eras of the bird (Maker, Mechanic, Advanced), and every one of its 122 criteria carries an acceptance target, the evidence required to prove it and a column for who evaluates it. It was written before scoring, and every row is still unscored, which is the honest state of the work and part of the point.
+1. The scorecard covers three eras of the bird (Maker, Mechanic, Advanced), and each of its 122 criterion/era rows carries an acceptance target, the evidence required to prove it and a column for who evaluates it. It was written before scoring, and every row is still unscored, which is the honest state of the work and part of the point.
 2. The tests came first because agents optimize whatever you measure, so the measuring has to exist before the building does. The project's audit folder is full of motion videos that exist for one reason, so a human can watch the bird move at normal speed and say yes or no.
 3. That flips the org chart. The agents write the code and the human decides what passes, which sounds like quality control until you notice that the person defining the acceptance target is standing at the front of the line, not the end of it.
 4. In Lego terms, you stop snapping bricks together and become the one holding the box art, checking every numbered bag before the next one gets opened.
@@ -245,6 +245,8 @@ All built media is kept in the owner's private workspace as verified copies; pro
 
 ## 6. Fact guardrails
 
+**Current wording guidance, December 6:** The scorecard's acceptance targets and required evidence were written **before scoring**. That sequence does not establish that the criteria preceded every earlier build or experiment. All 122 historical criterion/era rows remain NOT EVALUATED. Describe the built result as an **interactive 3D study**; whole-bird likeness remains UNMET / NOT ACCEPTED. Do not present the study as an accepted digital twin. This guidance governs current publishing copy while the quoted historical drafts below remain unchanged.
+
 | Topic | Rule | Basis |
 |---|---|---|
 | Token totals | Say "processed," never "cost," "spent" or "burned." The counters include cached tokens. | Repo `records/cg-next-goals.md` (MB-T062) warns against claiming billed cost from cached-inclusive counters. Jamie in the mascot-evolution thread: say "tokens processed," never "cost." |
@@ -256,7 +258,7 @@ All built media is kept in the owner's private workspace as verified copies; pro
 | Music | Original MIDI/synth composition (D-centered minor, 104 BPM); GarageBand is an alternate rendering, not the composer. | Project page, quoted in the mascot-evolution thread. |
 | Vocals | ACE-Step 1.5, with Demucs and FFmpeg for separation and finishing. None of the singing is Jamie's voice. | Project page, quoted in the mascot-evolution thread. |
 | Taste baseline | "Apple Music favorites" is on the page; the ChatGPT Apple Music connector detail is Jamie's account only. | Jamie, in the mascot-evolution thread. |
-| 122-criterion scorecard | Entirely unscored. Say "written before scoring," never "passed," "met" or "validated." | 122 of 122 rows NOT EVALUATED at commit `5306947`. |
+| Scorecard (52 distinct criterion IDs) | Entirely unscored. Say "written before scoring," never "passed," "met" or "validated." | 122 of 122 rows NOT EVALUATED at commit `5306947`. |
 | 3D likeness | Not owner-accepted. Closed 2026-11-13 as a v1.0 study with likeness parked; v1.1.0 (Living Plates) shows the reference art with depth and does not change that. Never call the 3D bird finished or accurate, and never call the plates a model. | Closeout PR #93 in `murderbird-uncaged` (goal.md and `records/handoffs--project-closeout-2026-11-13.md`). |
 | Era names | Exhibit: Maker / Mechanic / Advanced. The story's Era III is "The Builder," a character in the fiction. Use exhibit names when showing the exhibit. | The mascot-evolution thread; PR #258 review. |
 | Hot take (Post 7) | Frame "agents out-code most developers" as firsthand opinion, never a statistic. | The series thread. |
@@ -329,7 +331,7 @@ The seat between the person with the idea and the agent with the keyboard is whe
 The agents will run as far as you let them, so somebody still has to decide where the walls go.
 ```
 
-Evidence notes for the three drafts: the crow, the 122 unscored criteria, the normal-speed motion clips and the 88% usage share all come from the guardrail table in section 6. "Out-code most developers" is framed as opinion. Nothing in them names an employer. Publishing stays a separate step that needs Jamie's go-ahead.
+Evidence notes for the three drafts: the crow, the 122 unevaluated criterion/era rows, the normal-speed motion clips and the 88% usage share all come from the guardrail table in section 6. "Out-code most developers" is framed as opinion. Nothing in them names an employer. Publishing stays a separate step that needs Jamie's go-ahead.
 
 ### Post 2: The Leash (replacement lines)
 
@@ -425,6 +427,8 @@ Still open before December 15 (Post 6): Confirm the closing-lesson line before i
 
 ### Post 8: The Retrospective (full draft, December 4)
 
+The archived wording “122 criteria” below counts criterion/era rows. The [pinned CSV](https://github.com/OKHP3/murderbird-uncaged/blob/7a67850192f538095c20e55732004c5d32f279d2/records/murderbird-evaluation-scorecard.csv) contains 52 distinct criterion IDs.
+
 **1,762 characters / 324 words.** Media: cage-encounter-30s.mp4 (the finished bird pacing in the exhibit), so Post 6 drops its optional first-comment clip and stays fully text-only. The repo link goes in the first comment.
 
 ```
@@ -443,21 +447,23 @@ The 3D bird still doesn't match the art, and the exhibit says so plainly. Knowin
 The agents ran as far as I let them, and next time I'll draw the walls closer to what I actually want.
 ```
 
-Evidence notes: every figure follows the section 6 guardrails ("by my estimate," "processed," usage share rather than tokens, 122 criteria written and unscored, evals as a plan). The side-by-side look is the review note quoted in Post 6. "Checked by a human every few days" is a stated intention, not past practice.
+Evidence notes: every figure follows the section 6 guardrails ("by my estimate," "processed," usage share rather than tokens, 122 unevaluated criterion/era rows across 52 criterion IDs, evals as a plan). The side-by-side look is the review note quoted in Post 6. "Checked by a human every few days" is a stated intention, not past practice.
 
 ## 10. December 6 reader destinations and attachments
 
 The eight planned dates remain December 7–17. For readers, [The MurderBird: What the Water Kept](https://overkillhill.com/writings/murderbird/) tells the fiction. [MurderBird: Uncaged](https://overkillhill.com/projects/murderbird-uncaged/) explains the art, motion, music and making of the exhibit. The story follows the Maker, Mechanic and Builder. The exhibit calls their three eras Maker, Mechanic and Advanced. V37 supplies the 3D study in the final v1.1 exhibit. Living Plates gives four reference images depth and interaction. Whole-bird 3D likeness remains parked.
 
-| Post | Public reading or evidence | Media for the post |
+| Post | First-comment destinations | Media for the post |
 |---|---|---|
-| 1 · The Run | [Project history](https://overkillhill.com/projects/murderbird-uncaged/#the-progression) and [origin story](https://overkillhill.com/writings/murderbird/) | April–October activity heatmap crop, listed for preparation in the December 4 plan. |
-| 2 · The Leash | [Tool roles](https://overkillhill.com/projects/murderbird-uncaged/#tools) and the [deferred motion pilot](https://github.com/OKHP3/overkill-hill/issues/100) | Three-slide document, listed for preparation. The [worker-budget record](cg-next-goals.md#mb-t062--make-worker-caps-and-visible-gain-stops-operational) supplies material for slide 3. |
-| 3 · The Bucket Is Back | [Story and three-era imagery](https://overkillhill.com/writings/murderbird/#visual-record) | Three-era triptych PNG. The [cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts) identifies the finished file and its source frames. |
-| 4 · The Walk-On Song | [Iron Verdict, its lyrics and its production](https://overkillhill.com/projects/murderbird-uncaged/#music) | Attach the [music video](linkedin--iron-verdict-music-video.mp4) and select the [thumbnail](linkedin--iron-verdict-thumbnail.png) as its cover. See the [file receipt](linkedin--iron-verdict-post-media.md). |
-| 5 · Write the Test, Not Take It | [Production record](https://overkillhill.com/projects/murderbird-uncaged/#production-record) and [122-row scorecard](murderbird-evaluation-scorecard.csv) | Scorecard carousel PDF. The CSV supplies the criteria and all score fields are blank. |
-| 6 · The Wrong Bird, Built Well | [Why the approach changed](https://overkillhill.com/projects/murderbird-uncaged/#what-carried-forward) and [Living Plates](https://okhp3.github.io/murderbird-uncaged/plates/) | Text only. The first comment links to Living Plates. |
-| 7 · Where to Put the Walls | [Project lessons](https://overkillhill.com/projects/murderbird-uncaged/#what-carried-forward) and [worker-budget evidence](cg-next-goals.md#mb-t062--make-worker-caps-and-visible-gain-stops-operational) | Ten-second visitor-strike video. The [cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts) identifies the upload copy and source. |
-| 8 · A Village of AIs | [Making the exhibit](https://overkillhill.com/projects/murderbird-uncaged/) and the [public repository](https://github.com/OKHP3/murderbird-uncaged) | The owner selected the [30-second cage-encounter video identified in the cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts). The [nine-slide carousel and downloads](linkedin--post-8-village-of-ais-carousel.md) are a spare. |
+| 1 · The Run | [Project brief](https://overkillhill.com/projects/murderbird-uncaged/) · [Illustrated story](https://overkillhill.com/writings/murderbird/) | April–October account-activity heatmap, cropped and prepared for Jamie’s review. |
+| 2 · The Leash | [Deferred motion pilot](https://github.com/OKHP3/overkill-hill/issues/100) · [Motion studies](https://overkillhill.com/projects/murderbird-uncaged/#motion) | Three-slide PDF prepared for Jamie’s review. The [worker-budget record](cg-next-goals.md#mb-t062--make-worker-caps-and-visible-gain-stops-operational) supplies material for slide 3. |
+| 3 · The Bucket Is Back | [Illustrated story](https://overkillhill.com/writings/murderbird/) | Three-era triptych PNG. The [cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts) identifies the finished file and its source frames. |
+| 4 · The Walk-On Song | [Iron Verdict](https://overkillhill.com/projects/murderbird-uncaged/#music) | Attach the [music video](linkedin--iron-verdict-music-video.mp4) and select the [thumbnail](linkedin--iron-verdict-thumbnail.png) as its cover. The November 17 cut uses the October 25 account snapshot. See the [file receipt](linkedin--iron-verdict-post-media.md). |
+| 5 · Write the Test, Not Take It | [Evaluation scorecard](https://github.com/OKHP3/murderbird-uncaged/blob/7a67850192f538095c20e55732004c5d32f279d2/records/murderbird-evaluation-scorecard.csv) · [Science fair](https://overkillhill.com/projects/murderbird-uncaged/#science-fair) | Ten-page scorecard PDF prepared for Jamie’s review. It presents six examples from 52 distinct criterion IDs across 122 criterion/era rows. All 122 rows remain unscored. |
+| 6 · The Wrong Bird, Built Well | [Living Plates](https://okhp3.github.io/murderbird-uncaged/plates/) · [Living Plates in the project brief](https://overkillhill.com/projects/murderbird-uncaged/#living-plates) | Text only. The first comment links to Living Plates. |
+| 7 · Where to Put the Walls | [Worker budgets and stop rules](https://github.com/OKHP3/murderbird-uncaged/blob/7a67850192f538095c20e55732004c5d32f279d2/records/cg-next-goals.md#L785-L795) · [Production record](https://overkillhill.com/projects/murderbird-uncaged/#production-record) | Ten-second visitor-strike video. The [cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts) identifies the upload copy and source. |
+| 8 · A Village of AIs | [Tools and credits](https://overkillhill.com/projects/murderbird-uncaged/#tools) · [Illustrated story](https://overkillhill.com/writings/murderbird/) · [Project repository](https://github.com/OKHP3/murderbird-uncaged) | The owner selected the [30-second cage-encounter video identified in the cut ledger](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts). The [nine-slide carousel and downloads](linkedin--post-8-village-of-ais-carousel.md) are a spare held for copy revision before reuse. |
+
+Additional reading on the public pages includes the [project history](https://overkillhill.com/projects/murderbird-uncaged/#the-progression), [three-era art](https://overkillhill.com/writings/murderbird/#visual-record) and [lessons from the build](https://overkillhill.com/projects/murderbird-uncaged/#what-carried-forward).
 
 Use the two website pages when checking reader-facing claims. GitHub holds public production records, source evidence and approved downloads. Notion holds the working captions, first comments and private attachment copies. Replit consumes the exhibit repository for development; check its checkout directly for any claim about its revision. LinkedIn holds the actual queued or published post and its selected native media. The [machine-readable schedule](linkedin-series--publication-schedule.json) records planned dates.

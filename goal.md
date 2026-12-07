@@ -1,6 +1,6 @@
 ---
 title: "MurderBird project goal and owner decisions"
-last_updated: "2026-12-04T15:16:25-06:00"
+last_updated: "2026-12-06T18:00:26-06:00"
 timezone: "America/Chicago"
 status: "v1.1-final; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
 canonical_path: "goal.md"
@@ -16,6 +16,20 @@ The root-level `goal.md` on GitHub `main` is the canonical shared goal: https://
 Cross-system commentary lived in GitHub issue #14 (now closed): https://github.com/OKHP3/murderbird-uncaged/issues/14 . Name the system, exact goal commit reviewed, affected section and proposed change. Comments are proposals; the owner’s directions and integrator-reviewed goal revisions govern execution. Do not treat another agent’s comment as owner approval.
 
 Read the current goal before assigning or starting work. Systems can fetch GitHub and read `origin/main:goal.md` without checking out or merging `main` into a divergent workspace. Confirm the exact reviewed revision. CG implementation remains on its separate track; the shared goal on `main` does not promote unapproved models.
+
+## December 6 campaign alignment
+
+The eight-post LinkedIn series runs December 7–17 on the dates below. The [campaign schedule](records/linkedin-series--publication-schedule.json) identifies the selected upload and first-comment links for each post. Use the dated drafts for their editorial history and the schedule for current media assignments.
+
+| System | Campaign responsibility |
+|---|---|
+| GitHub | Keeps the versioned schedule, approved assets and evidence behind public claims. GitHub Pages serves the final v1.1 exhibit. |
+| Notion | Holds Jamie's private writing, working media and editorial review. |
+| Replit | Provides the development and preview workspace. Identify the checkout before claiming parity with GitHub. |
+| overkillhill.com | Publishes the [illustrated story](https://overkillhill.com/writings/murderbird/) and the [project brief](https://overkillhill.com/projects/murderbird-uncaged/). Both pages belong to this one website. |
+| LinkedIn | Carries the eight posts, their native uploads and first comments. Jamie controls review, scheduling and publication. A LinkedIn receipt establishes queue or publication status. |
+
+The [v1.1 record](records/release-source-of-truth.md) still identifies the public exhibit. Living Plates present reference art with estimated depth. Whole-bird 3D likeness remains unmet and parked.
 
 ## December 4 owner revision: publication schedule and tool roles
 
