@@ -4,7 +4,9 @@ This repository contains the standalone static Vite, Three.js, and Web Audio exh
 
 ## December 4 owner update: publication schedule and private content
 
-Read [the current owner decision](goal.md#december-4-owner-revision-publication-schedule-and-tool-roles), [series record](records/linkedin-series--drafts-2026-11-13.md#9-update-december-4-revised-publication-schedule-and-post-2-fix), and [machine-readable schedule](records/linkedin-series--publication-schedule.json) before using an older campaign plan.
+Read [the current owner decision](goal.md#december-4-owner-revision-publication-schedule-and-tool-roles), [series record](records/linkedin-series--drafts-2026-11-13.md#9-update-december-4-revised-publication-schedule-and-post-2-fix), [December 6 reader and attachment guide](records/linkedin-series--drafts-2026-11-13.md#10-december-6-reader-destinations-and-attachments), and [machine-readable schedule](records/linkedin-series--publication-schedule.json) before using an older campaign plan.
+
+For editorial cross-checks, use the [published story](https://overkillhill.com/writings/murderbird/) for the fictional eras and the [technical brief](https://overkillhill.com/projects/murderbird-uncaged/) for the V37 exhibit, Living Plates and production credits. Post 8 uses the cage-encounter clip. The [nine-slide carousel](records/linkedin--post-8-village-of-ais-carousel.md) is a spare.
 
 Post 1 was not published December 4. Its revised target is **Monday, December 7, 2026 at 8:00 a.m. America/Chicago (CST, UTC-06:00)**. Posts 2–8 are planned for **December 8, 9, 10, 11, 15, 16 and 17**, respectively; their clock times are unspecified. Post 6's December 15 date is the recorded interpretation of the dictated “Tuesday the 7th,” consistent with the sequence. Jamie intends to set the LinkedIn schedule; these records do not prove a queued or published post. Preparation deadlines move with the posts: Post 2's attribution check and slides are due before December 8, and Post 6's closing-lesson review before December 15.
 
