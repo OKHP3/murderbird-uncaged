@@ -6,7 +6,7 @@ On December 6, 2026, the owner approved storing this carousel in GitHub. It is a
 
 The PDF and nine PNG slide images listed below are the **historical December 6 GitHub set**, retained unchanged with their original closeout wording. A **corrected nine-page private PDF spare** is now prepared in the current private publishing copy for Jamie's review; it has not been published or substituted for these tracked files. Use the corrected private spare for any future carousel review.
 
-The selected upload for Post 8, **A Village of AIs**, remains the 30-second `cage-encounter-30s.mp4` video. The public exhibit remains final at v1.1, whole-bird likeness remains unmet, and archive and runtime checks retain their separate statuses.
+The selected upload for **A Village of AIs** is the silent 30-second [cage encounter](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts). The historical slides predate the [v1.2.0 repository release](https://github.com/OKHP3/murderbird-uncaged/releases/tag/v1.2.0). Slide 3 credits ChatGPT, Claude, Notion, Replit and GitHub. Slide 8 reflects the earlier closeout decision. The [production brief](https://overkillhill.com/projects/murderbird-uncaged/) identifies the v1.1 Living Plates and V37 exhibit visitors can use. Whole-bird 3D likeness remains unmet and parked.
 
 ## Files
 
