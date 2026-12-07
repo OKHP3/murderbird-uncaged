@@ -1,8 +1,8 @@
 ---
 title: "MurderBird project goal and owner decisions"
-last_updated: "2026-12-06T18:00:26-06:00"
+last_updated: "2026-12-06T19:10:00-06:00"
 timezone: "America/Chicago"
-status: "v1.1-final; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
+status: "v1.2.0-declared-2026-12-07; v1.1-exhibit-on-pages; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
 canonical_path: "goal.md"
 review_url: "https://github.com/OKHP3/murderbird-uncaged/issues/14"
 ---
@@ -17,19 +17,25 @@ Cross-system commentary lived in GitHub issue #14 (now closed): https://github.c
 
 Read the current goal before assigning or starting work. Systems can fetch GitHub and read `origin/main:goal.md` without checking out or merging `main` into a divergent workspace. Confirm the exact reviewed revision. CG implementation remains on its separate track; the shared goal on `main` does not promote unapproved models.
 
+## December 7 owner direction: v1.2.0
+
+On December 7, 2026 Jamie declared the next release: **"I think we have made enough progress to declare v1.2.0."** v1.2.0 replaces v1.1 as the current MurderBird: Uncaged release. It adds the December campaign records, the toolchain and runtime maintenance, the preservation and recovery records, and the look-first v2 candidate from #112 as source for review. Jamie publishes the GitHub release after this record reaches `main`.
+
+Tagging v1.2.0 deploys nothing. GitHub Pages keeps serving the exhibit build last verified in the [release record](records/release-source-of-truth.md) until a separately approved Pages publication. Whole-bird 3D likeness remains **UNMET** and not accepted, and the v2 candidate is not promoted by this release. The November 27 "Keep v1.1 final" direction below stays as history.
+
 ## December 6 campaign alignment
 
 The eight-post LinkedIn series runs December 7–17 on the dates below. The [campaign schedule](records/linkedin-series--publication-schedule.json) identifies the selected upload and first-comment links for each post. Use the dated drafts for their editorial history and the schedule for current media assignments.
 
 | System | Campaign responsibility |
 |---|---|
-| GitHub | Keeps the versioned schedule, approved assets and evidence behind public claims. GitHub Pages serves the final v1.1 exhibit. |
+| GitHub | Keeps the versioned schedule, approved assets and evidence behind public claims. GitHub Pages serves the v1.1 exhibit build; v1.2.0 is the current release. |
 | Notion | Holds Jamie's private writing, working media and editorial review. |
 | Replit | Provides the development and preview workspace. Identify the checkout before claiming parity with GitHub. |
 | overkillhill.com | Publishes the [illustrated story](https://overkillhill.com/writings/murderbird/) and the [project brief](https://overkillhill.com/projects/murderbird-uncaged/). Both pages belong to this one website. |
 | LinkedIn | Carries the eight posts, their native uploads and first comments. Jamie controls review, scheduling and publication. A LinkedIn receipt establishes queue or publication status. |
 
-The [v1.1 record](records/release-source-of-truth.md) still identifies the public exhibit. Living Plates present reference art with estimated depth. Whole-bird 3D likeness remains unmet and parked.
+The [release record](records/release-source-of-truth.md) identifies the exhibit build that Pages serves. Living Plates present reference art with estimated depth. Whole-bird 3D likeness remains unmet and parked.
 
 ## December 4 owner revision: publication schedule and tool roles
 
@@ -78,13 +84,15 @@ Receipts, checks, preservation evidence and remaining unknowns: [W0 authorizatio
 
 ## November 29 Living Plates keyboard review
 
-v1.1 is the final public exhibit. It includes the V37 interactive bird. Whole-bird likeness remains unmet and parked. First Choice and the [three-era native and Windows study](records/three-eras--native-windows-closeout.md) are preserved separately. The November 27 publication decision covered that archival work. The later three-era film and its review materials are private. The [LinkedIn series](records/linkedin-series--drafts-2026-11-13.md) is authorized for eight posts from **December 7 to December 17**, following the owner's later December 4 revision above (schedule in section 9 of the drafts record). Post 1 did not run on December 4. Publishing is the owner's own action on LinkedIn; it changes neither the v1.1 release nor the v2 window.
+The public exhibit on GitHub Pages is the v1.1 build. It includes the V37 interactive bird. The December 7 direction above makes v1.2.0 the current release. Whole-bird likeness remains unmet and parked. First Choice and the [three-era native and Windows study](records/three-eras--native-windows-closeout.md) are preserved separately. The November 27 publication decision covered that archival work. The later three-era film and its review materials are private. The [LinkedIn series](records/linkedin-series--drafts-2026-11-13.md) is authorized for eight posts from **December 7 to December 17**, following the owner's later December 4 revision above (schedule in section 9 of the drafts record). Post 1 did not run on December 4. Publishing is the owner's own action on LinkedIn; it changes neither the v1.1 release nor the v2 window.
 
 Jamie authorized one Replit change. A visitor should be able to tab into a Living Plate, pan with plain arrow keys, then tab out and scroll the exhibit notes. Limit edits to `public/plates/index.html` and one focused test under `tests/`. Preserve touch interaction, the still-image fallback and visitor-started audio.
 
 Use the existing project in verified Replit Free mode with **$0 additional spend** and no Git LFS transfers. Stop after returning one tested feature branch for review, or an apply-ready patch against the verified base if branch access is unavailable. Report any checks that could not run. The owner retains the decisions on merging the fix and publishing the exhibit. Keep previews private. The earlier modeling packets and ongoing branch-push instructions remain retired.
 
 ## November 27 owner direction: v1.1 is final
+
+Superseded as the current release by the [December 7 v1.2.0 direction](#december-7-owner-direction-v120). Kept as history.
 
 Asked whether "final" should keep v1.1 as the release with First Choice published as a study, or put First Choice live in the exhibit, the owner answered on November 27, 2026: **"Keep v1.1 final."** Earlier the same day the owner directed that every related thread's work and artifacts be committed to GitHub `main` and that nothing stay private: **"No private all publicly published."** The later December 4 privacy clarification above governs Notion: this historical artifact-publication direction is not blanket authorization to expose private Notion pages, drafts or database contents.
 

@@ -4,7 +4,9 @@
 
 > **Status (November 13, 2026): complete as a study, frozen at v1.0.** The exhibit, story, song and sources are finished and preserved. Final character likeness was not achieved and is not claimed; that work is parked. See the [closeout receipt](records/handoffs--project-closeout-2026-11-13.md).
 
-> **Final (November 27, 2026): v1.1 is the final release.** The owner kept v1.1 final. The First Choice · Advanced candidate in [`atelier/`](atelier/) is published as a documented study and is not part of the exhibit. See the [goal](goal.md) and the [First Choice record](records/handoffs--first-choice-thread-closeout-2026-11-27.md).
+> **Current release (December 7, 2026): v1.2.0.** The owner declared v1.2.0, which adds the December campaign records, toolchain maintenance, preservation records and the v2 look-first candidate as source for review. GitHub Pages still serves the v1.1 exhibit build, and whole-bird likeness remains unmet. See the [goal](goal.md#december-7-owner-direction-v120).
+
+> **Earlier (November 27, 2026): v1.1 was declared final.** The owner kept v1.1 final. The First Choice · Advanced candidate in [`atelier/`](atelier/) is published as a documented study and is not part of the exhibit. See the [goal](goal.md) and the [First Choice record](records/handoffs--first-choice-thread-closeout-2026-11-27.md).
 
 > **Added November 14, 2026: [Living Plates](records/living-plates.md).** The pinned reference art as four look-around plates in `public/plates/`. It is the reference art with estimated depth, not a model, and it leaves the parked likeness status unchanged.
 

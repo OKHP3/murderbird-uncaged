@@ -1,6 +1,6 @@
 # Release source of truth
 
-GitHub `OKHP3/murderbird-uncaged` owns the source on `main`. GitHub Pages serves the final v1.1 exhibit, which uses V37. Replit is for private development and review. See the [current owner decision](../goal.md#november-29-living-plates-keyboard-review) for the keyboard fix and its stop rule.
+GitHub `OKHP3/murderbird-uncaged` owns the source on `main`. The current release is v1.2.0, declared December 7, 2026. GitHub Pages serves the v1.1 exhibit build, which uses V37; tagging v1.2.0 deploys nothing. Replit is for private development and review. See the [current owner decision](../goal.md#november-29-living-plates-keyboard-review) for the keyboard fix and its stop rule.
 
 ## What runs on GitHub
 
