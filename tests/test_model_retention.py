@@ -13,6 +13,7 @@ import tempfile
 import threading
 import unittest
 import zipfile
+from contextlib import redirect_stderr, redirect_stdout
 from functools import partial
 from pathlib import Path
 from unittest.mock import patch
@@ -49,6 +50,10 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
         elif self.path.endswith("/denied.zip"):
             self.send_error(403)
+        elif self.path.endswith("/unauthorized.zip"):
+            self.send_error(401)
+        elif self.path.endswith("/gone.zip"):
+            self.send_error(410)
         else:
             super().do_GET()
 
@@ -310,6 +315,236 @@ class RetentionTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "FAIL")
         self.assertFalse(receipt["retirementAllowed"])
 
+    def recheck(self):
+        return gate.run(*self.inputs(), fixture=True, recheck=True)
+
+    def approve_recheck(self):
+        self.authorization["recheckAuthorizationRecord"] = (
+            "records/model-handoff-retention.md#fixture-authorization")
+
+    def test_recheck_requires_separate_approval(self):
+        with patch.object(gate, "download") as download:
+            receipt = self.recheck()
+        self.assertEqual(receipt["status"], "FAIL")
+        self.assertIn("recheckAuthorizationRecord", receipt["error"])
+        download.assert_not_called()
+
+    def test_fixture_recheck_refuses_external_https_before_retrieval(self):
+        self.approve_recheck()
+        base_url = "https://example.invalid/retained/"
+        self.authorization["baseUrl"] = base_url
+        self.manifest["archives"][0]["url"] = base_url + "fixture.zip"
+        with patch.object(gate, "download", return_value=self.payload) as download:
+            receipt = self.recheck()
+            self.assertEqual(receipt["status"], "FAIL", receipt)
+            self.assertFalse(receipt["retirementAllowed"])
+            self.assertIn("loopback", receipt["error"].lower())
+            download.assert_not_called()
+            # The original one-shot check keeps its established fixture behavior.
+            original = self.check()
+            self.assertEqual(original["status"], "FIXTURE_PASS", original)
+            self.assertFalse(original["retirementAllowed"])
+            download.assert_called_once_with(self.manifest["archives"][0])
+
+    def test_recheck_http_findings(self):
+        self.approve_recheck()
+        for name, finding, code in (
+                ("missing.zip", "MISSING_OR_UNAVAILABLE", 404),
+                ("gone.zip", "MISSING_OR_UNAVAILABLE", 410),
+                ("denied.zip", "ACCESS_DENIED", 403),
+                ("unauthorized.zip", "ACCESS_DENIED", 401)):
+            with self.subTest(name=name):
+                self.manifest["archives"][0]["url"] = self.authorization["baseUrl"] + name
+                receipt = self.recheck()
+                result = receipt["archives"][0]
+                self.assertEqual(receipt["status"], "FAIL")
+                self.assertEqual(result["finding"], finding)
+                self.assertEqual(result["httpStatus"], code)
+                self.assertNotIn("<html", json.dumps(receipt))
+                self.assertFalse(receipt["retirementAllowed"])
+
+    def test_recheck_changed_bytes_without_repinning(self):
+        self.approve_recheck()
+        original = copy.deepcopy(self.manifest)
+        for payload, finding in (
+                (b"x" * len(self.payload), "HASH_CHANGED"),
+                (self.payload + b"x", "SIZE_CHANGED"),
+                (self.payload[:-1], "SIZE_CHANGED")):
+            with self.subTest(finding=finding, size=len(payload)):
+                (self.retained / "fixture.zip").write_bytes(payload)
+                result = self.recheck()["archives"][0]
+                self.assertEqual(result["finding"], finding)
+                self.assertEqual(result["expectedSha256"], pinned(self.payload)["sha256"])
+                if len(payload) > len(self.payload):
+                    self.assertTrue(result["observationTruncated"])
+                    self.assertNotIn("observedSha256", result)
+                else:
+                    self.assertEqual(result["observedSha256"], pinned(payload)["sha256"])
+        self.assertEqual(self.manifest, original)
+
+    def test_recheck_transport_and_member_errors(self):
+        self.approve_recheck()
+        with patch.object(gate.urllib.request.OpenerDirector, "open", side_effect=TimeoutError):
+            self.assertEqual(self.recheck()["archives"][0]["finding"], "RETRIEVAL_FAILED")
+        self.manifest["selectedFiles"][0]["sha256"] = "0" * 64
+        self.assertEqual(self.recheck()["archives"][0]["finding"], "VERIFICATION_FAILED")
+
+    def git(self, checkout, *args):
+        subprocess.run(["git", "-c", "user.name=Retention fixture", "-c", "user.email=fixture@example.invalid",
+                        "-c", "commit.gpgSign=false", "-c", f"core.hooksPath={self.base / 'empty-hooks'}",
+                        *args], cwd=checkout, check=True, capture_output=True)
+
+    def custody_fixture(self):
+        # Both repositories are synthetic. The exhibit is never modified, even for the worktree test.
+        project = self.base / "exhibit"
+        ledger = self.base / "custody"
+        for checkout in (project, ledger):
+            checkout.mkdir()
+            self.git(checkout, "init", "-q")
+            self.git(checkout, "commit", "-q", "--allow-empty", "-m", "Synthetic checkout")
+        script_path = project / "scripts" / "check-model-retention.py"
+        project_file = patch.object(gate, "__file__", str(script_path))
+        project_file.start()
+        self.addCleanup(project_file.stop)
+
+        self.approve_recheck()
+        self.authorization.update(purpose="model-retention", baseUrl="https://fixture.invalid/retained/")
+        self.manifest["archives"][0]["url"] = "https://fixture.invalid/retained/fixture.zip"
+        manifest, authorization = (Path(shutil.copyfile(p, ledger / p.name)) for p in self.inputs())
+        evidence = ledger / "receipts"
+        evidence.mkdir()
+        return project, ledger, manifest, authorization, evidence
+
+    def test_real_recheck_checks_committed_inputs_before_retrieval(self):
+        _, ledger, manifest, authorization, _ = self.custody_fixture()
+        with patch.object(gate, "download") as download:
+            def refused(ledger_path, diagnostic):
+                receipt = gate.run(manifest, authorization, recheck=True, ledger_path=ledger_path)
+                self.assertEqual(receipt["status"], "FAIL", receipt)
+                self.assertFalse(receipt["retirementAllowed"])
+                self.assertIn(diagnostic, receipt["error"])
+                download.assert_not_called()
+
+            refused(None, "--private-ledger")
+            refused(ledger, "committed")
+            self.git(ledger, "add", "manifest.json", "authorization.json")
+            refused(ledger, "committed")  # Staging files does not freeze a delivery.
+            self.git(ledger, "commit", "-qm", "Freeze synthetic delivery and authorization")
+            for path in (manifest, authorization):
+                with self.subTest(modified=path.name):
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"\n")
+                    refused(ledger, "committed")
+                    path.write_bytes(original)
+
+    def test_real_recheck_cli_with_private_committed_inputs_and_mocked_retrieval(self):
+        _, ledger, manifest, authorization, evidence = self.custody_fixture()
+        self.git(ledger, "add", "manifest.json", "authorization.json")
+        self.git(ledger, "commit", "-qm", "Freeze synthetic delivery and authorization")
+        args = [str(SCRIPT), "--recheck", "--private-ledger", str(ledger), "--manifest", str(manifest),
+                "--authorization", str(authorization), "--receipt-dir", str(evidence)]
+        with patch.object(sys, "argv", args), patch.object(gate, "download", return_value=self.payload) as download:
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(gate.main(), 0)
+            download.assert_called_once_with(self.manifest["archives"][0])
+        receipts = list(evidence.glob("model-retention-recheck--*.json"))
+        self.assertEqual(len(receipts), 1)
+        receipt = json.loads(receipts[0].read_bytes())
+        self.assertEqual(receipt["status"], "PASS")
+        self.assertEqual(receipt["checkType"], "retention-recheck")
+        self.assertFalse(receipt["retirementAllowed"])
+        self.assertEqual(receipt["manifestSha256"], pinned(manifest.read_bytes())["sha256"])
+        self.assertEqual(receipt["authorizationSha256"], pinned(authorization.read_bytes())["sha256"])
+
+    def test_project_related_checkouts_are_not_private_ledgers(self):
+        project, ledger, _, _, _ = self.custody_fixture()
+        linked = self.base / "linked-exhibit"
+        self.git(project, "worktree", "add", "--detach", str(linked))
+        self.assertEqual(gate.private_ledger(ledger), ledger.resolve())
+        for checkout in (project, linked, self.base, ledger / "receipts"):
+            with self.subTest(checkout=checkout.name), self.assertRaises(gate.GateError):
+                gate.private_ledger(checkout)
+        # Configure URLs on a scratch repository; these commands never contact either URL.
+        self.git(ledger, "remote", "add", "origin", "https://github.com/OKHP3/murderbird-uncaged.git")
+        with self.assertRaisesRegex(gate.GateError, "public exhibit"):
+            gate.private_ledger(ledger)
+        self.git(ledger, "remote", "set-url", "origin", str(self.base / "offline-private-origin"))
+        self.git(ledger, "remote", "set-url", "--push", "origin", "git@github.com:OKHP3/murderbird-uncaged.git")
+        with self.assertRaisesRegex(gate.GateError, "public exhibit"):
+            gate.private_ledger(ledger)
+
+    def test_cli_rejects_untrackable_receipt_directories_before_download(self):
+        _, ledger, manifest, authorization, evidence = self.custody_fixture()
+        (ledger / ".gitignore").write_text("ignored/\n")
+        ignored = ledger / "ignored"
+        ignored.mkdir()
+        self.git(ledger, "add", ".gitignore", "manifest.json", "authorization.json")
+        self.git(ledger, "commit", "-qm", "Freeze synthetic custody rules and inputs")
+        for directory in (ignored, self.base, ledger / ".git", ledger / "missing"):
+            args = [str(SCRIPT), "--recheck", "--private-ledger", str(ledger), "--manifest", str(manifest),
+                    "--authorization", str(authorization), "--receipt-dir", str(directory)]
+            with self.subTest(directory=directory.name), patch.object(sys, "argv", args):
+                with patch.object(gate, "download") as download, redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit) as error:
+                        gate.main()
+                    self.assertEqual(error.exception.code, 2)
+                    download.assert_not_called()
+        self.assertEqual(list(evidence.iterdir()), [])
+
+    def exercise_recheck_history(self, directory):
+        """Run unchanged pins twice, then lose access/bytes, preserving every receipt."""
+        self.approve_recheck()
+        self.manifest["archives"] = []
+        for index, (path, data) in enumerate(self.files.items()):
+            payload = zip_bytes({path: data})
+            name = f"part-{index}.zip"
+            (self.retained / name).write_bytes(payload)
+            self.manifest["archives"].append({
+                "id": f"part-{index}", "url": self.authorization["baseUrl"] + name,
+                **pinned(payload), "members": [path]})
+        # Fix the denied endpoint in the initial pins; it initially serves real bytes.
+        self.manifest["archives"][1]["url"] = self.authorization["baseUrl"] + "access.zip"
+        (self.retained / "part-1.zip").rename(self.retained / "access.zip")
+        manifest, auth = self.inputs()
+        command = [sys.executable, str(SCRIPT), "--manifest", str(manifest),
+                   "--authorization", str(auth), "--recheck", "--fixture",
+                   "--receipt-dir", str(directory)]
+        before = set(directory.glob("model-retention-recheck--*.json"))
+        for _ in range(2):
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        healthy = set(directory.glob("model-retention-recheck--*.json")) - before
+        self.assertEqual(len(healthy), 2)
+        saved = {p: p.read_bytes() for p in healthy}
+        (self.retained / "part-0.zip").unlink()
+        # Simulate access being revoked at the SAME pinned URL.
+        original_get = QuietHandler.do_GET
+        def revoked(handler):
+            if handler.path.endswith("/access.zip"):
+                handler.send_error(403)
+            else:
+                original_get(handler)
+        changed = self.retained / "part-2.zip"
+        changed.write_bytes(b"x" * changed.stat().st_size)
+        with patch.object(QuietHandler, "do_GET", revoked):
+            result = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        created = set(directory.glob("model-retention-recheck--*.json")) - before
+        self.assertEqual(len(created), 3)
+        failed = json.loads((created - healthy).pop().read_text())
+        self.assertEqual([r.get("finding", r["status"]) for r in failed["archives"]],
+                         ["MISSING_OR_UNAVAILABLE", "ACCESS_DENIED", "HASH_CHANGED", "PASS"])
+        for path, data in saved.items():
+            self.assertEqual(path.read_bytes(), data)
+        for path in created:
+            receipt = json.loads(path.read_text())
+            self.assertFalse(receipt["retirementAllowed"])
+            self.assertEqual(receipt["manifestSha256"], pinned(manifest.read_bytes())["sha256"])
+            self.assertEqual(receipt["authorizationSha256"], pinned(auth.read_bytes())["sha256"])
+
+    def test_recheck_cli_preserves_history_and_checks_every_archive(self):
+        self.exercise_recheck_history(self.base)
+
 
 def record_fixture(path):
     """Use the same fixture through the actual CLI, retaining only a tiny receipt."""
@@ -327,5 +562,12 @@ def record_fixture(path):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--record-fixture":
         record_fixture(Path(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] == "--record-recheck":
+        case = RetentionTests("test_recheck_cli_preserves_history_and_checks_every_archive")
+        try:
+            case.setUp()
+            case.exercise_recheck_history(Path(sys.argv[2]))
+        finally:
+            case.doCleanups()
     else:
         unittest.main()
