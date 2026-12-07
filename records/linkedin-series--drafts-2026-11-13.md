@@ -6,7 +6,7 @@
 
 **December 6 campaign update.** Use the [current schedule](linkedin-series--publication-schedule.json) for the selected upload, readiness and first-comment destinations for each of the eight posts. The [five-system campaign decision](../goal.md#december-6-campaign-alignment) identifies both OverKill Hill pages. Post 8 is now “A Village of AIs,” with the 30-second exhibit encounter video. “The Retrospective” below is the earlier draft. See the [December 6 reader destinations and attachments](#10-december-6-reader-destinations-and-attachments). The November 17 Iron Verdict cut uses the October 25 account snapshot. The [source scorecard](https://github.com/OKHP3/murderbird-uncaged/blob/7a67850192f538095c20e55732004c5d32f279d2/records/murderbird-evaluation-scorecard.csv) contains 122 criterion/era rows spanning 52 distinct criterion IDs. All 122 rows are unevaluated. Use those counts wherever an earlier draft calls the rows “criteria.” Apply the December 6 wording guidance in [Fact guardrails](#6-fact-guardrails) to current captions and media; the earlier quoted drafts retain their original wording.
 
-**Schedule revised December 4:** eight posts, December 7–17, 2026. Post 1 is planned for December 7 at 8:00 a.m. America/Chicago; the other post times are unspecified. [Section 9](#9-update-december-4-revised-publication-schedule-and-post-2-fix) supersedes the earlier cadence and launch date. The older seven-post development notes below remain historical. The [structured schedule](linkedin-series--publication-schedule.json) records the same dates for tools. Notion remains the private writing/content hub; this public record contains the already-authorized drafts and the revised campaign decisions, not a general export of private Notion content.
+**Schedule revised December 4:** eight posts, December 7–17, 2026. Post 1 is planned for December 7 at 8:00 a.m. America/Chicago; the other post times are unspecified. [Section 9](#9-update-december-4-revised-publication-schedule-and-post-2-fix) supersedes the earlier cadence and launch date. **Order revised December 7:** Iron Verdict leads as Post 1 and The Walk-On Song folds into it; see [section 11](#11-update-december-7-iron-verdict-leads-the-series). The older seven-post development notes below remain historical. The [structured schedule](linkedin-series--publication-schedule.json) records the same dates for tools. Notion remains the private writing/content hub; this public record contains the already-authorized drafts and the revised campaign decisions, not a general export of private Notion content.
 
 One seven-post series that merges the Forrest Gump "run" plan and the Lego "bucket of bricks" plan, so both source threads could be archived without losing a draft.
 
@@ -467,3 +467,20 @@ The eight planned dates remain December 7–17. For readers, [The MurderBird: Wh
 Additional reading on the public pages includes the [project history](https://overkillhill.com/projects/murderbird-uncaged/#the-progression), [three-era art](https://overkillhill.com/writings/murderbird/#visual-record) and [lessons from the build](https://overkillhill.com/projects/murderbird-uncaged/#what-carried-forward).
 
 Use the two website pages when checking reader-facing claims. GitHub holds public production records, source evidence and approved downloads. Notion holds the working captions, first comments and private attachment copies. Replit consumes the exhibit repository for development; check its checkout directly for any claim about its revision. LinkedIn holds the actual queued or published post and its selected native media. The [machine-readable schedule](linkedin-series--publication-schedule.json) records planned dates.
+
+## 11. Update, December 7: Iron Verdict leads the series
+
+On December 7 Jamie chose Iron Verdict, the music video, to lead the series at the confirmed Post 1 slot, Monday, December 7 at 8:00 a.m. America/Chicago. The Walk-On Song (formerly Post 4) folds into it, so its video and cover become the Post 1 upload, and The Run, The Leash and The Bucket Is Back each move one day later. Posts 5 to 8 keep their titles and dates, and the series still ends December 17. This order supersedes the post numbers in sections 9 and 10; their media and first-comment destinations travel with each post. The [structured schedule](linkedin-series--publication-schedule.json) carries the same order.
+
+| # | Title | Goes live | Media |
+|---|---|---|---|
+| 1 | Iron Verdict (The Walk-On Song folded in) | Monday, December 7, 8:00 a.m. CST | Music video with the thumbnail as cover |
+| 2 | The Run | Tuesday, December 8; time not specified | April to October account-activity heatmap |
+| 3 | The Leash | Wednesday, December 9; time not specified | Three-slide PDF |
+| 4 | The Bucket Is Back | Thursday, December 10; time not specified | Three-era triptych PNG |
+| 5 | Write the Test, Not Take It | Friday, December 11; time not specified | Ten-page scorecard PDF |
+| 6 | The Wrong Bird, Built Well | Tuesday, December 15; time not specified | Text only |
+| 7 | Where to Put the Walls | Wednesday, December 16; time not specified | Ten-second visitor-strike video |
+| 8 | A Village of AIs | Thursday, December 17; time not specified | Thirty-second cage-encounter video |
+
+Iron Verdict's first comment links to the [music section](https://overkillhill.com/projects/murderbird-uncaged/#music) and explains the figures on screen near 1:45: the October 25 account snapshot, the owner's estimate of about seven billion tokens for MurderBird, and the lead model's 87.8% share of Work + Codex plan usage from August 27 through September 25. The Run's final text now calls back to the walk-on song readers heard the day before. The Leash's attribution check and slides move to December 9. This record still does not verify a LinkedIn queue entry or publication.
