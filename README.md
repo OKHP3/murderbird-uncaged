@@ -119,6 +119,6 @@ Earlier model versions, audit renders, study scripts and review packets were ret
 
 ## License and credits
 
-Created and directed by **Jamie Hill / OverKill Hill P³**. Jamie worked with ChatGPT and Claude on writing and production. He developed the editorial drafts in Notion, polished the interactive exhibit in Replit, and used GitHub to version the work and publish the exhibit through GitHub Pages.
+Created and directed by **Jamie Hill / OverKill Hill P³**. Jamie worked with OpenAI’s ChatGPT and Anthropic’s Claude on writing and production. He developed the editorial drafts in Notion, polished the interactive exhibit in Replit, and used GitHub to version the work and publish the exhibit through GitHub Pages.
 
 **Code:** [MIT](LICENSE). **MurderBird creative content:** all rights reserved, including the character, likeness, story, imagery, models, music, and lyrics. The code license does not grant reuse rights to the creature. See [NOTICE.md](NOTICE.md).
