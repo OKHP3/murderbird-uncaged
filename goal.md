@@ -1,6 +1,6 @@
 ---
 title: "MurderBird project goal and owner decisions"
-last_updated: "2026-12-06T17:54:08-06:00"
+last_updated: "2026-12-06T18:00:26-06:00"
 timezone: "America/Chicago"
 status: "v1.1-final; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
 canonical_path: "goal.md"
