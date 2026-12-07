@@ -12,6 +12,7 @@ On December 4, 2026, the owner requested GitHub storage for these two files and 
 The 2:28 Iron Verdict music video made in the mascot-evolution thread (October 24 to November 17, 2026). See the [thread closeout ledger](handoffs--mascot-evolution-thread-closeout-2026-11-20.md) and the [edit and specifications record](mascot-evolution-thread-artifacts-2026-10-25.md).
 
 - 1080x1350, 30 fps, H.264 video with AAC audio, 147.77 s, lyrics burned in.
+- Jamie Hill directed the video. Claude assembled the cut from the project's own media. See the [project credits](../README.md#license-and-credits) for the wider production.
 - Audio is the owner-accepted Iron Verdict v3, a synthesized sung performance. No human vocalist recording is claimed.
 - Production status: final cut as delivered November 17. Rights reserved under [NOTICE.md](../NOTICE.md).
 
