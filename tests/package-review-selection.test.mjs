@@ -289,3 +289,16 @@ test('oversized updated history leaves the new delivery record absent', async t 
   assert.equal(outputs.includes('history.json'), false);
   assert.equal(outputs.includes('delivery-record.json'), false);
 });
+
+test('a nested output cannot supply a missing selected source', async t => {
+  const f = await fixture(t);
+  const original = f.selection.files[0].path;
+  const generated = 'new-package/history-before.json';
+  f.selection.files[0].path = generated;
+  for (const archive of f.selection.archives) {
+    archive.members = archive.members.map(name => name === original ? generated : name);
+  }
+  const output = path.join(f.source, 'new-package');
+  blocked(await f.run({ output }), 'PACKAGING_FAILED');
+  assert.equal((await readdir(output)).includes('delivery-record.json'), false);
+});

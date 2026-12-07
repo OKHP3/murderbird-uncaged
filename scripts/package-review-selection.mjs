@@ -133,6 +133,8 @@ export async function packageReviewSelection({ source, selectionPath, historyPat
   for (const file of selection.files) {
     const target = await realpath(path.join(base, file.path));
     requireThat(target.startsWith(base + path.sep), 'Selected file escapes the source root.');
+    requireThat(target !== root && !target.startsWith(root + path.sep),
+      'Selected source files must be outside the new output directory.');
     const bytes = await readBounded(target, maxFileBytes);
     total += bytes.length;
     requireThat(total <= maxTotalBytes, 'Selection exceeds the 128 MiB producer limit.');
