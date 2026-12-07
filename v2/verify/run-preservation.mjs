@@ -66,6 +66,7 @@ export async function runPreservation(root = process.cwd()) {
     revision: gitBytes(cwd, 'rev-parse', 'HEAD').toString().trim(),
     workingTreeDirty: Boolean(gitBytes(cwd, 'status', '--porcelain').toString().trim()),
   });
+  let result;
   try {
     await run('git', ['worktree', 'add', '--detach', baseline, baselineRevision], root);
     for (const pin of inputs.verified) {
@@ -102,20 +103,12 @@ export async function runPreservation(root = process.cwd()) {
       candidate: observe(root),
       plateSource: { bytes: plateBytes, sha256: plateSha256 },
     };
-    const result = evaluatePreservation(
+    result = evaluatePreservation(
       report,
       await json(resolve(root, 'v2/verify/preservation-contract.json')),
       observation,
     );
     await writeFile(resolve(outputs, 'inputs.json'), JSON.stringify(inputs, null, 2) + '\n');
-    await writeFile(resolve(outputs, 'result.json'), JSON.stringify(result, null, 2) + '\n');
-    console.log(JSON.stringify({
-      status: result.status,
-      literalStatus: result.literalStatus,
-      outputs: relative(root, outputs),
-      checks: result.checks,
-    }, null, 2));
-    return result;
   } finally {
     try {
       if (await readFile(resolve(baseline, '.git')).catch(() => null)) {
@@ -125,6 +118,16 @@ export async function runPreservation(root = process.cwd()) {
       await writeFile(resolve(outputs, 'commands.json'), JSON.stringify(commands, null, 2) + '\n');
     }
   }
+  // Cleanup and its diagnostic journal are part of a completed run. Never
+  // publish a completed PASS receipt if either of those operations failed.
+  await writeFile(resolve(outputs, 'result.json'), JSON.stringify(result, null, 2) + '\n');
+  console.log(JSON.stringify({
+    status: result.status,
+    literalStatus: result.literalStatus,
+    outputs: relative(root, outputs),
+    checks: result.checks,
+  }, null, 2));
+  return result;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
