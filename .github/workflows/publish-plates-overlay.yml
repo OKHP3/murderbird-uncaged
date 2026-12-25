@@ -41,7 +41,7 @@ jobs:
           EXPECTED_BASE_REVISION: ${{ inputs.expected_base_revision }}
         run: node scripts/assemble-plates-overlay.mjs https://okhp3.github.io/murderbird-uncaged "$EXPECTED_BASE_REVISION" overlay-site
       - name: Upload the overlay Pages build
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: overlay-site
   deploy:
