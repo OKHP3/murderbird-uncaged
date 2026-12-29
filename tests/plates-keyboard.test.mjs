@@ -72,6 +72,15 @@ test('viewer has a focus ring and instructions, and only becomes tabbable after 
   assert.doesNotMatch(page, /window\.addEventListener\("keydown"/);
 });
 
+test('forced-colors keeps focus indicators and selected states distinct without color alone', () => {
+  const forcedColors = html.match(/@media\s*\(forced-colors:\s*active\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(forcedColors, 'forced-colors rules are present');
+  assert.match(forcedColors, /#stage:focus-visible,\s*#placard:focus-visible\s*\{[^}]*outline:\s*3px solid Highlight/s);
+  assert.match(forcedColors, /\.eras button:focus-visible,\s*\.tools button:focus-visible,\s*\.links a:focus-visible\s*\{[^}]*outline:\s*3px solid Highlight/s);
+  assert.match(forcedColors, /\.eras button\[aria-pressed="true"\],\s*\.tools button\[aria-pressed="true"\]\s*\{[^}]*border:\s*3px double ButtonText/s);
+  assert.match(forcedColors, /\.eras button\[aria-pressed="true"\],\s*\.tools button\[aria-pressed="true"\]\s*\{[^}]*box-shadow:\s*none/s);
+});
+
 test('forced WebGL failure skips camera focus and describes only available controls', () => {
   const elements = new Map();
   function get(id) {

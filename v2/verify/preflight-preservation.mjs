@@ -10,8 +10,8 @@ export const sourcePins = Object.freeze({
   'package.json': [744, '6a67e0414b553df00c27bc10698a355f1fb8510947ede6e26a0367774dd51100'],
   'package-lock.json': [26956, '7216e722542c2f421b75a46f6d0c05f37c5fa2e1da4a3d211e5c457543616935'],
   'scripts/write-release-manifest.mjs': [1303, '71fa0cf3323e92a3a4c3a8f98772d7e44e5c03ff4b743a0f8281e932fcf9c9bb'],
-  'public/plates/index.html': [36267, 'dd1c0faf0b2f8778521d1d3f2b2c5a6d67dddbf0ad86ead72a636c5a54fc703f'],
-  'v2/verify/preservation-contract.json': [2075, 'a04a9e37e52d6d02de7f9c6de86842cf7594df7b41705836232b35f5ee4e26cd'],
+  'public/plates/index.html': [36694, 'def5508c5bfb1040a7a38c19d6add61a19b6ebf82d2f7f1f027831c002db1217'],
+  'v2/verify/preservation-contract.json': [2075, 'a5fb40c0ac7ec158da67f53a116af687887daf974a72480892dfc27955e7650d'],
 });
 export const identity = bytes =>
   [bytes.length, createHash('sha256').update(bytes).digest('hex')];
