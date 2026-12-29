@@ -62,7 +62,7 @@ jobs:
           node scripts/verify-theme-release.mjs
           node scripts/verify-publication.mjs
           node scripts/verify-presentation.mjs
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: dist
   deploy:
