@@ -1,12 +1,12 @@
 # Post 8 carousel, A Village of AIs: spare LinkedIn media
 
-On December 6, 2026, the owner approved storing this carousel in GitHub. It is a **spare asset**. The same day, the owner chose the `cage-encounter-30s.mp4` clip as the media for Post 8 (planned for December 17), and a LinkedIn post carries one document or one video, so this carousel does not ship with Post 8. Posting remains the owner's action.
+On December 6, 2026, the owner approved storing this carousel in GitHub. It is a **spare asset**. The same day, the owner chose the `cage-encounter-30s.mp4` clip as the media for Post 8 in the December 17 finale. The [series record](linkedin-series--publication-schedule.json) confirms that Jamie used the video and kept this carousel as a spare.
 
 ## Review before reuse
 
-The PDF and nine PNG slide images listed below are the **historical December 6 GitHub set**, retained unchanged with their original closeout wording. A **corrected nine-page private PDF spare** is now prepared in the current private publishing copy for Jamie's review; it has not been published or substituted for these tracked files. Use the corrected private spare for any future carousel review.
+The PDF and nine PNG slide images listed below are the **historical December 6 GitHub set**, retained unchanged with their original closeout wording. A **corrected nine-page private PDF spare** is now prepared in the current private publishing copy for Jamie's review; it has not been published or substituted for these tracked files. Before any reuse, check slide 8 against the [current release record](release-source-of-truth.md). The same caution applies to the private spare.
 
-The selected upload for **A Village of AIs** is the silent 30-second [cage encounter](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts). The historical slides predate the [v1.2.0 repository release](https://github.com/OKHP3/murderbird-uncaged/releases/tag/v1.2.0). Slide 3 credits ChatGPT, Claude, Notion, Replit and GitHub. Slide 8 reflects the earlier closeout decision. The [production brief](https://overkillhill.com/projects/murderbird-uncaged/) identifies the v1.1 Living Plates and V37 exhibit visitors can use. Whole-bird 3D likeness remains unmet and parked.
+The selected upload for **A Village of AIs** is the silent 30-second [cage encounter](handoffs--linkedin-series-hub-thread-2026-11-29.md#media-cuts). The historical slides predate the [v1.2.0 repository release](https://github.com/OKHP3/murderbird-uncaged/releases/tag/v1.2.0). Slide 3 credits ChatGPT, Claude, Notion, Replit and GitHub. Slide 8 reflects the earlier closeout decision. The [production brief](https://overkillhill.com/projects/murderbird-uncaged/) describes the Version 37 exhibit and Living Plates now available in v1.2.0. Whole-bird 3D likeness remains unmet and parked.
 
 ## Files
 
