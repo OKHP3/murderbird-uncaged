@@ -1,6 +1,6 @@
 ---
 title: "MurderBird project goal and owner decisions"
-last_updated: "2026-12-06T19:50:18-06:00"
+last_updated: "2026-12-30T15:37:35-06:00"
 timezone: "America/Chicago"
 status: "v1.2.0-declared-2026-12-06; v1.2.0-build-on-pages-2026-12-06; likeness-unmet; v2-look-first-window-authorized-2026-11-29; v2-candidate-merged-2026-12-04; keyboard-review-separate"
 canonical_path: "goal.md"
@@ -27,7 +27,7 @@ Later on December 6 Jamie had GitHub Pages republished from `main`, so it serves
 
 Jamie Hill created and directed MurderBird: Uncaged. He worked with OpenAI’s ChatGPT and Anthropic’s Claude on writing and production, developed the editorial drafts in Notion, polished the interactive exhibit in Replit, and used GitHub to version the work and publish the exhibit through GitHub Pages.
 
-The eight-post LinkedIn series runs December 7–17 on the dates below. The [campaign schedule](records/linkedin-series--publication-schedule.json) identifies the selected upload and first-comment links for each post. Use the dated drafts for their editorial history and the schedule for current media assignments.
+Jamie published all eight posts on LinkedIn. The [campaign record](records/linkedin-series--publication-schedule.json) pairs each post with its media and first-comment links. The December 30 review verified the published posts against Jamie’s profile. The December 7–17 calendar below preserves the original plan.
 
 | System | Campaign responsibility |
 |---|---|
