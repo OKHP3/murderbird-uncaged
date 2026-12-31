@@ -81,6 +81,14 @@ test('forced-colors keeps focus indicators and selected states distinct without 
   assert.match(forcedColors, /\.eras button\[aria-pressed="true"\],\s*\.tools button\[aria-pressed="true"\]\s*\{[^}]*box-shadow:\s*none/s);
 });
 
+test('every exhibit note stays available in the stacked layout that phones and browser zoom use', () => {
+  const stacked = html.match(/@media\s*\(max-aspect-ratio:\s*1\/1\),\s*\(max-width:\s*760px\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(stacked, 'stacked layout rules are present');
+  assert.doesNotMatch(stacked, /display:\s*none|visibility:\s*hidden/);
+  assert.equal((html.match(/<p class="method[^>]*>/g) || []).length, 3);
+  assert.match(html, /<p class="method">Each era answers the only way it can/);
+});
+
 test('forced WebGL failure skips camera focus and describes only available controls', () => {
   const elements = new Map();
   function get(id) {
