@@ -7,12 +7,15 @@
  * replace exact published strings in index.html, cg.html and the exhibit and CG bundles, each
  * matching exactly once. Every other base file is republished unchanged.
  *
+ * A full build of main already carries Living Plates and those edits. When the live release lists
+ * plates/index.html, the tracked plates replace the published ones and no other file changes.
+ *
  * Usage: node scripts/assemble-plates-overlay.mjs <base-url> <expected-base-revision> <out-dir>
  */
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
 import {dirname, join, posix} from 'node:path';
-import {BASE_PATCHES, applyBasePatch, revertBasePatch} from './plates-overlay-patch.mjs';
+import {BASE_PATCHES, applyBasePatch, baseCarriesPlates, revertBasePatch} from './plates-overlay-patch.mjs';
 import {applyCopyFixes, isCopyFixTarget} from './final-copy-fixes.mjs';
 
 const [baseArg, expectedBase, out] = process.argv.slice(2);
@@ -36,16 +39,20 @@ if (manifest.revision !== expectedBase) throw new Error(`Live release is ${manif
 if (manifest.workingTreeDirty) throw new Error('Live release was built from a modified tree.');
 if (!Array.isArray(manifest.files) || manifest.files.length === 0) throw new Error('Live release manifest lists no files.');
 
-const queue = [...manifest.files];
+const overlayPaths = (await walk('public/plates')).map(relative => `plates/${relative}`);
+const platesInBase = baseCarriesPlates(manifest.files.map(file => file.path), overlayPaths);
+// Published plates are replaced below, so an earlier overlay of them needs no check against the base.
+const queue = manifest.files.filter(file => !(platesInBase && file.path.startsWith('plates/')));
+const baseFileCount = queue.length;
 let baseBytes = 0;
 const patchedBaseFiles = [];
 const revertedBaseFiles = [];
 async function worker() {
   for (let item = queue.shift(); item; item = queue.shift()) {
     if (!safe(item.path)) throw new Error(`Unsafe published path: ${item.path}`);
-    if (item.path === 'release.json' || item.path.startsWith('plates/')) throw new Error(`Base release already claims ${item.path}`);
+    if (item.path === 'release.json') throw new Error(`Base release already claims ${item.path}`);
     let bytes = await get(item.path);
-    if ((bytes.length !== item.bytes || sha(bytes) !== item.sha256) && Object.hasOwn(BASE_PATCHES, item.path)) {
+    if (!platesInBase && (bytes.length !== item.bytes || sha(bytes) !== item.sha256) && Object.hasOwn(BASE_PATCHES, item.path)) {
       // An earlier overlay already patched this file. Rebuild the base and verify it byte for byte.
       bytes = Buffer.from(revertBasePatch(item.path, bytes.toString('utf8')), 'utf8');
       revertedBaseFiles.push(item.path);
@@ -53,7 +60,7 @@ async function worker() {
     if (bytes.length !== item.bytes || sha(bytes) !== item.sha256) throw new Error(`Live file does not match its release record: ${item.path}`);
     await mkdir(dirname(join(out, item.path)), {recursive: true});
     baseBytes += bytes.length;
-    if (Object.hasOwn(BASE_PATCHES, item.path) || isCopyFixTarget(item.path)) {
+    if (!platesInBase && (Object.hasOwn(BASE_PATCHES, item.path) || isCopyFixTarget(item.path))) {
       held.set(item.path, {bytes, baseSha256: item.sha256});
     } else {
       await writeFile(join(out, item.path), bytes);
@@ -68,7 +75,7 @@ for (const [path, {bytes}] of held) {
   texts[path] = bytes.toString('utf8');
   if (Object.hasOwn(BASE_PATCHES, path)) texts[path] = applyBasePatch(path, texts[path]);
 }
-applyCopyFixes(texts);
+if (!platesInBase) applyCopyFixes(texts);
 for (const [path, {bytes, baseSha256}] of held) {
   const patched = Buffer.from(texts[path], 'utf8');
   if (patched.equals(bytes)) {
@@ -79,7 +86,7 @@ for (const [path, {bytes, baseSha256}] of held) {
   }
 }
 await writeFile(join(out, 'release.json'), manifestBytes);
-const missingPatch = Object.keys(BASE_PATCHES).filter(path => !patchedBaseFiles.some(file => file.path === path));
+const missingPatch = platesInBase ? [] : Object.keys(BASE_PATCHES).filter(path => !patchedBaseFiles.some(file => file.path === path));
 if (missingPatch.length) throw new Error(`Live release lacks allowlisted patch targets: ${missingPatch.join(', ')}`);
 patchedBaseFiles.sort((a, b) => a.path.localeCompare(b.path));
 
@@ -104,7 +111,9 @@ for (const relative of await walk('public/plates')) {
 }
 if (!overlay.some(file => file.path === 'plates/index.html')) throw new Error('public/plates/index.html is missing.');
 const record = {
-  note: 'Living Plates overlay. Every other file on this site is the unchanged base release named below, verified against release.json. patchedBaseFiles lists the only base files changed: a route to Living Plates and the v1.1 final copy fixes.',
+  note: platesInBase
+    ? 'Living Plates overlay. The files below replace the plates in the base release named here. Every other file on this site is that unchanged base release, verified against release.json.'
+    : 'Living Plates overlay. Every other file on this site is the unchanged base release named below, verified against release.json. patchedBaseFiles lists the only base files changed: a route to Living Plates and the v1.1 final copy fixes.',
   baseRevision: manifest.revision,
   overlayRevision: process.env.GITHUB_SHA || 'local',
   revertedBaseFiles: revertedBaseFiles.sort(),
@@ -112,4 +121,4 @@ const record = {
   patchedBaseFiles,
 };
 await writeFile(join(out, 'plates', 'overlay.json'), JSON.stringify(record, null, 2) + '\n');
-console.log(`Overlay assembled: ${manifest.files.length} base files (${baseBytes} bytes) verified at ${manifest.revision}; ${patchedBaseFiles.length} base files patched; ${overlay.length} plate files added.`);
+console.log(`Overlay assembled: ${baseFileCount} base files (${baseBytes} bytes) verified at ${manifest.revision}; ${patchedBaseFiles.length} base files patched; ${overlay.length} plate files ${platesInBase ? 'replaced' : 'added'}.`);

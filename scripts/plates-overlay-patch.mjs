@@ -93,3 +93,17 @@ export function revertBasePatch(path, text) {
   const at = text.indexOf(patched) + patch.anchor.length;
   return text.slice(0, at) + text.slice(at + patch.insert.length);
 }
+
+/**
+ * True when the base release is a full build that already carries Living Plates, so the overlay
+ * replaces those files instead of adding them. A partial set, or a published plate file that is
+ * no longer tracked, stops the publication.
+ */
+export function baseCarriesPlates(basePaths, overlayPaths) {
+  const published = basePaths.filter(path => path.startsWith('plates/'));
+  if (published.length === 0) return false;
+  if (!published.includes('plates/index.html')) throw new Error('Base release lists plate files without plates/index.html.');
+  const untracked = published.filter(path => !overlayPaths.includes(path));
+  if (untracked.length) throw new Error(`Base release has plate files that are not tracked: ${untracked.join(', ')}`);
+  return true;
+}
