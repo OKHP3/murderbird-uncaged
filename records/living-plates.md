@@ -36,7 +36,7 @@ The plate images sit under `public/` and outside the Git LFS patterns, so they a
 
 The plates ship with a full Pages build because they are tracked under `public/`. An owner-approved [manual overlay](../.github/workflows/publish-plates-overlay.yml) can also deliver them using the published base without fetching Git LFS. The [release guide](release-source-of-truth.md) describes both workflows, their distinct inputs and how to verify the deployed revision.
 
-The [overlay assembler](../scripts/assemble-plates-overlay.mjs) verifies the base against `release.json`, applies the allowed changes and writes `plates/overlay.json`. On November 29 the live manifest listed six patched base files: `index.html`, `folio.html`, `sitemap.xml`, `cg.html` and the built exhibit and CG JavaScript files. The first three carry navigation changes. The overlay also carries the v1.1 copy corrections. Use the manifest's per-file hashes to verify what visitors receive.
+The [overlay assembler](../scripts/assemble-plates-overlay.mjs) verifies the base against `release.json`, applies the allowed changes and writes `plates/overlay.json`. On November 29 the live manifest listed six patched base files: `index.html`, `folio.html`, `sitemap.xml`, `cg.html` and the built exhibit and CG JavaScript files. The first three carry navigation changes. The overlay also carries the v1.1 copy corrections. A full build of `main` already has all of these, so an overlay on one replaces only the files under `plates/` and lists no patched base files. Use the manifest's per-file hashes to verify what visitors receive.
 
 ## Testing a newer renderer
 
