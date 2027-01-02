@@ -1,3 +1,7 @@
+# Check text files out with LF on every computer, including Windows.
+# Keep this rule first. Later rules win.
+* text=auto eol=lf
+
 *.glb filter=lfs diff=lfs merge=lfs -text
 *.gltf filter=lfs diff=lfs merge=lfs -text
 *.fbx filter=lfs diff=lfs merge=lfs -text

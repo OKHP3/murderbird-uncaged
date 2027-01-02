@@ -38,6 +38,8 @@ jobs:
           python-version-file: .python-version
       - name: Test stable runtime selection
         run: python3 tests/test_runtime_versions.py
+      - name: Test the line-ending rule against a Windows checkout
+        run: python3 tests/test_line_endings.py
       - name: Model retention fixture tests (no external storage)
         run: python3 -W error::ResourceWarning tests/test_model_retention.py
   build:
